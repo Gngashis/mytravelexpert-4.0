@@ -25,12 +25,6 @@ import {
 import { toggleSavedPlace, isPlaceSaved } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
-import { HimalayanGatewayGlobe } from '../components/motionsites/HimalayanGatewayGlobe';
-import { EasternHimalayasMap } from '../components/motionsites/EasternHimalayasMap';
-import { SaltwakeWaterStage } from '../components/motionsites/SaltwakeWaterStage';
-import { TanaElephantEditorial } from '../components/motionsites/TanaElephantEditorial';
-import { LauberhornTrailDashboard } from '../components/motionsites/LauberhornTrailDashboard';
-import { WildPillPortal } from '../components/motionsites/WildPillPortal';
 import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 
@@ -418,21 +412,16 @@ export const HomePage: React.FC = () => {
           Jump to:
         </span>
         {[
-          { label: '3D Globe', href: '#himalayan-globe', mobile: true },
-          { label: 'Destinations', href: '#destinations', mobile: true },
-          { label: 'Circuits', href: '#circuits', mobile: true },
-          { label: 'Topo Map', href: '#map', mobile: true },
-          { label: 'Lakes & Rivers', href: '#lakes', mobile: false },
-          { label: 'Wildlife', href: '#wildlife', mobile: false },
-          { label: 'Alpine Trails', href: '#trails', mobile: false },
-          { label: 'Stays', href: '#stays', mobile: true },
-          { label: 'Fleet', href: '#fleet', mobile: true },
-          { label: 'Bagdogra Desk', href: '#desk', mobile: true }
+          { label: 'Destinations', href: '#destinations' },
+          { label: 'Tour Packages', href: '#circuits' },
+          { label: 'Partner Hotels', href: '#stays' },
+          { label: 'Mountain Fleet', href: '#fleet' },
+          { label: 'Bagdogra Desk', href: '#desk' }
         ].map((sec) => (
           <a
             key={sec.href}
             href={sec.href}
-            className={`min-h-[44px] px-3.5 py-2.5 rounded-full bg-[#153D35] hover:bg-[#00A99D] hover:text-[#FFFDF7] text-[#FFFDF7] font-mono-tech text-[11px] uppercase tracking-wider font-semibold border border-[#00A99D]/30 flex items-center justify-center shrink-0 transition-colors cursor-pointer${sec.mobile ? '' : ' hidden md:flex'}`}
+            className="min-h-[44px] px-3.5 py-2.5 rounded-full bg-[#153D35] hover:bg-[#00A99D] hover:text-[#FFFDF7] text-[#FFFDF7] font-mono-tech text-[11px] uppercase tracking-wider font-semibold border border-[#00A99D]/30 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             {sec.label}
           </a>
@@ -440,12 +429,7 @@ export const HomePage: React.FC = () => {
       </nav>
 
       {/* =====================================================================
-          SECTION 2: INTERACTIVE 3D HIMALAYAN GATEWAY GLOBE (MAGIC UI COBE)
-         ===================================================================== */}
-      <HimalayanGatewayGlobe />
-
-      {/* =====================================================================
-          SECTION 3: DESTINATION DISCOVERY (12 Eastern Himalayan Territories)
+          SECTION 2: DESTINATION DISCOVERY (12 Eastern Himalayan Territories)
          ===================================================================== */}
       <section id="destinations" className="aurora-destinations scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#FFFDF7] text-[#153D35] border-b border-[#00A99D]/20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
@@ -631,42 +615,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 5: EASTERN HIMALAYAS TOPOGRAPHIC MAP
-         ===================================================================== */}
-      <div id="map" className="scroll-mt-24">
-        <EasternHimalayasMap />
-      </div>
-
-      {/* =====================================================================
-          SECTION 6: LAKES & RIVERS (SALTWAKE WATER STAGE #16)
-         ===================================================================== */}
-      <div id="lakes" className="scroll-mt-24">
-        <SaltwakeWaterStage />
-      </div>
-
-      {/* =====================================================================
-          SECTION 7: DOOARS WILDLIFE CORRIDOR (TANA ELEPHANT #07)
-         ===================================================================== */}
-      <div id="wildlife" className="scroll-mt-24">
-        <TanaElephantEditorial />
-      </div>
-
-      {/* =====================================================================
-          SECTION 8: ALPINE EXPEDITIONS & TRAILS (LAUBERHORN RIDGE #09)
-         ===================================================================== */}
-      <div id="trails" className="scroll-mt-24">
-        <div id="trail-telemetry">
-          <LauberhornTrailDashboard />
-        </div>
-      </div>
-
-      {/* =====================================================================
-          SECTION 9: EXPEDITION STADIUM CAPSULE (WILD PILL PORTAL #08)
-         ===================================================================== */}
-      <WildPillPortal />
-
-      {/* =====================================================================
-          SECTION 10: HOTELS & BOUTIQUE STAYS SHOWCASE (6 Partner Properties)
+          SECTION 4: HOTELS & BOUTIQUE STAYS SHOWCASE (6 Partner Properties)
          ===================================================================== */}
       <section id="stays" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#11332C] text-[#FFFDF7]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">

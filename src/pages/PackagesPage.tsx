@@ -461,6 +461,7 @@ export const PackageDetailPage: React.FC = () => {
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [specialRequests, setSpecialRequests] = useState('');
+  const [bookingError, setBookingError] = useState('');
   const [submittedBooking, setSubmittedBooking] = useState<{ id: string; whatsappUrl: string } | null>(null);
   const [, setTick] = useState(0);
 
@@ -487,7 +488,17 @@ export const PackageDetailPage: React.FC = () => {
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName || !email || !phone) return;
+    if (!fullName.trim() || !email.trim() || !phone.trim()) return;
+    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.trim())) {
+      setBookingError('Please enter a valid email address (e.g., name@domain.com).');
+      return;
+    }
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      setBookingError('Please enter a valid 10 to 15 digit phone number.');
+      return;
+    }
+    setBookingError('');
 
     const record = saveSubmission({
       type: 'package_booking',
@@ -1006,6 +1017,12 @@ export const PackageDetailPage: React.FC = () => {
                     </span>
                     <span className="font-mono-tech text-base font-bold text-[#087F5B]">{formatINR(estimatedTotal)}</span>
                   </div>
+
+                  {bookingError && (
+                    <div role="alert" className="p-3 rounded-xl bg-[#FFF3EE] border border-[#FF704F] text-xs font-medium text-[#153D35]">
+                      {bookingError}
+                    </div>
+                  )}
 
                   <button
                     type="submit"
