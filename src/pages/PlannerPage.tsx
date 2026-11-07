@@ -3,11 +3,8 @@ import { Link } from 'react-router-dom';
 import {
   Sparkles,
   Calculator,
-  Bookmark,
   ArrowUpRight,
   MessageSquare,
-  CheckCircle2,
-  MapPin,
   Smartphone,
   Trash2,
   AlertTriangle,
@@ -22,6 +19,8 @@ import {
   buildWhatsAppUrl
 } from '../data/businessData';
 import { getSavedPlaces, toggleSavedPlace } from '../data/storage';
+import { getImageMeta } from '../seo/routeMeta';
+import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 
 const INSPIRATION_PROMPTS = [
@@ -46,7 +45,7 @@ export const PlannerPage: React.FC = () => {
   const [extraTaxiId, setExtraTaxiId] = useState<number>(0);
   const [, setTick] = useState(0);
 
-  // Match verified packages based on natural language prompt & pills
+  // Match published packages based on natural language prompt & pills
   const matchedRecommendations = useMemo(() => {
     const q = promptText.toLowerCase();
     const scored = PACKAGES.map((pkg) => {
@@ -120,6 +119,7 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
         </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full space-y-8">
+          <Breadcrumbs className="text-[#F7F5F0]/80 [&_a]:text-[#F7F5F0]/80 [&_span]:text-[#C87D4B]" />
           <div className="max-w-3xl space-y-3">
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C87D4B] block">
               HIMALAYAN ROUTE MATCHER · RULES-BASED MATCHING AGAINST OUR 16 PACKAGES
@@ -142,8 +142,9 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
               {INSPIRATION_PROMPTS.map((chip) => (
                 <button
                   key={chip}
+                  type="button"
                   onClick={() => setPromptText(chip)}
-                  className={`px-3 py-1 rounded-full text-xs transition ${
+                  className={`px-3 py-1 rounded-full text-xs transition cursor-pointer ${
                     promptText === chip
                       ? 'bg-[#C87D4B] text-white'
                       : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -157,6 +158,7 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
             <div className="relative">
               <textarea
                 rows={2}
+                aria-label="Describe your dream Himalayan trip"
                 value={promptText}
                 onChange={(e) => setPromptText(e.target.value)}
                 placeholder="Describe where you want to go (e.g., Gangtok, Lachung, Pelling, Darjeeling, Bhutan, Zuluk)..."
@@ -169,8 +171,9 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
                 {(['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars'] as const).map((r) => (
                   <button
                     key={r}
+                    type="button"
                     onClick={() => setRegionFilter(r)}
-                    className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition ${
+                    className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition cursor-pointer ${
                       regionFilter === r ? 'bg-white text-[#0B1118]' : 'bg-white/10 text-white/75'
                     }`}
                   >
@@ -180,8 +183,9 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
                 {['Any', '2N/3D', '3N/4D', '4N/5D', '5N/6D', '6N/7D'].map((d) => (
                   <button
                     key={d}
+                    type="button"
                     onClick={() => setDurationFilter(d)}
-                    className={`px-3 py-1.5 rounded-full font-mono text-xs transition ${
+                    className={`px-3 py-1.5 rounded-full font-mono text-xs transition cursor-pointer ${
                       durationFilter === d ? 'bg-[#C87D4B] text-white' : 'bg-white/10 text-white/75'
                     }`}
                   >
@@ -189,13 +193,13 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
                   </button>
                 ))}
               </div>
-              <span className="font-mono text-xs text-[#C87D4B] flex items-center gap-1.5">
+              <h2 className="font-mono text-xs text-[#C87D4B] flex items-center gap-1.5 uppercase tracking-wider">
                 <Sparkles className="w-4 h-4" />
-                Top 3 Verified Circuit Matches Below
-              </span>
+                Top 3 Matching Tour Packages
+              </h2>
             </div>
 
-            {/* Matched Verified Packages */}
+            {/* Matched Packages */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3">
               {matchedRecommendations.map((pkg, idx) => (
                 <div
@@ -217,18 +221,19 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
                     </div>
                     <div className="flex items-center gap-2">
                       <button
+                        type="button"
                         onClick={() => {
                           setSelectedPkgSlug(pkg.slug);
                           document.getElementById('budget-calculator')?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-mono text-[10px] uppercase"
+                        className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-mono text-[10px] uppercase cursor-pointer"
                       >
                         Load in Calculator
                       </button>
                       <Link
                         to={`/packages/${pkg.slug}`}
                         className="p-1.5 rounded-full bg-[#C87D4B] text-white"
-                        aria-label="Open package"
+                        aria-label={`Open ${pkg.name}`}
                       >
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
@@ -245,7 +250,7 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
       <section id="budget-calculator" className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-16">
         <div className="mb-8">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C87D4B] block mb-2">
-            REACTIVE BUDGET ESTIMATOR · VERIFIED INR TARIFFS
+            REACTIVE BUDGET ESTIMATOR · PUBLISHED INR TARIFFS
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl">Interactive Expedition &amp; Stay Calculator</h2>
         </div>
@@ -255,7 +260,7 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
           <div className="lg:col-span-7 bg-white rounded-[28px] p-6 sm:p-8 border border-[#0B1118]/10 space-y-6">
             <div>
               <label className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
-                1. Select Verified Tour Package (16 Available)
+                1. Select Published Tour Package (16 Available)
               </label>
               <select
                 value={selectedPkgSlug}
@@ -488,37 +493,48 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
                 </p>
               ) : (
                 <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
-                  {savedItems.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#F7F5F0] border border-[#0B1118]/10"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <img src={item.image} alt={item.title} className="w-11 h-11 rounded-lg object-cover shrink-0" />
-                        <div className="min-w-0">
-                          <Link
-                            to={item.slugOrLink}
-                            className="font-medium text-xs text-[#0B1118] hover:text-[#C87D4B] truncate block"
-                          >
-                            {item.title}
-                          </Link>
-                          <span className="font-mono text-[10px] text-[#0B1118]/60 block">
-                            {item.subtitle} · {item.priceLabel}
-                          </span>
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => {
-                          toggleSavedPlace(item);
-                          setTick((t) => t + 1);
-                        }}
-                        className="p-1.5 text-[#0B1118]/45 hover:text-[#C94A4A]"
-                        aria-label="Remove item"
+                  {savedItems.map((item) => {
+                    const imgMeta = getImageMeta(item.image);
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#F7F5F0] border border-[#0B1118]/10"
                       >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ))}
+                        <div className="flex items-center gap-3 min-w-0">
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            width={imgMeta.imageWidth}
+                            height={imgMeta.imageHeight}
+                            loading="lazy"
+                            className="w-11 h-11 rounded-lg object-cover shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <Link
+                              to={item.slugOrLink}
+                              className="font-medium text-xs text-[#0B1118] hover:text-[#C87D4B] truncate block"
+                            >
+                              {item.title}
+                            </Link>
+                            <span className="font-mono text-[10px] text-[#0B1118]/60 block">
+                              {item.subtitle} · {item.priceLabel}
+                            </span>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            toggleSavedPlace(item);
+                            setTick((t) => t + 1);
+                          }}
+                          className="p-1.5 text-[#0B1118]/45 hover:text-[#C94A4A]"
+                          aria-label="Remove item"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -543,16 +559,18 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
 
               <video
                 src="/media/place-saver/05_prompt_asset_hf_20260710_114906_ad7cee37-9e56-434f-99bc-92d5bdc4f9fe.mp4"
+                poster="/images/himalayas/kanchenjunga_sunrise.jpg"
                 autoPlay
                 muted
                 loop
                 playsInline
+                preload="none"
                 className="w-full h-full object-cover rounded-[38px]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#02040c]/90 via-transparent to-[#02040c]/35 rounded-[38px] pointer-events-none" />
 
               <div className="absolute bottom-5 left-4 right-4 z-20 text-center">
-                <h4
+                <h3
                   className="text-lg leading-tight text-white font-light"
                   style={{
                     fontFamily: "'Instrument Serif', serif",
@@ -561,14 +579,14 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
                 >
                   The place for all <br />
                   <em className="font-normal italic text-[#C87D4B]">your places</em>
-                </h4>
+                </h3>
                 <p className="text-[10px] text-white/65 mt-1 font-mono">
                   Save, Organize &amp; Share
                 </p>
               </div>
             </div>
 
-            {/* Screen 2: Unlock Pro / Save Unlimited Circuits */}
+            {/* Screen 2: Direct Bagdogra Routing */}
             <div className="w-[260px] h-[520px] rounded-[48px] p-2.5 bg-[#14151d] shadow-2xl border-[6px] border-[#2a2a2a] relative overflow-hidden sm:mt-10">
               {/* Dynamic Island */}
               <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-[90px] h-[24px] bg-black rounded-full z-30 flex items-center justify-end pr-2.5">
@@ -585,30 +603,58 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
 
               <video
                 src="/media/place-saver/07_prompt_asset_hf_20260710_115050_a1ba47d0-aedf-413c-9dea-14509599d3dd.mp4"
+                poster="/images/himalayas/kanchenjunga_sunrise.jpg"
                 autoPlay
                 muted
                 loop
                 playsInline
+                preload="none"
                 className="w-full h-full object-cover rounded-[38px]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#14151d]/95 via-[#14151d]/50 to-transparent rounded-[38px] pointer-events-none" />
 
               <div className="absolute bottom-5 left-4 right-4 z-20">
                 <span className="font-mono text-[9px] uppercase tracking-widest text-[#1E6F5C] block">
-                  BAGDOGRA DESK SHORTLIST · VERIFIED SYNC
+                  BAGDOGRA DESK SHORTLIST · DIRECT SYNC
                 </span>
-                <h4
+                <h3
                   className="text-base text-white mt-0.5 leading-snug font-medium"
                   style={{ fontFamily: "'Instrument Serif', serif" }}
                 >
                   Direct Bagdogra Routing
-                </h4>
+                </h3>
                 <p className="text-[10px] text-white/70 mt-0.5">
-                  Instant multi-stop permits, private hill cabs &amp; verified stays
+                  Multi-stop permits, private hill cabs &amp; partner stays
                 </p>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Connected Destinations, Hotels, Taxi & Contact Links */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-16">
+        <div className="rounded-3xl bg-white border border-[#0B1118]/10 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link to="/destinations" className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#0B1118]/10 hover:border-[#C87D4B] transition">
+            <span className="font-mono text-[10px] uppercase text-[#C87D4B] font-bold">12 Destinations</span>
+            <h3 className="font-serif text-xl text-[#0B1118] mt-1">Explore Regional Hubs</h3>
+            <p className="text-xs text-[#0B1118]/75 mt-1">Read altitude, season, and sightseeing guides for Darjeeling, Sikkim, Dooars &amp; Bhutan.</p>
+          </Link>
+          <Link to="/hotels" className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#0B1118]/10 hover:border-[#C87D4B] transition">
+            <span className="font-mono text-[10px] uppercase text-[#C87D4B] font-bold">6 Partner Stays</span>
+            <h3 className="font-serif text-xl text-[#0B1118] mt-1">Compare Mountain Hotels</h3>
+            <p className="text-xs text-[#0B1118]/75 mt-1">Inspect room categories and published nightly tariffs in Gangtok, Darjeeling, Pelling &amp; Namchi.</p>
+          </Link>
+          <Link to="/taxi" className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#0B1118]/10 hover:border-[#C87D4B] transition">
+            <span className="font-mono text-[10px] uppercase text-[#C87D4B] font-bold">17 Fleet Vehicles</span>
+            <h3 className="font-serif text-xl text-[#0B1118] mt-1">Airport &amp; Pass Transfers</h3>
+            <p className="text-xs text-[#0B1118]/75 mt-1">Check highway distances and published base fares from Bagdogra (IXB) and NJP.</p>
+          </Link>
+          <Link to="/contact" className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#0B1118]/10 hover:border-[#C87D4B] transition">
+            <span className="font-mono text-[10px] uppercase text-[#C87D4B] font-bold">Bagdogra Operations</span>
+            <h3 className="font-serif text-xl text-[#0B1118] mt-1">Request Custom Itinerary</h3>
+            <p className="text-xs text-[#0B1118]/75 mt-1">Contact our Bagdogra travel desk directly via WhatsApp or email for group quotes.</p>
+          </Link>
         </div>
       </section>
     </div>

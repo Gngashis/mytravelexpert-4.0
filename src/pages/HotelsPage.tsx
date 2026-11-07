@@ -747,7 +747,7 @@ export const HotelsPage: React.FC = () => {
           <Link to="/packages" className="p-4 rounded-2xl bg-[#FFFDF7] border border-[#00A99D]/20 hover:border-[#00A99D] transition">
             <span className="font-mono-tech text-[10px] uppercase text-[#087F5B] font-bold">16 Tour Circuits</span>
             <h3 className="font-serif-display text-xl text-[#153D35] mt-1">Himalayan Tour Packages</h3>
-            <p className="text-xs text-[#153D35]/75 mt-1\">Combine stays with 2N/3D to 6N/7D Sikkim, Darjeeling &amp; Bhutan packages.</p>
+            <p className="text-xs text-[#153D35]/75 mt-1">Combine stays with 2N/3D to 6N/7D Sikkim, Darjeeling &amp; Bhutan packages.</p>
           </Link>
           <Link to="/destinations" className="p-4 rounded-2xl bg-[#FFFDF7] border border-[#00A99D]/20 hover:border-[#00A99D] transition">
             <span className="font-mono-tech text-[10px] uppercase text-[#087F5B] font-bold">12 Destinations</span>

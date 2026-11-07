@@ -1,11 +1,20 @@
 // Build-time prerender: emits a route-specific <head> (title, description, canonical, OG, Twitter,
-// robots, JSON-LD) into dist/<route>/index.html for every real route, plus dist/404.html.
-// The React app still hydrates client-side; this makes the RAW HTML correct for crawlers/scrapers.
+// robots, JSON-LD) and semantic crawlable fallback content inside #root into dist/<route>/index.html
+// for every real route, plus dist/404.html.
+// The React app mounts client-side via createRoot().render(), replacing #root seamlessly while
+// ensuring raw HTML is rich and crawlable for non-JS search and AI crawlers.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listAllRoutes, resolveRouteMeta, canonicalFor, buildJsonLd, NOT_FOUND, DEFAULT_OG_IMAGE } from '../src/seo/routeMeta.ts';
-import { HOTELS } from '../src/data/businessData.ts';
+import {
+  listAllRoutes,
+  resolveRouteMeta,
+  canonicalFor,
+  buildJsonLd,
+  NOT_FOUND,
+  DEFAULT_OG_IMAGE
+} from '../src/seo/routeMeta.ts';
+import { HOTELS, DESTINATIONS, PACKAGES, MAGAZINE_ARTICLES, COMPANY_INFO } from '../src/data/businessData.ts';
 import type { RouteMeta } from '../src/seo/routeMeta.ts';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -21,6 +30,63 @@ function strip(html: string): string {
     .replace(/<script(?:\s+[^>]*)?type="application\/ld\+json"(?:\s+[^>]*)?>[\s\S]*?<\/script>\s*/gi, '');
 }
 const stripped = strip(template);
+
+function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
+  const heading = meta.title.split(' | ')[0];
+  const crumbs = meta.breadcrumbs?.length
+    ? `<nav aria-label="Breadcrumb"><ol>${meta.breadcrumbs
+        .map((b) => `<li><a href="${b.path}">${esc(b.name)}</a></li>`)
+        .join('')}</ol></nav>`
+    : '';
+
+  const coreLinks = `<nav aria-label="Primary Navigation"><ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/destinations">Eastern Himalayan Destinations</a></li>
+    <li><a href="/packages">Himalayan Tour Packages</a></li>
+    <li><a href="/hotels">Hotels &amp; Mountain Stays</a></li>
+    <li><a href="/taxi">Mountain Taxi &amp; Airport Transfers</a></li>
+    <li><a href="/planner">Himalayan Trip Planner &amp; Budget Calculator</a></li>
+    <li><a href="/magazine">Eastern Himalayan Travel Journal</a></li>
+    <li><a href="/contact">Contact Bagdogra Travel Desk</a></li>
+    <li><a href="/about">About MyTravelExpert</a></li>
+    <li><a href="/terms">Terms &amp; Conditions</a></li>
+    <li><a href="/privacy">Privacy Policy</a></li>
+  </ul></nav>`;
+
+  let extraLinks = '';
+  if (pathname === '/' || pathname === '/destinations') {
+    extraLinks += `<section><h2>Eastern Himalayan Destinations</h2><ul>${DESTINATIONS.map(
+      (d) => `<li><a href="/destinations/${d.slug}">${esc(d.name)} (${esc(d.state_or_country)})</a></li>`
+    ).join('')}</ul></section>`;
+  }
+  if (pathname === '/' || pathname === '/packages') {
+    extraLinks += `<section><h2>Published Himalayan Tour Packages</h2><ul>${PACKAGES.map(
+      (p) => `<li><a href="/packages/${p.slug}">${esc(p.name)} — ${esc(p.price_current)} (${esc(p.duration)})</a></li>`
+    ).join('')}</ul></section>`;
+  }
+  if (pathname === '/' || pathname === '/hotels') {
+    extraLinks += `<section><h2>Partner Hotels in Sikkim &amp; Darjeeling</h2><ul>${HOTELS.map(
+      (h) => `<li><a href="/hotels/${h.slug}">${esc(h.name)} (${esc(h.city)}, ${esc(h.state)}) — ₹${h.price_current_inr}/night</a></li>`
+    ).join('')}</ul></section>`;
+  }
+  if (pathname === '/' || pathname === '/magazine') {
+    extraLinks += `<section><h2>Eastern Himalayan Travel Journal</h2><ul>${MAGAZINE_ARTICLES.map(
+      (m) => `<li><a href="/magazine/${m.slug}">${esc(m.title)}</a></li>`
+    ).join('')}</ul></section>`;
+  }
+
+  return `<div id="root"><main>
+    ${crumbs}
+    <h1>${esc(heading)}</h1>
+    <p>${esc(meta.description)}</p>
+    ${extraLinks}
+    <section>
+      <h2>Bagdogra (IXB) &amp; NJP Operations Desk</h2>
+      <p>${esc(COMPANY_INFO.name)} — Eastern Himalayan travel operator and booking desk covering Darjeeling, Sikkim, Dooars, Bhutan, and Zuluk Old Silk Route. WhatsApp/Phone: ${esc(COMPANY_INFO.phone_display)} | Email: ${esc(COMPANY_INFO.email)} | Hours: ${esc(COMPANY_INFO.hours)}.</p>
+    </section>
+    ${coreLinks}
+  </main></div>`;
+}
 
 function render(pathname: string, meta: RouteMeta): string {
   const image = meta.image || DEFAULT_OG_IMAGE;
@@ -54,7 +120,9 @@ function render(pathname: string, meta: RouteMeta): string {
       ? []
       : [`<script id="schema-org-jsonld" type="application/ld+json">${JSON.stringify(buildJsonLd(meta, pathname))}</script>`])
   ].join('\n    ');
-  return stripped.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${tags}`);
+  return stripped
+    .replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${tags}`)
+    .replace('<div id="root"></div>', buildStaticBodyFallback(pathname, meta));
 }
 
 const routes = listAllRoutes();

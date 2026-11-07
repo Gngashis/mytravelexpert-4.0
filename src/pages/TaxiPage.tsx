@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Users,
   Briefcase,
@@ -7,7 +8,6 @@ import {
   MessageSquare,
   Bookmark,
   Navigation,
-  Clock,
   Info,
   Car,
   Bike,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { TAXIS, COMPANY_INFO, formatINR, buildWhatsAppUrl } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace, saveSubmission } from '../data/storage';
+import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 
 const PUBLISHED_HUBS = [
@@ -73,7 +74,7 @@ interface RoutePairInfo {
 }
 
 /**
- * Verified symmetric highway road distance matrix between all 11 published regional hubs.
+ * Symmetric highway road distance matrix between all 11 published regional hubs.
  * Symmetric lookup: distance(a, b) === distance(b, a).
  */
 const HIGHWAY_DISTANCES_KM: Record<HubKey, Partial<Record<HubKey, { km: number; hours: number }>>> = {
@@ -168,11 +169,6 @@ const HIGHWAY_DISTANCES_KM: Record<HubKey, Partial<Record<HubKey, { km: number; 
   custom: {}
 };
 
-/**
- * Symmetric Route resolution with verified highway road distances.
- * The only verified commercial data are each vehicle's published base fare and (for the
- * Thimphu fleet only) a published hourly rate. Route-specific tariffs are quoted by the Bagdogra desk.
- */
 function resolveRoutePair(pickup: string, drop: string): RoutePairInfo {
   const k1 = normalizeHubKey(pickup);
   const k2 = normalizeHubKey(drop);
@@ -239,7 +235,7 @@ function getVehicleCategoryMeta(v: (typeof TAXIS)[0]) {
       icon: ShieldCheck,
       badgeText: 'High-Altitude 4WD SUV',
       badgeColor: 'bg-[#F5B82E]/20 text-[#F5B82E] border-[#F5B82E]/40',
-      terrainTag: 'Nathula / Zero Point High-Pass Certified',
+      terrainTag: 'Nathula / Zero Point High-Pass Ready',
       cardGradient: 'from-[#14231E] via-[#1B3029] to-[#0F1E19]',
       bookmarkImg: '/images/himalayas/suv_fleet.jpg'
     };
@@ -270,7 +266,7 @@ export const TaxiPage: React.FC = () => {
   const [selectedVehicleId, setSelectedVehicleId] = useState<number>(TAXIS[2]?.id || TAXIS[0].id);
   const [, setTick] = useState(0);
 
-  // Verified Taxi Booking Form & Live Fare Calculator state
+  // Taxi Booking Form & Live Fare Calculator state
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -383,19 +379,20 @@ export const TaxiPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FFFDF7] text-[#153D35] pt-24 pb-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <Breadcrumbs className="mb-5 pt-2" />
         {/* MotionSites Cross-Border (#15) Animated SVG Route Network Hero */}
         <section className="rounded-[32px] bg-gradient-to-br from-[#0B2621] via-[#153D35] to-[#087F5B] text-[#FFFDF7] p-6 sm:p-10 mb-10 border border-[#00A99D]/30 relative overflow-hidden shadow-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-4">
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#F5B82E] block">
-                CROSS-BORDER TRANSIT TELEMETRY · 17 VERIFIED VEHICLES
+                CROSS-BORDER TRANSIT TELEMETRY · 17 FLEET VEHICLES
               </span>
               <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#FFFDF7]">
                 Bagdogra (IXB), Sikkim, Darjeeling &amp; Bhutan Fleet.
               </h1>
               <p className="text-sm text-[#FFFDF7]/85 leading-relaxed">
                 From airport arrivals at Bagdogra (IXB) and NJP Railway Station to high-altitude passes (Nathula,
-                Zero Point, Zuluk) and cross-border Thimphu transfers. Every vehicle is operated by hill-certified
+                Zero Point, Zuluk) and cross-border Thimphu transfers. Every vehicle is operated by hill-experienced
                 mountain drivers with a 100% full refund on cancellations made 24+ hours before pickup.
               </p>
               <div className="grid grid-cols-3 gap-3 pt-2">
@@ -432,7 +429,7 @@ export const TaxiPage: React.FC = () => {
                 </span>
               </div>
 
-              <svg viewBox="0 0 600 300" className="w-full h-auto rounded-xl bg-[#071C18] border border-[#00A99D]/20">
+              <svg viewBox="0 0 600 300" className="w-full h-auto rounded-xl bg-[#071C18] border border-[#00A99D]/20" role="img" aria-label="Illustrative corridor map from Bagdogra and NJP to Darjeeling, Gangtok, Lachung, and Bhutan">
                 <defs>
                   <linearGradient id="routeStroke" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#FF704F" stopOpacity="0.45" />
@@ -555,12 +552,17 @@ export const TaxiPage: React.FC = () => {
           <div className="relative aspect-[435/220] sm:aspect-[435/190] w-full max-w-5xl mx-auto rounded-2xl overflow-hidden bg-white/45 backdrop-blur-sm border border-[#153D35]/15 my-4 shadow-lg">
             <img
               src="/media/cross-border/03_prompt_asset_b6d561167283e799453232309bd13dd78b2d1afa.png"
-              alt="Himalayan and Regional Transit Network"
+              alt="Regional transit network backdrop connecting Bagdogra, Sikkim, Darjeeling, and Bhutan"
+              width={866}
+              height={440}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover opacity-65 mix-blend-multiply"
             />
 
             <svg
               viewBox="0 0 299.037 142.509"
+              aria-hidden="true"
               className="absolute left-[8%] top-[14%] w-[84%] h-[74%] pointer-events-none select-none"
             >
               <defs>
@@ -612,33 +614,42 @@ export const TaxiPage: React.FC = () => {
 
             <div
               className="absolute left-[24%] top-[24%] w-14 sm:w-18 aspect-square rounded-full bg-white shadow-xl flex items-center justify-center p-2 animate-bobbing pointer-events-none"
-              title="Teesta Valley & NJP Railway Corridor"
+              aria-hidden="true"
             >
               <img
                 src="/media/cross-border/04_prompt_asset_08d6a37375d428e07c59e24a8529de89bfee157e.08d6a373.png"
-                alt="Rail & River Gateway"
+                alt=""
+                width={384}
+                height={384}
+                loading="lazy"
                 className="w-full h-full object-contain"
               />
             </div>
 
             <div
               className="absolute left-[68%] top-[12%] w-16 sm:w-20 aspect-square rounded-full bg-white shadow-xl flex items-center justify-center p-2 rotate-[9.7deg] animate-bobbing-delayed pointer-events-none"
-              title="Mountain SUV Fleet"
+              aria-hidden="true"
             >
               <img
                 src="/media/cross-border/05_prompt_asset_7d6f50a87e1427d9b4d1a9c9f1c064ff04b2b3f9.7d6f50a8.png"
-                alt="Mountain Cab Fleet"
+                alt=""
+                width={500}
+                height={500}
+                loading="lazy"
                 className="w-full h-full object-contain"
               />
             </div>
 
             <div
               className="absolute left-[50%] top-[48%] w-14 sm:w-18 aspect-square rounded-full bg-white shadow-xl flex items-center justify-center p-2 animate-bobbing pointer-events-none"
-              title="Bagdogra IXB & Paro PBH Flights"
+              aria-hidden="true"
             >
               <img
                 src="/media/cross-border/06_prompt_asset_0e0282ab1c70db03d437b0d01875ce45557d49f6.0e0282ab.png"
-                alt="Airport Gateways"
+                alt=""
+                width={207}
+                height={208}
+                loading="lazy"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -650,7 +661,7 @@ export const TaxiPage: React.FC = () => {
                 {indiaFleetCount} India · {bhutanFleetCount} Bhutan
               </span>
               <p className="text-xs sm:text-sm text-[#153D35] font-medium mt-1">
-                17 verified mountain vehicles across Bagdogra (IXB), Siliguri, Darjeeling, Gangtok &amp; Thimphu
+                17 mountain vehicles across Bagdogra (IXB), Siliguri, Darjeeling, Gangtok &amp; Thimphu
               </p>
             </div>
             <div>
@@ -674,8 +685,9 @@ export const TaxiPage: React.FC = () => {
 
         {/* Main Content: 17 Vehicles Grid + Live Fare Calculator & Booking Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left 7 Columns: All 17 Verified Vehicles */}
+          {/* Left 7 Columns: All 17 Fleet Vehicles */}
           <div className="lg:col-span-7 space-y-6">
+            <h2 className="font-serif-display text-3xl text-[#153D35]">All 17 Mountain Fleet Vehicles</h2>
             <div className="bg-[#F3FAF7] rounded-2xl p-5 border border-[#00A99D]/25 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono-tech text-xs uppercase tracking-wider text-[#153D35]/80">
@@ -765,9 +777,9 @@ export const TaxiPage: React.FC = () => {
                             <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#00C4B4] block">
                               {v.make} · {v.year}
                             </span>
-                            <h4 className="font-serif-display text-2xl text-[#FFFDF7] font-medium tracking-tight mt-0.5">
+                            <h3 className="font-serif-display text-2xl text-[#FFFDF7] font-medium tracking-tight mt-0.5">
                               {v.name}
-                            </h4>
+                            </h3>
                             <span className="text-[11px] font-mono-tech text-[#F5B82E] mt-1 block">
                               {meta.terrainTag} · {v.region === 'Bhutan' ? 'Thimphu Hub' : 'India Fleet'}
                             </span>
@@ -873,13 +885,13 @@ export const TaxiPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right 5 Columns: Verified Taxi Booking Form & Live Fare Calculator */}
+          {/* Right 5 Columns: Taxi Booking Form & Live Fare Calculator */}
           <div className="lg:col-span-5">
             <div className="sticky top-28 bg-[#FFFDF7] rounded-[28px] p-6 sm:p-8 border-2 border-[#00A99D]/30 shadow-xl space-y-5">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#087F5B] font-bold block">
-                    VERIFIED TAXI DISPATCH &amp; TARIFF CALCULATOR
+                    TAXI DISPATCH &amp; TARIFF CALCULATOR
                   </span>
                   <span className={`px-2 py-0.5 rounded-full border font-mono-tech text-[9px] uppercase font-bold ${activeMeta.badgeColor}`}>
                     {activeMeta.badgeText}
@@ -1112,7 +1124,7 @@ export const TaxiPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Route summary with verified highway distance */}
+                  {/* Route summary with highway distance */}
                   <div
                     id="taxi-route-summary"
                     data-testid="route-summary"
@@ -1252,6 +1264,32 @@ export const TaxiPage: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Connected Packages, Hotels, Destinations & Planner Links */}
+        <section className="pt-16">
+          <div className="rounded-3xl bg-[#F3FAF7] border-2 border-[#00A99D]/25 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Link to="/packages" className="p-4 rounded-2xl bg-[#FFFDF7] border border-[#00A99D]/20 hover:border-[#00A99D] transition">
+              <span className="font-mono-tech text-[10px] uppercase text-[#087F5B] font-bold">16 Tour Circuits</span>
+              <h3 className="font-serif-display text-xl text-[#153D35] mt-1">All-Inclusive Tour Packages</h3>
+              <p className="text-xs text-[#153D35]/75 mt-1">Packages with dedicated mountain vehicle, stays, and MAP meals included.</p>
+            </Link>
+            <Link to="/destinations" className="p-4 rounded-2xl bg-[#FFFDF7] border border-[#00A99D]/20 hover:border-[#00A99D] transition">
+              <span className="font-mono-tech text-[10px] uppercase text-[#087F5B] font-bold">12 Destinations</span>
+              <h3 className="font-serif-display text-xl text-[#153D35] mt-1">Himalayan Route Guides</h3>
+              <p className="text-xs text-[#153D35]/75 mt-1">Check distances, altitudes, and permit guidelines for Sikkim, Darjeeling &amp; Bhutan.</p>
+            </Link>
+            <Link to="/hotels" className="p-4 rounded-2xl bg-[#FFFDF7] border border-[#00A99D]/20 hover:border-[#00A99D] transition">
+              <span className="font-mono-tech text-[10px] uppercase text-[#087F5B] font-bold">6 Partner Properties</span>
+              <h3 className="font-serif-display text-xl text-[#153D35] mt-1">Sikkim &amp; Darjeeling Stays</h3>
+              <p className="text-xs text-[#153D35]/75 mt-1">Pair your airport cab transfer with hotels in Gangtok, Darjeeling, Pelling &amp; Namchi.</p>
+            </Link>
+            <Link to="/contact" className="p-4 rounded-2xl bg-[#FFFDF7] border border-[#00A99D]/20 hover:border-[#00A99D] transition">
+              <span className="font-mono-tech text-[10px] uppercase text-[#087F5B] font-bold">Direct Dispatch</span>
+              <h3 className="font-serif-display text-xl text-[#153D35] mt-1">Contact Bagdogra Desk</h3>
+              <p className="text-xs text-[#153D35]/75 mt-1">Share your IXB flight or NJP train arrival details for pickup coordination.</p>
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -14,8 +14,7 @@ import {
   BedDouble,
   ChevronRight,
   Info,
-  Compass,
-  Sparkles
+  Compass
 } from 'lucide-react';
 import {
   PACKAGES,
@@ -24,6 +23,8 @@ import {
   buildWhatsAppUrl
 } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace, saveSubmission } from '../data/storage';
+import { getImageMeta } from '../seo/routeMeta';
+import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { LauberhornTrailDashboard } from '../components/motionsites/LauberhornTrailDashboard';
 import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook';
@@ -163,17 +164,18 @@ export const PackagesIndexPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FFFDF7] text-[#153D35] pt-28 pb-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <Breadcrumbs className="mb-5" />
         {/* Header */}
         <div className="rounded-[28px] bg-gradient-to-br from-[#0B2621] via-[#153D35] to-[#087F5B] text-[#FFFDF7] p-8 sm:p-12 mb-10 relative overflow-hidden border border-[#00A99D]/35 shadow-xl">
           <div className="relative z-10 max-w-3xl">
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#F5B82E] block mb-3">
-              VERIFIED HIMALAYAN EXPEDITIONS · ALL 16 TOUR PACKAGES
+              HIMALAYAN EXPEDITIONS · ALL 16 TOUR PACKAGES
             </span>
             <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.96] tracking-tight mb-4 text-[#FFFDF7]">
               Eastern Himalayas &amp; Bhutan Circuit Catalogue.
             </h1>
             <p className="text-sm sm:text-base text-[#FFFDF7]/85 leading-relaxed">
-              Every itinerary includes Bagdogra Airport (IXB) / NJP Railway Station pickup &amp; drop, handpicked stays,
+              Every itinerary includes Bagdogra Airport (IXB) / NJP Railway Station pickup &amp; drop, partner stays,
               daily breakfast &amp; dinner (MAP), and dedicated mountain vehicles for up to 6 guests. All prices are
               published verbatim in INR per person (₹7,500 to ₹27,500).
             </p>
@@ -205,6 +207,7 @@ export const PackagesIndexPage: React.FC = () => {
               <Search className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
+                aria-label="Search tour packages"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
@@ -234,6 +237,7 @@ export const PackagesIndexPage: React.FC = () => {
 
             <div className="md:col-span-3 flex justify-end">
               <select
+                aria-label="Sort tour packages"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                 className="w-full md:w-auto min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFFDF7] border border-[#00A99D]/30 text-xs font-mono-tech uppercase tracking-wider text-[#153D35]"
@@ -286,19 +290,20 @@ export const PackagesIndexPage: React.FC = () => {
               </button>
             ))}
             <span className="ml-auto font-mono-tech text-xs text-[#087F5B] font-bold">
-              Showing {filtered.length} of {PACKAGES.length} verified packages
+              Showing {filtered.length} of {PACKAGES.length} published packages
             </span>
           </div>
         </div>
 
         {/* Package Grid */}
+        <h2 className="font-serif-display text-3xl text-[#153D35] mb-5">All 16 Published Tour Packages</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.length === 0 && (
             <div className="col-span-full py-16 text-center bg-[#F3FAF7] rounded-3xl border border-[#00A99D]/25 p-8 space-y-4">
               <Compass className="w-12 h-12 text-[#00A99D] mx-auto" />
               <h3 className="font-serif-display text-2xl sm:text-3xl text-[#153D35]">No packages match the current filters.</h3>
               <p className="text-sm text-[#153D35]/70 max-w-md mx-auto">
-                Try clearing the active duration or region filter to view all 16 verified Himalayan expeditions.
+                Try clearing the active duration or region filter to view all 16 published Himalayan expeditions.
               </p>
               <button
                 type="button"
@@ -319,6 +324,7 @@ export const PackagesIndexPage: React.FC = () => {
             const saved = isPlaceSaved(`pkg-${pkg.slug}`);
             const savings = pkg.price_original_num - pkg.price_current_num;
             const nightsCount = pkg.days.filter((d) => d.stay).length;
+            const imgMeta = getImageMeta(pkg.image);
             return (
               <div
                 key={pkg.slug}
@@ -327,9 +333,12 @@ export const PackagesIndexPage: React.FC = () => {
                 <div className="relative h-60 overflow-hidden bg-[#153D35]">
                   <img
                     src={pkg.image}
-                    alt={pkg.name}
+                    alt={`${pkg.name} — ${imgMeta.imageAlt}`}
+                    width={imgMeta.imageWidth}
+                    height={imgMeta.imageHeight}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B2621]/90 via-[#0B2621]/25 to-transparent" />
                   <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 pr-10">
@@ -457,6 +466,7 @@ export const PackageDetailPage: React.FC = () => {
 
   const saved = isPlaceSaved(`pkg-${pkg.slug}`);
   const nightsCount = pkg.days.filter((d) => d.stay).length;
+  const heroImgMeta = getImageMeta(pkg.image);
 
   const elevationNodes = useMemo(() => {
     const baseElevations = [410, 6800, 8800, 11800, 10400, 7200, 450];
@@ -526,7 +536,14 @@ export const PackageDetailPage: React.FC = () => {
               className="w-full h-full object-cover opacity-55"
             />
           ) : (
-            <img src={pkg.image} alt={pkg.name} className="w-full h-full object-cover opacity-55" />
+            <img
+              src={pkg.image}
+              alt={`${pkg.name} — ${heroImgMeta.imageAlt}`}
+              width={heroImgMeta.imageWidth}
+              height={heroImgMeta.imageHeight}
+              fetchPriority="high"
+              className="w-full h-full object-cover opacity-55"
+            />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B2621] via-[#0B2621]/55 to-[#0B2621]/40" />
         </div>
@@ -570,7 +587,7 @@ export const PackageDetailPage: React.FC = () => {
 
           <div className="max-w-4xl space-y-4">
             <span className="inline-block px-3 py-1 rounded-full bg-[#00A99D]/25 border border-[#00C4B4]/40 text-[#00C4B4] font-mono-tech text-[11px] uppercase tracking-widest">
-              VERIFIED MYTRAVELEXPERT TARIFF · {nightsCount} NIGHTS / {pkg.days.length} DAYS
+              PUBLISHED MYTRAVELEXPERT TARIFF · {nightsCount} NIGHTS / {pkg.days.length} DAYS
             </span>
             <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#FFFDF7]">
               {pkg.name}
@@ -785,10 +802,10 @@ export const PackageDetailPage: React.FC = () => {
           {/* Inclusions & Exclusions */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-[#F3FAF7] rounded-[24px] p-6 border border-[#00A99D]/25">
-              <h3 className="font-serif-display text-2xl mb-4 flex items-center gap-2 text-[#087F5B]">
+              <h2 className="font-serif-display text-2xl mb-4 flex items-center gap-2 text-[#087F5B]">
                 <CheckCircle2 className="w-5 h-5" />
                 What’s Included
-              </h3>
+              </h2>
               {pkg.inclusions.length > 0 ? (
                 <ul className="space-y-2.5">
                   {pkg.inclusions.map((inc) => (
@@ -806,10 +823,10 @@ export const PackageDetailPage: React.FC = () => {
             </div>
 
             <div className="bg-[#FFF8F6] rounded-[24px] p-6 border border-[#FF704F]/30">
-              <h3 className="font-serif-display text-2xl mb-4 flex items-center gap-2 text-[#FF704F]">
+              <h2 className="font-serif-display text-2xl mb-4 flex items-center gap-2 text-[#FF704F]">
                 <XCircle className="w-5 h-5" />
                 What’s Excluded
-              </h3>
+              </h2>
               {pkg.exclusions.length > 0 ? (
                 <ul className="space-y-2.5">
                   {pkg.exclusions.map((exc) => (
@@ -828,13 +845,14 @@ export const PackageDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right 4 Columns: Verified Tour Package Booking Form */}
+        {/* Right 4 Columns: Tour Package Booking Form */}
         <div className="lg:col-span-4">
           <div className="sticky top-28 bg-[#FFFDF7] rounded-[28px] p-6 sm:p-8 border-2 border-[#00A99D]/30 shadow-xl">
             <div className="pb-5 mb-5 border-b border-[#00A99D]/20">
               <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#087F5B] font-bold block">
                 DIRECT EXPEDITION RESERVATION
               </span>
+              <h2 className="font-serif-display text-2xl text-[#153D35] mt-1">Book or Enquire</h2>
               <div className="flex items-baseline justify-between mt-1">
                 <div>
                   <span className="font-mono-tech text-3xl font-bold text-[#153D35]">{pkg.price_current}</span>
@@ -1011,11 +1029,11 @@ export const PackageDetailPage: React.FC = () => {
               <span className="font-mono-tech text-xs uppercase tracking-widest text-[#087F5B] font-bold block mb-1">
                 COMPLEMENTARY HIMALAYAN SERVICES
               </span>
-              <h3 className="font-serif-display text-2xl sm:text-3xl text-[#153D35]">
+              <h2 className="font-serif-display text-2xl sm:text-3xl text-[#153D35]">
                 Customise Your Stays &amp; Airport Transfers
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#153D35]/80 mt-1 max-w-2xl leading-relaxed">
-                Extend this {pkg.duration} circuit with verified partner hotels in Sikkim and Darjeeling, private chauffeured cabs from Bagdogra (IXB) or NJP, or our custom budget planner.
+                Extend this {pkg.duration} circuit with partner hotels in Sikkim and Darjeeling, private chauffeured cabs from Bagdogra (IXB) or NJP, or our custom budget planner.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -1038,6 +1056,13 @@ export const PackageDetailPage: React.FC = () => {
                 className="btn-himalayan-coral px-5 py-3 text-xs uppercase tracking-wider"
               >
                 <span>Mountain Fleet</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to="/planner"
+                className="min-h-[44px] px-5 py-3 rounded-full bg-[#FFFDF7] text-[#153D35] border border-[#00A99D]/40 font-semibold text-xs uppercase tracking-wider hover:bg-[#00A99D] hover:text-[#FFFDF7] transition-all flex items-center gap-1.5"
+              >
+                <span>Trip Planner</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <Link

@@ -44,7 +44,7 @@ export const QuickEnquiryModal: React.FC = () => {
   const [duration, setDuration] = useState('5 Days / 4 Nights');
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
-  const [hotelTier, setHotelTier] = useState<'Standard' | 'Deluxe 3★' | 'Premium 4★'>('Deluxe 3★');
+  const [hotelTier, setHotelTier] = useState<'Standard' | 'Deluxe Partner' | 'Premier Resort'>('Deluxe Partner');
   const [pickupHub, setPickupHub] = useState<'Bagdogra Airport (IXB)' | 'NJP Railway Station' | 'Paro Airport (PBH)' | 'Siliguri'>('Bagdogra Airport (IXB)');
 
   const [travellerName, setTravellerName] = useState('');
@@ -425,8 +425,8 @@ export const QuickEnquiryModal: React.FC = () => {
                     className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm font-medium text-[#153D35]"
                   >
                     <option value="Standard">Standard Mountain Stay</option>
-                    <option value="Deluxe 3★">Deluxe 3★ Partner Hotel</option>
-                    <option value="Premium 4★">Premium 4★ Resort / Heritage</option>
+                    <option value="Deluxe Partner">Deluxe Partner Hotel</option>
+                    <option value="Premier Resort">Premier Resort / Heritage</option>
                   </select>
                 </div>
               </div>
