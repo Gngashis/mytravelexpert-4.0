@@ -1,0 +1,93 @@
+{
+  "trading_name": "mytravelexpert",
+  "display_name": "MyTravelExpert",
+  "tagline": "Explore & Beyond",
+  "positioning": "Trusted local travel experts for Darjeeling, Sikkim, Dooars and Bhutan holidays",
+  "office_label": "Corporate Office",
+  "address": "Bagdogra Bhujiapani, M.E.S. Colony, P.O. & P.S. Bagdogra, Darjeeling, West Bengal - 734014",
+  "operating_hours": {
+    "mon_sat": "8:00 AM - 8:00 PM",
+    "sunday": "Closed"
+  },
+  "phone": "+91 8001247778",
+  "whatsapp": "+91 8001247778",
+  "whatsapp_link": "https://wa.me/918001247778",
+  "email": "infomytravelexpert4306@gmail.com",
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=61587508877978",
+    "instagram": "https://www.instagram.com/mytravelexpert.in/",
+    "youtube": null,
+    "twitter": null
+  },
+  "service_lines": [
+    "Tour packages",
+    "Hotel booking",
+    "Taxi & cab booking"
+  ],
+  "currency": "INR",
+  "payment_methods": [
+    "Online payment",
+    "Bank transfer",
+    "Cash"
+  ],
+  "response_time": "within 24 hours (contact form)",
+  "forms": {
+    "contact": [
+      "Full Name*",
+      "Email Address*",
+      "Phone Number",
+      "Subject",
+      "Message*"
+    ],
+    "package_booking": [
+      "Full Name*",
+      "Email Address*",
+      "Phone Number*",
+      "Travel Date*",
+      "Adults (18+) 1-10",
+      "Children (2-12) 0-6",
+      "Special Requests / Dietary Requirements"
+    ],
+    "hotel_booking": [
+      "Full Name*",
+      "Email Address*",
+      "Phone Number*",
+      "Check In*",
+      "Check Out*",
+      "Guests 1-5+",
+      "Rooms 1-4+",
+      "Special Requests"
+    ],
+    "taxi_booking": [
+      "Full Name*",
+      "Email Address*",
+      "Phone Number*",
+      "Pickup Location*",
+      "Drop Destination*",
+      "Pickup Date*",
+      "Pickup Time*",
+      "Passengers 1-7",
+      "Luggage Bags 0-4",
+      "Est. Distance (KM)",
+      "Est. Duration (Hours)",
+      "Special Requests"
+    ]
+  },
+  "taxi_hubs": [
+    "Bagdogra Airport",
+    "NJP Railway Station",
+    "Gangtok Bus Stand",
+    "MG Marg",
+    "Rumtek Monastery",
+    "Tsomgo Lake"
+  ],
+  "unverified_claims": [
+    "Best Rate Guarantee",
+    "24x7 Concierge Support",
+    "100% Verified",
+    "4.9/5 Rating",
+    "10+ Reviews",
+    "Elite Travel 2026",
+    "VIP Club 10% off first booking"
+  ]
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "name": "KINGSTON GANGTOK",
+    "also_known_as": "Kingston by Yagi, Gangtok",
+    "slug": "kingston-gangtok",
+    "category": "DELUXE 4STAR GANGTOK",
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "country": "India",
+    "price_original_inr": 4000,
+    "price_current_inr": 3800,
+    "discount_label": "-5%",
+    "per": "night",
+    "photos": 0,
+    "address": "Development Area near Sangram Bhawan, Upper Sichey, Gangtok, Sikkim",
+    "amenities": [
+      "Free High-Speed WiFi",
+      "Fine Dining Restaurant",
+      "24/7 Room Service",
+      "Complimentary Parking",
+      "24-Hour Front Desk"
+    ],
+    "room_types": [
+      "Deluxe Room",
+      "Super Deluxe Room",
+      "Suite Room",
+      "Twin Bed Room"
+    ],
+    "notes": "Only property with a street address and detailed room inventory published."
+  },
+  {
+    "name": "KAVA SUITES",
+    "slug": "EP Plan-Kava suites- gangtok-darjeeling-namchi",
+    "category": "DELUXE 3STAR NAMCHI",
+    "city": "Namchi",
+    "state": "Sikkim",
+    "country": "India",
+    "price_original_inr": 3000,
+    "price_current_inr": 2500,
+    "discount_label": "-17%",
+    "per": "night",
+    "photos": 0,
+    "amenities": [
+      "Free High-Speed WiFi",
+      "Fine Dining Restaurant",
+      "Complimentary Parking",
+      "24-Hour Front Desk"
+    ]
+  },
+  {
+    "name": "RUFINA PINASA RESIDENCY",
+    "slug": "gangtok-rufina",
+    "category": "DELUXE 3STAR GANGTOK",
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "country": "India",
+    "price_original_inr": 3500,
+    "price_current_inr": 2800,
+    "discount_label": "-20%",
+    "per": "night",
+    "photos": 0,
+    "amenities": [
+      "Free High-Speed WiFi",
+      "Fine Dining Restaurant",
+      "24/7 Room Service",
+      "24-Hour Front Desk"
+    ]
+  },
+  {
+    "name": "DIVINE HIMALAYAN RESORT",
+    "slug": "Divine-darjeeling-vintage property",
+    "category": "DELUXE 3STAR Darjeeling",
+    "city": "Darjeeling",
+    "state": "West Bengal",
+    "country": "India",
+    "price_original_inr": 3800,
+    "price_current_inr": 3200,
+    "discount_label": "-16%",
+    "per": "night",
+    "photos": 0,
+    "amenities": [
+      "Free High-Speed WiFi",
+      "Fine Dining Restaurant",
+      "Complimentary Parking",
+      "24-Hour Front Desk"
+    ]
+  },
+  {
+    "name": "DIVINE THE CELESTE",
+    "slug": "DIVINE -PEELING-VEG-VIEWPOINT",
+    "category": "Boutique",
+    "city": "Pelling",
+    "state": "Sikkim",
+    "country": "India",
+    "price_original_inr": 4000,
+    "price_current_inr": 3500,
+    "discount_label": "-13%",
+    "per": "night",
+    "photos": 0,
+    "amenities": [
+      "Free High-Speed WiFi",
+      "Fine Dining Restaurant",
+      "24/7 Room Service",
+      "Complimentary Parking",
+      "24-Hour Front Desk"
+    ]
+  },
+  {
+    "name": "Rufina Premiere Hotels & Resorts",
+    "slug": "rufina-premiere-hotels-amp-resorts",
+    "category": "Resort Gangtok",
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "country": "India",
+    "price_original_inr": 4000,
+    "price_current_inr": 3500,
+    "discount_label": "-13%",
+    "per": "night",
+    "photos": 4,
+    "amenities": [
+      "Free High-Speed WiFi",
+      "Fine Dining Restaurant",
+      "Lounge Bar",
+      "24/7 Room Service",
+      "Complimentary Parking",
+      "24-Hour Front Desk"
+    ],
+    "notes": "Description is group-level Rufina Hotels Pvt Ltd copy (5 destinations, 11+ properties, 4 sub-branches); sold here as a single Gangtok property."
+  }
+]

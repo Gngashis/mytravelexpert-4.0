@@ -1,0 +1,255 @@
+[
+  {
+    "name": "Darjeeling - Queen of the Himalayas",
+    "slug": "darjeeling-queen-of-the-himalayas",
+    "country": "India",
+    "state_region": "West Bengal",
+    "city": "Darjeeling",
+    "package_count": 3,
+    "best_time": "MAR-JUN, OCT-DEC",
+    "starting_price_inr": 10000,
+    "altitude": "6,700 ft",
+    "attractions": [
+      "Tiger Hill sunrise viewpoint",
+      "Darjeeling Himalayan Railway (UNESCO Toy Train)",
+      "Tea estates and tea tasting",
+      "Ghoom Monastery",
+      "Himalayan Mountaineering Institute",
+      "Batasia Loop",
+      "Mall Road"
+    ],
+    "packages": [
+      "DARJEELING 5N-6D(Darjeeling-Pelling-Zuluk)",
+      "DARJEELING (TIGER HILL SUNRISE)3N-4D",
+      "DARJEELING-SIKKIM (VIA PELLING) 5N-6D"
+    ]
+  },
+  {
+    "name": "Sikkim - The Himalayan Paradise",
+    "slug": "gangtok-nathula-lachung-lachen-pelling-zuluk",
+    "country": "India",
+    "state_region": "Sikkim",
+    "city": "Gangtok",
+    "package_count": 5,
+    "best_time": "MAR-SEP, OCT-FEB",
+    "starting_price_inr": 7500,
+    "attractions": [
+      "Kanchenjunga view",
+      "Rumtek Monastery",
+      "Tsomgo Lake (12,400 ft)",
+      "Yumthang Valley",
+      "Nathula Pass (14,140 ft)",
+      "MG Marg"
+    ],
+    "packages": [
+      "SIKKIM-DARJEELING 4N-5D",
+      "SIKKIM (GANGTOK-LACHUNG-PELLING) 5N-6D",
+      "SIKKIM (NATHULA) 3N-4D",
+      "SIKKIM 2N-3D",
+      "SIKKIM- DARJEELING (via PELLING) 5N-6D"
+    ]
+  },
+  {
+    "name": "Bhutan - The Last Himalayan Kingdom",
+    "slug": "thimphu-paro-punakha",
+    "country": "Bhutan",
+    "state_region": "Thimphu District",
+    "city": "Thimphu",
+    "package_count": 3,
+    "best_time": "MAR-MAY, SEP-NOV",
+    "starting_price_inr": 15000,
+    "attractions": [
+      "Tiger's Nest Monastery (Taktsang, 3,000 m)",
+      "Punakha Dzong",
+      "Tashichho Dzong",
+      "Buddha Dordenma",
+      "Dochula Pass (108 chortens)",
+      "Folk Heritage Museum"
+    ],
+    "packages": [
+      "Bhutan (Phuentsholing -Thimphu-Paro) 5N/6D",
+      "BHUTAN (PARO-THIMPHU) 4N-5D",
+      "BHUTAN 3N-4D OCT"
+    ]
+  },
+  {
+    "name": "Kurseong - Where the Hills Meet the Clouds",
+    "slug": "darjeeling-kurseong",
+    "country": "India",
+    "state_region": "West Bengal",
+    "city": "Darjeeling",
+    "package_count": 1,
+    "best_time": null,
+    "starting_price_inr": 14500,
+    "attractions": [
+      "Dow Hill",
+      "Eagle's Crag",
+      "Giddapahar",
+      "Deer Park",
+      "Tea estates",
+      "Darjeeling Himalayan Railway"
+    ],
+    "packages": [
+      "DARJEELING 4N-5D"
+    ]
+  },
+  {
+    "name": "Zuluk - Silk Route Adventure & Himalayan Views",
+    "slug": "zuluk-silk-route-advanture-amp-himalayan-views",
+    "country": "India",
+    "state_region": "Sikkim",
+    "city": "Zuluk",
+    "package_count": 1,
+    "best_time": "APR-MAY, OCT-NOV, DEC-FEB",
+    "starting_price_inr": 17000,
+    "attractions": [
+      "Thambi View Point",
+      "Lungthung",
+      "Nathang Valley",
+      "Tukla Valley",
+      "Kupup Lake",
+      "Old Baba Mandir",
+      "Nathula Pass",
+      "Zuluk Village"
+    ],
+    "packages": [
+      "SIKKIM-DARJEELING(via Zuluk) 4N-5D"
+    ]
+  },
+  {
+    "name": "Dooars - The Gateway to Wildlife",
+    "slug": "dooars-the-gateway-to-wildlife",
+    "country": "India",
+    "state_region": "West Bengal",
+    "city": "Siliguri",
+    "package_count": 1,
+    "best_time": "OCT-APR",
+    "starting_price_inr": 9500,
+    "attractions": [
+      "Jaldapara National Park",
+      "Gorumara National Park",
+      "Buxa Tiger Reserve",
+      "Chilapata Forest",
+      "Jhalong & Bindu",
+      "Lataguri",
+      "Murti",
+      "Jayanti",
+      "Rajabhatkhawa"
+    ],
+    "packages": [
+      "DOOARS TOUR PACKAGE - 3N/4D"
+    ]
+  },
+  {
+    "name": "Lachen - A Hidden Gem of Sikkim",
+    "slug": "lachen",
+    "country": "India",
+    "state_region": "Sikkim",
+    "city": "Lachen",
+    "package_count": 1,
+    "best_time": "March-May, Sep-Dec",
+    "starting_price_inr": 22000,
+    "attractions": [
+      "Gurudongmar Lake",
+      "Thangu Valley",
+      "Chopta Valley"
+    ],
+    "packages": [
+      "SIKKIM 6N-7D (Gangtok-Lachung-Lachen)"
+    ]
+  },
+  {
+    "name": "Kalimpong - The Orchid Paradise",
+    "slug": "kalimpong-orchid-paradise",
+    "country": "India",
+    "state_region": "West Bengal",
+    "city": "Kalimpong",
+    "package_count": 1,
+    "best_time": "March to June, September to December",
+    "starting_price_inr": 12500,
+    "attractions": [
+      "Durpin Monastery",
+      "Orchid nurseries",
+      "Deolo Hill",
+      "Neora Valley National Park",
+      "Colonial architecture",
+      "Local markets"
+    ],
+    "packages": [
+      "DARJEELING(via Kalimpong) 4N-5D"
+    ]
+  },
+  {
+    "name": "Ravangla - Land of Peace & Spirituality",
+    "slug": "Ravangla-south sikkim-sikkim",
+    "country": "India",
+    "state_region": "Sikkim",
+    "city": "Ravangla",
+    "package_count": 0,
+    "best_time": "March-June, Sep-Nov",
+    "starting_price_inr": null,
+    "attractions": [
+      "Buddha Park",
+      "Ralong Monastery",
+      "Borang",
+      "Kanchenjunga viewpoints"
+    ],
+    "packages": []
+  },
+  {
+    "name": "Mirik - A Perfect Mountain Getaway",
+    "slug": "Mirik-darjeeling",
+    "country": "India",
+    "state_region": "West Bengal",
+    "city": "Darjeeling",
+    "package_count": 0,
+    "best_time": "Jan-May, Sep-Dec",
+    "starting_price_inr": null,
+    "attractions": [
+      "Mirik Lake boating",
+      "Horse riding",
+      "Tea gardens",
+      "Nature walks"
+    ],
+    "packages": []
+  },
+  {
+    "name": "Pelling - The Kanchenjunga Viewpoint",
+    "slug": "pelling-kanchenjunga-viewpoint",
+    "country": "India",
+    "state_region": "Sikkim",
+    "city": "Pelling",
+    "package_count": 0,
+    "best_time": "March to May, October to December",
+    "starting_price_inr": null,
+    "altitude": "2,150 m",
+    "attractions": [
+      "Kanchenjunga view",
+      "Pemayangtse Monastery",
+      "Khecheopalri Lake",
+      "Rimbi Waterfalls",
+      "Singalila Ridge trek",
+      "Rabdentse Ruins"
+    ],
+    "packages": []
+  },
+  {
+    "name": "Lachung - Gateway to the Valley of Flowers",
+    "slug": "lachung-valley-of-flowers",
+    "country": "India",
+    "state_region": "Sikkim",
+    "city": "Lachung",
+    "package_count": 0,
+    "best_time": "April to June, October to November",
+    "starting_price_inr": null,
+    "altitude": "2,700 m",
+    "attractions": [
+      "Yumthang Valley",
+      "Natural hot springs",
+      "Zero Point",
+      "Rhododendron forests",
+      "Lachung Village"
+    ],
+    "packages": []
+  }
+]

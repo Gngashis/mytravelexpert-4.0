@@ -1,0 +1,775 @@
+@import "tailwindcss";
+
+:root {
+  /* MYTRAVELEXPERT 4.0 — VIBRANT HIMALAYAN BRAND PALETTE */
+  --himalayan-teal: #00A99D;
+  --himalayan-teal-bright: #00C4B4;
+  --tropical-emerald: #087F5B;
+  --sunrise-coral: #FF704F;
+  --sunrise-coral-hover: #FF5935;
+  --golden-saffron: #F5B82E;
+  --cloud-white: #FFFDF7;
+  --mist-cream: #F3FAF7;
+  --sage-surface: #E6F4EF;
+  --mountain-green: #153D35;
+  --forest-abyss: #0B2621;
+
+  /* Legacy variable aliases mapped to the vibrant Himalayan system */
+  --bg-alabaster: #FFFDF7;
+  --bg-stone: #EBF6F2;
+  --bg-tana-paper: #EFF8F4;
+  --bg-halden-paper: #FFFDF7;
+  --ink-obsidian: #0B2621;
+  --ink-slate: #153D35;
+  --ink-tana: #153D35;
+  --accent-gold: #FF704F;
+  --accent-amber: #F5B82E;
+  --accent-emerald: #00A99D;
+
+  --font-serif: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --atlas-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --atlas-morph: 0.44s;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cloud-white);
+  color: var(--forest-abyss);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--cloud-white);
+  color: var(--forest-abyss);
+  overflow-x: hidden;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-ogg {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-garamond-narrow {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* ============================================================================
+   VIBRANT HIMALAYAN BUTTON & SURFACE SYSTEM
+   ============================================================================ */
+.btn-himalayan-coral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  background: linear-gradient(135deg, #FF704F 0%, #F25A38 100%);
+  color: #FFFDF7;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 10px 26px -6px rgba(255, 112, 79, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.22s var(--atlas-ease), box-shadow 0.22s ease, filter 0.22s ease;
+}
+.btn-himalayan-coral:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 32px -6px rgba(255, 112, 79, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+.btn-himalayan-coral:active:not(:disabled) {
+  transform: translateY(0px) scale(0.985);
+}
+.btn-himalayan-coral:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-himalayan-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  background: linear-gradient(135deg, #00A99D 0%, #087F5B 100%);
+  color: #FFFDF7;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 10px 26px -6px rgba(0, 169, 157, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.22s var(--atlas-ease), box-shadow 0.22s ease, filter 0.22s ease;
+}
+.btn-himalayan-teal:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 32px -6px rgba(0, 169, 157, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+.btn-himalayan-teal:active:not(:disabled) {
+  transform: translateY(0px) scale(0.985);
+}
+
+.btn-himalayan-saffron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  background: linear-gradient(135deg, #F5B82E 0%, #E59E12 100%);
+  color: #0B2621;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 10px 26px -6px rgba(245, 184, 46, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.22s var(--atlas-ease), box-shadow 0.22s ease, filter 0.22s ease;
+}
+.btn-himalayan-saffron:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/* ============================================================================
+   1. ATLAS-NAV (#01) SIGNATURE MORPHING DROPDOWN ENGINE (RECOVERED ORIGINAL)
+   ============================================================================ */
+.atlas-dd {
+  --x: 0px;
+  --w: 664px;
+  --h: 358px;
+  --s: 0.97;
+  position: absolute;
+  top: 68px;
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  transform: translateX(var(--x)) scale(var(--s));
+  transform-origin: 50% 0;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 18px;
+  background: rgba(11, 17, 24, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.72), 0 2px 12px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  overflow: hidden;
+  transition:
+    transform var(--atlas-morph) var(--atlas-ease),
+    width var(--atlas-morph) var(--atlas-ease),
+    height var(--atlas-morph) var(--atlas-ease),
+    opacity 0.28s ease;
+  z-index: 60;
+}
+
+.atlas-dd.open {
+  --s: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.atlas-dd.instant {
+  transition: opacity 0.28s ease, transform var(--atlas-morph) var(--atlas-ease);
+}
+
+.atlas-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(8px);
+  transform: translateX(0);
+  transition:
+    opacity 0.26s ease,
+    transform var(--atlas-morph) var(--atlas-ease),
+    filter 0.4s ease,
+    visibility 0s linear var(--atlas-morph);
+}
+
+.atlas-panel[data-state="exit-left"],
+.atlas-panel.exit-left {
+  transform: translateX(-56px);
+}
+
+.atlas-panel[data-state="exit-right"],
+.atlas-panel.exit-right {
+  transform: translateX(56px);
+}
+
+.atlas-panel[data-state="active"],
+.atlas-panel.active {
+  opacity: 1;
+  visibility: visible;
+  filter: blur(0);
+  transform: translateX(0);
+  transition:
+    opacity 0.36s ease 0.05s,
+    transform var(--atlas-morph) var(--atlas-ease),
+    filter 0.42s ease 0.04s,
+    visibility 0s;
+}
+
+.atlas-d-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 17px 17px 0;
+}
+
+.atlas-d-media::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 72px;
+  background: linear-gradient(to right, rgba(11, 17, 24, 0.75), rgba(11, 17, 24, 0));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.atlas-d-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(10px);
+  transition: opacity 0.6s ease, transform 0.9s var(--atlas-ease), filter 0.6s ease;
+}
+
+.atlas-d-img.is-active,
+.atlas-d-img.active {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  z-index: 1;
+}
+
+/* ============================================================================
+   2. TRAVEL-JOURNAL (#20) & WANDERFUL-HERO (#06) LIQUID GLASS CHROME
+   ============================================================================ */
+.liquid-glass {
+  background: rgba(16, 49, 43, 0.56);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 1px rgba(255, 253, 247, 0.24), 0 18px 42px rgba(7, 28, 24, 0.28);
+  position: relative;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 196, 180, 0.52) 0%,
+    rgba(255, 253, 247, 0.16) 25%,
+    rgba(255, 253, 247, 0.04) 50%,
+    rgba(245, 184, 46, 0.22) 80%,
+    rgba(0, 169, 157, 0.44) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-glass-strong {
+  background: linear-gradient(155deg, rgba(21, 61, 53, 0.90) 0%, rgba(11, 38, 33, 0.94) 100%);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(0, 169, 157, 0.34);
+  box-shadow: 0 24px 64px rgba(7, 28, 24, 0.45), inset 0 1px 0 rgba(255, 253, 247, 0.24);
+}
+
+/* ============================================================================
+   3. LAUBERHORN-RIDGE (#09) CLOUD-WHITE TELEMETRY HUD
+   ============================================================================ */
+.cream-glass-hud {
+  background: rgba(255, 253, 247, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 169, 157, 0.22);
+  color: #153D35;
+}
+
+.lauberhorn-inner-panel {
+  background: #EDF7F4;
+  border-radius: 12px;
+  border: 1px solid rgba(8, 127, 91, 0.12);
+}
+
+/* ============================================================================
+   4. TANA-ELEPHANT-SECTIONS (#07) 2688:1520 DEPTH SANDWICH & ROTATING BADGE
+   ============================================================================ */
+.tana-stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2688 / 1520;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.tana-cutout-layer {
+  position: absolute;
+  left: 24%;
+  top: 24%;
+  width: 52%;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes spinSlow16s {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-16s {
+  animation: spinSlow16s 16s linear infinite;
+}
+
+/* ============================================================================
+   5. VELL-LOOKBOOK (#03) 3D PERSPECTIVE CAROUSEL
+   ============================================================================ */
+.vell-stage-wrapper {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.vell-carousel-item {
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  cursor: pointer;
+  user-select: none;
+}
+
+.vell-pos-0 {
+  transform: translate3d(0, 0, 90px) rotateY(0deg) scale(1);
+  z-index: 30;
+  opacity: 1;
+  filter: brightness(1.04);
+}
+
+.vell-pos--1 {
+  transform: translate3d(-250px, 0, -40px) rotateY(18deg) scale(0.86);
+  z-index: 20;
+  opacity: 0.88;
+  filter: brightness(0.86);
+}
+
+.vell-pos-1 {
+  transform: translate3d(250px, 0, -40px) rotateY(-18deg) scale(0.86);
+  z-index: 20;
+  opacity: 0.88;
+  filter: brightness(0.86);
+}
+
+.vell-pos--2 {
+  transform: translate3d(-440px, 0, -160px) rotateY(28deg) scale(0.72);
+  z-index: 10;
+  opacity: 0.52;
+  filter: brightness(0.68) blur(1px);
+}
+
+.vell-pos-2 {
+  transform: translate3d(440px, 0, -160px) rotateY(-28deg) scale(0.72);
+  z-index: 10;
+  opacity: 0.52;
+  filter: brightness(0.68) blur(1px);
+}
+
+.vell-pos-hidden {
+  transform: translate3d(0, 0, -320px) scale(0.5);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   6. GLOW-FEATURES (#14), BLOG-SHOWCASE (#19) & MOSTAR-GUIDE (#02)
+   ============================================================================ */
+.glow-bezel-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(21, 61, 53, 0.96) 0%, rgba(11, 38, 33, 0.99) 100%);
+  border: 1px solid rgba(0, 169, 157, 0.34);
+  box-shadow:
+    0 20px 50px rgba(7, 28, 24, 0.42),
+    inset 0 1px 0 rgba(255, 253, 247, 0.18),
+    0 0 42px -12px rgba(0, 169, 157, 0.30);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glow-bezel-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 184, 46, 0.65);
+  box-shadow:
+    0 26px 60px rgba(7, 28, 24, 0.54),
+    inset 0 1px 0 rgba(255, 253, 247, 0.28),
+    0 0 56px -8px rgba(0, 169, 157, 0.46);
+}
+
+.l-bracket-corner {
+  position: relative;
+}
+.l-bracket-corner::before,
+.l-bracket-corner::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #00A99D;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 20;
+}
+.l-bracket-corner::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1.5px solid #00A99D;
+  border-left: 1.5px solid #00A99D;
+}
+.l-bracket-corner::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1.5px solid #F5B82E;
+  border-right: 1.5px solid #F5B82E;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 112, 79, 0.72);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(255, 112, 79, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 112, 79, 0);
+  }
+}
+
+.hotspot-pulse {
+  animation: pulseRing 2.2s infinite;
+}
+
+@keyframes bobbingFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-bobbing {
+  animation: bobbingFloat 3.8s ease-in-out infinite;
+}
+.animate-bobbing-delayed {
+  animation: bobbingFloat 4.4s ease-in-out 1.2s infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================================
+   7. GLOBAL PALETTE HARMONIZATION OVERRIDES
+   Transforms legacy charcoal/beige/copper Tailwind arbitrary classes into
+   the vibrant Himalayan Teal, Tropical Emerald, Sunrise Coral, Golden Saffron,
+   Cloud White & Deep Mountain Green palette across all components.
+   ============================================================================ */
+.bg-\[\#0B1118\], .bg-\[\#070D0C\] { background-color: #11332C !important; }
+.bg-\[\#0D151E\], .bg-\[\#111A24\], .bg-\[\#131B24\] { background-color: #153D35 !important; }
+.bg-\[\#F7F5F0\], .bg-\[\#F6F3EA\] { background-color: #FFFDF7 !important; }
+.bg-\[\#EAE5DC\], .bg-\[\#ECE3D1\] { background-color: #ECF7F3 !important; }
+.bg-\[\#C87D4B\] { background-color: #FF704F !important; }
+.bg-\[\#E5A93C\] { background-color: #F5B82E !important; }
+.bg-\[\#1E6F5C\] { background-color: #087F5B !important; }
+
+.text-\[\#0B1118\], .text-\[\#43282A\] { color: #11332C !important; }
+.text-\[\#C87D4B\] { color: #FF704F !important; }
+.text-\[\#E5A93C\] { color: #F5B82E !important; }
+.text-\[\#1E6F5C\] { color: #00A99D !important; }
+
+.border-\[\#C87D4B\] { border-color: #00A99D !important; }
+.border-\[\#C87D4B\]\/30, .border-\[\#C87D4B\]\/40 { border-color: rgba(0, 169, 157, 0.38) !important; }
+
+/* AtlasNavbar Strict Original Palette & Geometry Protection */
+#atlas-navbar.bg-\[\#0B1118\],
+#atlas-navbar .bg-\[\#0B1118\] {
+  background-color: #0B1118 !important;
+}
+#atlas-navbar .bg-\[\#C87D4B\] {
+  background-color: #C87D4B !important;
+}
+#atlas-navbar .text-\[\#C87D4B\] {
+  color: #C87D4B !important;
+}
+#atlas-navbar .text-\[\#0B1118\] {
+  color: #0B1118 !important;
+}
+#atlas-navbar .text-\[\#F7F5F0\] {
+  color: #F7F5F0 !important;
+}
+#atlas-navbar .border-\[\#C87D4B\] {
+  border-color: #C87D4B !important;
+}
+#atlas-navbar .border-\[\#F7F5F0\]\/25 {
+  border-color: rgba(247, 245, 240, 0.25) !important;
+}
+
+/* Accessibility: high-contrast visible focus + reduced motion */
+:focus-visible {
+  outline: 2px solid #00A99D;
+  outline-offset: 2px;
+}
+.bg-\[\#0B2621\] :focus-visible,
+.bg-\[\#153D35\] :focus-visible,
+.bg-\[\#0B1118\] :focus-visible,
+.bg-\[\#11332C\] :focus-visible {
+  outline: 2px solid #F5B82E;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   MOTIONSITES FREE-PROMPT TRANSFORMATION LAYER
+   Atlas navigation + Aetheris/Wanderful hero + Vell editorial runway +
+   Price Calculator conversion dock, reinterpreted for MyTravelExpert.
+   ============================================================================ */
+.aurora-shell {
+  --mte-ink: #07131d;
+  --mte-night: #081722;
+  --mte-cyan: #7de8e0;
+  --mte-blue: #4d8dff;
+  --mte-coral: #ff7658;
+  background:
+    radial-gradient(circle at 8% 18%, rgba(125, 232, 224, 0.1), transparent 28rem),
+    #f5f7f4;
+}
+
+.aurora-shell .font-serif-display,
+.aurora-shell .font-ogg,
+.aurora-shell .font-garamond-narrow {
+  letter-spacing: -0.045em;
+}
+
+.aurora-hero {
+  isolation: isolate;
+  background: #07131d !important;
+  height: min(980px, 100svh);
+  min-height: 760px !important;
+}
+
+.aurora-hero::before,
+.aurora-hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 999px;
+  filter: blur(8px);
+  opacity: 0.78;
+  mix-blend-mode: screen;
+}
+
+.aurora-hero::before {
+  width: 42vw;
+  height: 18vw;
+  top: 18%;
+  left: -10%;
+  background: linear-gradient(110deg, transparent 0%, rgba(65, 206, 196, 0.3) 45%, rgba(77, 141, 255, 0.08) 100%);
+  transform: rotate(-12deg);
+  animation: mte-aurora-drift 12s ease-in-out infinite alternate;
+}
+
+.aurora-hero::after {
+  width: 36vw;
+  height: 16vw;
+  right: -8%;
+  bottom: 17%;
+  background: linear-gradient(90deg, transparent, rgba(255, 118, 88, 0.22), rgba(255, 200, 95, 0.1));
+  transform: rotate(18deg);
+  animation: mte-aurora-drift 14s ease-in-out -4s infinite alternate-reverse;
+}
+
+.aurora-hero > .max-w-\[1440px\] { position: relative; z-index: 2; }
+
+.aurora-hero h1 {
+  max-width: 8.5ch;
+  font-size: clamp(3.75rem, 8vw, 7.8rem) !important;
+  line-height: 0.86 !important;
+  text-wrap: balance;
+  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.34);
+}
+
+.aurora-hero h1 span {
+  color: #7de8e0 !important;
+  background: linear-gradient(110deg, #7de8e0, #8ab4ff 55%, #ff9b79);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.aurora-hero .liquid-glass {
+  background: rgba(10, 28, 39, 0.62);
+  border: 1px solid rgba(125, 232, 224, 0.22);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.aurora-hero .btn-himalayan-coral {
+  background: #ff7658;
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 34px rgba(255, 118, 88, 0.28);
+}
+
+.aurora-hero .btn-himalayan-teal {
+  background: rgba(125, 232, 224, 0.1);
+  border: 1px solid rgba(125, 232, 224, 0.48);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.aurora-shell > nav,
+.aurora-shell .sticky {
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+.aurora-destinations {
+  background:
+    linear-gradient(180deg, #f5f7f4 0%, #eaf5f3 100%) !important;
+  position: relative;
+}
+
+.aurora-destinations::before {
+  content: '01 / DESTINATION INDEX';
+  display: block;
+  max-width: 1440px;
+  margin: 0 auto -1rem;
+  padding: 0 2rem;
+  color: #087f78;
+  font: 700 0.65rem/1 var(--font-mono);
+  letter-spacing: 0.22em;
+}
+
+.aurora-destinations .group {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(8, 127, 120, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 55px rgba(7, 41, 50, 0.08);
+  transition: transform 260ms var(--atlas-ease), box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.aurora-destinations .group:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 118, 88, 0.5);
+  box-shadow: 0 28px 70px rgba(7, 41, 50, 0.16);
+}
+
+.aurora-destinations .group > .relative {
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+
+.aurora-destinations .group h3 {
+  font-size: 2rem;
+}
+
+.aurora-shell .btn-himalayan-coral,
+.aurora-shell .btn-himalayan-teal,
+.aurora-shell .btn-himalayan-saffron {
+  transition: transform 220ms var(--atlas-ease), filter 220ms ease, box-shadow 220ms ease;
+}
+
+.aurora-shell .btn-himalayan-coral:hover,
+.aurora-shell .btn-himalayan-teal:hover,
+.aurora-shell .btn-himalayan-saffron:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes mte-aurora-drift {
+  0% { transform: translate3d(-2%, 0, 0) rotate(-12deg) scale(0.96); }
+  100% { transform: translate3d(9%, 12%, 0) rotate(-4deg) scale(1.08); }
+}
+
+@media (max-width: 640px) {
+  .aurora-hero { height: auto; min-height: 860px !important; }
+  .aurora-hero h1 { max-width: 7ch; }
+  .aurora-destinations::before { padding: 0 1rem; }
+  .aurora-destinations .group:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-hero::before,
+  .aurora-hero::after { animation: none; }
+}
+
+/* Shared page chrome: the same free-prompt editorial language carries through
+   packages, stays, fleet, planner and magazine instead of stopping at home. */
+.mte-app #main > div {
+  background-color: #f5f7f4 !important;
+  background-image: radial-gradient(circle at 90% 0%, rgba(125, 232, 224, 0.12), transparent 30rem);
+}
+
+.mte-app #main > div h1,
+.mte-app #main > div h2 {
+  letter-spacing: -0.045em;
+}
+
+.mte-app #main > div h1 {
+  font-size: clamp(2.8rem, 6vw, 6.4rem);
+  line-height: 0.92;
+}
+
+.mte-app #main > div [class*="rounded-[24px]"],
+.mte-app #main > div [class*="rounded-[28px]"],
+.mte-app #main > div [class*="rounded-[32px]"] {
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 52px rgba(7, 41, 50, 0.08);
+}
+
+.mte-app #main > div .btn-himalayan-coral,
+.mte-app #main > div button[class*="bg-[#FF704F]"] {
+  border-radius: 0.75rem;
+}
+
+.mte-app #main > div section[class*="bg-[#0B2621]"],
+.mte-app #main > div section[class*="bg-[#0B1118]"] {
+  background-color: #07131d !important;
+  background-image: radial-gradient(circle at 76% 18%, rgba(77, 141, 255, 0.16), transparent 30rem);
+}
+
+/* All homepage interactive MotionSites & 3D modules (#himalayan-globe, #map,
+   #lakes, #wildlife, #trails, #wild-portal) remain visible and accessible in
+   the homepage narrative flow per Master Directive Sections 7.1 & 7.2. */
+

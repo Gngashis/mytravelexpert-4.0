@@ -1,0 +1,332 @@
+[
+  {
+    "id": 30,
+    "name": "Toyota HiAce Commuter (12-Seater)",
+    "make": "Toyota",
+    "year": 2023,
+    "seats": 12,
+    "bags": 10,
+    "ac": true,
+    "hub": "Thimphu",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 7000,
+    "features": [
+      "Spacious & Comfortable Seating",
+      "Large Luggage Capacity",
+      "Powerful & Reliable Engine",
+      "Air-Conditioned Cabin",
+      "Excellent Legroom"
+    ],
+    "region": "Bhutan",
+    "class_label": "Bhutan Group Transit Van"
+  },
+  {
+    "id": 29,
+    "name": "Mahindra Xylo",
+    "make": "Mahindra",
+    "year": 2023,
+    "seats": 7,
+    "bags": 6,
+    "ac": true,
+    "hub": "Siliguri",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 4500,
+    "features": [
+      "AC",
+      "Bluetooth Connectivity",
+      "Power Steering"
+    ],
+    "region": "India",
+    "class_label": "Mountain MUV"
+  },
+  {
+    "id": 28,
+    "name": "Innova Crysta 2.4L",
+    "make": "Toyota",
+    "year": 2025,
+    "seats": 6,
+    "bags": 2,
+    "ac": true,
+    "hub": "Siliguri",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 6000,
+    "features": [
+      "GPS Navigation",
+      "Premium Sound System",
+      "Leather Seats"
+    ],
+    "region": "India",
+    "class_label": "Premium Mountain MUV"
+  },
+  {
+    "id": 27,
+    "name": "Maruti Suzuki Swift",
+    "make": "Maruti Suzuki",
+    "year": 2023,
+    "seats": 4,
+    "bags": 2,
+    "ac": true,
+    "hub": "Siliguri",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 4000,
+    "features": [
+      "AC",
+      "Bluetooth Connectivity",
+      "Power Steering"
+    ],
+    "region": "India",
+    "class_label": "Compact Hill Cab"
+  },
+  {
+    "id": 13,
+    "name": "Toyota Innova (Classic)",
+    "make": "Toyota",
+    "year": 2018,
+    "seats": 7,
+    "bags": 4,
+    "ac": true,
+    "hub": "Siliguri",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 5000,
+    "features": [
+      "GPS Navigation",
+      "Premium Sound System",
+      "Leather Seats"
+    ],
+    "region": "India",
+    "class_label": "Comfort MUV"
+  },
+  {
+    "id": 15,
+    "name": "Toyota Fortuner 4x4 (Mountain Fleet)",
+    "make": "Toyota",
+    "year": 2024,
+    "seats": 7,
+    "bags": 5,
+    "ac": true,
+    "hub": "BAGDOGRA (IXB)",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 9000,
+    "features": [
+      "4x4 Drive",
+      "Premium Sound System",
+      "360 Camera"
+    ],
+    "region": "India",
+    "class_label": "Expedition SUV 4WD"
+  },
+  {
+    "id": 16,
+    "name": "Tata Sumo Gold",
+    "make": "Tata",
+    "year": 2023,
+    "seats": 8,
+    "bags": 3,
+    "ac": true,
+    "hub": "Gangtok",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 5000,
+    "features": [
+      "AC",
+      "Power Steering",
+      "Roof Carrier"
+    ],
+    "region": "India",
+    "class_label": "Mountain MUV"
+  },
+  {
+    "id": 17,
+    "name": "Toyota Rumion",
+    "make": "Toyota",
+    "year": 2023,
+    "seats": 7,
+    "bags": 3,
+    "ac": true,
+    "hub": "BAGDOGRA (IXB)",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 5500,
+    "features": [
+      "AC",
+      "Bluetooth Connectivity",
+      "Power Steering"
+    ],
+    "region": "India",
+    "class_label": "Mountain MUV"
+  },
+  {
+    "id": 18,
+    "name": "Hyundai Creta",
+    "make": "Hyundai",
+    "year": 2024,
+    "seats": 4,
+    "bags": 2,
+    "ac": true,
+    "hub": "Darjeeling",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 4500,
+    "features": [
+      "Sunroof",
+      "Wireless Charging",
+      "Bose Sound System"
+    ],
+    "region": "India",
+    "class_label": "Compact Hill Cab"
+  },
+  {
+    "id": 19,
+    "name": "Yamaha RayZR 125 Fi Hybrid",
+    "make": "Yamaha",
+    "model": "RayZR Street Rally 125 Fi Hybrid",
+    "year": 2026,
+    "seats": 2,
+    "bags": 1,
+    "ac": false,
+    "hub": "Siliguri",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 1000,
+    "features": [
+      "125cc Fi Hybrid Engine",
+      "Street Rally Brush Guards",
+      "Digital Instrument Cluster"
+    ],
+    "notes": "Published source listed car template features; normalized to scooter specifications while preserving published ₹1,000 base tariff.",
+    "region": "India",
+    "class_label": "Hill Scooter"
+  },
+  {
+    "id": 20,
+    "name": "Force Tempo Traveller (10-Seater)",
+    "make": "Force Motors",
+    "year": 2024,
+    "seats": 10,
+    "bags": 12,
+    "ac": true,
+    "hub": "Darjeeling",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 10000,
+    "features": [
+      "Efficient diesel engines",
+      "Robust monocoque bodies",
+      "Flexible pushback seats"
+    ],
+    "region": "India",
+    "class_label": "High-Roof Mountain Van"
+  },
+  {
+    "id": 21,
+    "name": "Maruti Suzuki Wagon R",
+    "make": "Maruti Suzuki",
+    "year": 2023,
+    "seats": 4,
+    "bags": 3,
+    "ac": false,
+    "hub": "Darjeeling",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 4500,
+    "features": [
+      "Spacious tall-boy cabin",
+      "1.0L or 1.2L engine options",
+      "AGS automatic option"
+    ],
+    "region": "India",
+    "class_label": "Compact Hill Cab"
+  },
+  {
+    "id": 22,
+    "name": "Royal Enfield Hunter 350",
+    "make": "Royal Enfield",
+    "year": 2024,
+    "seats": 2,
+    "bags": 0,
+    "ac": false,
+    "hub": "Darjeeling",
+    "hourly_rate_inr": 0,
+    "base_fare_inr": 1200,
+    "features": [
+      "349cc engine",
+      "20.2 bhp",
+      "5-speed gearbox",
+      "Dual-channel ABS",
+      "Disc brakes",
+      "Alloy wheels"
+    ],
+    "region": "India",
+    "class_label": "Touring Motorcycle"
+  },
+  {
+    "id": 23,
+    "name": "Toyota HiAce Executive (10-Seater)",
+    "make": "Toyota",
+    "year": 2023,
+    "seats": 10,
+    "bags": 6,
+    "ac": true,
+    "hub": "Thimphu",
+    "hourly_rate_inr": 500,
+    "base_fare_inr": 400,
+    "features": [
+      "AC",
+      "Premium Sound System",
+      "Spacious Seating"
+    ],
+    "region": "Bhutan",
+    "class_label": "Bhutan Executive Chauffeur Van"
+  },
+  {
+    "id": 26,
+    "name": "Toyota Fortuner Luxury Chauffeur (Bhutan)",
+    "make": "Toyota",
+    "year": 2024,
+    "seats": 7,
+    "bags": 5,
+    "ac": true,
+    "hub": "Thimphu",
+    "hourly_rate_inr": 650,
+    "base_fare_inr": 550,
+    "features": [
+      "4x4 Drive",
+      "Premium Sound System",
+      "360 Camera"
+    ],
+    "region": "Bhutan",
+    "class_label": "Royal Bhutan Chauffeur SUV"
+  },
+  {
+    "id": 24,
+    "name": "Hyundai Tucson",
+    "make": "Hyundai",
+    "year": 2024,
+    "seats": 5,
+    "bags": 3,
+    "ac": true,
+    "hub": "Thimphu",
+    "hourly_rate_inr": 420,
+    "base_fare_inr": 350,
+    "features": [
+      "Sunroof",
+      "Wireless Charging",
+      "Bose Sound System"
+    ],
+    "region": "Bhutan",
+    "class_label": "Mountain MUV"
+  },
+  {
+    "id": 25,
+    "name": "Kia Seltos",
+    "make": "Kia",
+    "year": 2024,
+    "seats": 5,
+    "bags": 3,
+    "ac": true,
+    "hub": "Thimphu",
+    "hourly_rate_inr": 380,
+    "base_fare_inr": 300,
+    "features": [
+      "Sunroof",
+      "360 Camera",
+      "Premium Audio"
+    ],
+    "region": "Bhutan",
+    "class_label": "Mountain MUV"
+  }
+]
