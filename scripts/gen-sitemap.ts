@@ -11,4 +11,6 @@ const xml =
   routes.map((r) => `  <url><loc>${BASE_URL}${r === '/' ? '/' : r}</loc></url>`).join('\n') +
   '\n</urlset>\n';
 writeFileSync(new URL('../public/sitemap.xml', import.meta.url), xml);
-console.log(`sitemap.xml written with ${routes.length} URLs`);
+const robots = `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
+writeFileSync(new URL('../public/robots.txt', import.meta.url), robots);
+console.log(`sitemap.xml and robots.txt written with ${routes.length} URLs for ${BASE_URL}`);
