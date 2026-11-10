@@ -836,7 +836,7 @@ export const DestinationDetailPage: React.FC = () => {
                 Connect your visit to {dest.city} with partner stays, chauffeured mountain cabs from Bagdogra (IXB) or NJP, and transparent route estimates.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/taxi"
                 className="btn-himalayan-teal px-5 py-3 text-xs uppercase tracking-wider"
@@ -849,7 +849,8 @@ export const DestinationDetailPage: React.FC = () => {
                 className="min-h-[44px] px-5 py-3 rounded-full bg-[#FFFDF7] text-[#153D35] border border-[#00A99D]/40 font-semibold text-xs uppercase tracking-wider hover:bg-[#00A99D] hover:text-[#FFFDF7] transition-all flex items-center gap-1.5"
               >
                 <span>Partner Hotels</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />\n              </Link>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
               <Link
                 to="/planner"
                 className="btn-himalayan-coral px-5 py-3 text-xs uppercase tracking-wider"

@@ -1,11 +1,23 @@
-import { chromium } from '/Users/agng/.local/opt/node/lib/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { resolveRouteMeta } from '../src/seo/routeMeta.ts';
 
 const BASE_PREVIEW = (process.env.TARGET_URL || 'http://127.0.0.1:4310').replace(/\/$/, '');
 
 async function run() {
   console.log('--- Starting Live Headless Playwright SEO & Responsiveness Audit ---');
-  const browser = await chromium.launch({ headless: true });
+  const launchOptions = { headless: true };
+  if (process.env.CHROME_PATH || process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) {
+    launchOptions.executablePath = process.env.CHROME_PATH || process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  } else {
+    // Check standard installed system chrome location
+    try {
+      const fs = await import('node:fs');
+      if (fs.existsSync('/usr/bin/google-chrome')) {
+        launchOptions.executablePath = '/usr/bin/google-chrome';
+      }
+    } catch {}
+  }
+  const browser = await chromium.launch(launchOptions);
   const context = await browser.newContext();
 
   const routesToTest = [

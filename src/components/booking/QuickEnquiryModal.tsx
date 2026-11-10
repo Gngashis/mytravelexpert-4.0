@@ -271,12 +271,14 @@ export const QuickEnquiryModal: React.FC = () => {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                  <label htmlFor="quick-modal-dest" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                     Destination / Circuit
                   </label>
                   <div className="relative">
                     <MapPin className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <select
+                      id="quick-modal-dest"
+                      aria-label="Destination or Circuit"
                       value={destination}
                       onChange={(e) => setDestination(e.target.value)}
                       className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm font-medium text-[#153D35] focus:outline-none focus:border-[#00A99D]"
@@ -297,10 +299,12 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                  <label htmlFor="quick-modal-pkg" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                     Pin to a Published Package – optional
                   </label>
                   <select
+                    id="quick-modal-pkg"
+                    aria-label="Pin to a Published Package"
                     value={selectedPackageSlug}
                     onChange={(e) => setSelectedPackageSlug(e.target.value)}
                     className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm font-medium text-[#153D35] focus:outline-none focus:border-[#00A99D]"
@@ -317,13 +321,15 @@ export const QuickEnquiryModal: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                  <label htmlFor="quick-modal-date" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                     Preferred Travel Date
                   </label>
                   <div className="relative">
                     <Calendar className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="date"
+                      id="quick-modal-date"
+                      aria-label="Preferred Travel Date"
                       value={travelDate}
                       onChange={(e) => setTravelDate(e.target.value)}
                       className="w-full min-h-[44px] pl-10 pr-3 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
@@ -332,10 +338,12 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                  <label htmlFor="quick-modal-duration" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                     Duration
                   </label>
                   <select
+                    id="quick-modal-duration"
+                    aria-label="Duration"
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
                     className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm font-medium text-[#153D35]"
@@ -350,10 +358,12 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                  <label htmlFor="quick-modal-hub" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                     Arrival Gateway Hub
                   </label>
                   <select
+                    id="quick-modal-hub"
+                    aria-label="Arrival Gateway Hub"
                     value={pickupHub}
                     onChange={(e) => setPickupHub(e.target.value as any)}
                     className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm font-medium text-[#153D35]"
@@ -416,10 +426,12 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                  <label htmlFor="quick-modal-stay" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                     Stay Category
                   </label>
                   <select
+                    id="quick-modal-stay"
+                    aria-label="Stay Category"
                     value={hotelTier}
                     onChange={(e) => setHotelTier(e.target.value as any)}
                     className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm font-medium text-[#153D35]"
@@ -470,13 +482,15 @@ export const QuickEnquiryModal: React.FC = () => {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                  <label htmlFor="quick-modal-name" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                     Your Full Name *
                   </label>
                   <div className="relative">
                     <User className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
+                      id="quick-modal-name"
+                      aria-label="Your Full Name"
                       required
                       placeholder="e.g. Aarav Sen"
                       value={travellerName}
@@ -487,13 +501,15 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                  <label htmlFor="quick-modal-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                     WhatsApp / Mobile Number *
                   </label>
                   <div className="relative">
                     <Phone className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="tel"
+                      id="quick-modal-phone"
+                      aria-label="WhatsApp or Mobile Number"
                       required
                       pattern="^[+]?[0-9\s\-()]{10,18}$"
                       title="Enter a 10 to 15 digit phone number"
@@ -510,11 +526,13 @@ export const QuickEnquiryModal: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                <label htmlFor="quick-modal-email" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                   Email Address (Optional — for PDF Itinerary Quote)
                 </label>
                 <input
                   type="email"
+                  id="quick-modal-email"
+                  aria-label="Email Address"
                   pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
                   title="Enter a valid email address (e.g. name@domain.com)"
                   placeholder="you@example.com"
@@ -534,13 +552,15 @@ export const QuickEnquiryModal: React.FC = () => {
               )}
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
+                <label htmlFor="quick-modal-notes" className="block text-xs font-semibold uppercase tracking-wider text-[#153D35]/80 mb-1.5">
                   Special Requests / Permit or Room Notes
                 </label>
                 <div className="relative">
                   <MessageSquare className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-3.5 pointer-events-none" />
                   <textarea
                     rows={3}
+                    id="quick-modal-notes"
+                    aria-label="Special Requests or Permit Notes"
                     placeholder="Mention Nathula / Gurudongmar permit needs, child ages, senior citizen preferences, or specific vehicle requests..."
                     value={specialRequests}
                     onChange={(e) => setSpecialRequests(e.target.value)}

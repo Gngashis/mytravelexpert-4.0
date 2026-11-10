@@ -198,11 +198,13 @@ export const ContactPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
+                    <label htmlFor="contact-form-name" className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
                       Full Name *
                     </label>
                     <input
                       type="text"
+                      id="contact-form-name"
+                      aria-label="Full Name"
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
@@ -211,11 +213,13 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
+                    <label htmlFor="contact-form-email" className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
                       Email Address *
                     </label>
                     <input
                       type="email"
+                      id="contact-form-email"
+                      aria-label="Email Address"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -227,11 +231,13 @@ export const ContactPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
+                    <label htmlFor="contact-form-phone" className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
                       Phone Number (Optional)
                     </label>
                     <input
                       type="tel"
+                      id="contact-form-phone"
+                      aria-label="Phone Number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98XXX XXXXX"
@@ -239,11 +245,13 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
+                    <label htmlFor="contact-form-subject" className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
                       Subject (Optional)
                     </label>
                     <input
                       type="text"
+                      id="contact-form-subject"
+                      aria-label="Subject"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="e.g., December Sikkim Family Tour"
@@ -253,11 +261,13 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
+                  <label htmlFor="contact-form-message" className="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
                     Message *
                   </label>
                   <textarea
                     rows={4}
+                    id="contact-form-message"
+                    aria-label="Message"
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
