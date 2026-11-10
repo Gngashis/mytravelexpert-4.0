@@ -744,18 +744,8 @@ export const TaxiPage: React.FC = () => {
                   <div
                     key={v.id}
                     data-vehicle-card={v.id}
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={isSelected}
-                    aria-label={`Select vehicle ${v.name}, ${v.seats} seats, ${v.category_tag}`}
                     onClick={() => setSelectedVehicleId(v.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelectedVehicleId(v.id);
-                      }
-                    }}
-                    className={`rounded-[24px] bg-[#FFFDF7] border-2 transition-all cursor-pointer flex flex-col justify-between overflow-hidden focus:outline-none focus:ring-4 focus:ring-[#00A99D]/40 ${
+                    className={`rounded-[24px] bg-[#FFFDF7] border-2 transition-all cursor-pointer flex flex-col justify-between overflow-hidden ${
                       isSelected
                         ? 'border-[#00A99D] ring-4 ring-[#00A99D]/20 shadow-xl'
                         : 'border-[#153D35]/12 hover:border-[#00A99D]/50 hover:shadow-md'
@@ -941,10 +931,11 @@ export const TaxiPage: React.FC = () => {
               ) : (
                 <form onSubmit={handleTaxiSubmit} className="space-y-3.5">
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="taxi-vehicle-select" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Selected Fleet Vehicle
                     </label>
                     <select
+                      id="taxi-vehicle-select"
                       value={activeVehicle.id}
                       onChange={(e) => setSelectedVehicleId(Number(e.target.value))}
                       className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-xs font-mono-tech text-[#153D35]"
@@ -960,10 +951,11 @@ export const TaxiPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
-                      <label className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="taxi-fullname-input" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Full Name *
                       </label>
                       <input
+                        id="taxi-fullname-input"
                         type="text"
                         required
                         value={fullName}
@@ -973,10 +965,11 @@ export const TaxiPage: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="taxi-email-input" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Email *
                       </label>
                       <input
+                        id="taxi-email-input"
                         type="email"
                         required
                         value={email}
@@ -986,10 +979,11 @@ export const TaxiPage: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="taxi-phone-input" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Phone *
                       </label>
                       <input
+                        id="taxi-phone-input"
                         type="tel"
                         required
                         value={phone}
@@ -1066,10 +1060,11 @@ export const TaxiPage: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="taxi-pickup-date-input" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Pickup Date *
                       </label>
                       <input
+                        id="taxi-pickup-date-input"
                         type="date"
                         required
                         value={pickupDate}
@@ -1078,10 +1073,11 @@ export const TaxiPage: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="taxi-pickup-time-input" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Pickup Time *
                       </label>
                       <input
+                        id="taxi-pickup-time-input"
                         type="time"
                         required
                         value={pickupTime}
@@ -1093,13 +1089,15 @@ export const TaxiPage: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-mono-tech text-[10px] uppercase text-[#153D35]/80 mb-1">
+                      <label htmlFor="taxi-passengers-input" className="block font-mono-tech text-[10px] uppercase text-[#153D35]/80 mb-1">
                         Passengers (Max {activeVehicle.seats})
                       </label>
                       <input
+                        id="taxi-passengers-input"
                         type="number"
                         min={1}
                         max={activeVehicle.seats}
+                        aria-label={`Passengers (Max ${activeVehicle.seats})`}
                         value={passengers}
                         onChange={(e) =>
                           setPassengers(Math.max(1, Math.min(activeVehicle.seats, parseInt(e.target.value, 10) || 1)))
@@ -1108,13 +1106,15 @@ export const TaxiPage: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="block font-mono-tech text-[10px] uppercase text-[#153D35]/80 mb-1">
+                      <label htmlFor="taxi-luggage-input" className="block font-mono-tech text-[10px] uppercase text-[#153D35]/80 mb-1">
                         Luggage (Max {activeVehicle.bags})
                       </label>
                       <input
+                        id="taxi-luggage-input"
                         type="number"
                         min={0}
                         max={activeVehicle.bags}
+                        aria-label={`Luggage (Max ${activeVehicle.bags})`}
                         value={luggageBags}
                         onChange={(e) =>
                           setLuggageBags(Math.max(0, Math.min(activeVehicle.bags, parseInt(e.target.value, 10) || 0)))

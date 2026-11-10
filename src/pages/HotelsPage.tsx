@@ -584,10 +584,11 @@ export const HotelsPage: React.FC = () => {
             ) : (
               <form onSubmit={handleHotelBookingSubmit} className="space-y-4 mt-5">
                 <div>
-                  <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                  <label htmlFor="hotel-property-select" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                     Select Property
                   </label>
                   <select
+                    id="hotel-property-select"
                     value={activeHotel.slug}
                     onChange={(e) => {
                       const idx = HOTELS.findIndex((h) => h.slug === e.target.value);
@@ -648,10 +649,11 @@ export const HotelsPage: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="hotel-check-in-input" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Check In *
                     </label>
                     <input
+                      id="hotel-check-in-input"
                       type="date"
                       required
                       value={checkIn}
@@ -660,10 +662,11 @@ export const HotelsPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="hotel-check-out-input" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Check Out *
                     </label>
                     <input
+                      id="hotel-check-out-input"
                       type="date"
                       required
                       value={checkOut}
@@ -675,10 +678,11 @@ export const HotelsPage: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="hotel-guests-select" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Guests
                     </label>
                     <select
+                      id="hotel-guests-select"
                       value={guests}
                       onChange={(e) => setGuests(e.target.value)}
                       className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
@@ -691,10 +695,11 @@ export const HotelsPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="hotel-rooms-select" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Rooms
                     </label>
                     <select
+                      id="hotel-rooms-select"
                       value={rooms}
                       onChange={(e) => setRooms(e.target.value)}
                       className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
