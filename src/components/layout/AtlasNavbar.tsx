@@ -727,6 +727,7 @@ export const AtlasNavbar: React.FC = () => {
       {/* Full-Viewport Expandable Mega-Drawer (Reused from atlas-nav #01) */}
       <div
         aria-hidden={!drawerOpen}
+        inert={!drawerOpen ? true : undefined}
         className={`fixed inset-0 z-55 bg-[#0B1118] text-[#F7F5F0] transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-y-auto ${
           drawerOpen ? 'translate-y-0 pointer-events-auto' : '-translate-y-full pointer-events-none'
         }`}

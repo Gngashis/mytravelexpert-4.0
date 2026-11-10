@@ -259,10 +259,11 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
           {/* Left 7 Columns: Configurator Controls */}
           <div className="lg:col-span-7 bg-white rounded-[28px] p-6 sm:p-8 border border-[#0B1118]/10 space-y-6">
             <div>
-              <label className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
+              <label htmlFor="planner-package-select" className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
                 1. Select Published Tour Package (16 Available)
               </label>
               <select
+                id="planner-package-select"
                 value={selectedPkgSlug}
                 onChange={(e) => setSelectedPkgSlug(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-[#F7F5F0] border border-[#0B1118]/15 text-sm font-medium"
@@ -277,7 +278,7 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="font-mono text-xs uppercase tracking-wider text-[#0B1118]/70">
+                <label htmlFor="planner-travellers-range" className="font-mono text-xs uppercase tracking-wider text-[#0B1118]/70">
                   2. Number of Adult Travellers
                 </label>
                 <span className="font-mono text-sm font-bold text-[#C87D4B]">
@@ -285,9 +286,11 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
                 </span>
               </div>
               <input
+                id="planner-travellers-range"
                 type="range"
                 min={1}
                 max={12}
+                aria-label="Number of Adult Travellers"
                 value={travellerCount}
                 onChange={(e) => setTravellerCount(Number(e.target.value))}
                 className="w-full accent-[#C87D4B]"
@@ -303,10 +306,11 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#0B1118]/10">
               <div className="sm:col-span-2">
-                <label className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
+                <label htmlFor="planner-hotel-select" className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
                   3. Optional Extra Partner Hotel Stay (6 Properties)
                 </label>
                 <select
+                  id="planner-hotel-select"
                   value={extraHotelSlug}
                   onChange={(e) => setExtraHotelSlug(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#0B1118]/15 text-xs"
@@ -320,13 +324,15 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
                 </select>
               </div>
               <div>
-                <label className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
+                <label htmlFor="planner-hotel-nights-input" className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
                   Extra Nights
                 </label>
                 <input
+                  id="planner-hotel-nights-input"
                   type="number"
                   min={1}
                   max={14}
+                  aria-label="Extra Nights"
                   disabled={extraHotelSlug === 'none'}
                   value={extraHotelNights}
                   onChange={(e) => setExtraHotelNights(Math.max(1, Math.min(14, parseInt(e.target.value, 10) || 1)))}
@@ -336,10 +342,11 @@ ${isTaxiRegionalMismatch ? `• Note: Vehicle #${selectedExtraTaxi?.id} is stati
             </div>
 
             <div className="pt-2 border-t border-[#0B1118]/10">
-              <label className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
+              <label htmlFor="planner-taxi-select" className="block font-mono text-xs uppercase tracking-wider text-[#0B1118]/70 mb-2">
                 4. Optional Dedicated Add-On Cab / Bike Transfer (17 Vehicles)
               </label>
               <select
+                id="planner-taxi-select"
                 value={extraTaxiId}
                 onChange={(e) => setExtraTaxiId(Number(e.target.value))}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#0B1118]/15 text-xs"
