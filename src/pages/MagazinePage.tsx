@@ -433,7 +433,7 @@ export const MagazineDetailPage: React.FC = () => {
               All 16 circuits include Bagdogra (IXB) / NJP transfers, stays, and MAP meals (₹7,500 – ₹27,500/pax).
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/packages"
               className="px-5 py-3 rounded-full bg-[#C87D4B] text-white font-mono text-xs uppercase tracking-wider hover:opacity-95 transition"

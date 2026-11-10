@@ -909,11 +909,13 @@ export const PackageDetailPage: React.FC = () => {
               <div className="space-y-4">
                 <form onSubmit={handleBookingSubmit} className="space-y-4">
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="pkg-form-fullname" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Full Name *
                     </label>
                     <input
                       type="text"
+                      id="pkg-form-fullname"
+                      aria-label="Full Name"
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
@@ -924,11 +926,13 @@ export const PackageDetailPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="pkg-form-email" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Email Address *
                       </label>
                       <input
                         type="email"
+                        id="pkg-form-email"
+                        aria-label="Email Address"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -937,11 +941,13 @@ export const PackageDetailPage: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="pkg-form-phone" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Phone Number *
                       </label>
                       <input
                         type="tel"
+                        id="pkg-form-phone"
+                        aria-label="Phone Number"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
@@ -952,11 +958,13 @@ export const PackageDetailPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="pkg-form-date" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Travel Date
                     </label>
                     <input
                       type="date"
+                      id="pkg-form-date"
+                      aria-label="Travel Date"
                       value={travelDate}
                       onChange={(e) => setTravelDate(e.target.value)}
                       className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
@@ -965,10 +973,12 @@ export const PackageDetailPage: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="pkg-form-adults" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Adults (18+)
                       </label>
                       <select
+                        id="pkg-form-adults"
+                        aria-label="Adults count"
                         value={adults}
                         onChange={(e) => setAdults(Number(e.target.value))}
                         className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
@@ -981,10 +991,12 @@ export const PackageDetailPage: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="pkg-form-children" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                         Children (2–12)
                       </label>
                       <select
+                        id="pkg-form-children"
+                        aria-label="Children count"
                         value={children}
                         onChange={(e) => setChildren(Number(e.target.value))}
                         className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
@@ -999,11 +1011,13 @@ export const PackageDetailPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="pkg-form-requests" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Special Requests / Dietary Requirements
                     </label>
                     <textarea
                       rows={3}
+                      id="pkg-form-requests"
+                      aria-label="Special Requests or Dietary Requirements"
                       value={specialRequests}
                       onChange={(e) => setSpecialRequests(e.target.value)}
                       placeholder="Pickup flight/train number, Jain/veg meals, Nathula permit request..."
@@ -1053,7 +1067,7 @@ export const PackageDetailPage: React.FC = () => {
                 Extend this {pkg.duration} circuit with partner hotels in Sikkim and Darjeeling, private chauffeured cabs from Bagdogra (IXB) or NJP, or our custom budget planner.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/destinations"
                 className="btn-himalayan-teal px-5 py-3 text-xs uppercase tracking-wider"

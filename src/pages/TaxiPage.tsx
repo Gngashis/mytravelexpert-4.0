@@ -1159,10 +1159,12 @@ export const TaxiPage: React.FC = () => {
 
                   {hasPublishedHourlyRate && !isVehicleMismatched && (
                     <div className="p-3 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30">
-                      <label className="block font-mono-tech text-[10px] uppercase text-[#153D35]/80 mb-1">
+                      <label htmlFor="taxi-charter-hours-input" className="block font-mono-tech text-[10px] uppercase text-[#153D35]/80 mb-1">
                         Chartered hours (published hourly rate applies)
                       </label>
                       <input
+                        id="taxi-charter-hours-input"
+                        aria-label="Chartered hours"
                         type="number"
                         min={1}
                         max={168}
@@ -1174,11 +1176,13 @@ export const TaxiPage: React.FC = () => {
                   )}
 
                   <div>
-                    <label className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="taxi-flight-route-notes" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Flight / Train Number or Custom Route Details
                     </label>
                     <input
                       type="text"
+                      id="taxi-flight-route-notes"
+                      aria-label="Flight, Train Number or Custom Route Details"
                       value={routeNotes}
                       onChange={(e) => setRouteNotes(e.target.value)}
                       placeholder="Specify flight IXB / NJP train arrival or multi-stop sightseeing plan..."

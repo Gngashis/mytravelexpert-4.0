@@ -1,6 +1,6 @@
-import { chromium } from '/Users/agng/.local/opt/node/lib/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 
-const PROD_URL = (process.env.PROD_URL || 'https://my-travelexpert-production.vercel.app').replace(/\/$/, '');
+const PROD_URL = (process.env.PROD_URL || 'https://mytravelexpert.me').replace(/\/$/, '');
 
 async function run() {
   console.log(`\n================================================================`);
@@ -8,7 +8,18 @@ async function run() {
   console.log(`Target: ${PROD_URL}`);
   console.log(`================================================================\n`);
 
-  const browser = await chromium.launch({ headless: true });
+  const launchOptions = { headless: true };
+  if (process.env.CHROME_PATH || process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) {
+    launchOptions.executablePath = process.env.CHROME_PATH || process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  } else {
+    try {
+      const fs = await import('node:fs');
+      if (fs.existsSync('/usr/bin/google-chrome')) {
+        launchOptions.executablePath = '/usr/bin/google-chrome';
+      }
+    } catch {}
+  }
+  const browser = await chromium.launch(launchOptions);
   const context = await browser.newContext();
 
   const testRoutes = [

@@ -589,6 +589,7 @@ export const HotelsPage: React.FC = () => {
                   </label>
                   <select
                     id="hotel-property-select"
+                    aria-label="Select Property"
                     value={activeHotel.slug}
                     onChange={(e) => {
                       const idx = HOTELS.findIndex((h) => h.slug === e.target.value);
@@ -605,11 +606,13 @@ export const HotelsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                  <label htmlFor="hotel-guest-fullname" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                     Full Name *
                   </label>
                   <input
                     type="text"
+                    id="hotel-guest-fullname"
+                    aria-label="Full Name"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -620,11 +623,13 @@ export const HotelsPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="hotel-guest-email" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Email Address *
                     </label>
                     <input
                       type="email"
+                      id="hotel-guest-email"
+                      aria-label="Email Address"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -633,11 +638,13 @@ export const HotelsPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="hotel-guest-phone" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Phone Number *
                     </label>
                     <input
                       type="tel"
+                      id="hotel-guest-phone"
+                      aria-label="Phone Number"
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
@@ -714,11 +721,13 @@ export const HotelsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                  <label htmlFor="hotel-guest-requests" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                     Special Requests
                   </label>
                   <textarea
                     rows={2}
+                    id="hotel-guest-requests"
+                    aria-label="Special Requests"
                     value={specialRequests}
                     onChange={(e) => setSpecialRequests(e.target.value)}
                     placeholder="Kanchenjunga view room, extra mattress, early check-in..."
