@@ -286,13 +286,24 @@ export const HotelsPage: React.FC = () => {
           <div className="lg:col-span-5 bg-[#FFFDF7] rounded-[28px] p-6 sm:p-8 border-2 border-[#00A99D]/30 shadow-lg space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-[#E6F4EF] text-[#087F5B] font-mono-tech text-[10px] uppercase font-bold tracking-wider">
                     {activeHotel.category} · {activeHotel.city}
                   </span>
                   <span className="font-mono-tech text-[11px] text-[#FF704F] font-bold">
                     {activeHotel.discount_label}
                   </span>
+                  {activeHotel.photos > 0 ? (
+                    <span className="px-2 py-0.5 rounded-full bg-[#0D7A6F]/15 text-[#0D7A6F] font-mono-tech text-[10px] font-semibold flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Verified Photos
+                    </span>
+                  ) : (
+                    <span className="px-2 py-0.5 rounded-full bg-[#D96B27]/15 text-[#D96B27] font-mono-tech text-[10px] font-semibold flex items-center gap-1">
+                      <Camera className="w-3 h-3" />
+                      Representative Visual
+                    </span>
+                  )}
                 </div>
                 <h3 className="font-serif-display text-3xl sm:text-4xl text-[#153D35] mt-1">{activeHotel.name}</h3>
                 {activeHotel.address && (

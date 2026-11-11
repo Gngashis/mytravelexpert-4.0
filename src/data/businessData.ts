@@ -710,7 +710,7 @@ export const MAGAZINE_ARTICLES: MagazineArticle[] = [
     video: '/media/blog-showcase/04_prompt_asset_hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4',
     image: '/images/himalayas/dooars.jpg',
     altitude_fact: '90 m – 1,750 m Himalayan Foothills & Riverine Grasslands',
-    gateway_fact: 'Covered in DOOARS TOUR PACKAGE – 3N/4D (₹9,500 / person from IXB/NJP)',
+    gateway_fact: 'Covered in Dooars Wildlife & Foothills – 3N/4D (₹9,500 / person from IXB/NJP)',
     best_time: 'October–April (Prime jungle safari & birdwatching window; monsoon closures June–September)',
     food_highlights: ['Dooars Estate CTC & Orthodox Tea', 'Bengali River Fish & Foothill Cuisine'],
     sections: [

@@ -1,32 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  /* MYTRAVELEXPERT 4.0 — VIBRANT HIMALAYAN BRAND PALETTE */
-  --himalayan-teal: #00A99D;
-  --himalayan-teal-bright: #00C4B4;
-  --tropical-emerald: #087F5B;
-  --sunrise-coral: #FF704F;
-  --sunrise-coral-hover: #FF5935;
-  --golden-saffron: #F5B82E;
-  --cloud-white: #FFFDF7;
-  --mist-cream: #F3FAF7;
-  --sage-surface: #E6F4EF;
-  --mountain-green: #153D35;
-  --forest-abyss: #0B2621;
+  /* KANCHENJUNGA FIRST LIGHT + SILK ROUTE ATLAS PALETTE */
+  --alpine-parchment: #FBF9F4;
+  --warm-limestone: #F3EFE6;
+  --deep-monastery-pine: #0F2922;
+  --charcoal-slate: #14211D;
+  --sunrise-copper-gold: #D96B27;
+  --glacial-teal: #0D7A6F;
 
-  /* Legacy variable aliases mapped to the vibrant Himalayan system */
-  --bg-alabaster: #FFFDF7;
-  --bg-stone: #EBF6F2;
-  --bg-tana-paper: #EFF8F4;
-  --bg-halden-paper: #FFFDF7;
-  --ink-obsidian: #0B2621;
-  --ink-slate: #153D35;
-  --ink-tana: #153D35;
-  --accent-gold: #FF704F;
-  --accent-amber: #F5B82E;
-  --accent-emerald: #00A99D;
+  /* Theme Tokens mapped to Kanchenjunga First Light */
+  --himalayan-teal: #0D7A6F;
+  --himalayan-teal-bright: #149D8E;
+  --tropical-emerald: #0F2922;
+  --sunrise-coral: #D96B27;
+  --sunrise-coral-hover: #C55E1F;
+  --golden-saffron: #D96B27;
+  --cloud-white: #FBF9F4;
+  --mist-cream: #F3EFE6;
+  --sage-surface: #E8E2D5;
+  --mountain-green: #0F2922;
+  --forest-abyss: #14211D;
 
-  --font-serif: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+  /* Legacy variable aliases mapped to the Kanchenjunga First Light system */
+  --bg-alabaster: #FBF9F4;
+  --bg-stone: #F3EFE6;
+  --bg-tana-paper: #F3EFE6;
+  --bg-halden-paper: #FBF9F4;
+  --ink-obsidian: #14211D;
+  --ink-slate: #0F2922;
+  --ink-tana: #0F2922;
+  --accent-gold: #D96B27;
+  --accent-amber: #D96B27;
+  --accent-emerald: #0D7A6F;
+
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --atlas-ease: cubic-bezier(0.22, 1, 0.36, 1);

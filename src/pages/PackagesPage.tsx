@@ -858,7 +858,7 @@ export const PackageDetailPage: React.FC = () => {
 
         {/* Right 4 Columns: Tour Package Booking Form */}
         <div className="lg:col-span-4">
-          <div className="sticky top-28 bg-[#FFFDF7] rounded-[28px] p-6 sm:p-8 border-2 border-[#00A99D]/30 shadow-xl">
+          <div id="booking-form-card" className="sticky top-28 bg-[#FFFDF7] rounded-[28px] p-6 sm:p-8 border-2 border-[#00A99D]/30 shadow-xl">
             <div className="pb-5 mb-5 border-b border-[#00A99D]/20">
               <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#087F5B] font-bold block">
                 DIRECT EXPEDITION RESERVATION
@@ -871,7 +871,7 @@ export const PackageDetailPage: React.FC = () => {
                 <span className="font-mono-tech text-sm line-through text-[#153D35]/45">{pkg.price_original}</span>
               </div>
               <p className="font-mono-tech text-[11px] text-[#153D35]/70 mt-1">
-                Quoted in INR · Applicable GST added per Terms &amp; Conditions §2.
+                Quoted in INR · Verified base tariff for Group of 6 (Dedicated vehicle).
               </p>
             </div>
 
@@ -908,6 +908,59 @@ export const PackageDetailPage: React.FC = () => {
             ) : (
               <div className="space-y-4">
                 <form onSubmit={handleBookingSubmit} className="space-y-4">
+                  {/* Party / Group-Size Selector */}
+                  <div className="space-y-1.5 pb-2 border-b border-[#00A99D]/15">
+                    <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80">
+                      Select Party / Group Size:
+                    </span>
+                    <div className="grid grid-cols-3 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setAdults(2)}
+                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                          adults === 2
+                            ? 'bg-[#D96B27] text-[#FBF9F4] border-[#D96B27] shadow'
+                            : 'bg-[#FBF9F4] text-[#14211D] border-[#14211D]/20 hover:border-[#D96B27]'
+                        }`}
+                      >
+                        <span>2 Guests</span>
+                        <span className="text-[9px] opacity-85">Couple / Duo</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAdults(4)}
+                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                          adults === 4
+                            ? 'bg-[#D96B27] text-[#FBF9F4] border-[#D96B27] shadow'
+                            : 'bg-[#FBF9F4] text-[#14211D] border-[#14211D]/20 hover:border-[#D96B27]'
+                        }`}
+                      >
+                        <span>4 Guests</span>
+                        <span className="text-[9px] opacity-85">Small Family</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAdults(6)}
+                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                          adults >= 6
+                            ? 'bg-[#D96B27] text-[#FBF9F4] border-[#D96B27] shadow'
+                            : 'bg-[#FBF9F4] text-[#14211D] border-[#14211D]/20 hover:border-[#D96B27]'
+                        }`}
+                      >
+                        <span>6+ Guests</span>
+                        <span className="text-[9px] opacity-85">Base Rate</span>
+                      </button>
+                    </div>
+                    {adults < 6 ? (
+                      <p className="text-[10px] text-[#0D7A6F] font-mono-tech mt-1 bg-[#E8E2D5]/50 p-2 rounded-lg leading-relaxed">
+                        ℹ️ Published rate is based on 6 passengers. For {adults} guests in a private vehicle, our Bagdogra desk will confirm exact dedicated cab tariffs.
+                      </p>
+                    ) : (
+                      <p className="text-[10px] text-[#0D7A6F] font-mono-tech mt-1 bg-[#E8E2D5]/50 p-2 rounded-lg leading-relaxed">
+                        ✓ Verified base tariff: {pkg.price_current} per person on 6-pax vehicle sharing basis.
+                      </p>
+                    )}
+                  </div>
                   <div>
                     <label htmlFor="pkg-form-fullname" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
                       Full Name *
@@ -1105,6 +1158,44 @@ export const PackageDetailPage: React.FC = () => {
               </Link>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Safe-Area Aware Sticky Booking Bar on Mobile */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0F2922]/95 backdrop-blur-md border-t border-[#FBF9F4]/15 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-2xl">
+        <div>
+          <span className="font-mono-tech text-[10px] text-[#D96B27] uppercase tracking-wider block">From (6-Pax)</span>
+          <span className="font-mono-tech text-base font-bold text-[#FBF9F4]">{pkg.price_current}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <a
+            href={buildWhatsAppUrl(`Hello MyTravelExpert! I am interested in ${pkg.name} (${pkg.price_current}). Please send me custom pricing and availability for ${adults} guests.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#25D366] text-white font-mono-tech text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow"
+          >
+            <MessageSquare className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById('booking-form-card');
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                openQuickEnquiry({
+                  type: 'package',
+                  title: pkg.name,
+                  subtitle: `${pkg.destination} · ${pkg.duration}`,
+                  priceLabel: pkg.price_current
+                });
+              }
+            }}
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-xs font-bold uppercase tracking-wider shadow cursor-pointer"
+          >
+            <span>Book Now</span>
+          </button>
         </div>
       </div>
     </div>

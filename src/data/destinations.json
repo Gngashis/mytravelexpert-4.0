@@ -185,16 +185,18 @@
     "country": "India",
     "state_region": "Sikkim",
     "city": "Ravangla",
-    "package_count": 0,
+    "package_count": 1,
     "best_time": "March-June, Sep-Nov",
-    "starting_price_inr": null,
+    "starting_price_inr": 20000,
     "attractions": [
       "Buddha Park",
       "Ralong Monastery",
       "Borang",
       "Kanchenjunga viewpoints"
     ],
-    "packages": []
+    "packages": [
+      "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D"
+    ]
   },
   {
     "name": "Mirik - A Perfect Mountain Getaway",
@@ -202,16 +204,18 @@
     "country": "India",
     "state_region": "West Bengal",
     "city": "Darjeeling",
-    "package_count": 0,
+    "package_count": 1,
     "best_time": "Jan-May, Sep-Dec",
-    "starting_price_inr": null,
+    "starting_price_inr": 12500,
     "attractions": [
       "Mirik Lake boating",
       "Horse riding",
       "Tea gardens",
       "Nature walks"
     ],
-    "packages": []
+    "packages": [
+      "Darjeeling & Kalimpong Heritage – 4N/5D"
+    ]
   },
   {
     "name": "Pelling - The Kanchenjunga Viewpoint",
@@ -219,9 +223,9 @@
     "country": "India",
     "state_region": "Sikkim",
     "city": "Pelling",
-    "package_count": 0,
+    "package_count": 4,
     "best_time": "March to May, October to December",
-    "starting_price_inr": null,
+    "starting_price_inr": 18000,
     "altitude": "2,150 m",
     "attractions": [
       "Kanchenjunga view",
@@ -231,7 +235,12 @@
       "Singalila Ridge trek",
       "Rabdentse Ruins"
     ],
-    "packages": []
+    "packages": [
+      "Darjeeling, Pelling & Zuluk Grand Circuit – 5N/6D",
+      "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D",
+      "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D",
+      "Darjeeling & Sikkim Ridge Explorer (via Pelling) – 5N/6D"
+    ]
   },
   {
     "name": "Lachung - Gateway to the Valley of Flowers",
@@ -239,9 +248,9 @@
     "country": "India",
     "state_region": "Sikkim",
     "city": "Lachung",
-    "package_count": 0,
+    "package_count": 2,
     "best_time": "April to June, October to November",
-    "starting_price_inr": null,
+    "starting_price_inr": 18000,
     "altitude": "2,700 m",
     "attractions": [
       "Yumthang Valley",
@@ -250,6 +259,9 @@
       "Rhododendron forests",
       "Lachung Village"
     ],
-    "packages": []
+    "packages": [
+      "Sikkim Alpine Odyssey (Gangtok, Lachung & Lachen) – 6N/7D",
+      "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D"
+    ]
   }
 ]

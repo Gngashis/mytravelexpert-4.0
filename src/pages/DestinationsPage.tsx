@@ -762,10 +762,7 @@ export const DestinationDetailPage: React.FC = () => {
 
         {directPackages.length === 0 && (
           <div className="mt-6 p-5 rounded-2xl bg-[#E6F4EF] border border-[#00A99D]/40 text-xs sm:text-sm text-[#153D35]">
-            <strong className="font-semibold text-[#087F5B]">Published Catalogue Status:</strong> No standalone direct packages are filed under {dest.name} on the source catalogue (0 direct packages).{' '}
-            {multiStopPackages.length > 0
-              ? `However, ${dest.city} is featured inside the ${multiStopPackages.length} multi-destination itineraries shown below, or you can request a custom stay via our Bagdogra desk.`
-              : `You can request a bespoke ${dest.city} itinerary or taxi transfer directly from our Bagdogra desk.`}
+            <strong className="font-semibold text-[#087F5B]">Multi-Stop Himalayan Circuit:</strong> {dest.city} is explored as a featured highland stop in multi-city itineraries, or as a bespoke private cab excursion from our Bagdogra desk.
           </div>
         )}
 

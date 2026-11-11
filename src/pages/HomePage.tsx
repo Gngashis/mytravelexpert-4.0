@@ -12,7 +12,12 @@ import {
   Sparkles,
   BookOpen,
   Compass,
-  Calculator
+  Calculator,
+  Globe as GlobeIcon,
+  Shield,
+  Award,
+  Users,
+  Camera
 } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -26,6 +31,8 @@ import { toggleSavedPlace, isPlaceSaved } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook';
+import { EasternHimalayasMap } from '../components/motionsites/EasternHimalayasMap';
+import { HimalayanGatewayGlobe } from '../components/motionsites/HimalayanGatewayGlobe';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 
 export const HomePage: React.FC = () => {
@@ -35,6 +42,7 @@ export const HomePage: React.FC = () => {
   const [quickRegion, setQuickRegion] = useState('All');
   const [quickDuration, setQuickDuration] = useState('All');
   const [quickGuests, setQuickGuests] = useState('2 Adults');
+  const [interactiveMapTab, setInteractiveMapTab] = useState<'atlas' | 'globe'>('atlas');
 
   // Hero Interactive Dispatch Switcher State (Strictly matched to published packages.json pricing)
   const [heroCorridorIdx, setHeroCorridorIdx] = useState(0);
@@ -584,6 +592,63 @@ export const HomePage: React.FC = () => {
               <span>Explore All 12 Eastern Himalayan Destinations</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 2.5: INTERACTIVE HIMALAYAN ROUTE ATLAS & GATEWAY HUBS
+         ===================================================================== */}
+      <section id="himalayan-route-atlas" className="scroll-mt-24 py-16 sm:py-24 bg-[#0F2922] text-[#FBF9F4] relative overflow-hidden">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <div className="flex items-center gap-2 text-[#D96B27] font-mono-tech text-xs uppercase tracking-[0.2em] font-semibold">
+                <Compass className="w-4 h-4" />
+                <span>Geographic Navigation · Eastern Himalayas</span>
+              </div>
+              <h2 className="font-serif-display text-3xl sm:text-5xl text-[#FBF9F4] mt-2">
+                Himalayan Circuit Atlas &amp; Gateway Corridors
+              </h2>
+              <p className="text-sm sm:text-base text-[#FBF9F4]/80 mt-2 max-w-2xl font-light">
+                Explore real driving routes and elevation profiles from Bagdogra (IXB) and NJP (126 m) through Darjeeling, Gangtok, high passes, and the Kingdom of Bhutan.
+              </p>
+            </div>
+            {/* View Switcher Tabs */}
+            <div className="flex items-center gap-2 p-1.5 rounded-xl bg-[#14211D] border border-[#FBF9F4]/15 self-start md:self-auto">
+              <button
+                type="button"
+                onClick={() => setInteractiveMapTab('atlas')}
+                className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
+                  interactiveMapTab === 'atlas'
+                    ? 'bg-[#D96B27] text-[#FBF9F4] shadow-md'
+                    : 'text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/10'
+                }`}
+              >
+                <Compass className="w-4 h-4" />
+                <span>Topographic Atlas</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setInteractiveMapTab('globe')}
+                className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
+                  interactiveMapTab === 'globe'
+                    ? 'bg-[#D96B27] text-[#FBF9F4] shadow-md'
+                    : 'text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/10'
+                }`}
+              >
+                <GlobeIcon className="w-4 h-4" />
+                <span>3D Gateway Globe</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-[28px] overflow-hidden border border-[#FBF9F4]/15 bg-[#14211D]/80 shadow-2xl p-4 sm:p-6">
+            {interactiveMapTab === 'atlas' ? (
+              <EasternHimalayasMap />
+            ) : (
+              <HimalayanGatewayGlobe />
+            )}
           </div>
         </div>
       </section>
