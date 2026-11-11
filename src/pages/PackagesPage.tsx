@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   Bookmark,
@@ -31,17 +31,18 @@ import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { NotFoundPage } from './NotFoundPage';
 
+type SortValue = 'featured' | 'price-asc' | 'price-desc';
+type DiscoveryParamKey = 'q' | 'region' | 'duration' | 'destination' | 'sort';
+
+const SORT_OPTIONS: SortValue[] = ['featured', 'price-asc', 'price-desc'];
+
+const canonicalOption = (options: string[], raw: string | null, fallback = 'All'): string => {
+  const needle = (raw || '').trim().toLowerCase();
+  return options.find((option) => option.toLowerCase() === needle) ?? fallback;
+};
+
 export const PackagesIndexPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialQ = searchParams.get('q') || '';
-  const initialDuration = searchParams.get('duration') || 'All';
-  const initialRegion = searchParams.get('region') || 'All';
-
-  const [query, setQuery] = useState(initialQ);
-  const [selectedDest, setSelectedDest] = useState<string>('All');
-  const [selectedDuration, setSelectedDuration] = useState<string>(initialDuration);
-  const [selectedRegion, setSelectedRegion] = useState<string>(initialRegion);
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [, setTick] = useState(0);
 
@@ -52,6 +53,42 @@ export const PackagesIndexPage: React.FC = () => {
 
   const durationOptions = ['All', '2N/3D', '3N/4D', '4N/5D', '5N/6D', '6N/7D'];
   const regionOptions = ['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars', 'Zuluk'];
+
+  const query = searchParams.get('q') ?? '';
+  const [queryInput, setQueryInput] = useState(query);
+  useEffect(() => {
+    setQueryInput(query);
+  }, [query]);
+  const selectedDest = canonicalOption(destinationOptions, searchParams.get('destination'));
+  const selectedDuration = canonicalOption(durationOptions, searchParams.get('duration'));
+  const selectedRegion = canonicalOption(regionOptions, searchParams.get('region'));
+  const sortBy = canonicalOption(SORT_OPTIONS, searchParams.get('sort'), 'featured') as SortValue;
+
+  const activeFilterCount =
+    [query.trim(), selectedDest, selectedDuration, selectedRegion].filter((v) => v && v !== 'All')
+      .length + (sortBy !== 'featured' ? 1 : 0);
+
+  const updateParams = (
+    updates: Partial<Record<DiscoveryParamKey, string | null>>,
+    options?: { replace?: boolean }
+  ) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        (Object.keys(updates) as DiscoveryParamKey[]).forEach((key) => {
+          const value = updates[key];
+          if (value === null || value === undefined || value === '') next.delete(key);
+          else next.set(key, value);
+        });
+        return next;
+      },
+      { replace: options?.replace }
+    );
+  };
+
+  const clearAllFilters = () => {
+    updateParams({ q: null, region: null, duration: null, destination: null, sort: null });
+  };
 
   const matchDuration = (pkg: (typeof PACKAGES)[0], selectedDur: string): boolean => {
     if (!selectedDur || selectedDur === 'All') return true;
@@ -209,10 +246,10 @@ export const PackagesIndexPage: React.FC = () => {
               <input
                 type="text"
                 aria-label="Search tour packages"
-                value={query}
+                value={queryInput}
                 onChange={(e) => {
-                  setQuery(e.target.value);
-                  setSearchParams(e.target.value ? { q: e.target.value } : {});
+                  setQueryInput(e.target.value);
+                  updateParams({ q: e.target.value }, { replace: true });
                 }}
                 placeholder="Search by circuit, pass (Nathula, Zuluk, Paro, Lachung)..."
                 className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-sm text-[#14211D] focus:outline-none focus:border-[#0D7A6F]"
@@ -224,7 +261,8 @@ export const PackagesIndexPage: React.FC = () => {
                 <button
                   key={dur}
                   type="button"
-                  onClick={() => setSelectedDuration(dur)}
+                  aria-pressed={selectedDuration === dur}
+                  onClick={() => updateParams({ duration: dur === 'All' ? null : dur })}
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl font-mono-tech text-xs whitespace-nowrap transition-colors cursor-pointer ${
                     selectedDuration === dur
                       ? 'bg-[#0D7A6F] text-[#FBF9F4] font-bold shadow'
@@ -248,7 +286,7 @@ export const PackagesIndexPage: React.FC = () => {
               <select
                 aria-label="Sort tour packages"
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                onChange={(e) => updateParams({ sort: e.target.value === 'featured' ? null : e.target.value })}
                 className="w-full md:w-auto min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs font-mono-tech uppercase tracking-wider text-[#14211D]"
               >
                 <option value="featured">Sort: Catalogue Order (#1–#16)</option>
@@ -269,7 +307,8 @@ export const PackagesIndexPage: React.FC = () => {
                 <button
                   key={reg}
                   type="button"
-                  onClick={() => setSelectedRegion(reg)}
+                  aria-pressed={selectedRegion === reg}
+                  onClick={() => updateParams({ region: reg === 'All' ? null : reg })}
                   className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     selectedRegion === reg
                       ? 'bg-[#14211D] text-[#FBF9F4] font-semibold'
@@ -290,7 +329,8 @@ export const PackagesIndexPage: React.FC = () => {
                 <button
                   key={dest}
                   type="button"
-                  onClick={() => setSelectedDest(dest)}
+                  aria-pressed={selectedDest === dest}
+                  onClick={() => updateParams({ destination: dest === 'All' ? null : dest })}
                   className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     selectedDest === dest
                       ? 'bg-[#D96B27] text-[#FBF9F4] font-bold'
@@ -300,11 +340,67 @@ export const PackagesIndexPage: React.FC = () => {
                   {dest}
                 </button>
               ))}
-              <span className="ml-auto font-mono-tech text-xs text-[#0D7A6F] font-bold pt-1">
-                Showing {filtered.length} of {PACKAGES.length} published packages
-              </span>
             </div>
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 mb-8">
+          <p role="status" aria-live="polite" className="font-mono-tech text-xs text-[#0D7A6F] font-bold mr-auto">
+            Showing {filtered.length} of {PACKAGES.length} published packages
+          </p>
+          {query.trim() && (
+            <button
+              type="button"
+              onClick={() => updateParams({ q: null })}
+              aria-label={`Remove search filter: ${query.trim()}`}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
+            >
+              Search: {query.trim()}
+              <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+          {selectedRegion !== 'All' && (
+            <button
+              type="button"
+              onClick={() => updateParams({ region: null })}
+              aria-label={`Remove region filter: ${selectedRegion}`}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
+            >
+              Region: {selectedRegion}
+              <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+          {selectedDuration !== 'All' && (
+            <button
+              type="button"
+              onClick={() => updateParams({ duration: null })}
+              aria-label={`Remove duration filter: ${selectedDuration}`}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
+            >
+              Duration: {selectedDuration}
+              <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+          {selectedDest !== 'All' && (
+            <button
+              type="button"
+              onClick={() => updateParams({ destination: null })}
+              aria-label={`Remove destination filter: ${selectedDest}`}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
+            >
+              Hub: {selectedDest}
+              <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+          {activeFilterCount > 0 && (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="min-h-[44px] px-3 py-2 text-xs font-mono-tech uppercase tracking-wider text-[#0D7A6F] font-bold underline underline-offset-4 cursor-pointer"
+            >
+              Clear all filters
+            </button>
+          )}
         </div>
 
         {/* Package Grid */}
@@ -319,13 +415,7 @@ export const PackagesIndexPage: React.FC = () => {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedRegion('All');
-                  setSelectedDuration('All');
-                  setSelectedDest('All');
-                  setQuery('');
-                  setSearchParams({});
-                }}
+                onClick={clearAllFilters}
                 className="btn-himalayan-teal px-6 py-2.5 font-mono-tech text-xs uppercase tracking-wider cursor-pointer"
               >
                 Reset All Filters (Show All 16 Packages)
