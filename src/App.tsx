@@ -1,5 +1,4 @@
 import React, { Suspense, lazy } from 'react';
-// Development branch active — workflow verification test
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AtlasNavbar } from './components/layout/AtlasNavbar';
 import { MonolithFooter } from './components/layout/MonolithFooter';
