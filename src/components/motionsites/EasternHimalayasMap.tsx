@@ -26,12 +26,12 @@ import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const VIBRANT_STORY_THEMES = [
-  { bg: '#087F5B', text: '#FFFDF7', accent: '#F5B82E' }, // Tropical Emerald
-  { bg: '#153D35', text: '#FFFDF7', accent: '#00C4B4' }, // Deep Mountain Green
-  { bg: '#FF704F', text: '#FFFDF7', accent: '#FFFDF7' }, // Sunrise Coral
-  { bg: '#00A99D', text: '#FFFDF7', accent: '#F5B82E' }, // Himalayan Teal
-  { bg: '#F5B82E', text: '#0B2621', accent: '#153D35' }, // Golden Saffron
-  { bg: '#0B2621', text: '#FFFDF7', accent: '#FF704F' }  // Forest Abyss
+  { bg: '#0D7A6F', text: '#FBF9F4', accent: '#D96B27' }, // Glacial Teal
+  { bg: '#14211D', text: '#FBF9F4', accent: '#0D7A6F' }, // Charcoal Slate
+  { bg: '#D96B27', text: '#FBF9F4', accent: '#FBF9F4' }, // Sunrise Copper
+  { bg: '#0D7A6F', text: '#FBF9F4', accent: '#D96B27' }, // Himalayan Teal
+  { bg: '#D96B27', text: '#0F2922', accent: '#0F2922' }, // Golden Accent
+  { bg: '#0F2922', text: '#FBF9F4', accent: '#D96B27' }  // Monastery Pine
 ];
 
 // Geographic bounds of our Eastern Himalayan map:
@@ -163,7 +163,7 @@ export const EasternHimalayasMap: React.FC = () => {
     <section
       id="himalayas-interactive-map"
       data-testid="himalayan-map"
-      className="py-16 sm:py-24 bg-[#F3FAF7] text-[#153D35] border-y border-[#00A99D]/25 overflow-hidden"
+      className="py-16 sm:py-24 bg-[#FBF9F4] text-[#14211D] border-y border-[#0D7A6F]/25 overflow-hidden max-w-full"
     >
       {/* Hidden shared master video from halden-stories (#04) */}
       <video
@@ -179,21 +179,21 @@ export const EasternHimalayasMap: React.FC = () => {
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         {/* Top Topographic Atlas Header Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#00A99D]/25">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#0D7A6F]/25">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-[#00A99D] text-[#FFFDF7] flex items-center justify-center">
+              <span className="w-7 h-7 rounded-full bg-[#0D7A6F] text-[#FBF9F4] flex items-center justify-center">
                 <Compass className="w-4 h-4" />
               </span>
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#087F5B] font-bold">
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
                 TOPOGRAPHIC &amp; HYDROLOGIC ATLAS · ALL 12 VERIFIED HIMALAYAN DESTINATIONS
               </span>
             </div>
-            <h2 className="font-serif-display text-4xl sm:text-6xl text-[#153D35] mt-2 leading-[0.95]">
+            <h2 className="font-serif-display text-4xl sm:text-6xl text-[#14211D] mt-2 leading-[0.95]">
               Eastern Himalayas Terrain, Rivers &amp; Corridors
             </h2>
-            <p className="text-sm text-[#153D35]/80 mt-2 max-w-2xl">
-              Interactive elevation relief spanning <strong className="text-[#087F5B]">Bagdogra (IXB) / NJP (126 m)</strong> through the tea ridges of <strong className="text-[#087F5B]">Darjeeling &amp; Kalimpong</strong>, the glacial valleys of <strong className="text-[#087F5B]">Sikkim (up to 5,430 m)</strong>, and the dzong valleys of <strong className="text-[#087F5B]">Bhutan</strong>.
+            <p className="text-sm text-[#14211D]/80 mt-2 max-w-2xl font-light">
+              Interactive elevation relief spanning <strong className="text-[#0D7A6F]">Bagdogra (IXB) / NJP (126 m)</strong> through the tea ridges of <strong className="text-[#0D7A6F]">Darjeeling &amp; Kalimpong</strong>, the glacial valleys of <strong className="text-[#0D7A6F]">Sikkim (up to 5,430 m)</strong>, and the dzong valleys of <strong className="text-[#0D7A6F]">Bhutan</strong>.
             </p>
           </div>
 
@@ -203,10 +203,10 @@ export const EasternHimalayasMap: React.FC = () => {
                 key={tab}
                 type="button"
                 onClick={() => setRegionFilter(tab)}
-                className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer ${
                   regionFilter === tab
-                    ? 'bg-[#153D35] text-[#FFFDF7] font-bold shadow-sm'
-                    : 'bg-[#FFFDF7] text-[#153D35] border border-[#00A99D]/30 hover:bg-[#E6F4EF]'
+                    ? 'bg-[#14211D] text-[#FBF9F4] font-bold shadow-sm'
+                    : 'bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/30 hover:bg-[#F3EFE6]'
                 }`}
               >
                 {tab === 'All' ? 'All 12 Hubs' : tab}
@@ -216,7 +216,7 @@ export const EasternHimalayasMap: React.FC = () => {
             <button
               type="button"
               onClick={() => setStoryTrackOpen((prev) => !prev)}
-              className="min-h-[40px] px-4 py-2 rounded-full bg-[#FF704F] text-[#FFFDF7] hover:brightness-110 transition font-mono-tech uppercase tracking-wider text-xs font-bold cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-[#FBF9F4] hover:brightness-110 transition font-mono-tech uppercase tracking-wider text-xs font-bold cursor-pointer"
             >
               {storyTrackOpen ? '‹ Back to Terrain Atlas' : 'Corridor Story Deck →'}
             </button>
@@ -226,24 +226,24 @@ export const EasternHimalayasMap: React.FC = () => {
         {/* Main Interactive Topographic Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-8">
           {/* Left 7 Columns: Rich Topographic Relief SVG Map with Zoom/Reset & Layer Controls */}
-          <div className="lg:col-span-7 bg-[#0B2621] text-[#FFFDF7] rounded-3xl p-4 sm:p-6 border-2 border-[#00A99D]/40 shadow-2xl">
+          <div className="lg:col-span-7 bg-[#0F2922] text-[#FBF9F4] rounded-3xl p-4 sm:p-6 border-2 border-[#0D7A6F]/40 shadow-2xl max-w-full overflow-hidden">
             {/* Map Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#FFFDF7]/15">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#FBF9F4]/15">
               <div className="flex items-center gap-2 font-mono-tech text-[11px]">
-                <span className="px-2.5 py-1 rounded-md bg-[#00A99D]/25 border border-[#00C4B4]/40 text-[#00C4B4] font-bold">
+                <span className="px-2.5 py-1 rounded-md bg-[#0D7A6F]/25 border border-[#0D7A6F]/40 text-[#0D7A6F] font-bold">
                   ACTIVE: {activeDest.name.split('–')[0].split('-')[0].trim()}
                 </span>
-                <span className="hidden sm:inline text-[#F5B82E]">{activeDest.coordinates.label}</span>
+                <span className="hidden sm:inline text-[#D96B27]">{activeDest.coordinates.label}</span>
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setShowRivers((r) => !r)}
-                  className={`min-h-[36px] px-2.5 py-1 rounded-lg font-mono-tech text-[10px] uppercase border transition cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-lg font-mono-tech text-xs uppercase border transition cursor-pointer ${
                     showRivers
-                      ? 'bg-[#00A99D]/30 border-[#00C4B4] text-[#FFFDF7]'
-                      : 'bg-transparent border-[#FFFDF7]/20 text-[#FFFDF7]/60'
+                      ? 'bg-[#0D7A6F]/30 border-[#0D7A6F] text-[#FBF9F4]'
+                      : 'bg-transparent border-[#FBF9F4]/20 text-[#FBF9F4]/60'
                   }`}
                 >
                   Rivers
@@ -251,10 +251,10 @@ export const EasternHimalayasMap: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowCorridors((c) => !c)}
-                  className={`min-h-[36px] px-2.5 py-1 rounded-lg font-mono-tech text-[10px] uppercase border transition cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-lg font-mono-tech text-xs uppercase border transition cursor-pointer ${
                     showCorridors
-                      ? 'bg-[#F5B82E]/25 border-[#F5B82E] text-[#F5B82E]'
-                      : 'bg-transparent border-[#FFFDF7]/20 text-[#FFFDF7]/60'
+                      ? 'bg-[#D96B27]/25 border-[#D96B27] text-[#D96B27]'
+                      : 'bg-transparent border-[#FBF9F4]/20 text-[#FBF9F4]/60'
                   }`}
                 >
                   Routes
@@ -263,7 +263,7 @@ export const EasternHimalayasMap: React.FC = () => {
                   type="button"
                   onClick={handleZoomIn}
                   aria-label="Zoom in topographic map"
-                  className="w-9 h-9 rounded-lg bg-[#FFFDF7]/10 hover:bg-[#00A99D] text-[#FFFDF7] flex items-center justify-center transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#0D7A6F] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
                   title="Zoom In"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -272,7 +272,7 @@ export const EasternHimalayasMap: React.FC = () => {
                   type="button"
                   onClick={handleZoomOut}
                   aria-label="Zoom out topographic map"
-                  className="w-9 h-9 rounded-lg bg-[#FFFDF7]/10 hover:bg-[#00A99D] text-[#FFFDF7] flex items-center justify-center transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#0D7A6F] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
                   title="Zoom Out"
                 >
                   <ZoomOut className="w-4 h-4" />
@@ -281,7 +281,7 @@ export const EasternHimalayasMap: React.FC = () => {
                   type="button"
                   onClick={handleResetView}
                   aria-label="Reset map view"
-                  className="px-2.5 h-9 rounded-lg bg-[#FFFDF7]/10 hover:bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-[10px] uppercase flex items-center gap-1 transition cursor-pointer"
+                  className="px-3 min-h-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-xs uppercase flex items-center gap-1 transition cursor-pointer"
                   title="Reset View"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Reset
@@ -290,10 +290,12 @@ export const EasternHimalayasMap: React.FC = () => {
             </div>
 
             {/* Interactive SVG Topographic Viewport */}
-            <div className="relative aspect-[760/520] w-full rounded-2xl bg-[#071C18] border border-[#00A99D]/35 overflow-hidden">
+            <div className="relative aspect-[760/520] w-full max-w-full rounded-2xl bg-[#0F2922] border border-[#0D7A6F]/35 overflow-hidden">
               <svg
                 viewBox="0 0 760 520"
-                className="w-full h-full select-none"
+                className="w-full h-full select-none overflow-hidden"
+                style={{ overflow: 'hidden' }}
+                overflow="hidden"
                 role="img"
                 aria-label="Topographic relief map of the Eastern Himalayas showing all 12 destinations, Bagdogra IXB gateway, rivers, mountain ridges, and tour corridors"
               >
@@ -543,15 +545,15 @@ export const EasternHimalayasMap: React.FC = () => {
                           cx={pt.x}
                           cy={pt.y}
                           r={isSelected ? 9.5 : 6.2}
-                          fill={isSelected ? '#FF704F' : '#00C4B4'}
-                          stroke="#FFFDF7"
+                          fill={isSelected ? '#D96B27' : '#0D7A6F'}
+                          stroke="#FBF9F4"
                           strokeWidth={isSelected ? '2.5' : '1.6'}
                         />
                         <text
                           x={pt.x}
                           y={pt.y + 3}
                           textAnchor="middle"
-                          fill="#0B2621"
+                          fill="#FBF9F4"
                           fontSize="7.5"
                           fontFamily="JetBrains Mono, monospace"
                           fontWeight="800"
@@ -564,13 +566,13 @@ export const EasternHimalayasMap: React.FC = () => {
                           width={shortName.length * 5.8 + 14}
                           height="14"
                           rx="4"
-                          fill={isSelected ? '#FF704F' : '#0B2621'}
+                          fill={isSelected ? '#D96B27' : '#0F2922'}
                           fillOpacity="0.88"
                         />
                         <text
                           x={pt.x + 16}
                           y={pt.y + labelOffsetY + 1}
-                          fill="#FFFDF7"
+                          fill="#FBF9F4"
                           fontSize="8.5"
                           fontFamily="JetBrains Mono, monospace"
                           fontWeight={isSelected ? '700' : '500'}
@@ -584,27 +586,27 @@ export const EasternHimalayasMap: React.FC = () => {
               </svg>
 
               {/* Elevation Hypsometric Scale Bar */}
-              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-[#0B2621]/90 backdrop-blur-md border border-[#FFFDF7]/15 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tech text-[#FFFDF7]/85">
+              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-[#0F2922]/90 backdrop-blur-md border border-[#FBF9F4]/15 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tech text-[#FBF9F4]/85">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center gap-1">
-                    <span className="w-3 h-2 rounded-xs bg-[#FF704F] inline-block" /> Selected Corridor
+                    <span className="w-3 h-2 rounded-xs bg-[#D96B27] inline-block" /> Selected Corridor
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="w-3 h-0.5 border-b border-dashed border-[#F5B82E] inline-block" /> Illustrative Circuit
+                    <span className="w-3 h-0.5 border-b border-dashed border-[#D96B27] inline-block" /> Illustrative Circuit
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="w-3 h-0.5 bg-[#00C4B4] inline-block" /> River Course
+                    <span className="w-3 h-0.5 bg-[#0D7A6F] inline-block" /> River Course
                   </span>
                 </div>
-                <span className="text-[#00C4B4]">Elevation: 90m (Dooars) → 8,586m (Kangchenjunga)</span>
+                <span className="text-[#0D7A6F]">Elevation: 90m (Dooars) → 8,586m (Kangchenjunga)</span>
               </div>
             </div>
 
             {/* All 12 Destination Quick-Select Chips with Halden Vertical Ruler Indicator */}
-            <div className="mt-5 pt-4 border-t border-[#FFFDF7]/15">
+            <div className="mt-5 pt-4 border-t border-[#FBF9F4]/15">
               <div className="flex items-center justify-between mb-2.5 font-mono-tech text-[10px] uppercase tracking-wider">
-                <span className="text-[#00C4B4]">SELECT ANY OF OUR 12 HIMALAYAN TERRITORIES</span>
-                <span className="text-[#F5B82E]">
+                <span className="text-[#0D7A6F]">SELECT ANY OF OUR 12 HIMALAYAN TERRITORIES</span>
+                <span className="text-[#D96B27]">
                   #{activeIndex + 1} of 12 · {activeDest.package_count > 0 ? `${activeDest.package_count} Fixed Tours` : 'Custom Multi-Stop Hub'}
                 </span>
               </div>
@@ -616,10 +618,10 @@ export const EasternHimalayasMap: React.FC = () => {
                       key={dest.slug}
                       type="button"
                       onClick={() => setActiveSlug(dest.slug)}
-                      className={`min-h-[38px] px-2.5 py-1.5 rounded-xl text-left font-mono-tech text-[11px] flex items-center justify-between gap-1.5 transition cursor-pointer ${
+                      className={`min-h-[44px] px-3 py-2 rounded-xl text-left font-mono-tech text-[11px] flex items-center justify-between gap-1.5 transition cursor-pointer ${
                         isSelected
-                          ? 'bg-[#FF704F] text-[#FFFDF7] font-bold shadow-md'
-                          : 'bg-[#FFFDF7]/8 text-[#FFFDF7]/80 hover:bg-[#00A99D]/30 border border-[#FFFDF7]/10'
+                          ? 'bg-[#D96B27] text-[#FBF9F4] font-bold shadow-md'
+                          : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#0D7A6F]/30 border border-[#FBF9F4]/10'
                       }`}
                     >
                       <span className="truncate">
@@ -640,8 +642,8 @@ export const EasternHimalayasMap: React.FC = () => {
             {!storyTrackOpen ? (
               <>
                 {/* Detailed Destination Telemetry & Tour Linking Panel */}
-                <div className="rounded-3xl bg-[#FFFDF7] text-[#153D35] border-2 border-[#00A99D]/35 shadow-xl overflow-hidden">
-                  <div className="relative h-52 overflow-hidden bg-[#153D35]">
+                <div className="rounded-3xl bg-[#FBF9F4] text-[#14211D] border-2 border-[#0D7A6F]/35 shadow-xl overflow-hidden">
+                  <div className="relative h-52 overflow-hidden bg-[#14211D]">
                     <img
                       src={activeDest.image}
                       alt={activeDest.name}
@@ -656,19 +658,19 @@ export const EasternHimalayasMap: React.FC = () => {
                       height={200}
                       className="absolute inset-0 w-full h-full object-cover mix-blend-soft-light opacity-35 pointer-events-none"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B2621]/95 via-[#0B2621]/35 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/95 via-[#0F2922]/35 to-transparent" />
 
                     <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                      <span className="px-3 py-1 rounded-full bg-[#0B2621]/85 text-[#00C4B4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#00A99D]/40">
+                      <span className="px-3 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#0D7A6F]/40">
                         {activeDest.country} · {activeDest.state_region}
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-[10px] font-bold">
+                      <span className="px-3 py-1 rounded-full bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-[10px] font-bold">
                         {activeDest.altitude || 'Eastern Himalayas'}
                       </span>
                     </div>
 
-                    <div className="absolute bottom-3.5 left-4 right-4 text-[#FFFDF7]">
-                      <div className="font-mono-tech text-[10px] text-[#F5B82E]">
+                    <div className="absolute bottom-3.5 left-4 right-4 text-[#FBF9F4]">
+                      <div className="font-mono-tech text-[10px] text-[#D96B27]">
                         {activeDest.coordinates.label} · Best Season: {activeDest.best_time || 'Mar–Jun & Oct–Dec'}
                       </div>
                       <h3 className="font-serif-display text-2xl sm:text-3xl leading-tight mt-0.5">
@@ -678,19 +680,19 @@ export const EasternHimalayasMap: React.FC = () => {
                   </div>
 
                   <div className="p-5 sm:p-6 space-y-4">
-                    <p className="text-xs sm:text-sm text-[#153D35]/85 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#14211D]/85 leading-relaxed font-light">
                       {activeDest.overview}
                     </p>
 
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#087F5B] font-bold block mb-2">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F] font-bold block mb-2">
                         Key Landmarks &amp; Checkpoints:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {activeDest.attractions.slice(0, 6).map((attr) => (
                           <span
                             key={attr}
-                            className="px-2.5 py-1 rounded-lg bg-[#E6F4EF] text-[#153D35] text-[11px] font-medium"
+                            className="px-2.5 py-1 rounded-lg bg-[#F3EFE6] text-[#14211D] text-[11px] font-medium"
                           >
                             {attr}
                           </span>
@@ -699,14 +701,14 @@ export const EasternHimalayasMap: React.FC = () => {
                     </div>
 
                     {/* Linked Tour Packages for this Destination */}
-                    <div className="pt-3 border-t border-[#00A99D]/20">
+                    <div className="pt-3 border-t border-[#0D7A6F]/20">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#087F5B] font-bold">
+                        <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F] font-bold">
                           Linked Tour Packages ({linkedPackages.length}):
                         </span>
                         <Link
                           to="/packages"
-                          className="font-mono-tech text-[10px] text-[#FF704F] font-bold hover:underline"
+                          className="font-mono-tech text-[10px] text-[#D96B27] font-bold hover:underline min-h-[30px] flex items-center"
                         >
                           View All 16 →
                         </Link>
@@ -717,15 +719,15 @@ export const EasternHimalayasMap: React.FC = () => {
                           <Link
                             key={pkg.slug}
                             to={`/packages/${pkg.slug}`}
-                            className="p-2.5 rounded-xl bg-[#F3FAF7] hover:bg-[#E6F4EF] border border-[#00A99D]/25 flex items-center justify-between gap-2 transition"
+                            className="p-2.5 rounded-xl bg-[#F3EFE6] hover:bg-[#EAE5DC] border border-[#0D7A6F]/25 flex items-center justify-between gap-2 transition min-h-[44px]"
                           >
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#153D35] truncate">{pkg.name}</div>
-                              <div className="text-[10px] font-mono-tech text-[#153D35]/70">
+                              <div className="text-xs font-bold text-[#14211D] truncate">{pkg.name}</div>
+                              <div className="text-[10px] font-mono-tech text-[#14211D]/70">
                                 {pkg.duration} · {pkg.days.length - 1} Nights Stay
                               </div>
                             </div>
-                            <span className="px-2.5 py-1 rounded-full bg-[#00A99D] text-[#FFFDF7] font-mono-tech text-[11px] font-bold shrink-0">
+                            <span className="px-2.5 py-1 rounded-full bg-[#0D7A6F] text-[#FBF9F4] font-mono-tech text-[11px] font-bold shrink-0">
                               {pkg.price_current}
                             </span>
                           </Link>
@@ -747,13 +749,13 @@ export const EasternHimalayasMap: React.FC = () => {
                             defaultDestination: activeDest.name
                           })
                         }
-                        className="btn-himalayan-coral py-3 px-4 text-xs uppercase tracking-wider cursor-pointer"
+                        className="btn-himalayan-coral min-h-[44px] py-3 px-4 text-xs uppercase tracking-wider cursor-pointer"
                       >
                         <Sparkles className="w-4 h-4" /> Enquire This Hub
                       </button>
                       <Link
                         to={`/destinations/${activeDest.slug}`}
-                        className="btn-himalayan-teal py-3 px-4 text-xs uppercase tracking-wider"
+                        className="btn-himalayan-teal min-h-[44px] py-3 px-4 text-xs uppercase tracking-wider"
                       >
                         <span>Full Hub Guide</span>
                         <ArrowUpRight className="w-4 h-4" />
@@ -766,13 +768,13 @@ export const EasternHimalayasMap: React.FC = () => {
               /* STATE B: Halden-Stories Sliding Colour Story Cards Deck */
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#087F5B] font-bold">
+                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold">
                     HALDEN FIELD-NOTES STORY DECK ({visibleDestinations.length} HUBS)
                   </span>
                   <button
                     type="button"
                     onClick={() => setStoryTrackOpen(false)}
-                    className="px-3 py-1.5 rounded-full bg-[#153D35] text-[#FFFDF7] font-mono-tech text-[11px] uppercase cursor-pointer"
+                    className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#14211D] text-[#FBF9F4] font-mono-tech text-xs uppercase cursor-pointer"
                   >
                     ‹ Back to Telemetry Card
                   </button>
@@ -819,7 +821,7 @@ export const EasternHimalayasMap: React.FC = () => {
                           </span>
                           <Link
                             to={`/destinations/${dest.slug}`}
-                            className="px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-xs font-mono-tech uppercase tracking-wider flex items-center gap-1 transition-colors"
+                            className="min-h-[44px] px-3.5 py-2 rounded-full bg-white/20 hover:bg-white/30 text-xs font-mono-tech uppercase tracking-wider flex items-center gap-1 transition-colors"
                           >
                             <span>Read Guide</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />

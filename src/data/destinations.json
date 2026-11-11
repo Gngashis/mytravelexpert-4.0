@@ -5,7 +5,7 @@
     "country": "India",
     "state_region": "West Bengal",
     "city": "Darjeeling",
-    "package_count": 3,
+    "package_count": 4,
     "best_time": "MAR-JUN, OCT-DEC",
     "starting_price_inr": 10000,
     "altitude": "6,700 ft",
@@ -22,6 +22,12 @@
       "DARJEELING 5N-6D(Darjeeling-Pelling-Zuluk)",
       "DARJEELING (TIGER HILL SUNRISE)3N-4D",
       "DARJEELING-SIKKIM (VIA PELLING) 5N-6D"
+    ],
+    "package_slugs": [
+      "Darjeeling-pelling-zuluk",
+      "darjeeling-tea-toy-train-tour",
+      "darjeeling-sikkim-via-peeling",
+      "darjeeling-4n-5d"
     ]
   },
   {
@@ -47,6 +53,13 @@
       "SIKKIM (NATHULA) 3N-4D",
       "SIKKIM 2N-3D",
       "SIKKIM- DARJEELING (via PELLING) 5N-6D"
+    ],
+    "package_slugs": [
+      "kalimpong-orchid-monastery-tour",
+      "lachung-yumthang-valley-tour",
+      "gangtok-tsomgo-lake-tour",
+      "sikkim-wonders-amp-gangtok",
+      "sikkim-darj-via-pelling-5n-6d"
     ]
   },
   {
@@ -70,6 +83,11 @@
       "Bhutan (Phuentsholing -Thimphu-Paro) 5N/6D",
       "BHUTAN (PARO-THIMPHU) 4N-5D",
       "BHUTAN 3N-4D OCT"
+    ],
+    "package_slugs": [
+      "bhutan-phuentsholing-thimphu-paro-5n-6d",
+      "paro-tigers-nest-trekking-tour",
+      "thimphu-cultural-spiritual-tour"
     ]
   },
   {
@@ -78,7 +96,7 @@
     "country": "India",
     "state_region": "West Bengal",
     "city": "Darjeeling",
-    "package_count": 1,
+    "package_count": 2,
     "best_time": null,
     "starting_price_inr": 14500,
     "attractions": [
@@ -91,6 +109,10 @@
     ],
     "packages": [
       "DARJEELING 4N-5D"
+    ],
+    "package_slugs": [
+      "darjeeling-4n-5d",
+      "kalimpong-darjeeling-mirik"
     ]
   },
   {
@@ -99,7 +121,7 @@
     "country": "India",
     "state_region": "Sikkim",
     "city": "Zuluk",
-    "package_count": 1,
+    "package_count": 2,
     "best_time": "APR-MAY, OCT-NOV, DEC-FEB",
     "starting_price_inr": 17000,
     "attractions": [
@@ -114,6 +136,10 @@
     ],
     "packages": [
       "SIKKIM-DARJEELING(via Zuluk) 4N-5D"
+    ],
+    "package_slugs": [
+      "zuluk-namchi-darjeeling",
+      "Darjeeling-pelling-zuluk"
     ]
   },
   {
@@ -138,6 +164,9 @@
     ],
     "packages": [
       "DOOARS TOUR PACKAGE - 3N/4D"
+    ],
+    "package_slugs": [
+      "dooars-tour-package-3n-4d"
     ]
   },
   {
@@ -156,6 +185,9 @@
     ],
     "packages": [
       "SIKKIM 6N-7D (Gangtok-Lachung-Lachen)"
+    ],
+    "package_slugs": [
+      "gangtok-lachung-lachen"
     ]
   },
   {
@@ -164,7 +196,7 @@
     "country": "India",
     "state_region": "West Bengal",
     "city": "Kalimpong",
-    "package_count": 1,
+    "package_count": 2,
     "best_time": "March to June, September to December",
     "starting_price_inr": 12500,
     "attractions": [
@@ -177,6 +209,10 @@
     ],
     "packages": [
       "DARJEELING(via Kalimpong) 4N-5D"
+    ],
+    "package_slugs": [
+      "kalimpong-darjeeling-mirik",
+      "kalimpong-orchid-monastery-tour"
     ]
   },
   {
@@ -185,16 +221,22 @@
     "country": "India",
     "state_region": "Sikkim",
     "city": "Ravangla",
-    "package_count": 0,
+    "package_count": 2,
     "best_time": "March-June, Sep-Nov",
-    "starting_price_inr": null,
+    "starting_price_inr": 20000,
     "attractions": [
       "Buddha Park",
       "Ralong Monastery",
       "Borang",
       "Kanchenjunga viewpoints"
     ],
-    "packages": []
+    "packages": [
+      "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D"
+    ],
+    "package_slugs": [
+      "sikkim-darj-via-pelling-5n-6d",
+      "darjeeling-sikkim-via-peeling"
+    ]
   },
   {
     "name": "Mirik - A Perfect Mountain Getaway",
@@ -202,16 +244,21 @@
     "country": "India",
     "state_region": "West Bengal",
     "city": "Darjeeling",
-    "package_count": 0,
+    "package_count": 1,
     "best_time": "Jan-May, Sep-Dec",
-    "starting_price_inr": null,
+    "starting_price_inr": 12500,
     "attractions": [
       "Mirik Lake boating",
       "Horse riding",
       "Tea gardens",
       "Nature walks"
     ],
-    "packages": []
+    "packages": [
+      "Darjeeling & Kalimpong Heritage – 4N/5D"
+    ],
+    "package_slugs": [
+      "kalimpong-darjeeling-mirik"
+    ]
   },
   {
     "name": "Pelling - The Kanchenjunga Viewpoint",
@@ -219,9 +266,9 @@
     "country": "India",
     "state_region": "Sikkim",
     "city": "Pelling",
-    "package_count": 0,
+    "package_count": 4,
     "best_time": "March to May, October to December",
-    "starting_price_inr": null,
+    "starting_price_inr": 18000,
     "altitude": "2,150 m",
     "attractions": [
       "Kanchenjunga view",
@@ -231,7 +278,18 @@
       "Singalila Ridge trek",
       "Rabdentse Ruins"
     ],
-    "packages": []
+    "packages": [
+      "Darjeeling, Pelling & Zuluk Grand Circuit – 5N/6D",
+      "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D",
+      "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D",
+      "Darjeeling & Sikkim Ridge Explorer (via Pelling) – 5N/6D"
+    ],
+    "package_slugs": [
+      "Darjeeling-pelling-zuluk",
+      "lachung-yumthang-valley-tour",
+      "sikkim-darj-via-pelling-5n-6d",
+      "darjeeling-sikkim-via-peeling"
+    ]
   },
   {
     "name": "Lachung - Gateway to the Valley of Flowers",
@@ -239,9 +297,9 @@
     "country": "India",
     "state_region": "Sikkim",
     "city": "Lachung",
-    "package_count": 0,
+    "package_count": 2,
     "best_time": "April to June, October to November",
-    "starting_price_inr": null,
+    "starting_price_inr": 18000,
     "altitude": "2,700 m",
     "attractions": [
       "Yumthang Valley",
@@ -250,6 +308,13 @@
       "Rhododendron forests",
       "Lachung Village"
     ],
-    "packages": []
+    "packages": [
+      "Sikkim Alpine Odyssey (Gangtok, Lachung & Lachen) – 6N/7D",
+      "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D"
+    ],
+    "package_slugs": [
+      "gangtok-lachung-lachen",
+      "lachung-yumthang-valley-tour"
+    ]
   }
 ]

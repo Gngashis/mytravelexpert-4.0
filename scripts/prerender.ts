@@ -75,7 +75,7 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
     ).join('')}</ul></section>`;
   }
 
-  return `<div id="root"><main>
+  return `<div id="root"></div>\n    <noscript><main>
     ${crumbs}
     <h1>${esc(heading)}</h1>
     <p>${esc(meta.description)}</p>
@@ -85,7 +85,7 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
       <p>${esc(COMPANY_INFO.brand_name)} — Eastern Himalayan travel operator and booking desk covering Darjeeling, Sikkim, Dooars, Bhutan, and Zuluk Old Silk Route. WhatsApp/Phone: ${esc(COMPANY_INFO.phone_display)} | Email: ${esc(COMPANY_INFO.email)} | Hours: ${esc(COMPANY_INFO.operating_hours.mon_sat)}.</p>
     </section>
     ${coreLinks}
-  </main></div>`;
+  </main></noscript>`;
 }
 
 function render(pathname: string, meta: RouteMeta): string {

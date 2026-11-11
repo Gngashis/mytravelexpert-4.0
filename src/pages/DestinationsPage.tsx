@@ -4,8 +4,10 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Bookmark,
+  Compass,
   MapPin,
   MessageCircle,
+  Mountain,
   Sparkles,
   Volume2,
   VolumeX
@@ -37,19 +39,19 @@ export const DestinationsIndexPage: React.FC = () => {
   });
 
   return (
-    <div className="bg-[#FFFDF7] text-[#153D35] min-h-screen pt-28 pb-20">
+    <div className="bg-[#FBF9F4] text-[#14211D] min-h-screen pt-28 pb-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         <Breadcrumbs className="mb-4" />
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#00A99D]/20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#14211D]/15">
           <div>
-            <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#087F5B] font-bold">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
               12 Eastern Himalayan Destinations · Sikkim, Darjeeling, Dooars &amp; Bhutan
             </span>
-            <h1 className="font-serif-display text-4xl sm:text-6xl text-[#153D35] mt-2">
+            <h1 className="font-serif-display text-4xl sm:text-6xl text-[#14211D] mt-2">
               Eastern Himalayan Destinations
             </h1>
-            <p className="text-sm sm:text-base text-[#153D35]/80 mt-2 max-w-2xl">
+            <p className="text-sm sm:text-base text-[#14211D]/80 mt-2 max-w-2xl">
               Discover all 12 published destinations—from the 8 package hubs (Sikkim, Darjeeling, Bhutan, Kurseong, Zuluk, Dooars, Lachen, Kalimpong) to the 4 tranquil retreat guides (Ravangla, Mirik, Pelling, Lachung).
             </p>
           </div>
@@ -60,10 +62,10 @@ export const DestinationsIndexPage: React.FC = () => {
                 key={tab}
                 type="button"
                 onClick={() => setRegionFilter(tab)}
-                className={`min-h-[42px] px-4 py-2.5 rounded-xl font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2.5 rounded-xl font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center ${
                   regionFilter === tab
-                    ? 'bg-[#00A99D] text-[#FFFDF7] font-bold shadow-md'
-                    : 'bg-[#E6F4EF] text-[#153D35] hover:bg-[#00A99D]/20'
+                    ? 'bg-[#0D7A6F] text-white font-bold shadow-md'
+                    : 'bg-[#E2DBD0] text-[#14211D] hover:bg-[#0D7A6F]/20'
                 }`}
               >
                 {tab === 'All' ? 'All 12 Hubs' : tab}
@@ -210,10 +212,10 @@ export const DestinationsIndexPage: React.FC = () => {
                         setTick((t) => t + 1);
                       }}
                       aria-label={`Save ${dest.name}`}
-                      className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                      className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                         saved
-                          ? 'bg-[#FF704F] text-[#FFFDF7]'
-                          : 'bg-[#0B2621]/75 text-[#FFFDF7] hover:bg-[#00A99D]'
+                          ? 'bg-[#D96B27] text-white'
+                          : 'bg-[#0F2922]/85 text-white hover:bg-[#0D7A6F]'
                       }`}
                     >
                       <Bookmark className="w-4 h-4 fill-current" />
@@ -267,12 +269,6 @@ export const DestinationsIndexPage: React.FC = () => {
     </div>
   );
 };
-
-const MOSTAR_PIN_ICONS = [
-  '/media/mostar-guide/hf_20260730_230438_d526b8b6-8a2e-4e3b-9993-3908acae03a7.png',
-  '/media/mostar-guide/hf_20260730_230442_140bc25b-b165-4249-904a-f708bff6970e.png',
-  '/media/mostar-guide/hf_20260730_230448_825949c9-ccdb-4857-b4a6-e349eccc9010.png'
-];
 
 export const DestinationDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -362,21 +358,32 @@ export const DestinationDetailPage: React.FC = () => {
       ? dest.attractions.map((att, i) => ({
           title: att,
           sub: dest.why_visit[i % dest.why_visit.length] || `Landmark in ${dest.city}, ${dest.state_region}.`,
-          pin: MOSTAR_PIN_ICONS[i % MOSTAR_PIN_ICONS.length]
+          iconIdx: i % 3
         }))
       : dest.blueprint_hotspots.map((bp, i) => ({
           title: bp.title,
           sub: `${bp.metric} — ${bp.description}`,
-          pin: MOSTAR_PIN_ICONS[i % MOSTAR_PIN_ICONS.length]
+          iconIdx: i % 3
         }));
   const clonedSights = [...baseSights, ...baseSights, ...baseSights];
 
-  const directPackages = PACKAGES.filter((p) => dest.packages.includes(p.name));
+  const directPackages = PACKAGES.filter(
+    (p) =>
+      (dest.package_slugs && dest.package_slugs.includes(p.slug)) ||
+      (dest.packages && dest.packages.includes(p.name)) ||
+      (dest.packages &&
+        dest.packages.some((raw) => {
+          const cleanRaw = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const cleanPkg = p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          return cleanPkg.includes(cleanRaw) || cleanRaw.includes(cleanPkg);
+        }))
+  );
   const multiStopPackages = PACKAGES.filter(
     (p) =>
-      !dest.packages.includes(p.name) &&
+      !directPackages.some((dp) => dp.slug === p.slug) &&
       (p.name.toLowerCase().includes(dest.city.toLowerCase()) ||
-        p.overview.toLowerCase().includes(dest.city.toLowerCase()))
+        p.overview.toLowerCase().includes(dest.city.toLowerCase()) ||
+        (p.destination && p.destination.toLowerCase().includes(dest.city.toLowerCase())))
   );
 
   const hotspot = dest.blueprint_hotspots[activeHotspot] || dest.blueprint_hotspots[0];
@@ -604,16 +611,15 @@ export const DestinationDetailPage: React.FC = () => {
                   key={`${sight.title}-${idx}`}
                   className="relative w-[320px] min-h-[220px] shrink-0 rounded-[24px] bg-[#FFFDF7] p-7 pt-10 flex flex-col justify-between shadow-lg border border-[#00A99D]/25"
                 >
-                  <img
-                    src={sight.pin}
-                    alt=""
-                    aria-hidden="true"
-                    width={68}
-                    height={68}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute -top-6 right-5 w-[67.2px] h-[67.2px] object-contain pointer-events-none select-none drop-shadow-md"
-                  />
+                  <div className="absolute -top-5 right-5 w-12 h-12 rounded-2xl bg-[#0F2922] text-[#D96B27] border-2 border-[#D96B27]/40 shadow-md flex items-center justify-center">
+                    {sight.iconIdx === 0 ? (
+                      <MapPin className="w-5 h-5 text-[#D96B27]" />
+                    ) : sight.iconIdx === 1 ? (
+                      <Compass className="w-5 h-5 text-[#D96B27]" />
+                    ) : (
+                      <Mountain className="w-5 h-5 text-[#D96B27]" />
+                    )}
+                  </div>
                   <div>
                     <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#FF704F] font-bold">
                       STOP 0{(idx % baseSights.length) + 1}
@@ -680,10 +686,10 @@ export const DestinationDetailPage: React.FC = () => {
                     aria-pressed={isSelected}
                     onClick={() => setActiveHotspot(idx)}
                     style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center font-mono-tech text-xs font-bold transition-all cursor-pointer hotspot-pulse focus:outline-none focus:ring-2 focus:ring-[#FFFDF7] ${
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center font-mono-tech text-xs font-bold transition-all cursor-pointer hotspot-pulse focus:outline-none focus:ring-2 focus:ring-[#FBF9F4] ${
                       isSelected
-                        ? 'bg-[#FF704F] text-[#FFFDF7] scale-115 z-20'
-                        : 'bg-[#0B2621]/90 text-[#FFFDF7] border border-[#00C4B4] z-10'
+                        ? 'bg-[#D96B27] text-white scale-115 z-20 shadow-lg'
+                        : 'bg-[#0F2922]/90 text-[#FBF9F4] border border-[#0D7A6F] z-10 hover:border-[#D96B27]'
                     }`}
                   >
                     {spot.id}
@@ -691,32 +697,32 @@ export const DestinationDetailPage: React.FC = () => {
                 );
               })}
 
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono-tech text-[11px] text-[#FFFDF7]/85">
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono-tech text-[11px] text-[#FBF9F4]/85">
                 <span>COORDINATES: {dest.coordinates.label}</span>
-                <span className="text-[#F5B82E]">HOTSPOT {hotspot.id} SELECTED</span>
+                <span className="text-[#D96B27] font-semibold">HOTSPOT {hotspot.id} SELECTED</span>
               </div>
             </div>
 
-            <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[#153D35] border border-[#00A99D]/40 space-y-5">
+            <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[#0F2922] border border-[#0D7A6F]/40 space-y-5">
               <div className="flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs font-bold">
                   WAYPOINT {hotspot.id}
                 </span>
-                <span className="font-mono-tech text-xs text-[#F5B82E]">{hotspot.metric}</span>
+                <span className="font-mono-tech text-xs text-[#D96B27] font-semibold">{hotspot.metric}</span>
               </div>
-              <h3 className="font-serif-display text-3xl text-[#FFFDF7]">{hotspot.title}</h3>
-              <p className="text-sm text-[#FFFDF7]/85 leading-relaxed">{hotspot.description}</p>
+              <h3 className="font-serif-display text-3xl text-[#FBF9F4]">{hotspot.title}</h3>
+              <p className="text-sm text-[#FBF9F4]/85 leading-relaxed">{hotspot.description}</p>
 
-              <div className="pt-4 border-t border-[#FFFDF7]/15 flex flex-wrap gap-2">
+              <div className="pt-4 border-t border-[#FBF9F4]/15 flex flex-wrap gap-2">
                 {dest.blueprint_hotspots.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => setActiveHotspot(idx)}
-                    className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs transition-colors cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-lg font-mono-tech text-xs transition-colors cursor-pointer flex items-center ${
                       idx === activeHotspot
-                        ? 'bg-[#00A99D] text-[#FFFDF7] font-semibold'
-                        : 'bg-[#FFFDF7]/10 text-[#FFFDF7]/80 hover:bg-[#FFFDF7]/20'
+                        ? 'bg-[#0D7A6F] text-white font-bold'
+                        : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#FBF9F4]/20'
                     }`}
                   >
                     {s.id} · {s.title.split(' ')[0]}
@@ -730,42 +736,39 @@ export const DestinationDetailPage: React.FC = () => {
 
       {/* SECTION 4: Attached Tour Packages + Multi-Stop Itineraries */}
       <section className="py-20 max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#00A99D]/20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#14211D]/15">
           <div>
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#087F5B] font-bold">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#0D7A6F] font-bold">
               Tour Package Mapping · {dest.name}
             </span>
-            <h2 className="font-serif-display text-3xl sm:text-5xl text-[#153D35] mt-1">
+            <h2 className="font-serif-display text-3xl sm:text-5xl text-[#14211D] mt-1">
               {directPackages.length > 0
                 ? `${directPackages.length} Published Tour Package(s) for ${dest.city}`
                 : `Tour Options Visiting ${dest.city}`}
             </h2>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#E6F4EF] border border-[#00A99D]/25 flex flex-wrap items-center gap-3 font-mono-tech text-xs">
-            <span className="text-[#153D35]">Indicative Conversion:</span>
+          <div className="p-3.5 rounded-xl bg-[#E2DBD0] border border-[#14211D]/15 flex flex-wrap items-center gap-3 font-mono-tech text-xs">
+            <span className="text-[#14211D] font-medium">Indicative Conversion:</span>
             <input
               type="number"
               aria-label="INR amount to convert"
               value={inrInput}
               onChange={(e) => setInrInput(Math.max(0, Number(e.target.value)))}
-              className="w-24 px-2 py-1 rounded bg-[#FFFDF7] border border-[#00A99D]/30 text-[#153D35] font-semibold"
+              className="w-24 px-2 py-1 rounded bg-[#FBF9F4] border border-[#14211D]/20 text-[#14211D] font-semibold"
             />
-            <span className="text-[#087F5B] font-bold">
+            <span className="text-[#0D7A6F] font-bold">
               ≈ ${(inrInput / 84.5).toFixed(0)} USD / €{(inrInput / 91.2).toFixed(0)} EUR
             </span>
-            <span className="text-[10px] text-[#153D35]/60">
+            <span className="text-[10px] text-[#14211D]/60">
               (Static reference baseline)
             </span>
           </div>
         </div>
 
         {directPackages.length === 0 && (
-          <div className="mt-6 p-5 rounded-2xl bg-[#E6F4EF] border border-[#00A99D]/40 text-xs sm:text-sm text-[#153D35]">
-            <strong className="font-semibold text-[#087F5B]">Published Catalogue Status:</strong> No standalone direct packages are filed under {dest.name} on the source catalogue (0 direct packages).{' '}
-            {multiStopPackages.length > 0
-              ? `However, ${dest.city} is featured inside the ${multiStopPackages.length} multi-destination itineraries shown below, or you can request a custom stay via our Bagdogra desk.`
-              : `You can request a bespoke ${dest.city} itinerary or taxi transfer directly from our Bagdogra desk.`}
+          <div className="mt-6 p-5 rounded-2xl bg-[#E2DBD0] border border-[#0D7A6F]/40 text-xs sm:text-sm text-[#14211D]">
+            <strong className="font-semibold text-[#0D7A6F]">Multi-Stop Himalayan Circuit:</strong> {dest.city} is explored as a featured highland stop in multi-city itineraries, or as a bespoke private cab excursion from our Bagdogra desk.
           </div>
         )}
 
@@ -775,10 +778,10 @@ export const DestinationDetailPage: React.FC = () => {
             return (
               <div
                 key={pkg.slug}
-                className="rounded-2xl bg-[#F3FAF7] border-2 border-[#00A99D]/20 overflow-hidden flex flex-col justify-between hover:border-[#00A99D] transition-all"
+                className="rounded-2xl bg-white border border-[#14211D]/15 overflow-hidden flex flex-col justify-between hover:border-[#0D7A6F] transition-all shadow-sm"
               >
                 <div>
-                  <div className="relative h-48">
+                  <div className="relative h-48 bg-[#0F2922]">
                     <img
                       src={pkg.image}
                       alt={`${pkg.name} — ${pkgImg.imageAlt}`}
@@ -788,28 +791,31 @@ export const DestinationDetailPage: React.FC = () => {
                       decoding="async"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B2621]/85 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0B2621]/85 text-[#FFFDF7] font-mono-tech text-[10px]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/85 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px]">
                       {pkg.duration} · {pkg.group_size}
                     </span>
                   </div>
                   <div className="p-5">
-                    <h3 className="font-serif-display text-2xl text-[#153D35]">{pkg.name}</h3>
-                    <p className="text-xs text-[#153D35]/75 mt-2 line-clamp-3">{pkg.overview}</p>
+                    <h3 className="font-serif-display text-2xl text-[#14211D]">{pkg.name}</h3>
+                    <p className="text-xs text-[#14211D]/75 mt-2 line-clamp-3">{pkg.overview}</p>
+                    <div className="mt-3 p-2 rounded-lg bg-[#FBF9F4] border border-[#14211D]/10 text-[10.5px] font-mono-tech text-[#0D7A6F]">
+                      Per-person tariff based on party of 6 · Custom rates for couples
+                    </div>
                   </div>
                 </div>
-                <div className="p-5 pt-3 border-t border-[#00A99D]/15 flex items-center justify-between">
+                <div className="p-5 pt-3 border-t border-[#14211D]/10 flex items-center justify-between">
                   <div>
-                    <span className="block font-mono-tech text-[10px] line-through text-[#153D35]/45">
+                    <span className="block font-mono-tech text-[10px] line-through text-[#14211D]/45">
                       {pkg.price_original}
                     </span>
-                    <span className="font-mono-tech text-base font-bold text-[#087F5B]">
+                    <span className="font-mono-tech text-base font-bold text-[#0D7A6F]">
                       {pkg.price_current}
                     </span>
                   </div>
                   <Link
                     to={`/packages/${pkg.slug}`}
-                    className="btn-himalayan-teal px-4 py-2 font-mono-tech text-xs uppercase tracking-wider"
+                    className="min-h-[44px] px-4 py-2 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold hover:brightness-110 transition flex items-center gap-1.5"
                   >
                     <span>Full Itinerary</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

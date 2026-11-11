@@ -1,34 +1,34 @@
 [
   {
-    "name": "DOOARS TOUR PACKAGE \u2013 3N/4D",
+    "name": "Dooars Wildlife & Foothills – 3N/4D",
     "destination": "Dooars - The Gateway to Wildlife",
     "duration": "4 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b911,000",
-    "price_current": "\u20b99,500 /pax",
-    "overview": "Discover the enchanting beauty of Dooars, a paradise of dense forests, sprawling tea gardens, winding rivers and the majestic Himalayan foothills. This exciting tour takes you through the region\u2019s most beautiful and wildlife-rich destinations, including Gorumara National Park, Jaldapara National Park, Chilapata Forest, Buxa Tiger Reserve, Murti and Jainti. Experience thrilling jungle safaris and get the opportunity to spot fascinating wildlife such as the one-horned rhinoceros, elephants, deer and a variety of colourful birds in their natural surroundings. Enjoy the peaceful beauty of the Murti and Jainti rivers, scenic forest roads, lush tea estates and charming local villages. With a perfect combination of wildlife, nature, adventure, scenic landscapes and relaxation, the Dooars tour is an ideal escape for families, couples, nature lovers, photographers and adventure enthusiasts looking to experience the untouched beauty of North Bengal.",
+    "price_original": "₹11,000",
+    "price_current": "₹9,500 /pax",
+    "overview": "Discover the enchanting beauty of Dooars, a paradise of dense forests, sprawling tea gardens, winding rivers and the majestic Himalayan foothills. This exciting tour takes you through the region’s most beautiful and wildlife-rich destinations, including Gorumara National Park, Jaldapara National Park, Chilapata Forest, Buxa Tiger Reserve, Murti and Jainti. Experience thrilling jungle safaris and get the opportunity to spot fascinating wildlife such as the one-horned rhinoceros, elephants, deer and a variety of colourful birds in their natural surroundings. Enjoy the peaceful beauty of the Murti and Jainti rivers, scenic forest roads, lush tea estates and charming local villages. With a perfect combination of wildlife, nature, adventure, scenic landscapes and relaxation, the Dooars tour is an ideal escape for families, couples, nature lovers, photographers and adventure enthusiasts looking to experience the untouched beauty of North Bengal.",
     "highlights": [
-      "\ud83d\udc18 Jungle Safari",
-      "\ud83e\udd8f One-Horned Rhino Spotting",
-      "\ud83c\udf33 Gorumara National Park",
-      "\ud83d\udc18 Jaldapara National Park",
-      "\ud83c\udf32 Chilapata Forest",
-      "\ud83c\udfd4\ufe0f Buxa Tiger Reserve",
-      "\ud83c\udf0a Murti River",
-      "\ud83c\udf0a Jainti River",
-      "\ud83c\udf43 Tea Garden Visit",
-      "\ud83d\udc26 Birdwatching",
-      "\ud83d\udcf8 Wildlife & Nature Photography",
-      "\ud83c\udfde\ufe0f Himalayan Foothill Views."
+      "🐘 Jungle Safari",
+      "🦏 One-Horned Rhino Spotting",
+      "🌳 Gorumara National Park",
+      "🐘 Jaldapara National Park",
+      "🌲 Chilapata Forest",
+      "🏔️ Buxa Tiger Reserve",
+      "🌊 Murti River",
+      "🌊 Jainti River",
+      "🍃 Tea Garden Visit",
+      "🐦 Birdwatching",
+      "📸 Wildlife & Nature Photography",
+      "🏞️ Himalayan Foothill Views."
     ],
     "days": [
       {
         "day": 1,
-        "title": "IXB/NJP \u2013 DOOARS / LATAGURI TRANSFER",
+        "title": "IXB/NJP – DOOARS / LATAGURI TRANSFER",
         "description": "Arrive at Bagdogra Airport (IXB) / NJP Railway Station and proceed towards the beautiful Dooars, surrounded by dense forests, tea gardens and Himalayan foothills. On arrival at Lataguri, check in to your resort and relax. Later, enjoy the peaceful surroundings of Murti River and explore the nearby forest area.",
         "bullets": [
-          "\ud83d\ude97 IXB/NJP Pickup | \ud83c\udf3f Dooars Forests | \ud83c\udf43 Tea Gardens | \ud83c\udf0a Murti River | \ud83c\udfe8 Resort Stay."
+          "🚗 IXB/NJP Pickup | 🌿 Dooars Forests | 🍃 Tea Gardens | 🌊 Murti River | 🏨 Resort Stay."
         ],
         "stops_text": null,
         "meals": "Dinner",
@@ -39,7 +39,7 @@
         "title": "GORUMARA NATIONAL PARK JUNGLE SAFARI & SIGHTSEEING",
         "description": "Start the day with an exciting Gorumara National Park jungle safari, where you can experience the rich wildlife and beautiful forest landscape of Dooars. Keep an eye out for Indian rhinoceros, elephants, deer and various species of birds. Later, explore nearby attractions and enjoy the peaceful forest atmosphere before returning to the resort.",
         "bullets": [
-          "\ud83d\udc18 Jungle Safari | \ud83e\udd8f Rhino Spotting | \ud83e\udd8c Wildlife | \ud83d\udc26 Birdwatching | \ud83c\udf33 Dense Forests | \ud83d\udcf8 Nature Photography."
+          "🐘 Jungle Safari | 🦏 Rhino Spotting | 🦌 Wildlife | 🐦 Birdwatching | 🌳 Dense Forests | 📸 Nature Photography."
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -47,10 +47,10 @@
       },
       {
         "day": 3,
-        "title": "LATAGURI \u2013 JALDAPARA / CHILAPATA \u2013 DOOARS SIGHTSEEING | 3N DOOARS",
+        "title": "LATAGURI – JALDAPARA / CHILAPATA – DOOARS SIGHTSEEING | 3N DOOARS",
         "description": "After breakfast, proceed towards Jaldapara/Chilapata through scenic tea gardens and forest roads. Enjoy the natural beauty of the Dooars and, subject to availability, experience a thrilling Jungle Safari in Jaldapara National Park, famous for its one-horned rhinoceros and elephants. You can also explore the Chilapata Forest and nearby tribal villages for a glimpse of local life and culture",
         "bullets": [
-          "\ud83e\udd8f Jaldapara National Park | \ud83d\udc18 Elephant & Wildlife Viewing | \ud83c\udf33 Chilapata Forest | \ud83c\udf43 Tea Gardens | \ud83c\udfe1 Local Village Experience | \ud83d\udcf8 Wildlife Photography."
+          "🦏 Jaldapara National Park | 🐘 Elephant & Wildlife Viewing | 🌳 Chilapata Forest | 🍃 Tea Gardens | 🏡 Local Village Experience | 📸 Wildlife Photography."
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -58,10 +58,10 @@
       },
       {
         "day": 4,
-        "title": "DOOARS \u2013 BUXA / JAINTI \u2013 IXB/NJP DEPARTURE",
-        "description": "After breakfast, explore the beautiful Buxa\u2013Jainti region before beginning your return journey. Enjoy the spectacular forest scenery, mountain landscapes and the peaceful Jainti River. Later, proceed towards Bagdogra Airport/NJP Railway Station for your onward journey, taking home unforgettable memories of the forests and wildlife of Dooars.",
+        "title": "DOOARS – BUXA / JAINTI – IXB/NJP DEPARTURE",
+        "description": "After breakfast, explore the beautiful Buxa–Jainti region before beginning your return journey. Enjoy the spectacular forest scenery, mountain landscapes and the peaceful Jainti River. Later, proceed towards Bagdogra Airport/NJP Railway Station for your onward journey, taking home unforgettable memories of the forests and wildlife of Dooars.",
         "bullets": [
-          "\ud83c\udf32 Buxa Forest | \ud83c\udfd4\ufe0f Himalayan Foothills | \ud83c\udf0a Jainti River | \ud83d\udcf8 Scenic Views | \ud83d\ude97 IXB/NJP Drop."
+          "🌲 Buxa Forest | 🏔️ Himalayan Foothills | 🌊 Jainti River | 📸 Scenic Views | 🚗 IXB/NJP Drop."
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -75,7 +75,7 @@
       "Accommodation in Hotel."
     ],
     "exclusions": [
-      "\u2022Any personal expenses",
+      "•Any personal expenses",
       "All Taxes and Permits etc. for Darjeeling Sikkim & Bhutan",
       "Any other not mentioned in includes Para."
     ],
@@ -83,31 +83,31 @@
     "source_id": "pkg00"
   },
   {
-    "name": "DARJEELING 4N-5D",
-    "destination": "Kurseong \u2013 Where the Hills Meet the Clouds",
+    "name": "Darjeeling Highlights & Tea Ridges – 4N/5D",
+    "destination": "Kurseong – Where the Hills Meet the Clouds",
     "duration": "5 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b918,000",
-    "price_current": "\u20b914,500 /pax",
-    "overview": "Day 1: Arrive in Kalimpong and explore Deolo Hill, Durpin Monastery, Cactus Nursery, and Morgan House, enjoying beautiful Himalayan views and peaceful surroundings before your overnight stay in Kalimpong. Day 2: After breakfast, drive to Darjeeling, check in to your hotel, and spend the evening exploring Chowrasta and Mall Road, enjoying local caf\u00e9s, shopping, and the charming hill-town atmosphere. Day 3: Begin with the spectacular Tiger Hill sunrise, followed by Ghoom Monastery and Batasia Loop, then visit the Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park, Peace Pagoda, and Happy Valley Tea Estate before returning to your hotel. Day 4: After breakfast, drive to Kurseong, a peaceful hill town surrounded by tea gardens and misty mountains, and visit Eagle\u2019s Craig, Dow Hill, and nearby tea gardens before enjoying a relaxing evening and overnight stay. Day 5: After breakfast, check out and proceed towards Bagdogra Airport/NJP Railway Station or your next destination, concluding your memorable Kalimpong, Darjeeling, and Kurseong Himalayan journey.",
+    "price_original": "₹18,000",
+    "price_current": "₹14,500 /pax",
+    "overview": "Day 1: Arrive in Kalimpong and explore Deolo Hill, Durpin Monastery, Cactus Nursery, and Morgan House, enjoying beautiful Himalayan views and peaceful surroundings before your overnight stay in Kalimpong. Day 2: After breakfast, drive to Darjeeling, check in to your hotel, and spend the evening exploring Chowrasta and Mall Road, enjoying local cafés, shopping, and the charming hill-town atmosphere. Day 3: Begin with the spectacular Tiger Hill sunrise, followed by Ghoom Monastery and Batasia Loop, then visit the Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park, Peace Pagoda, and Happy Valley Tea Estate before returning to your hotel. Day 4: After breakfast, drive to Kurseong, a peaceful hill town surrounded by tea gardens and misty mountains, and visit Eagle’s Craig, Dow Hill, and nearby tea gardens before enjoying a relaxing evening and overnight stay. Day 5: After breakfast, check out and proceed towards Bagdogra Airport/NJP Railway Station or your next destination, concluding your memorable Kalimpong, Darjeeling, and Kurseong Himalayan journey.",
     "highlights": [
-      "\ud83c\udf04 Himalayan Sunrise at Tiger Hill",
-      "\ud83c\udfd4\ufe0f Panoramic Views from Deolo Hill",
-      "\ud83d\uded5 Visit Monasteries & Peace Pagoda",
-      "\ud83d\ude82 Darjeeling Toy Train Experience",
-      "\ud83c\udf43 Explore Beautiful Tea Gardens",
-      "\ud83c\udf3f Nature Walks & Scenic Viewpoints",
-      "\ud83d\udecd\ufe0f Shopping & Leisure at Chowrasta",
-      "\ud83d\udcf8 Mountain Photography & Sightseeing."
+      "🌄 Himalayan Sunrise at Tiger Hill",
+      "🏔️ Panoramic Views from Deolo Hill",
+      "🛕 Visit Monasteries & Peace Pagoda",
+      "🚂 Darjeeling Toy Train Experience",
+      "🍃 Explore Beautiful Tea Gardens",
+      "🌿 Nature Walks & Scenic Viewpoints",
+      "🛍️ Shopping & Leisure at Chowrasta",
+      "📸 Mountain Photography & Sightseeing."
     ],
     "days": [
       {
         "day": 1,
-        "title": "Arrival at NJP/IXB \u2013 Transfer to Kalimpong",
+        "title": "Arrival at NJP/IXB – Transfer to Kalimpong",
         "description": "Arrive at NJP Railway Station / Bagdogra Airport (IXB) and meet our representative. Begin your scenic drive towards Kalimpong, enjoying the beautiful Himalayan landscapes, green valleys and winding mountain roads. On arrival, check in to the hotel and relax. Later, enjoy leisure time exploring the local surroundings and Kalimpong Market. Overnight stay in Kalimpong.",
         "bullets": [
-          "\ud83d\ude97 NJP/IXB Pickup \u2022 \ud83c\udfd4\ufe0f Scenic Himalayan Drive \u2022 \ud83c\udf0a Teesta River Views \u2022 \ud83c\udf3f Mountain Landscapes \u2022 \ud83d\udecd\ufe0f Kalimpong Market \u2022 \ud83d\udcf8 Photography \u2022 \ud83c\udfe8 Hotel Check-in"
+          "🚗 NJP/IXB Pickup • 🏔️ Scenic Himalayan Drive • 🌊 Teesta River Views • 🌿 Mountain Landscapes • 🛍️ Kalimpong Market • 📸 Photography • 🏨 Hotel Check-in"
         ],
         "stops_text": null,
         "meals": "Breakfast",
@@ -115,10 +115,10 @@
       },
       {
         "day": 2,
-        "title": "Kalimpong Sightseeing \u2013 Transfer to Darjeeling",
+        "title": "Kalimpong Sightseeing – Transfer to Darjeeling",
         "description": "After breakfast, proceed for Kalimpong sightseeing. Visit Deolo Hill, offering panoramic views of the Himalayan mountains and surrounding valleys, followed by Durpin Dara Hill for spectacular views of Kalimpong and the Teesta River. Explore Zang Dhok Palri Phodang Monastery and Pine View Nursery. Later, drive towards Darjeeling through scenic mountain roads. Check in at the hotel and spend the evening at leisure. Overnight stay in Darjeeling.",
         "bullets": [
-          "\ud83c\udfd4\ufe0f Deolo Hill \u2022 \ud83c\udf04 Durpin Dara Hill \u2022 \ud83d\uded5 Zang Dhok Palri Phodang Monastery \u2022 \ud83c\udf3a Pine View Nursery \u2022 \ud83d\udcf8 Scenic Photography \u2022 \ud83d\ude97 Kalimpong\u2013Darjeeling Drive \u2022 \ud83c\udf43 Tea Garden Views \u2022 \ud83c\udfe8 Darjeeling Hotel Stay"
+          "🏔️ Deolo Hill • 🌄 Durpin Dara Hill • 🛕 Zang Dhok Palri Phodang Monastery • 🌺 Pine View Nursery • 📸 Scenic Photography • 🚗 Kalimpong–Darjeeling Drive • 🍃 Tea Garden Views • 🏨 Darjeeling Hotel Stay"
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -129,7 +129,7 @@
         "title": "Darjeeling Full-Day Sightseeing",
         "description": "Start the day early with an unforgettable visit to Tiger Hill to witness the beautiful sunrise over Mount Kanchenjunga. On the way back, visit Ghoom Monastery and Batasia Loop. After breakfast, continue Darjeeling sightseeing with visits to the Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park, Tenzing Rock, Tea Garden, Tibetan Refugee Self-Help Centre and other popular attractions. In the evening, enjoy a relaxing walk around Darjeeling Mall Road / Chowrasta. Overnight stay in Darjeeling.",
         "bullets": [
-          "\ud83c\udf05 Tiger Hill Sunrise \u2022 \ud83c\udfd4\ufe0f Kanchenjunga Views \u2022 \ud83d\uded5 Ghoom Monastery \u2022 \ud83d\ude82 Batasia Loop \u2022 \ud83c\udf43 Tea Garden \u2022 \ud83c\udfeb Himalayan Mountaineering Institute \u2022 \ud83d\udc3e Himalayan Zoological Park \u2022 \ud83e\uddd7 Tenzing Rock \u2022 \ud83d\udecd\ufe0f Chowrasta & Mall Road"
+          "🌅 Tiger Hill Sunrise • 🏔️ Kanchenjunga Views • 🛕 Ghoom Monastery • 🚂 Batasia Loop • 🍃 Tea Garden • 🏫 Himalayan Mountaineering Institute • 🐾 Himalayan Zoological Park • 🧗 Tenzing Rock • 🛍️ Chowrasta & Mall Road"
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -137,10 +137,10 @@
       },
       {
         "day": 4,
-        "title": "Darjeeling \u2013 Kurseong Transfer & Sightseeing",
-        "description": "After breakfast, check out from Darjeeling and proceed towards the peaceful hill town of Kurseong. Enjoy the beautiful tea gardens, misty mountain scenery and colonial charm along the route. On arrival, visit attractions such as Eagle\u2019s Craig, Dow Hill, Forest Museum, Makaibari Tea Estate and Kurseong viewpoints. Spend the evening enjoying the calm atmosphere of the hills. Overnight stay in Kurseong.",
+        "title": "Darjeeling – Kurseong Transfer & Sightseeing",
+        "description": "After breakfast, check out from Darjeeling and proceed towards the peaceful hill town of Kurseong. Enjoy the beautiful tea gardens, misty mountain scenery and colonial charm along the route. On arrival, visit attractions such as Eagle’s Craig, Dow Hill, Forest Museum, Makaibari Tea Estate and Kurseong viewpoints. Spend the evening enjoying the calm atmosphere of the hills. Overnight stay in Kurseong.",
         "bullets": [
-          "\ud83d\ude97 Darjeeling\u2013Kurseong Scenic Drive \u2022 \ud83c\udf04 Eagle\u2019s Craig \u2022 \ud83c\udf32 Dow Hill \u2022 \ud83c\udf43 Makaibari Tea Estate \u2022 \ud83c\udfd4\ufe0f Kurseong Valley Views \u2022 \ud83d\udcf8 Photography \u2022 \u2615 Tea Experience \u2022 \ud83c\udf05 Evening Leisure"
+          "🚗 Darjeeling–Kurseong Scenic Drive • 🌄 Eagle’s Craig • 🌲 Dow Hill • 🍃 Makaibari Tea Estate • 🏔️ Kurseong Valley Views • 📸 Photography • ☕ Tea Experience • 🌅 Evening Leisure"
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -148,8 +148,8 @@
       },
       {
         "day": 5,
-        "title": "Kurseong \u2013 NJP/IXB Departure",
-        "description": "After breakfast, check out from the hotel and proceed towards NJP Railway Station / Bagdogra Airport (IXB) for your onward journey. Enjoy the final views of the Himalayan foothills as your memorable Kalimpong\u2013Darjeeling\u2013Kurseong tour comes to an end.",
+        "title": "Kurseong – NJP/IXB Departure",
+        "description": "After breakfast, check out from the hotel and proceed towards NJP Railway Station / Bagdogra Airport (IXB) for your onward journey. Enjoy the final views of the Himalayan foothills as your memorable Kalimpong–Darjeeling–Kurseong tour comes to an end.",
         "bullets": [],
         "stops_text": null,
         "meals": "Breakfast",
@@ -157,28 +157,28 @@
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling",
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling",
       "Sikkim & Bhutan.",
-      "\u2022Any other not mentioned in includes Para"
+      "•Any other not mentioned in includes Para"
     ],
     "slug": "darjeeling-4n-5d",
     "source_id": "pkg01"
   },
   {
-    "name": "SIKKIM-DARJEELING(via Zuluk) 4N-5D",
-    "destination": "Zuluk \u2013 Silk Route Adventure & Himalayan Views",
+    "name": "Sikkim & Darjeeling (via Silk Route Zuluk) – 4N/5D",
+    "destination": "Zuluk – Silk Route Adventure & Himalayan Views",
     "duration": "5 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b921,000",
-    "price_current": "\u20b917,000 /pax",
+    "price_original": "₹21,000",
+    "price_current": "₹17,000 /pax",
     "overview": "Experience an unforgettable 4 Nights & 5 Days Himalayan journey covering the scenic destinations of Zuluk, Namchi and Darjeeling. Begin your tour from NJP Railway Station or Bagdogra Airport and travel towards Zuluk through the historic Silk Route, enjoying spectacular mountain landscapes, winding roads and beautiful Himalayan valleys. Explore the breathtaking surroundings of Zuluk, with highlights such as Thambi View Point, Lungthung and Nathang Valley, offering magnificent views of the Eastern Himalayas and, on clear days, stunning sunrise views of Kanchenjunga. Continue your journey to Namchi, a peaceful destination in South Sikkim, where you can visit the impressive Samdruptse Hill and Siddhesvara Dham (Char Dham) while enjoying panoramic views of the surrounding mountains and valleys. The journey then continues to Darjeeling, one of the most famous hill stations in the Eastern Himalayas, with a scenic route through lush tea gardens and mountain landscapes. During your stay, experience the magical Tiger Hill sunrise, visit Ghoom Monastery and Batasia Loop, explore the famous tea gardens and enjoy the charming atmosphere of Chowrasta and Mall Road. This carefully planned tour combines the adventure of the Silk Route, the spiritual and scenic beauty of Namchi, and the timeless charm of Darjeeling, making it an ideal holiday for families, couples, nature lovers and travellers seeking a perfect blend of mountains, culture, sightseeing, adventure and relaxation.",
     "highlights": [
       "Old Silk Route Drive",
@@ -198,19 +198,19 @@
     "days": [
       {
         "day": 1,
-        "title": "Arrival at NJP/IXB \u2013 Transfer to Zuluk",
+        "title": "Arrival at NJP/IXB – Transfer to Zuluk",
         "description": "Arrive at NJP Railway Station or Bagdogra Airport (IXB) and meet our representative. Begin your scenic journey towards Zuluk through the historic Old Silk Route. Enjoy the breathtaking mountain landscapes, winding roads, lush valleys and spectacular Himalayan scenery along the way. On arrival at Zuluk, check in to your hotel/homestay and relax. If time permits, enjoy the peaceful surroundings and beautiful mountain views.",
         "bullets": [],
-        "stops_text": "Zuluk \u2022 Thambi View Point \u2022 Lungthung \u2022 Nathang Valley \u2022 Himalayan Views \u2022 Kanchenjunga Views \u2022 Silk Route \u2022 Scenic Drive",
+        "stops_text": "Zuluk • Thambi View Point • Lungthung • Nathang Valley • Himalayan Views • Kanchenjunga Views • Silk Route • Scenic Drive",
         "meals": "Breakfast",
         "stay": "Homestay"
       },
       {
         "day": 2,
-        "title": "ZULUK SIGHTSEEING \u2192 TRANSFER TO NAMCHI",
+        "title": "ZULUK SIGHTSEEING → TRANSFER TO NAMCHI",
         "description": "Start your morning with the spectacular Himalayan scenery around Zuluk. After breakfast, explore the beautiful Silk Route region with visits to Thambi View Point, Lungthung and Nathang Valley, offering panoramic views of the Eastern Himalayas and, on clear days, magnificent views of Kanchenjunga. Later, proceed towards Namchi through scenic mountain roads. On arrival, check in to the hotel and relax.",
         "bullets": [],
-        "stops_text": "Zuluk \u2022 Thambi View Point \u2022 Lungthung \u2022 Nathang Valley \u2022 Himalayan Views \u2022 Kanchenjunga Views \u2022 Silk Route \u2022 Scenic Drive",
+        "stops_text": "Zuluk • Thambi View Point • Lungthung • Nathang Valley • Himalayan Views • Kanchenjunga Views • Silk Route • Scenic Drive",
         "meals": "Breakfast & Dinner",
         "stay": "Standard Room"
       },
@@ -219,7 +219,7 @@
         "title": "NAMCHI SIGHTSEEN TO DARJEELING DROP",
         "description": "Samdruptse Hill and Siddhesvara Dham (Char Dham). Enjoy the peaceful atmosphere, impressive Shiva statue and panoramic views of the surrounding hills and valleys. Later, proceed towards Darjeeling through beautiful mountain roads and lush tea-growing landscapes. On arrival, check in to your hotel and enjoy the evening at leisure around Chowrasta and Mall Road",
         "bullets": [],
-        "stops_text": "Samdruptse Hill \u2022 Siddhesvara Dham/Char Dham \u2022 Giant Shiva Statue \u2022 Himalayan Valley Views \u2022 Tea Gardens \u2022 Scenic Drive \u2022 Chowrasta \u2022 Mall Road",
+        "stops_text": "Samdruptse Hill • Siddhesvara Dham/Char Dham • Giant Shiva Statue • Himalayan Valley Views • Tea Gardens • Scenic Drive • Chowrasta • Mall Road",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
@@ -228,43 +228,43 @@
         "title": "DARJEELING FULL-DAY SIGHTSEEING",
         "description": "Begin your day early with a visit to Tiger Hill to witness the spectacular sunrise over the Himalayan ranges and, subject to weather conditions, the magnificent Kanchenjunga. Return via Ghoom Monastery and Batasia Loop. After breakfast, continue Darjeeling sightseeing with visits to the Darjeeling Tea Garden, Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park and Tenzing Rock. Later, enjoy free time at Chowrasta and Mall Road for shopping and leisure.",
         "bullets": [],
-        "stops_text": "Tiger Hill Sunrise \u2022 Kanchenjunga Views \u2022 Ghoom Monastery \u2022 Batasia Loop \u2022 Darjeeling Tea Garden \u2022 Himalayan Mountaineering Institute \u2022 Zoological Park \u2022 Tenzing Rock \u2022 Chowrasta \u2022 Mall Road",
+        "stops_text": "Tiger Hill Sunrise • Kanchenjunga Views • Ghoom Monastery • Batasia Loop • Darjeeling Tea Garden • Himalayan Mountaineering Institute • Zoological Park • Tenzing Rock • Chowrasta • Mall Road",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
       {
         "day": 5,
-        "title": "DARJEELING \u2192 NJP/IXB DEPARTURE",
-        "description": "After breakfast, check out from the hotel and proceed towards NJP Railway Station or Bagdogra Airport (IXB). Enjoy the final views of the beautiful Himalayan foothills and tea gardens during your journey. On arrival, you will be dropped at the railway station or airport for your onward journey, marking the end of your memorable Sikkim\u2013Darjeeling via Zuluk tour.",
+        "title": "DARJEELING → NJP/IXB DEPARTURE",
+        "description": "After breakfast, check out from the hotel and proceed towards NJP Railway Station or Bagdogra Airport (IXB). Enjoy the final views of the beautiful Himalayan foothills and tea gardens during your journey. On arrival, you will be dropped at the railway station or airport for your onward journey, marking the end of your memorable Sikkim–Darjeeling via Zuluk tour.",
         "bullets": [],
-        "stops_text": "Hotel Check-out \u2022 Scenic Mountain Drive \u2022 Tea Garden Views \u2022 Himalayan Foothills \u2022 Photography \u2022 NJP/IXB Drop-off",
+        "stops_text": "Hotel Check-out • Scenic Mountain Drive • Tea Garden Views • Himalayan Foothills • Photography • NJP/IXB Drop-off",
         "meals": "Breakfast",
         "stay": null
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling",
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling",
       "Sikkim & Bhutan.",
-      "\u2022Any other not mentioned in includes Para"
+      "•Any other not mentioned in includes Para"
     ],
     "slug": "zuluk-namchi-darjeeling",
     "source_id": "pkg02"
   },
   {
-    "name": "DARJEELING 5N-6D(Darjeeling-Pelling-Zuluk)",
+    "name": "Darjeeling, Pelling & Zuluk Grand Circuit – 5N/6D",
     "destination": "Darjeeling - Queen of the Himalayas",
     "duration": "6 Days",
     "group_size": "Group of 6",
     "difficulty": "Moderate",
-    "price_original": "\u20b921,000",
-    "price_current": "\u20b919,000 /pax",
+    "price_original": "₹21,000",
+    "price_current": "₹19,000 /pax",
     "overview": "Experience the breathtaking beauty of the Eastern Himalayas on this 5 Nights & 6 Days tour covering Darjeeling, Pelling and Zuluk. Begin your journey in the charming hill town of Darjeeling, where you can enjoy the spectacular Tiger Hill sunrise, Ghoom Monastery, Batasia Loop, tea gardens and Mall Road. Continue to Pelling, known for its peaceful monasteries, beautiful valleys and magnificent views of Kanchenjunga, with visits to Pemayangtse Monastery, Rabdentse Ruins, Khecheopalri Lake and Pelling Skywalk. The journey then takes you to Zuluk, a scenic high-altitude village on the historic Silk Route, offering breathtaking mountain roads, winding hairpin bends and panoramic Himalayan views from places such as Thambi View Point, Lungthung and Nathang Valley. This carefully planned tour combines nature, culture, adventure, mountain sightseeing and peaceful hill experiences, making it an ideal getaway for families, couples and nature lovers looking to explore the diverse beauty of Darjeeling and Sikkim.",
     "highlights": [
       "Tiger Hill Sunrise",
@@ -289,7 +289,7 @@
         "title": "NJP/IXB TO DARJEELING DROP",
         "description": "Arrive at NJP Railway Station or Bagdogra Airport (IXB) and meet our representative. Proceed towards Darjeeling through scenic Himalayan roads, enjoying beautiful tea gardens, forests and mountain landscapes. On arrival, check in to the hotel and relax. In the evening, enjoy leisure time at Mall Road and Chowrasta, with opportunities for local shopping and enjoying the mountain atmosphere.",
         "bullets": [],
-        "stops_text": "NJP/IXB Pickup \u2022 Scenic Himalayan Drive \u2022 Tea Garden Views \u2022 Mountain Landscapes \u2022 Mall Road \u2022 Chowrasta \u2022 Local Shopping \u2022 Evening Leisure",
+        "stops_text": "NJP/IXB Pickup • Scenic Himalayan Drive • Tea Garden Views • Mountain Landscapes • Mall Road • Chowrasta • Local Shopping • Evening Leisure",
         "meals": "Dinner",
         "stay": "Deluxe Hotel"
       },
@@ -298,7 +298,7 @@
         "title": "DARJEELING FULL TO DAY SIGHTSEEING",
         "description": "Start early with a visit to Tiger Hill to experience the spectacular sunrise over the Himalayas and, subject to weather conditions, views of Kanchenjunga. Return via Ghoom Monastery and Batasia Loop. After breakfast, visit the Darjeeling Tea Garden, Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park and Tenzing Rock. Later, enjoy free time around Chowrasta and Mall Road.",
         "bullets": [],
-        "stops_text": "Tiger Hill Sunrise \u2022 Kanchenjunga Views \u2022 Ghoom Monastery \u2022 Batasia Loop \u2022 Tea Garden \u2022 HMI \u2022 Himalayan Zoological Park \u2022 Tenzing Rock \u2022 Mall Road",
+        "stops_text": "Tiger Hill Sunrise • Kanchenjunga Views • Ghoom Monastery • Batasia Loop • Tea Garden • HMI • Himalayan Zoological Park • Tenzing Rock • Mall Road",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
@@ -307,7 +307,7 @@
         "title": "DARJEELING TO PELLING DROP",
         "description": "After breakfast, check out from Darjeeling and proceed towards Pelling. Enjoy a scenic journey through the beautiful Himalayan foothills, forests, valleys and picturesque villages. On arrival in Pelling, check in to the hotel and relax. Spend the evening enjoying the peaceful surroundings and panoramic mountain views.",
         "bullets": [],
-        "stops_text": "Darjeeling\u2013Pelling Scenic Drive \u2022 Himalayan Valleys \u2022 Forest Landscapes \u2022 Village Views \u2022 Mountain Photography \u2022 Kanchenjunga Views \u2022 Pelling Leisure",
+        "stops_text": "Darjeeling–Pelling Scenic Drive • Himalayan Valleys • Forest Landscapes • Village Views • Mountain Photography • Kanchenjunga Views • Pelling Leisure",
         "meals": "Breakfast & Dinner",
         "stay": "Standard Room"
       },
@@ -316,7 +316,7 @@
         "title": "PELLING FULL TO DAY SIGHTSEEING",
         "description": "After breakfast, explore Pelling's famous attractions. Visit Pemayangtse Monastery, one of Sikkim's important monasteries, followed by the historic Rabdentse Ruins. Continue to the peaceful Khecheopalri Lake, surrounded by lush forests. Visit the Sky Walk and Chenrezig Statue for panoramic Himalayan views, followed by Kanchenjunga Falls. Return to the hotel after sightseeing.",
         "bullets": [],
-        "stops_text": "Pemayangtse Monastery \u2022 Rabdentse Ruins \u2022 Khecheopalri Lake \u2022 Sky Walk \u2022 Chenrezig Statue \u2022 Kanchenjunga Falls \u2022 Himalayan Views \u2022 Photography",
+        "stops_text": "Pemayangtse Monastery • Rabdentse Ruins • Khecheopalri Lake • Sky Walk • Chenrezig Statue • Kanchenjunga Falls • Himalayan Views • Photography",
         "meals": "Breakfast & Dinner",
         "stay": "Standard Room"
       },
@@ -325,7 +325,7 @@
         "title": "PELLING TO ZULUK DROP",
         "description": "After breakfast, check out and proceed towards Zuluk through the scenic mountain roads of Sikkim. Continue towards the historic Old Silk Route, enjoying spectacular Himalayan landscapes, deep valleys and winding zig-zag roads. On arrival at Zuluk, check in to your hotel/homestay and relax. Enjoy the peaceful mountain surroundings and, if weather permits, beautiful sunset views.",
         "bullets": [],
-        "stops_text": "Pelling\u2013Zuluk Drive \u2022 Old Silk Route \u2022 Zuluk Village \u2022 Zig-Zag Mountain Roads \u2022 Himalayan Valleys \u2022 Scenic Viewpoints \u2022 Photography \u2022 Sunset Views",
+        "stops_text": "Pelling–Zuluk Drive • Old Silk Route • Zuluk Village • Zig-Zag Mountain Roads • Himalayan Valleys • Scenic Viewpoints • Photography • Sunset Views",
         "meals": "Breakfast & Dinner",
         "stay": "Homestay"
       },
@@ -334,7 +334,7 @@
         "title": "ZULUK TO NJP/IXB DEPARTURE",
         "description": "Start your morning with beautiful Himalayan scenery around Zuluk and, subject to weather conditions, enjoy the sunrise over the Eastern Himalayas. After breakfast, begin your return journey towards NJP Railway Station or Bagdogra Airport (IXB). Enjoy the final views of the Silk Route and Himalayan foothills before your onward journey.",
         "bullets": [],
-        "stops_text": "Zuluk Sunrise \u2022 Himalayan Views \u2022 Silk Route Drive \u2022 Mountain Photography \u2022 Scenic Foothills \u2022 NJP Railway Station Drop \u2022 Bagdogra Airport Drop",
+        "stops_text": "Zuluk Sunrise • Himalayan Views • Silk Route Drive • Mountain Photography • Scenic Foothills • NJP Railway Station Drop • Bagdogra Airport Drop",
         "meals": "Breakfast",
         "stay": null
       }
@@ -345,13 +345,13 @@
     "source_id": "pkg03"
   },
   {
-    "name": "SIKKIM 6N-7D (Gangtok-Lachung-Lachen)",
-    "destination": "Lachen \u2013 A Hidden Gem of Sikkim",
+    "name": "Sikkim Alpine Odyssey (Gangtok, Lachung & Lachen) – 6N/7D",
+    "destination": "Lachen – A Hidden Gem of Sikkim",
     "duration": "7 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b928,000",
-    "price_current": "\u20b922,000 /pax",
+    "price_original": "₹28,000",
+    "price_current": "₹22,000 /pax",
     "overview": "Enjoy a memorable 6 Nights & 7 Days Sikkim tour covering Gangtok, Lachung and Lachen. Begin with Gangtok sightseeing and explore attractions like Tashi View Point, Banjhakri Falls, Enchey Monastery and MG Marg. Continue to Lachung for the spectacular Yumthang Valley and Zero Point, surrounded by snow-capped mountains and beautiful valleys. Proceed to Lachen and visit the breathtaking Gurudongmar Lake, enjoying the pristine Himalayan scenery before returning to NJP/Bagdogra for departure.",
     "highlights": [
       "Gangtok Sightseeing",
@@ -373,91 +373,91 @@
     "days": [
       {
         "day": 1,
-        "title": "ARRIVAL AT NJP/IXB \u2013 TRANSFER TO GANGTOK",
+        "title": "ARRIVAL AT NJP/IXB – TRANSFER TO GANGTOK",
         "description": "Arrive at NJP Railway Station or Bagdogra Airport (IXB) and meet our representative. Proceed towards Gangtok through the scenic Himalayan foothills, enjoying beautiful mountain landscapes and Teesta River views. On arrival, check in to your hotel and relax. In the evening, explore MG Marg and enjoy the pleasant atmosphere of Gangtok.",
         "bullets": [],
-        "stops_text": "NJP/IXB Pickup \u2022 Teesta River Views \u2022 Scenic Himalayan Drive \u2022 Gangtok Arrival \u2022 Hotel Check-in \u2022 MG Marg \u2022 Evening Leisure",
+        "stops_text": "NJP/IXB Pickup • Teesta River Views • Scenic Himalayan Drive • Gangtok Arrival • Hotel Check-in • MG Marg • Evening Leisure",
         "meals": "Dinner",
         "stay": "Delux Hotel"
       },
       {
         "day": 2,
-        "title": "GANGTOK \u2013 TSOMGO LAKE, BABA MANDIR & NATHULA PASS EXCURSION",
+        "title": "GANGTOK – TSOMGO LAKE, BABA MANDIR & NATHULA PASS EXCURSION",
         "description": "After breakfast, proceed for an exciting excursion to Tsomgo Lake, a spectacular glacial lake surrounded by snow-covered mountains. Continue to Baba Harbhajan Singh Mandir, known for its unique history and spiritual significance. If permitted and weather conditions are favourable, proceed to Nathula Pass, the historic Indo-China border point. Return to Gangtok in the evening.",
         "bullets": [],
-        "stops_text": "Tsomgo Lake \u2022 Baba Mandir \u2022 Nathula Pass* \u2022 Snow-Capped Mountains \u2022 High-Altitude Landscapes \u2022 Scenic Photography",
+        "stops_text": "Tsomgo Lake • Baba Mandir • Nathula Pass* • Snow-Capped Mountains • High-Altitude Landscapes • Scenic Photography",
         "meals": "Breakfast & Dinner",
         "stay": "Delux Hotel"
       },
       {
         "day": 3,
-        "title": "GANGTOK \u2013 LACHUNG TRANSFER VIA SCENIC NORTH SIKKIM ROUTE",
+        "title": "GANGTOK – LACHUNG TRANSFER VIA SCENIC NORTH SIKKIM ROUTE",
         "description": "After breakfast, check out and begin your scenic journey towards Lachung. Travel through beautiful mountain valleys, dense forests and along the Teesta River. En route, enjoy scenic attractions such as Seven Sisters Waterfalls and Singhik Viewpoint, subject to local conditions. On arrival at Lachung, check in to your hotel and relax amidst the peaceful Himalayan surroundings.",
         "bullets": [],
-        "stops_text": "Gangtok\u2013Lachung Scenic Drive \u2022 Teesta River \u2022 Seven Sisters Waterfalls \u2022 Singhik Viewpoint \u2022 Mountain Valleys \u2022 Forest Landscapes \u2022 Lachung Village",
+        "stops_text": "Gangtok–Lachung Scenic Drive • Teesta River • Seven Sisters Waterfalls • Singhik Viewpoint • Mountain Valleys • Forest Landscapes • Lachung Village",
         "meals": "Breakfast & Dinner",
         "stay": "Premium hotel"
       },
       {
         "day": 4,
-        "title": "LACHUNG \u2013 YUMTHANG VALLEY & ZERO POINT EXCURSION \u2013 LACHUNG",
+        "title": "LACHUNG – YUMTHANG VALLEY & ZERO POINT EXCURSION – LACHUNG",
         "description": "Start early for an unforgettable excursion to Yumthang Valley, famously known as the Valley of Flowers. Enjoy its spectacular Himalayan scenery, alpine landscapes and seasonal flowers. Continue towards Zero Point, a high-altitude destination known for its snow-covered surroundings and breathtaking mountain views. After enjoying the natural beauty, return to Lachung for an overnight stay.",
         "bullets": [],
-        "stops_text": "Yumthang Valley \u2022 Valley of Flowers \u2022 Zero Point* \u2022 Snow Experience \u2022 Himalayan Views \u2022 Alpine Landscapes \u2022 Photography",
+        "stops_text": "Yumthang Valley • Valley of Flowers • Zero Point* • Snow Experience • Himalayan Views • Alpine Landscapes • Photography",
         "meals": "Breakfast & Dinner",
         "stay": "Premium hotel"
       },
       {
         "day": 5,
-        "title": "LACHUNG \u2013 LACHEN TRANSFER THROUGH NORTH SIKKIM",
+        "title": "LACHUNG – LACHEN TRANSFER THROUGH NORTH SIKKIM",
         "description": "After breakfast, check out from Lachung and proceed towards Lachen. Enjoy a scenic drive through dense Himalayan forests, mountain streams, waterfalls and beautiful valleys. On arrival at Lachen, check in to your hotel and relax. Spend the evening enjoying the peaceful mountain surroundings.",
         "bullets": [],
-        "stops_text": "Lachung\u2013Lachen Scenic Drive \u2022 Himalayan Forests \u2022 Waterfalls \u2022 Mountain Streams \u2022 Scenic Valleys \u2022 Lachen Village \u2022 Nature Photography",
+        "stops_text": "Lachung–Lachen Scenic Drive • Himalayan Forests • Waterfalls • Mountain Streams • Scenic Valleys • Lachen Village • Nature Photography",
         "meals": "Breakfast & Dinner",
         "stay": "Premium hotel"
       },
       {
         "day": 6,
-        "title": "LACHEN \u2013 GURUDONGMAR LAKE EXCURSION \u2013 LACHEN",
+        "title": "LACHEN – GURUDONGMAR LAKE EXCURSION – LACHEN",
         "description": "Start early for an exciting excursion to Gurudongmar Lake, one of India's highest lakes and one of North Sikkim's most spectacular attractions. Enjoy breathtaking views of snow-covered Himalayan peaks, high-altitude landscapes and crystal-clear surroundings. After spending time at the lake, return to Lachen and relax at the hotel.",
         "bullets": [],
-        "stops_text": "Gurudongmar Lake \u2022 High-Altitude Himalayan Landscape \u2022 Snow-Capped Peaks \u2022 Scenic Mountain Drive \u2022 Photography \u2022 Nature Experience",
+        "stops_text": "Gurudongmar Lake • High-Altitude Himalayan Landscape • Snow-Capped Peaks • Scenic Mountain Drive • Photography • Nature Experience",
         "meals": "Breakfast & Dinner",
         "stay": "Premium Hotel"
       },
       {
         "day": 7,
-        "title": "LACHEN / GANGTOK \u2013 TRANSFER TO NJP / BAGDOGRA AIRPORT (IXB) DEPARTURE",
+        "title": "LACHEN / GANGTOK – TRANSFER TO NJP / BAGDOGRA AIRPORT (IXB) DEPARTURE",
         "description": "After breakfast, check out from the hotel and begin your descent through the picturesque North Sikkim hills and Teesta valley towards NJP Railway Station or Bagdogra Airport (IXB). Board your flight or train with enduring memories of alpine valleys, sacred glacial lakes, and the grandeur of Kanchenjunga.",
         "bullets": [],
-        "stops_text": "Lachen/Gangtok Checkout \u2022 Scenic Himalayan Descent \u2022 Teesta Valley Route \u2022 Bagdogra Airport (IXB) Drop \u2022 NJP Railway Station Drop",
+        "stops_text": "Lachen/Gangtok Checkout • Scenic Himalayan Descent • Teesta Valley Route • Bagdogra Airport (IXB) Drop • NJP Railway Station Drop",
         "meals": "Breakfast",
         "stay": null
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling",
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling",
       "Sikkim & Bhutan.",
-      "\u2022Any other not mentioned in includes Para"
+      "•Any other not mentioned in includes Para"
     ],
     "slug": "gangtok-lachung-lachen",
     "source_id": "pkg04"
   },
   {
-    "name": "DARJEELING(via Kalimpong) 4N-5D",
+    "name": "Darjeeling & Kalimpong Heritage – 4N/5D",
     "destination": "Kalimpong - The Orchid Paradise",
     "duration": "5 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b915,500",
-    "price_current": "\u20b912,500 /pax",
+    "price_original": "₹15,500",
+    "price_current": "₹12,500 /pax",
     "overview": "Experience the breathtaking beauty of the Eastern Himalayas on this memorable 4 Nights & 5 Days tour covering Kalimpong, Darjeeling and Mirik. Begin your journey in the peaceful hill town of Kalimpong, known for its scenic valleys, monasteries and panoramic mountain views. Continue to the charming Darjeeling, where you can enjoy the famous Tiger Hill sunrise, Batasia Loop, Ghoom Monastery, Himalayan Mountaineering Institute, tea gardens and Mall Road. The journey then takes you to the serene hill destination of Mirik, surrounded by lush tea gardens, forests and beautiful mountain scenery, with the picturesque Mirik Lake as a major attraction. This tour offers a perfect combination of nature, sightseeing, mountain views, tea gardens, local culture and relaxation, making it an ideal getaway for families, couples and nature lovers seeking an unforgettable Himalayan holiday.",
     "highlights": [
       "Deolo Hill Sightseeing",
@@ -480,10 +480,10 @@
     "days": [
       {
         "day": 1,
-        "title": "ARRIVAL AT IXB/NJP \u2013 TRANSFER TO KALIMPONG",
+        "title": "ARRIVAL AT IXB/NJP – TRANSFER TO KALIMPONG",
         "description": "Arrive at Bagdogra Airport (IXB) / New Jalpaiguri Railway Station (NJP) and proceed towards Kalimpong. Enjoy the scenic drive through the beautiful Himalayan foothills, tea gardens and winding mountain roads. On arrival, check in to the hotel and relax. Evening is free to explore the local market or enjoy the peaceful surroundings.",
         "bullets": [
-          "\ud83d\ude97 Airport/Railway Pickup | \ud83c\udf04 Himalayan Views | \ud83c\udf3f Scenic Mountain Drive | \ud83c\udfe8 Hotel Check-in | \ud83d\udecd\ufe0f Local Market"
+          "🚗 Airport/Railway Pickup | 🌄 Himalayan Views | 🌿 Scenic Mountain Drive | 🏨 Hotel Check-in | 🛍️ Local Market"
         ],
         "stops_text": null,
         "meals": "Dinner",
@@ -491,10 +491,10 @@
       },
       {
         "day": 2,
-        "title": "KALIMPONG SIGHTSEEING \u2013 TRANSFER TO DARJEELING",
+        "title": "KALIMPONG SIGHTSEEING – TRANSFER TO DARJEELING",
         "description": "After breakfast, enjoy Kalimpong sightseeing covering Deolo Hill, Durpin Dara Hill, Zang Dhok Palri Phodang Monastery, Pine View Nursery and local attractions. Enjoy spectacular views of the surrounding mountains and valleys. Later, proceed towards Darjeeling through beautiful Himalayan landscapes. On arrival, check in to your hotel and relax.",
         "bullets": [
-          "\ud83c\udf04 Deolo Hill | \ud83c\udfd4\ufe0f Durpin Dara Viewpoint | \ud83d\uded5 Monastery Visit | \ud83c\udf3a Pine View Nursery | \ud83d\ude97 Scenic Transfer to Darjeeling"
+          "🌄 Deolo Hill | 🏔️ Durpin Dara Viewpoint | 🛕 Monastery Visit | 🌺 Pine View Nursery | 🚗 Scenic Transfer to Darjeeling"
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -505,7 +505,7 @@
         "title": "DARJEELING SUNRISE & FULL-DAY SIGHTSEEING",
         "description": "Early morning, proceed to Tiger Hill to witness the spectacular sunrise over the Himalayan peaks. On the way back, visit Ghoom Monastery and Batasia Loop. After breakfast, continue Darjeeling sightseeing with visits to the Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park, Tenzing Rock, Tea Garden and Tibetan Refugee Self-Help Centre (subject to opening days). In the evening, enjoy a relaxing walk along Darjeeling Mall Road/Chowrasta.",
         "bullets": [
-          "\ud83c\udf05 Tiger Hill Sunrise | \ud83d\ude82 Batasia Loop | \ud83d\uded5 Ghoom Monastery | \ud83c\udfd4\ufe0f Himalayan Mountaineering Institute | \ud83d\udc3c Himalayan Zoo | \ud83c\udf43 Tea Garden | \ud83d\udecd\ufe0f Mall Road"
+          "🌅 Tiger Hill Sunrise | 🚂 Batasia Loop | 🛕 Ghoom Monastery | 🏔️ Himalayan Mountaineering Institute | 🐼 Himalayan Zoo | 🍃 Tea Garden | 🛍️ Mall Road"
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -513,10 +513,10 @@
       },
       {
         "day": 4,
-        "title": "DARJEELING \u2013 MIRIK EXCURSION & TRANSFER",
+        "title": "DARJEELING – MIRIK EXCURSION & TRANSFER",
         "description": "After breakfast, check out and proceed towards Mirik, enjoying the scenic route through lush tea gardens, forests and mountain villages. On arrival, visit the beautiful Mirik Lake and enjoy the peaceful surroundings. You can also explore the lakeside area and nearby viewpoints. Spend the evening relaxing in the serene atmosphere of Mirik and stay overnight at the hotel.",
         "bullets": [
-          "\ud83d\ude97 Scenic Mountain Drive | \ud83c\udf43 Tea Gardens | \ud83c\udf0a Mirik Lake | \ud83c\udf32 Pine & Forest Views | \ud83d\udcf8 Nature Photography | \ud83c\udf04 Peaceful Hill Experience"
+          "🚗 Scenic Mountain Drive | 🍃 Tea Gardens | 🌊 Mirik Lake | 🌲 Pine & Forest Views | 📸 Nature Photography | 🌄 Peaceful Hill Experience"
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -524,10 +524,10 @@
       },
       {
         "day": 5,
-        "title": "MIRIK \u2013 IXB/NJP DEPARTURE",
-        "description": "After breakfast, check out from the hotel and proceed towards Bagdogra Airport (IXB) / NJP Railway Station for your onward journey. Your memorable Kalimpong\u2013Darjeeling\u2013Mirik Himalayan holiday comes to an end with beautiful memories of the mountains, tea gardens and scenic landscapes.",
+        "title": "MIRIK – IXB/NJP DEPARTURE",
+        "description": "After breakfast, check out from the hotel and proceed towards Bagdogra Airport (IXB) / NJP Railway Station for your onward journey. Your memorable Kalimpong–Darjeeling–Mirik Himalayan holiday comes to an end with beautiful memories of the mountains, tea gardens and scenic landscapes.",
         "bullets": [
-          "\ud83d\ude97 Hotel Checkout | \ud83c\udf3f Scenic Journey | \ud83d\udcf8 Last Himalayan Views | \u2708\ufe0f IXB Airport / \ud83d\ude86 NJP Drop"
+          "🚗 Hotel Checkout | 🌿 Scenic Journey | 📸 Last Himalayan Views | ✈️ IXB Airport / 🚆 NJP Drop"
         ],
         "stops_text": null,
         "meals": "Breakfast",
@@ -535,36 +535,36 @@
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling",
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling",
       "Sikkim & Bhutan.",
-      "\u2022Any other not mentioned in includes Para"
+      "•Any other not mentioned in includes Para"
     ],
     "slug": "kalimpong-darjeeling-mirik",
     "source_id": "pkg05"
   },
   {
-    "name": "Bhutan (Phuentsholing -Thimphu-Paro) 5N/6D",
+    "name": "Bhutan Cultural Gateway (Phuentsholing, Thimphu & Paro) – 5N/6D",
     "destination": "Bhutan - The Last Himalayan Kingdom",
     "duration": "6 Days",
     "group_size": "Group of 6",
     "difficulty": "Hard",
-    "price_original": "\u20b932,500",
-    "price_current": "\u20b927,500 /pax",
-    "overview": "Experience the magical beauty of Bhutan on a memorable 5 Nights & 6 Days journey covering 1 Night in Phuentsholing, 2 Nights in Thimphu and 2 Nights in Paro. Explore Bhutan\u2019s peaceful valleys, rich culture, ancient monasteries, majestic dzongs and breathtaking Himalayan landscapes. Highlights include Phuentsholing, Buddha Dordenma, Tashichho Dzong, Memorial Chorten, Paro Rinpung Dzong, Kyichu Lhakhang and the iconic Tiger\u2019s Nest Monastery. This scenic Bhutan getaway offers a perfect blend of nature, spirituality, culture and Himalayan adventure.",
+    "price_original": "₹32,500",
+    "price_current": "₹27,500 /pax",
+    "overview": "Experience the magical beauty of Bhutan on a memorable 5 Nights & 6 Days journey covering 1 Night in Phuentsholing, 2 Nights in Thimphu and 2 Nights in Paro. Explore Bhutan’s peaceful valleys, rich culture, ancient monasteries, majestic dzongs and breathtaking Himalayan landscapes. Highlights include Phuentsholing, Buddha Dordenma, Tashichho Dzong, Memorial Chorten, Paro Rinpung Dzong, Kyichu Lhakhang and the iconic Tiger’s Nest Monastery. This scenic Bhutan getaway offers a perfect blend of nature, spirituality, culture and Himalayan adventure.",
     "highlights": [
       "Thimphu: Buddha Dordenma",
       "Memorial Chorten",
       "Tashichho Dzong",
       "Motithang Takin Preserve",
       "Thimphu Market",
-      "Paro: Tiger\u2019s Nest Monastery (Taktsang)",
+      "Paro: Tiger’s Nest Monastery (Taktsang)",
       "Paro Rinpung Dzong",
       "Kyichu Lhakhang",
       "Drukgyel Dzong",
@@ -592,7 +592,7 @@
       {
         "day": 3,
         "title": "Thimphu Sightseeing",
-        "description": "After breakfast, proceed for a full-day sightseeing tour of Thimphu, exploring the cultural and scenic highlights of Bhutan\u2019s capital city. Visit the magnificent Buddha Dordenma Statue, Memorial Chorten, Tashichho Dzong, Motithang Takin Preserve and Kuensel Phodrang. Enjoy the city\u2019s peaceful atmosphere, traditional Bhutanese architecture and beautiful Himalayan surroundings. In the evening, explore the local market and enjoy some leisure time in Thimphu before returning to the hotel. Overnight stay in Thimphu.",
+        "description": "After breakfast, proceed for a full-day sightseeing tour of Thimphu, exploring the cultural and scenic highlights of Bhutan’s capital city. Visit the magnificent Buddha Dordenma Statue, Memorial Chorten, Tashichho Dzong, Motithang Takin Preserve and Kuensel Phodrang. Enjoy the city’s peaceful atmosphere, traditional Bhutanese architecture and beautiful Himalayan surroundings. In the evening, explore the local market and enjoy some leisure time in Thimphu before returning to the hotel. Overnight stay in Thimphu.",
         "bullets": [],
         "stops_text": "Buddha Dordenma Statue Memorial Chorten Tashichho Dzong Motithang Takin Preserve Kuensel Phodrang Local Market & City Walk",
         "meals": "Breakfast & Dinner",
@@ -610,7 +610,7 @@
       {
         "day": 5,
         "title": "Punakha to Paro",
-        "description": "After breakfast, check out from the hotel and proceed towards Paro, enjoying a scenic drive through Bhutan\u2019s beautiful mountain landscapes and valleys. En route, enjoy the breathtaking views from Dochula Pass and visit Simtokha Dzong, subject to route and time conditions. Continue towards Paro and, on arrival, visit the historic Paro Rinpung Dzong and explore the charming Paro town. Later, check in to the hotel and relax amidst the peaceful surroundings of the Paro Valley. Overnight stay in Paro.",
+        "description": "After breakfast, check out from the hotel and proceed towards Paro, enjoying a scenic drive through Bhutan’s beautiful mountain landscapes and valleys. En route, enjoy the breathtaking views from Dochula Pass and visit Simtokha Dzong, subject to route and time conditions. Continue towards Paro and, on arrival, visit the historic Paro Rinpung Dzong and explore the charming Paro town. Later, check in to the hotel and relax amidst the peaceful surroundings of the Paro Valley. Overnight stay in Paro.",
         "bullets": [],
         "stops_text": "Scenic Drive to Paro Himalayan Mountain & Valley Views Paro Rinpung Dzong Visit Paro Town Exploration Hotel Check-in & Leisure",
         "meals": "Breakfast & Dinner",
@@ -618,10 +618,10 @@
       },
       {
         "day": 6,
-        "title": "Paro (Hike to Tiger\u2019s Nest)",
-        "description": "After breakfast, proceed for the highlight of your Bhutan journey\u2014the famous Tiger\u2019s Nest Monastery (Taktsang Monastery). Begin the scenic hike through beautiful pine forests and mountain trails, enjoying breathtaking views of the Paro Valley along the way. Reach the spectacular monastery perched dramatically on a cliff and spend time exploring this sacred and historic site. After completing the hike, descend back and return to Paro town. Evening is free for relaxation, shopping or exploring the local surroundings. Overnight stay in Paro.",
+        "title": "Paro (Hike to Tiger’s Nest)",
+        "description": "After breakfast, proceed for the highlight of your Bhutan journey—the famous Tiger’s Nest Monastery (Taktsang Monastery). Begin the scenic hike through beautiful pine forests and mountain trails, enjoying breathtaking views of the Paro Valley along the way. Reach the spectacular monastery perched dramatically on a cliff and spend time exploring this sacred and historic site. After completing the hike, descend back and return to Paro town. Evening is free for relaxation, shopping or exploring the local surroundings. Overnight stay in Paro.",
         "bullets": [],
-        "stops_text": "Tiger\u2019s Nest Monastery Visit Hiking Through Pine Forests Mountain & Paro Valley Views Monastery Exploration Photography Return to Paro & Leisure",
+        "stops_text": "Tiger’s Nest Monastery Visit Hiking Through Pine Forests Mountain & Paro Valley Views Monastery Exploration Photography Return to Paro & Leisure",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
@@ -636,35 +636,35 @@
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Night stay in Hotel",
-      "\u2022Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Night stay in Hotel",
+      "•Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling and Sikkim",
-      "\u2022Any other not mentioned in includes Para."
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling and Sikkim",
+      "•Any other not mentioned in includes Para."
     ],
     "slug": "bhutan-phuentsholing-thimphu-paro-5n-6d",
     "source_id": "pkg06",
-    "permit_note": "Permit Confirmation: Full 6N/7D expedition includes Dochula Pass, Punakha Dzong valley excursion, and Tiger\u2019s Nest monastery hike."
+    "permit_note": "Permit Confirmation: Full 6N/7D expedition includes Dochula Pass, Punakha Dzong valley excursion, and Tiger’s Nest monastery hike."
   },
   {
-    "name": "BHUTAN (PARO-THIMPHU) 4N-5D",
+    "name": "Bhutan Valley Discovery (Paro & Thimphu) – 4N/5D",
     "destination": "Bhutan - The Last Himalayan Kingdom",
     "duration": "5 Days",
     "group_size": "Group of 6",
     "difficulty": "Moderate",
-    "price_original": "\u20b925,000",
-    "price_current": "\u20b920,000 /pax",
-    "overview": "Experience the enchanting beauty of Bhutan on a memorable 4 Nights & 5 Days journey covering the picturesque valleys of Paro and Thimphu. Explore Bhutan\u2019s rich culture, ancient monasteries, majestic dzongs and breathtaking Himalayan landscapes. Visit iconic attractions such as Tiger\u2019s Nest Monastery, Paro Rinpung Dzong, Kyichu Lhakhang, Buddha Dordenma, Memorial Chorten and Tashichho Dzong. This relaxing Himalayan getaway offers a perfect blend of nature, spirituality, culture and scenic beauty, making it ideal for families, couples and leisure travellers.",
+    "price_original": "₹25,000",
+    "price_current": "₹20,000 /pax",
+    "overview": "Experience the enchanting beauty of Bhutan on a memorable 4 Nights & 5 Days journey covering the picturesque valleys of Paro and Thimphu. Explore Bhutan’s rich culture, ancient monasteries, majestic dzongs and breathtaking Himalayan landscapes. Visit iconic attractions such as Tiger’s Nest Monastery, Paro Rinpung Dzong, Kyichu Lhakhang, Buddha Dordenma, Memorial Chorten and Tashichho Dzong. This relaxing Himalayan getaway offers a perfect blend of nature, spirituality, culture and scenic beauty, making it ideal for families, couples and leisure travellers.",
     "highlights": [
       "Thimphu: Buddha Dordenma Statue",
       "Memorial Chorten",
       "Tashichho Dzong",
       "Motithang Takin Preserve",
-      "Thimphu Market & Clock Tower Square.Paro: Tiger\u2019s Nest Monastery (Taktsang)",
+      "Thimphu Market & Clock Tower Square.Paro: Tiger’s Nest Monastery (Taktsang)",
       "Paro Rinpung Dzong",
       "Kyichu Lhakhang",
       "Drukgyel Dzong",
@@ -673,10 +673,10 @@
     "days": [
       {
         "day": 1,
-        "title": "IXB \u2013 PHUENTSHOLING/JAIGAON TRANSFER",
+        "title": "IXB – PHUENTSHOLING/JAIGAON TRANSFER",
         "description": "Arrive at Bagdogra Airport (IXB) and meet your representative before proceeding towards Phuentsholing, the gateway to Bhutan. Enjoy the scenic journey through the lush landscapes of North Bengal. On arrival, complete the required immigration and entry formalities, check in to your hotel and relax. In the evening, you may explore the local market and enjoy the peaceful atmosphere of this border town",
         "bullets": [
-          "\u2708\ufe0f IXB Pickup | \ud83d\ude97 Scenic Drive | \ud83d\udec2 Immigration & Entry Formalities | \ud83c\udfd9\ufe0f Phuentsholing | \ud83d\udecd\ufe0f Local Market."
+          "✈️ IXB Pickup | 🚗 Scenic Drive | 🛂 Immigration & Entry Formalities | 🏙️ Phuentsholing | 🛍️ Local Market."
         ],
         "stops_text": null,
         "meals": "Dinner",
@@ -684,10 +684,10 @@
       },
       {
         "day": 2,
-        "title": "PHUENTSHOLING/JAIGAON \u2013 THIMPHU TRANSFER & SIGHTSEEING",
+        "title": "PHUENTSHOLING/JAIGAON – THIMPHU TRANSFER & SIGHTSEEING",
         "description": "After breakfast, proceed towards Thimphu, the charming capital of Bhutan. Enjoy a scenic drive through beautiful Himalayan valleys, forests and mountain roads. On the way, experience the spectacular Chukha Valley and continue towards Thimphu. After arrival and hotel check-in, visit Memorial Chorten and explore the vibrant streets and local markets of Thimphu.",
         "bullets": [
-          "\ud83d\ude97 Himalayan Scenic Drive | \ud83c\udfd4\ufe0f Chukha Valley | \ud83d\uded5 Memorial Chorten | \ud83c\udfd9\ufe0f Thimphu City | \ud83d\udecd\ufe0f Local Market."
+          "🚗 Himalayan Scenic Drive | 🏔️ Chukha Valley | 🛕 Memorial Chorten | 🏙️ Thimphu City | 🛍️ Local Market."
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -695,10 +695,10 @@
       },
       {
         "day": 3,
-        "title": "THIMPHU \u2013 PARO TRANSFER & SIGHTSEEING",
+        "title": "THIMPHU – PARO TRANSFER & SIGHTSEEING",
         "description": "After breakfast, check out and proceed to the beautiful Paro Valley. Before departure from Thimphu, visit the magnificent Buddha Dordenma Statue, offering panoramic views of the valley, followed by Tashichho Dzong, an impressive fortress and important administrative centre. Continue to Paro and visit Paro Rinpung Dzong and the historic Kyichu Lhakhang. Check in to your hotel and enjoy a relaxing evening in Paro town",
         "bullets": [
-          "\ud83d\uddff Buddha Dordenma | \ud83c\udfef Tashichho Dzong | \ud83d\ude97 Thimphu\u2013Paro Drive | \ud83c\udfef Rinpung Dzong | \ud83d\uded5 Kyichu Lhakhang | \ud83c\udfd4\ufe0f Paro Valley."
+          "🗿 Buddha Dordenma | 🏯 Tashichho Dzong | 🚗 Thimphu–Paro Drive | 🏯 Rinpung Dzong | 🛕 Kyichu Lhakhang | 🏔️ Paro Valley."
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -706,8 +706,8 @@
       },
       {
         "day": 4,
-        "title": "PARO \u2013 TIGER'S NEST MONASTERY EXCURSION",
-        "description": "After an early breakfast, prepare for the highlight of your Bhutan journey\u2014the Tiger's Nest Monastery (Taktsang). Enjoy the scenic hike through pine forests and mountain trails to reach this spectacular monastery perched dramatically on a cliff above the Paro Valley. Spend time exploring the monastery and enjoying breathtaking Himalayan views before hiking back to Paro. The evening is free for relaxation or exploring the charming streets and local shops of Paro. Tiger's Nest Hike | \ud83d\uded5 Taktsang Monastery | \ud83c\udf32 Pine Forest Trail | \ud83c\udfd4\ufe0f Himalayan Views | \ud83d\udcf8 Photography | \ud83d\udecd\ufe0f Paro Town.",
+        "title": "PARO – TIGER'S NEST MONASTERY EXCURSION",
+        "description": "After an early breakfast, prepare for the highlight of your Bhutan journey—the Tiger's Nest Monastery (Taktsang). Enjoy the scenic hike through pine forests and mountain trails to reach this spectacular monastery perched dramatically on a cliff above the Paro Valley. Spend time exploring the monastery and enjoying breathtaking Himalayan views before hiking back to Paro. The evening is free for relaxation or exploring the charming streets and local shops of Paro. Tiger's Nest Hike | 🛕 Taktsang Monastery | 🌲 Pine Forest Trail | 🏔️ Himalayan Views | 📸 Photography | 🛍️ Paro Town.",
         "bullets": [],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -715,10 +715,10 @@
       },
       {
         "day": 5,
-        "title": "PARO \u2013 IXB DEPARTURE",
+        "title": "PARO – IXB DEPARTURE",
         "description": "After breakfast, check out from the hotel and begin your return journey towards Phuentsholing and Bagdogra Airport (IXB) for your onward journey. Enjoy the beautiful Himalayan scenery along the way and conclude your memorable Bhutan holiday filled with cultural experiences, monasteries, valleys and mountain views.",
         "bullets": [
-          "\ud83d\ude97 Paro Departure | \ud83c\udfd4\ufe0f Himalayan Scenic Drive | \ud83d\udec2 Border Formalities | \u2708\ufe0f IXB Drop | \ud83d\udcf8 Last Bhutan Memories."
+          "🚗 Paro Departure | 🏔️ Himalayan Scenic Drive | 🛂 Border Formalities | ✈️ IXB Drop | 📸 Last Bhutan Memories."
         ],
         "stops_text": null,
         "meals": "Dinner",
@@ -726,35 +726,35 @@
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling",
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling",
       "Sikkim & Bhutan.",
-      "\u2022Any other not mentioned in includes Para"
+      "•Any other not mentioned in includes Para"
     ],
     "slug": "paro-tigers-nest-trekking-tour",
     "source_id": "pkg07"
   },
   {
-    "name": "BHUTAN 3N-4D OCT",
+    "name": "Bhutan Essential Escape – 3N/4D",
     "destination": "Bhutan - The Last Himalayan Kingdom",
     "duration": "4 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b920,000",
-    "price_current": "\u20b915,000 /pax",
-    "overview": "Experience the peaceful beauty and unique culture of Bhutan on this wonderful 3 Nights & 4 Days Bhutan tour, covering 1 Night in Thimphu and 2 Nights in Paro. Begin your journey with a scenic drive to Thimphu, the charming capital city of Bhutan, surrounded by beautiful Himalayan landscapes. Explore the city\u2019s cultural attractions, traditional architecture and local markets before continuing to Paro, one of Bhutan\u2019s most picturesque valleys. Discover ancient monasteries, historic landmarks and stunning mountain scenery while enjoying Bhutan\u2019s peaceful atmosphere and traditional way of life. The highlight of the trip is the famous Tiger\u2019s Nest Monastery (Taktsang), dramatically located on a cliff above the Paro Valley. This short Bhutan getaway is perfect for families, couples and travellers looking for a refreshing combination of nature, culture, spirituality and Himalayan adventure.",
+    "price_original": "₹20,000",
+    "price_current": "₹15,000 /pax",
+    "overview": "Experience the peaceful beauty and unique culture of Bhutan on this wonderful 3 Nights & 4 Days Bhutan tour, covering 1 Night in Thimphu and 2 Nights in Paro. Begin your journey with a scenic drive to Thimphu, the charming capital city of Bhutan, surrounded by beautiful Himalayan landscapes. Explore the city’s cultural attractions, traditional architecture and local markets before continuing to Paro, one of Bhutan’s most picturesque valleys. Discover ancient monasteries, historic landmarks and stunning mountain scenery while enjoying Bhutan’s peaceful atmosphere and traditional way of life. The highlight of the trip is the famous Tiger’s Nest Monastery (Taktsang), dramatically located on a cliff above the Paro Valley. This short Bhutan getaway is perfect for families, couples and travellers looking for a refreshing combination of nature, culture, spirituality and Himalayan adventure.",
     "highlights": [
       "Thimphu: Buddha Dordenma Statue",
       "Memorial Chorten",
       "Tashichho Dzong",
       "Motithang Takin Preserve",
-      "Thimphu Market & Clock Tower Square.Paro: Tiger\u2019s Nest Monastery (Taktsang)",
+      "Thimphu Market & Clock Tower Square.Paro: Tiger’s Nest Monastery (Taktsang)",
       "Paro Rinpung Dzong",
       "Kyichu Lhakhang",
       "Drukgyel Dzong",
@@ -763,10 +763,10 @@
     "days": [
       {
         "day": 1,
-        "title": "PARO AIRPORT ARRIVAL \u2013 TRANSFER TO THIMPHU",
+        "title": "PARO AIRPORT ARRIVAL – TRANSFER TO THIMPHU",
         "description": "Airport pickup and scenic drive to Thimphu. Visit Buddha Dordenma Statue, Memorial Chorten, and explore Thimphu town. Overnight in Thimphu.",
         "bullets": [],
-        "stops_text": "Paro Airport Pickup \u2022 Scenic Mountain Drive \u2022 Buddha Dordenma Statue \u2022 Memorial Chorten \u2022 Thimphu Local Market \u2022 Overnight Stay in Thimphu",
+        "stops_text": "Paro Airport Pickup • Scenic Mountain Drive • Buddha Dordenma Statue • Memorial Chorten • Thimphu Local Market • Overnight Stay in Thimphu",
         "meals": "Dinners",
         "stay": "Deluxe Hotel"
       },
@@ -775,16 +775,16 @@
         "title": "THIMPHU SIGHTSEEING TO TRANSFER TO PARO",
         "description": "After breakfast, explore the cultural highlights of Thimphu. Visit Tashichho Dzong, followed by a scenic drive back to Paro. On arrival, check in to the hotel and enjoy the peaceful surroundings.",
         "bullets": [],
-        "stops_text": "Tashichho Dzong \u2022 Bhutanese Culture & Architecture \u2022 Scenic Thimphu\u2013Paro Drive \u2022 Paro Valley Views \u2022 Overnight Stay in Paro",
+        "stops_text": "Tashichho Dzong • Bhutanese Culture & Architecture • Scenic Thimphu–Paro Drive • Paro Valley Views • Overnight Stay in Paro",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
       {
         "day": 3,
-        "title": "PARO SIGHTSEEING & TIGER\u2019S NEST",
-        "description": "After breakfast, experience the famous Tiger\u2019s Nest Monastery (Taktsang) with a memorable hike through the beautiful Himalayan landscape. Later, visit Paro Rinpung Dzong and Kyichu Lhakhang, followed by leisure time in Paro",
+        "title": "PARO SIGHTSEEING & TIGER’S NEST",
+        "description": "After breakfast, experience the famous Tiger’s Nest Monastery (Taktsang) with a memorable hike through the beautiful Himalayan landscape. Later, visit Paro Rinpung Dzong and Kyichu Lhakhang, followed by leisure time in Paro",
         "bullets": [
-          "Tiger\u2019s Nest Monastery Hike \u2022 Taktsang Viewpoint \u2022 Paro Rinpung Dzong \u2022 Kyichu Lhakhang \u2022 Himalayan Mountain Views \u2022 Explore Paro Town \u2022 Overnight Stay in Paro"
+          "Tiger’s Nest Monastery Hike • Taktsang Viewpoint • Paro Rinpung Dzong • Kyichu Lhakhang • Himalayan Mountain Views • Explore Paro Town • Overnight Stay in Paro"
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -795,30 +795,30 @@
         "title": "PARO HOTEL TO PARO AIRPORT DEPARTURE",
         "description": "After breakfast, check out from the hotel and transfer to Paro International Airport according to your flight schedule, concluding your memorable Bhutan journey.",
         "bullets": [],
-        "stops_text": "Breakfast & Hotel Check-out \u2022 Airport Transfer \u2022 Paro Airport Departure \u2022 End of Bhutan Tour",
+        "stops_text": "Breakfast & Hotel Check-out • Airport Transfer • Paro Airport Departure • End of Bhutan Tour",
         "meals": "Breakfast",
         "stay": null
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [],
     "slug": "thimphu-cultural-spiritual-tour",
     "source_id": "pkg08"
   },
   {
-    "name": "SIKKIM-DARJEELING 4N-5D",
+    "name": "Sikkim & Darjeeling Classic – 4N/5D",
     "destination": "Sikkim - The Himalayan Paradise",
     "duration": "5 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b918,000",
-    "price_current": "\u20b915,000 /pax",
-    "overview": "Embark on a memorable 4 Nights & 5 Days journey through the enchanting Eastern Himalayas, covering the beautiful destinations of Kalimpong, Gangtok and Darjeeling. Your holiday begins from NJP Railway Station or Bagdogra Airport, followed by a scenic drive to the peaceful hill town of Kalimpong, surrounded by lush green valleys and magnificent mountain landscapes. Explore the charm of Kalimpong with visits to popular attractions and enjoy the pleasant atmosphere of this picturesque destination. Continue your journey towards Gangtok, the vibrant capital of Sikkim, where breathtaking views, peaceful monasteries, beautiful waterfalls and scenic viewpoints create an unforgettable experience. Spend time exploring the famous MG Marg, enjoying local shopping, caf\u00e9s and the unique culture of Sikkim. The journey then continues towards Darjeeling, one of the most loved hill stations in India, known for its rolling tea gardens, cool mountain climate and spectacular Himalayan scenery. Experience the magical sunrise from Tiger Hill, visit the historic Ghoom Monastery and enjoy the fascinating Batasia Loop, while taking in panoramic views of the surrounding mountains. With a perfect combination of natural beauty, sightseeing, local culture, peaceful surroundings and refreshing mountain experiences, this tour is ideal for families, couples, honeymooners and leisure travellers looking for a memorable Himalayan getaway. From the serene beauty of Kalimpong and the vibrant charm of Gangtok to the timeless appeal of Darjeeling, this carefully planned Sikkim\u2013Darjeeling tour via Kalimpong promises beautiful landscapes, unforgettable experiences and cherished memories that will stay with you long after your journey ends.",
+    "price_original": "₹18,000",
+    "price_current": "₹15,000 /pax",
+    "overview": "Embark on a memorable 4 Nights & 5 Days journey through the enchanting Eastern Himalayas, covering the beautiful destinations of Kalimpong, Gangtok and Darjeeling. Your holiday begins from NJP Railway Station or Bagdogra Airport, followed by a scenic drive to the peaceful hill town of Kalimpong, surrounded by lush green valleys and magnificent mountain landscapes. Explore the charm of Kalimpong with visits to popular attractions and enjoy the pleasant atmosphere of this picturesque destination. Continue your journey towards Gangtok, the vibrant capital of Sikkim, where breathtaking views, peaceful monasteries, beautiful waterfalls and scenic viewpoints create an unforgettable experience. Spend time exploring the famous MG Marg, enjoying local shopping, cafés and the unique culture of Sikkim. The journey then continues towards Darjeeling, one of the most loved hill stations in India, known for its rolling tea gardens, cool mountain climate and spectacular Himalayan scenery. Experience the magical sunrise from Tiger Hill, visit the historic Ghoom Monastery and enjoy the fascinating Batasia Loop, while taking in panoramic views of the surrounding mountains. With a perfect combination of natural beauty, sightseeing, local culture, peaceful surroundings and refreshing mountain experiences, this tour is ideal for families, couples, honeymooners and leisure travellers looking for a memorable Himalayan getaway. From the serene beauty of Kalimpong and the vibrant charm of Gangtok to the timeless appeal of Darjeeling, this carefully planned Sikkim–Darjeeling tour via Kalimpong promises beautiful landscapes, unforgettable experiences and cherished memories that will stay with you long after your journey ends.",
     "highlights": [
       "Tashi View Point",
       "Ganesh Tok",
@@ -837,19 +837,19 @@
     "days": [
       {
         "day": 1,
-        "title": "Arrival at NJP/IXB \u2013 Transfer to Zuluk",
+        "title": "Arrival at NJP/IXB – Transfer to Zuluk",
         "description": "Arrive at NJP Railway Station or Bagdogra Airport (IXB) and meet our representative. Begin your scenic journey towards Zuluk through the historic Old Silk Route. Enjoy the breathtaking mountain landscapes, winding roads, lush valleys and spectacular Himalayan scenery along the way. On arrival at Zuluk, check in to your hotel/homestay and relax. If time permits, enjoy the peaceful surroundings and beautiful mountain views.",
         "bullets": [],
-        "stops_text": "Old Silk Route \u2022 Zuluk Village \u2022 Scenic Mountain Drive \u2022 Himalayan Valleys \u2022 Mountain Photography \u2022 Sunset Views",
+        "stops_text": "Old Silk Route • Zuluk Village • Scenic Mountain Drive • Himalayan Valleys • Mountain Photography • Sunset Views",
         "meals": "Breakfast",
         "stay": "Delux Hotel"
       },
       {
         "day": 2,
-        "title": "ZULUK SIGHTSEEING \u2192 TRANSFER TO NAMCHI",
+        "title": "ZULUK SIGHTSEEING → TRANSFER TO NAMCHI",
         "description": "Start your morning with the spectacular Himalayan scenery around Zuluk. After breakfast, explore the beautiful Silk Route region with visits to Thambi View Point, Lungthung and Nathang Valley, offering panoramic views of the Eastern Himalayas and, on clear days, magnificent views of Kanchenjunga. Later, proceed towards Namchi through scenic mountain roads. On arrival, check in to the hotel and relax.",
         "bullets": [],
-        "stops_text": "Zuluk \u2022 Thambi View Point \u2022 Lungthung \u2022 Nathang Valley \u2022 Himalayan Views \u2022 Kanchenjunga Views \u2022 Silk Route \u2022 Scenic Drive",
+        "stops_text": "Zuluk • Thambi View Point • Lungthung • Nathang Valley • Himalayan Views • Kanchenjunga Views • Silk Route • Scenic Drive",
         "meals": "Breakfast & Dinner",
         "stay": "Premium hotel"
       },
@@ -858,7 +858,7 @@
         "title": "NAMCHI SIGHTSEEN TO DARJEELING DROP",
         "description": "Samdruptse Hill and Siddhesvara Dham (Char Dham). Enjoy the peaceful atmosphere, impressive Shiva statue and panoramic views of the surrounding hills and valleys. Later, proceed towards Darjeeling through beautiful mountain roads and lush tea-growing landscapes. On arrival, check in to your hotel and enjoy the evening at leisure around Chowrasta and Mall Road",
         "bullets": [],
-        "stops_text": "Samdruptse Hill \u2022 Siddhesvara Dham/Char Dham \u2022 Giant Shiva Statue \u2022 Himalayan Valley Views \u2022 Tea Gardens \u2022 Scenic Drive \u2022 Chowrasta \u2022 Mall Road",
+        "stops_text": "Samdruptse Hill • Siddhesvara Dham/Char Dham • Giant Shiva Statue • Himalayan Valley Views • Tea Gardens • Scenic Drive • Chowrasta • Mall Road",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
@@ -867,43 +867,43 @@
         "title": "DARJEELING FULL-DAY SIGHTSEEING",
         "description": "Begin your day early with a visit to Tiger Hill to witness the spectacular sunrise over the Himalayan ranges and, subject to weather conditions, the magnificent Kanchenjunga. Return via Ghoom Monastery and Batasia Loop. After breakfast, continue Darjeeling sightseeing with visits to the Darjeeling Tea Garden, Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park and Tenzing Rock. Later, enjoy free time at Chowrasta and Mall Road for shopping and leisure.",
         "bullets": [],
-        "stops_text": "Tiger Hill Sunrise \u2022 Kanchenjunga Views \u2022 Ghoom Monastery \u2022 Batasia Loop \u2022 Darjeeling Tea Garden \u2022 Himalayan Mountaineering Institute \u2022 Zoological Park \u2022 Tenzing Rock \u2022 Chowrasta \u2022 Mall Road",
+        "stops_text": "Tiger Hill Sunrise • Kanchenjunga Views • Ghoom Monastery • Batasia Loop • Darjeeling Tea Garden • Himalayan Mountaineering Institute • Zoological Park • Tenzing Rock • Chowrasta • Mall Road",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
       {
         "day": 5,
-        "title": "DARJEELING \u2192 NJP/IXB DEPARTURE",
-        "description": "After breakfast, check out from the hotel and proceed towards NJP Railway Station or Bagdogra Airport (IXB). Enjoy the final views of the beautiful Himalayan foothills and tea gardens during your journey. On arrival, you will be dropped at the railway station or airport for your onward journey, marking the end of your memorable Sikkim\u2013Darjeeling via Zuluk tour.",
+        "title": "DARJEELING → NJP/IXB DEPARTURE",
+        "description": "After breakfast, check out from the hotel and proceed towards NJP Railway Station or Bagdogra Airport (IXB). Enjoy the final views of the beautiful Himalayan foothills and tea gardens during your journey. On arrival, you will be dropped at the railway station or airport for your onward journey, marking the end of your memorable Sikkim–Darjeeling via Zuluk tour.",
         "bullets": [],
-        "stops_text": "Hotel Check-out \u2022 Scenic Mountain Drive \u2022 Tea Garden Views \u2022 Himalayan Foothills \u2022 Photography \u2022 NJP/IXB Drop-off",
+        "stops_text": "Hotel Check-out • Scenic Mountain Drive • Tea Garden Views • Himalayan Foothills • Photography • NJP/IXB Drop-off",
         "meals": "Dinner",
         "stay": null
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling and Sikkim",
-      "\u2022Any other not mentioned in includes Para."
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling and Sikkim",
+      "•Any other not mentioned in includes Para."
     ],
     "slug": "kalimpong-orchid-monastery-tour",
     "source_id": "pkg09",
-    "source_disclosure": "Archive Route Advisory: In the original business content archive, this package overview references Kalimpong, Gangtok & Darjeeling while the detailed day sequence traces the high-altitude Zuluk & Namchi circuit. Our desk coordinates either route on request at the published \u20b915,000 /pax rate."
+    "source_disclosure": "Archive Route Advisory: In the original business content archive, this package overview references Kalimpong, Gangtok & Darjeeling while the detailed day sequence traces the high-altitude Zuluk & Namchi circuit. Our desk coordinates either route on request at the published ₹15,000 /pax rate."
   },
   {
-    "name": "DARJEELING (TIGER HILL SUNRISE)3N-4D",
+    "name": "Darjeeling Tiger Hill Sunrise – 3N/4D",
     "destination": "Darjeeling - Queen of the Himalayas",
     "duration": "4 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b912,000",
-    "price_current": "\u20b910,000 /pax",
+    "price_original": "₹12,000",
+    "price_current": "₹10,000 /pax",
     "overview": "Discover the timeless charm of Darjeeling, the Queen of the Himalayas. This tour takes you through lush tea gardens, offers a ride on the iconic Darjeeling Himalayan Railway (Toy Train), and treats you to breathtaking views of the Kanchenjunga from Tiger Hill. Visit the Himalayan Mountaineering Institute, explore the vibrant local markets, and immerse yourself in the rich colonial heritage of this legendary hill station.",
     "highlights": [
       "Tiger Hill sunrise",
@@ -953,40 +953,40 @@
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling and Sikkim",
-      "\u2022Any other not mentioned in includes Para."
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling and Sikkim",
+      "•Any other not mentioned in includes Para."
     ],
     "slug": "darjeeling-tea-toy-train-tour",
     "source_id": "pkg10"
   },
   {
-    "name": "SIKKIM (GANGTOK-LACHUNG-PELLING) 5N-6D",
+    "name": "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D",
     "destination": "Sikkim - The Himalayan Paradise",
     "duration": "6 Days",
     "group_size": "Group of 6",
     "difficulty": "Moderate",
-    "price_original": "\u20b920,000",
-    "price_current": "\u20b918,000 /pax",
-    "overview": "Experience the beauty of Sikkim on a memorable 5 Nights/6 Days journey covering Gangtok, Lachung and Pelling. Explore Gangtok\u2019s charming MG Marg, monasteries and Himalayan viewpoints, then travel to the picturesque mountain village of Lachung and discover the stunning Yumthang Valley and Zero Point, subject to permits and weather conditions. Continue to Pelling to enjoy breathtaking Kanchenjunga views, visit Pemayangtse Monastery and Rabdentse Ruins, and experience the peaceful beauty of the Himalayas. This tour is perfect for travellers looking for mountains, nature, monasteries, scenic drives and unforgettable Himalayan experiences.",
+    "price_original": "₹20,000",
+    "price_current": "₹18,000 /pax",
+    "overview": "Experience the beauty of Sikkim on a memorable 5 Nights/6 Days journey covering Gangtok, Lachung and Pelling. Explore Gangtok’s charming MG Marg, monasteries and Himalayan viewpoints, then travel to the picturesque mountain village of Lachung and discover the stunning Yumthang Valley and Zero Point, subject to permits and weather conditions. Continue to Pelling to enjoy breathtaking Kanchenjunga views, visit Pemayangtse Monastery and Rabdentse Ruins, and experience the peaceful beauty of the Himalayas. This tour is perfect for travellers looking for mountains, nature, monasteries, scenic drives and unforgettable Himalayan experiences.",
     "highlights": [
       "Sikkim 5N/6D Tour Highlights",
-      "\ud83c\udf06 Gangtok & MG Marg",
-      "\ud83c\udfd4\ufe0f Scenic Lachung",
-      "\ud83c\udf38 Yumthang Valley",
-      "\u2744\ufe0f Zero Point",
+      "🌆 Gangtok & MG Marg",
+      "🏔️ Scenic Lachung",
+      "🌸 Yumthang Valley",
+      "❄️ Zero Point",
       "subject to permit & weather",
-      "\ud83d\udca6 Beautiful waterfalls & mountain views",
-      "\ud83d\uded5 Pemayangtse Monastery",
-      "\ud83c\udfde\ufe0f Rabdentse Ruins",
-      "\ud83c\udf04 Pelling & Kanchenjunga views",
-      "\ud83d\ude97 Scenic Himalayan road journeys"
+      "💦 Beautiful waterfalls & mountain views",
+      "🛕 Pemayangtse Monastery",
+      "🏞️ Rabdentse Ruins",
+      "🌄 Pelling & Kanchenjunga views",
+      "🚗 Scenic Himalayan road journeys"
     ],
     "days": [
       {
@@ -1019,7 +1019,7 @@
       {
         "day": 4,
         "title": "Yumthang Valley & Return to Gangtok",
-        "description": "After breakfast, proceed from Lachung to the breathtaking Yumthang Valley, popularly known as the \u201cValley of Flowers.\u201d Enjoy the spectacular views of snow-capped Himalayan peaks, alpine meadows, rivers and seasonal flowers, with an optional visit to Zero Point, subject to weather and road conditions. After sightseeing, return to Lachung and begin the scenic drive back to Gangtok, enjoying the beautiful mountain landscapes and waterfalls along the way. On arrival in Gangtok, check in to the hotel and relax. Overnight stay in Gangtok.",
+        "description": "After breakfast, proceed from Lachung to the breathtaking Yumthang Valley, popularly known as the “Valley of Flowers.” Enjoy the spectacular views of snow-capped Himalayan peaks, alpine meadows, rivers and seasonal flowers, with an optional visit to Zero Point, subject to weather and road conditions. After sightseeing, return to Lachung and begin the scenic drive back to Gangtok, enjoying the beautiful mountain landscapes and waterfalls along the way. On arrival in Gangtok, check in to the hotel and relax. Overnight stay in Gangtok.",
         "bullets": [],
         "stops_text": "Yumthang Valley Sightseeing Zero Point Visit (optional/subject to permits & weather) Snow-Capped Mountain Views Valley & River Photography Scenic Drive Back to Gangtok",
         "meals": "Breakfast & Dinner",
@@ -1045,23 +1045,23 @@
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [],
     "slug": "lachung-yumthang-valley-tour",
     "source_id": "pkg11"
   },
   {
-    "name": "SIKKIM (NATHULA) 3N-4D",
+    "name": "Sikkim & Nathu La Border Pass – 3N/4D",
     "destination": "Sikkim - The Himalayan Paradise",
     "duration": "4 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b914,000",
-    "price_current": "\u20b910,500 /pax",
+    "price_original": "₹14,000",
+    "price_current": "₹10,500 /pax",
     "overview": "Experience the magic of Gangtok, the capital of Sikkim, with this comprehensive tour package. Visit the iconic Rumtek Monastery, stroll along the vibrant MG Marg, and marvel at the pristine Tsomgo Lake surrounded by snow-capped peaks. This package offers a perfect blend of culture, spirituality, and natural beauty in the Eastern Himalayas.",
     "highlights": [
       "Rumtek Monastery",
@@ -1074,10 +1074,10 @@
     "days": [
       {
         "day": 1,
-        "title": "IXB/NJP \u2013 GANGTOK TRANSFER",
-        "description": "Arrive at Bagdogra Airport (IXB) / NJP Railway Station and proceed towards Gangtok, the beautiful capital of Sikkim. Enjoy the scenic journey through lush green forests, mountain valleys and the Teesta River. On arrival, check in to the hotel and relax. Evening is free to explore MG Marg, the vibrant heart of Gangtok, with its caf\u00e9s, shops and pleasant mountain atmosphere.",
+        "title": "IXB/NJP – GANGTOK TRANSFER",
+        "description": "Arrive at Bagdogra Airport (IXB) / NJP Railway Station and proceed towards Gangtok, the beautiful capital of Sikkim. Enjoy the scenic journey through lush green forests, mountain valleys and the Teesta River. On arrival, check in to the hotel and relax. Evening is free to explore MG Marg, the vibrant heart of Gangtok, with its cafés, shops and pleasant mountain atmosphere.",
         "bullets": [
-          "\ud83d\ude97 Airport/NJP Pickup | \ud83c\udf04 Scenic Himalayan Drive | \ud83c\udfde\ufe0f Teesta River Views | \ud83c\udfe8 Hotel Check-in | \ud83d\udecd\ufe0f MG Marg."
+          "🚗 Airport/NJP Pickup | 🌄 Scenic Himalayan Drive | 🏞️ Teesta River Views | 🏨 Hotel Check-in | 🛍️ MG Marg."
         ],
         "stops_text": null,
         "meals": "Dinner",
@@ -1085,8 +1085,8 @@
       },
       {
         "day": 2,
-        "title": "GANGTOK \u2013 TSOMGO LAKE, BABA MANDIR & NATHULA PASS EXCURSION",
-        "description": "After breakfast, proceed for an exciting full-day excursion to Tsomgo Lake, a spectacular high-altitude glacial lake surrounded by majestic mountains. Continue to Baba Harbhajan Singh Mandir, a popular pilgrimage and tourist attraction. Later, proceed towards the historic Nathu La Pass, located on the Indo-China border, subject to permit and weather conditions. Return to Gangtok by evening and enjoy leisure time. : \ud83c\udfd4\ufe0f Nathu La Pass | \ud83c\udf0a Tsomgo Lake | \ud83d\uded5 Baba Mandir | \u2744\ufe0f Snow-Covered Mountains | \ud83c\uddee\ud83c\uddf3 Indo-China Border Views | \ud83d\udcf8 Scenic Photography.",
+        "title": "GANGTOK – TSOMGO LAKE, BABA MANDIR & NATHULA PASS EXCURSION",
+        "description": "After breakfast, proceed for an exciting full-day excursion to Tsomgo Lake, a spectacular high-altitude glacial lake surrounded by majestic mountains. Continue to Baba Harbhajan Singh Mandir, a popular pilgrimage and tourist attraction. Later, proceed towards the historic Nathu La Pass, located on the Indo-China border, subject to permit and weather conditions. Return to Gangtok by evening and enjoy leisure time. : 🏔️ Nathu La Pass | 🌊 Tsomgo Lake | 🛕 Baba Mandir | ❄️ Snow-Covered Mountains | 🇮🇳 Indo-China Border Views | 📸 Scenic Photography.",
         "bullets": [],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -1097,7 +1097,7 @@
         "title": "GANGTOK FULL-DAY LOCAL SIGHTSEEING",
         "description": "After breakfast, explore the major attractions of Gangtok. Visit Rumtek Monastery, Banjhakri Falls, Namgyal Institute of Tibetology, Do Drul Chorten, Flower Exhibition Centre and Tashi View Point. Experience Sikkim's beautiful Buddhist culture, waterfalls, monasteries and panoramic Himalayan scenery. Evening is free for shopping and leisure at MG Marg",
         "bullets": [
-          "\ud83d\uded5 Rumtek Monastery | \ud83d\udca6 Banjhakri Falls | \ud83c\udfd4\ufe0f Tashi View Point | \ud83c\udf38 Flower Exhibition Centre | \u2638\ufe0f Do Drul Chorten | \ud83d\udecd\ufe0f MG Marg."
+          "🛕 Rumtek Monastery | 💦 Banjhakri Falls | 🏔️ Tashi View Point | 🌸 Flower Exhibition Centre | ☸️ Do Drul Chorten | 🛍️ MG Marg."
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -1105,10 +1105,10 @@
       },
       {
         "day": 4,
-        "title": "GANGTOK \u2013 IXB/NJP DEPARTURE",
+        "title": "GANGTOK – IXB/NJP DEPARTURE",
         "description": "After breakfast, check out from the hotel and proceed towards Bagdogra Airport (IXB) / NJP Railway Station for your onward journey. Enjoy the scenic mountain drive and the last beautiful views of Sikkim before your tour comes to an end.",
         "bullets": [
-          "\ud83d\ude97 Gangtok Departure | \ud83c\udf04 Himalayan Views | \ud83d\udcf8 Scenic Journey | \u2708\ufe0f IXB Airport Drop / \ud83d\ude86 NJP Railway Station Drop."
+          "🚗 Gangtok Departure | 🌄 Himalayan Views | 📸 Scenic Journey | ✈️ IXB Airport Drop / 🚆 NJP Railway Station Drop."
         ],
         "stops_text": null,
         "meals": "Dinner",
@@ -1116,27 +1116,27 @@
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Nights stay in Hotel",
-      "\u2022 Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Nights stay in Hotel",
+      "• Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling and Sikkim",
-      "\u2022Any other not mentioned in includes Para."
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling and Sikkim",
+      "•Any other not mentioned in includes Para."
     ],
     "slug": "gangtok-tsomgo-lake-tour",
     "source_id": "pkg12"
   },
   {
-    "name": "SIKKIM 2N-3D",
+    "name": "Sikkim Quick Getaway – 2N/3D",
     "destination": "Sikkim - The Himalayan Paradise",
     "duration": "3 Days",
     "group_size": "Group of 6",
     "difficulty": "Easy",
-    "price_original": "\u20b99,500",
-    "price_current": "\u20b97,500 /pax",
+    "price_original": "₹9,500",
+    "price_current": "₹7,500 /pax",
     "overview": "A Gangtok tour takes you to the vibrant hill capital of Sikkim, sitting at an altitude of 1,650 meters. Famous for its clean streets, panoramic Kanchenjunga views, and rich Buddhist culture, a typical trip involves scenic mountain drives, high-altitude lakes, and peaceful monasteries.",
     "highlights": [
       "Rumtek Monastery",
@@ -1147,10 +1147,10 @@
     "days": [
       {
         "day": 1,
-        "title": "iXB/NJP \u2013 GANGTOK TRANSFER & LOCAL SIGHTSEEING",
+        "title": "iXB/NJP – GANGTOK TRANSFER & LOCAL SIGHTSEEING",
         "description": "Arrive at Bagdogra Airport (IXB) / NJP Railway Station and proceed towards Gangtok, enjoying a scenic drive through the Himalayan foothills, forests and mountain valleys. On arrival, check in to the hotel and relax. Later, explore the local attractions of Gangtok, including MG Marg, Lal Bazaar and nearby viewpoints. Enjoy the pleasant evening atmosphere of this beautiful hill capital.",
         "bullets": [
-          "\ud83d\ude97 Airport/Railway Pickup | \ud83c\udf04 Scenic Mountain Drive | \ud83c\udfd9\ufe0f Gangtok City | \ud83d\udecd\ufe0f MG Marg | \ud83d\udcf8 Himalayan Views."
+          "🚗 Airport/Railway Pickup | 🌄 Scenic Mountain Drive | 🏙️ Gangtok City | 🛍️ MG Marg | 📸 Himalayan Views."
         ],
         "stops_text": null,
         "meals": "Dinner",
@@ -1158,10 +1158,10 @@
       },
       {
         "day": 2,
-        "title": "GANGTOK \u2013 TSOMGO LAKE & BABA MANDIR EXCURSION",
+        "title": "GANGTOK – TSOMGO LAKE & BABA MANDIR EXCURSION",
         "description": "After breakfast, proceed for an exciting excursion to Tsomgo Lake, a stunning high-altitude glacial lake surrounded by snow-covered mountains. Continue to Baba Harbhajan Singh Mandir, a famous pilgrimage and tourist attraction in East Sikkim. If permitted and included in the itinerary, you may also visit Nathu La Pass, the historic Indo-China border point. Return to Gangtok by evening and enjoy leisure time at MG Marg.",
         "bullets": [
-          "\ud83c\udfd4\ufe0f Tsomgo Lake | \ud83d\uded5 Baba Mandir | \ud83c\uddee\ud83c\uddf3 Nathu La Pass* | \u2744\ufe0f Snow/Mountain Views | \ud83d\udcf8 Scenic Photography | \ud83d\udecd\ufe0f MG Marg."
+          "🏔️ Tsomgo Lake | 🛕 Baba Mandir | 🇮🇳 Nathu La Pass* | ❄️ Snow/Mountain Views | 📸 Scenic Photography | 🛍️ MG Marg."
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -1169,10 +1169,10 @@
       },
       {
         "day": 3,
-        "title": "GANGTOK \u2013 IXB/NJP DEPARTURE",
+        "title": "GANGTOK – IXB/NJP DEPARTURE",
         "description": "After breakfast, check out from the hotel and proceed towards Bagdogra Airport/NJP Railway Station for your onward journey. Enjoy the beautiful mountain scenery along the way and conclude your memorable Sikkim holiday with wonderful Himalayan memories",
         "bullets": [
-          "\ud83d\ude97 Hotel Checkout | \ud83c\udf04 Himalayan Scenery | \ud83d\udcf8 Mountain Views | \u2708\ufe0f IXB Drop / \ud83d\ude86 NJP Drop."
+          "🚗 Hotel Checkout | 🌄 Himalayan Scenery | 📸 Mountain Views | ✈️ IXB Drop / 🚆 NJP Drop."
         ],
         "stops_text": null,
         "meals": "Breakfast",
@@ -1180,28 +1180,28 @@
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Night stay in Hotel",
-      "\u2022Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Night stay in Hotel",
+      "•Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling and Sikkim",
-      "\u2022Any other not mentioned in includes Para."
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling and Sikkim",
+      "•Any other not mentioned in includes Para."
     ],
     "slug": "sikkim-wonders-amp-gangtok",
     "source_id": "pkg13"
   },
   {
-    "name": "SIKKIM- DARJEELING (via PELLING) 5N-6D",
+    "name": "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D",
     "destination": "Sikkim - The Himalayan Paradise",
     "duration": "6 Days",
     "group_size": "Group of 6",
     "difficulty": "Moderate",
-    "price_original": "\u20b925,000",
-    "price_current": "\u20b920,000 /pax",
-    "overview": "The Sikkim\u2013Darjeeling 5 Nights/6 Days tour via Pelling is a wonderful journey through the scenic mountains of Northeast India, offering a perfect combination of nature, culture, monasteries, and breathtaking Himalayan views. The trip begins with exploring the beautiful landscapes of Sikkim, followed by a visit to Pelling, a peaceful hill destination famous for its stunning views of the Kanchenjunga range, monasteries, waterfalls, and lush green valleys. The journey then continues to Darjeeling, one of India\u2019s most popular hill stations, known for its famous tea gardens, colonial charm, toy train, and spectacular sunrise views over the Himalayas. During the tour, travelers can enjoy beautiful mountain roads, local cuisine, traditional culture, peaceful surroundings, and refreshing weather. This 5 Nights/6 Days Sikkim\u2013Darjeeling tour via Pelling is ideal for tourists looking for a memorable Himalayan holiday filled with scenic beauty, relaxation, and unforgettable experiences.",
+    "price_original": "₹25,000",
+    "price_current": "₹20,000 /pax",
+    "overview": "The Sikkim–Darjeeling 5 Nights/6 Days tour via Pelling is a wonderful journey through the scenic mountains of Northeast India, offering a perfect combination of nature, culture, monasteries, and breathtaking Himalayan views. The trip begins with exploring the beautiful landscapes of Sikkim, followed by a visit to Pelling, a peaceful hill destination famous for its stunning views of the Kanchenjunga range, monasteries, waterfalls, and lush green valleys. The journey then continues to Darjeeling, one of India’s most popular hill stations, known for its famous tea gardens, colonial charm, toy train, and spectacular sunrise views over the Himalayas. During the tour, travelers can enjoy beautiful mountain roads, local cuisine, traditional culture, peaceful surroundings, and refreshing weather. This 5 Nights/6 Days Sikkim–Darjeeling tour via Pelling is ideal for tourists looking for a memorable Himalayan holiday filled with scenic beauty, relaxation, and unforgettable experiences.",
     "highlights": [
       "A classic 5-night/6-day Sikkim and Darjeeling tour via Pelling covers Bagdogra/NJP to Gangtok",
       "Tsomgo Lake",
@@ -1213,10 +1213,10 @@
     "days": [
       {
         "day": 1,
-        "title": "New Jalpaiguri Railway Station(NJP)/Bagdogra Airport(IXB) \u2013 Gangtok (130 km/4 hrs drive)",
+        "title": "New Jalpaiguri Railway Station(NJP)/Bagdogra Airport(IXB) – Gangtok (130 km/4 hrs drive)",
         "description": "Arrival at NJP/Bagdogra. After a warm welcome, our representative will drive you to Gangtok (1437 m) and assist you to check in at the hotel. Freshen up and relax for some time. In the evening, you can go for a stroll on the MG Marg. Stay overnight at the hotel.",
         "bullets": [],
-        "stops_text": "Pickup from Bagdogra Airport / New Jalpaiguri Railway Station \u2022 Transfer to Gangtok (4\u20135 hrs) \u2022 Check-in & relax \u2022 Evening walk at MG Marg",
+        "stops_text": "Pickup from Bagdogra Airport / New Jalpaiguri Railway Station • Transfer to Gangtok (4–5 hrs) • Check-in & relax • Evening walk at MG Marg",
         "meals": "Dinner",
         "stay": "Deluxe Hotel"
       },
@@ -1225,16 +1225,16 @@
         "title": "Tsomgo Lake, Baba Mandir & Nathula Pass",
         "description": "After a leisurely breakfast, at around 8 am leave for Tsomgo Lake (12,400 ft/3750 m/3 hrs drive) and Baba Harbhajan Mandir( 13,200 ft/4000 m). The zig-zag road through craggy mountain terrain takes you to Tsomgo Lake. Located at an altitude of 12,400 ft, the lake is enveloped in ethereal beauty and is considered sacred. The lake dons different looks in different seasons. In winters it gets covered in snow while in spring colourful flowers around the lake add life to it. Baba Harbhajan Mandir or the shrine is a must-visit place of Sikkim as it is dedicated to Baba Harbhajan Singh who was a brave Indian soldier. While carrying supplies to a remote post he died near the Nathula Pass in eastern Sikkim due to bad weather condition. After the excursion, we will drive you back to Gangtok. Stay overnight at the hotel. Note: You can also visit Nathula Pass on the same day at an additional cost. Nathula Pass is located at an altitude of 14,140 feet and is one of the highest motorable passes of India. It is one of the oldest trading border posts linking India and Tibet.",
         "bullets": [],
-        "stops_text": "After Breakfast Visit Tsomgo (Changu) Lake \u2022 Baba Mandir \u2022 Optional: Nathula Pass (subject to permit, weather and road conditions) \u2022 Return to Gangtok \u2022 Evening free at MG Marg \u2022 Overnight: Gangtok",
+        "stops_text": "After Breakfast Visit Tsomgo (Changu) Lake • Baba Mandir • Optional: Nathula Pass (subject to permit, weather and road conditions) • Return to Gangtok • Evening free at MG Marg • Overnight: Gangtok",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
       {
         "day": 3,
-        "title": "Gangtok \u2013 Pelling(120 km/5.5 hrs drive)",
+        "title": "Gangtok – Pelling(120 km/5.5 hrs drive)",
         "description": "After breakfast, we will drive you to Pelling. The journey from Gangtok to Pelling is pleasing as you will drive past the gorgeous tea gardens, majestic mountains, and scenic landscape. Pelling is a lovely town located amidst the pine forest. It offers great views of snow-capped mountains and the might Kangchenjunga. It is also a home to age-old monasteries. After a long drive of more than 5 hours you will be tired, so take rest and spend the rest of the day at leisure.",
         "bullets": [],
-        "stops_text": "Breakfast and checkout \u2022 Drive to Pelling (approx. 4\u20135 hrs) \u2022 Check in at Pelling \u2022 Evening at leisure \u2022 Overnight: Pelling",
+        "stops_text": "Breakfast and checkout • Drive to Pelling (approx. 4–5 hrs) • Check in at Pelling • Evening at leisure • Overnight: Pelling",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
@@ -1243,7 +1243,7 @@
         "title": "Pelling local sightseeing & transfer to Darjeeling.",
         "description": "After breakfast, proceed for Pelling local sightseeing covering Pemayangtse Monastery, Rabdentse Ruins, Khecheopalri Lake, Kanchenjunga Falls and Rimbi Waterfalls, followed by a scenic mountain transfer to Darjeeling. Check in to your hotel in Darjeeling for an overnight stay.",
         "bullets": [],
-        "stops_text": "Pemayangtse Monastery \u2022 Rabdentse Ruins \u2022 Khecheopalri Lake \u2022 Kanchenjunga Falls & Rimbi Waterfalls \u2022 Transfer to Darjeeling \u2022 Overnight: Darjeeling",
+        "stops_text": "Pemayangtse Monastery • Rabdentse Ruins • Khecheopalri Lake • Kanchenjunga Falls & Rimbi Waterfalls • Transfer to Darjeeling • Overnight: Darjeeling",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel",
         "note": "Published source placed the Pelling sightseeing text in a duplicate Day 5 block; reconciled here with the Day 4 Pelling sightseeing & Darjeeling transfer heading."
@@ -1253,53 +1253,53 @@
         "title": "Darjeeling(Full day local sightseeing)",
         "description": "Begin the journey early morning (around 4 am) and drive to the famous Tiger Hill (2590 m) to treat your senses with mind-blowing views of the sunrise over Mt. Kanchenjunga. It is the highest point of this hill station. While coming back from there visit Batasia Loop and Ghoom Monastery. Enjoy a good breakfast and then visit Japanese Temple which reflects traditional Japanese architecture and is a well known Buddhist pilgrimage. Other attractions which will be covered are Padmaja Naidu Himalayan Zoological Park(closed on Thursday), Himalayan Mountaineering Institute, Tenzing Rock, Peace Pagoda and Chitrey Tea Garden(outer view). In the evening take a stroll along the Mall Road.",
         "bullets": [],
-        "stops_text": "Early morning sunrise at Tiger Hill \u2022 Batasia Loop \u2022 Ghoom Monastery \u2022 Himalayan Mountaineering Institute \u2022 Padmaja Naidu Himalayan Zoological Park \u2022 Tea Garden",
+        "stops_text": "Early morning sunrise at Tiger Hill • Batasia Loop • Ghoom Monastery • Himalayan Mountaineering Institute • Padmaja Naidu Himalayan Zoological Park • Tea Garden",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
       {
         "day": 6,
-        "title": "Darjeeling \u2013 (NJP)/Bagdogra Airport(IXB) (88 km/3 hrs drive)",
+        "title": "Darjeeling – (NJP)/Bagdogra Airport(IXB) (88 km/3 hrs drive)",
         "description": "After breakfast, check out from the hotel and we will drive you back to New Jalpaiguri Railway Station(NJP)/Bagdogra Airport(IXB) with memories to cherish for long!",
         "bullets": [],
-        "stops_text": "Transfer to Bagdogra Airport / New Jalpaiguri Railway Station \u2022 Tour ends with beautiful memories",
+        "stops_text": "Transfer to Bagdogra Airport / New Jalpaiguri Railway Station • Tour ends with beautiful memories",
         "meals": "Breakfast",
         "stay": null
       }
     ],
     "inclusions": [
-      "\u2022Reserved vehicle for Transfer & Sightseeing.",
-      "\u2022All sightseeing as per the Tour Itinerary.",
-      "\u2022Night stay in Hotel",
-      "\u2022Accommodation in Hotel"
+      "•Reserved vehicle for Transfer & Sightseeing.",
+      "•All sightseeing as per the Tour Itinerary.",
+      "•Night stay in Hotel",
+      "•Accommodation in Hotel"
     ],
     "exclusions": [
-      "\u2022Any personal expenses.",
-      "\u2022All Taxes and Permits etc. for Darjeeling and Sikkim",
-      "\u2022Any other not mentioned in includes Para."
+      "•Any personal expenses.",
+      "•All Taxes and Permits etc. for Darjeeling and Sikkim",
+      "•Any other not mentioned in includes Para."
     ],
     "slug": "sikkim-darj-via-pelling-5n-6d",
     "source_id": "pkg14"
   },
   {
-    "name": "DARJEELING-SIKKIM (VIA PELLING) 5N-6D",
+    "name": "Darjeeling & Sikkim Ridge Explorer (via Pelling) – 5N/6D",
     "destination": "Darjeeling - Queen of the Himalayas",
     "duration": "6 Days",
     "group_size": "Group of 6",
     "difficulty": "Moderate",
-    "price_original": "\u20b925,000",
-    "price_current": "\u20b920,500 /pax",
-    "overview": "A 6-day Darjeeling\u2013Sikkim tour can begin with 2 nights in Darjeeling, covering Tiger Hill, Batasia Loop, Ghoom Monastery and local sightseeing. On Day 3, proceed to Pelling for scenic views and monastery visits, followed by a transfer to Gangtok on Day 4. Spend Day 5 exploring Gangtok, including Tsomgo Lake and Baba Mandir, with Nathula Pass subject to permit and weather conditions. On Day 6, depart from Gangtok for Bagdogra Airport or NJP Railway Station.",
+    "price_original": "₹25,000",
+    "price_current": "₹20,500 /pax",
+    "overview": "A 6-day Darjeeling–Sikkim tour can begin with 2 nights in Darjeeling, covering Tiger Hill, Batasia Loop, Ghoom Monastery and local sightseeing. On Day 3, proceed to Pelling for scenic views and monastery visits, followed by a transfer to Gangtok on Day 4. Spend Day 5 exploring Gangtok, including Tsomgo Lake and Baba Mandir, with Nathula Pass subject to permit and weather conditions. On Day 6, depart from Gangtok for Bagdogra Airport or NJP Railway Station.",
     "highlights": [
-      "Tiger Hill Sunrise \u2022 Darjeeling Tea Gardens \u2022 Batasia Loop \u2022 Pelling \u2022 Himalayan Views \u2022 Gangtok \u2022 MG Marg \u2022 Tsomgo Lake \u2022 Baba Mandir \u2022 Nathula Pass"
+      "Tiger Hill Sunrise • Darjeeling Tea Gardens • Batasia Loop • Pelling • Himalayan Views • Gangtok • MG Marg • Tsomgo Lake • Baba Mandir • Nathula Pass"
     ],
     "days": [
       {
         "day": 1,
-        "title": "Arrival at IXB/NJP \u2013 Darjeeling",
+        "title": "Arrival at IXB/NJP – Darjeeling",
         "description": "Arrive at Bagdogra Airport (IXB) / New Jalpaiguri Railway Station (NJP) and proceed towards Darjeeling, the beautiful Queen of the Hills. Enjoy the scenic mountain drive through winding roads, tea gardens and Himalayan landscapes. On arrival, check in to the hotel and relax. In the evening, explore Mall Road and Chowrasta.",
         "bullets": [
-          "\ud83d\ude97 Airport/Railway Station Pickup \ud83c\udfe8 Transfer to Darjeeling \ud83c\udfd4\ufe0f Scenic Himalayan Drive \ud83c\udf04 Mountain & Valley Views \ud83c\udf3f Tea Garden Views \ud83d\udece\ufe0f Hotel Check-in & Relaxation"
+          "🚗 Airport/Railway Station Pickup 🏨 Transfer to Darjeeling 🏔️ Scenic Himalayan Drive 🌄 Mountain & Valley Views 🌿 Tea Garden Views 🛎️ Hotel Check-in & Relaxation"
         ],
         "stops_text": null,
         "meals": "Dinner",
@@ -1310,16 +1310,16 @@
         "title": "Darjeeling Sightseeing",
         "description": "Start early with a visit to Tiger Hill to witness the spectacular sunrise over Mt. Kanchenjunga. Visit Ghoom Monastery and Batasia Loop, followed by sightseeing at the Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park, Tenzing Rock, Tea Garden and Japanese Peace Pagoda. Evening free for shopping and leisure at Mall Road. Overnight: Darjeeling",
         "bullets": [],
-        "stops_text": "ities \ud83c\udf05 Tiger Hill Sunrise \ud83c\udfef Ghoom Monastery \ud83d\ude82 Darjeeling Toy Train \ud83c\udf3f Tea Garden Visit \ud83c\udfd4\ufe0f Himalayan Mountain Views \ud83c\udfde\ufe0f Himalayan Mountaineering Institute \ud83d\udc3c Padmaja Naidu Himalayan Zoological Park \ud83d\udcf8 Scenic Viewpoints",
+        "stops_text": "ities 🌅 Tiger Hill Sunrise 🏯 Ghoom Monastery 🚂 Darjeeling Toy Train 🌿 Tea Garden Visit 🏔️ Himalayan Mountain Views 🏞️ Himalayan Mountaineering Institute 🐼 Padmaja Naidu Himalayan Zoological Park 📸 Scenic Viewpoints",
         "meals": "Breakfast & Dinner",
         "stay": "Deluxe Hotel"
       },
       {
         "day": 3,
-        "title": "Darjeeling \u2013 Pelling",
+        "title": "Darjeeling – Pelling",
         "description": "After breakfast, check out and drive towards Pelling, Sikkim. Enjoy the scenic journey through beautiful mountain roads, forests and villages. On arrival, check in to the hotel and relax. If time permits, enjoy the magnificent Kanchenjunga mountain views from Pelling. Overnight: Pelling",
         "bullets": [
-          "\ud83d\ude97 Scenic Transfer to Pelling * \ud83c\udfd4\ufe0f Himalayan Mountain Views * \ud83c\udf3f Tea Garden & Forest Views * \ud83d\udca6 Waterfall & Valley Views * \ud83d\udcf8 Scenic Photography Stops * \ud83c\udfe8 Pelling Hotel Check-in"
+          "🚗 Scenic Transfer to Pelling * 🏔️ Himalayan Mountain Views * 🌿 Tea Garden & Forest Views * 💦 Waterfall & Valley Views * 📸 Scenic Photography Stops * 🏨 Pelling Hotel Check-in"
         ],
         "stops_text": null,
         "meals": "Breakfast & Dinner",
@@ -1327,7 +1327,7 @@
       },
       {
         "day": 4,
-        "title": "Pelling \u2013 Gangtok",
+        "title": "Pelling – Gangtok",
         "description": "Transfer from Pelling to Gangtok.",
         "bullets": [],
         "stops_text": null,
@@ -1337,7 +1337,7 @@
       },
       {
         "day": 5,
-        "title": "Gangtok \u2013 Tsomgo Lake & Baba Mandir",
+        "title": "Gangtok – Tsomgo Lake & Baba Mandir",
         "description": "Day in Gangtok exploring Tsomgo Lake and Baba Mandir, with Nathula Pass subject to permit and weather conditions.",
         "bullets": [],
         "stops_text": null,
@@ -1347,7 +1347,7 @@
       },
       {
         "day": 6,
-        "title": "Gangtok \u2013 Bagdogra Airport (IXB) / NJP Departure",
+        "title": "Gangtok – Bagdogra Airport (IXB) / NJP Departure",
         "description": "Depart from Gangtok for Bagdogra Airport or NJP Railway Station.",
         "bullets": [],
         "stops_text": null,
@@ -1357,10 +1357,10 @@
       }
     ],
     "inclusions": [
-      "\u2022 Pick up & Drop Ex - NJP Railway Station/ Bagdogra Airport.",
-      "\u2022 All Sightseeing as per the Tour Itinerary.",
-      "\u2022 nights accommodation in Darjeeling/Pelling/gangtok.",
-      "\u2022 Complementary Breakfast & Dinner."
+      "• Pick up & Drop Ex - NJP Railway Station/ Bagdogra Airport.",
+      "• All Sightseeing as per the Tour Itinerary.",
+      "• nights accommodation in Darjeeling/Pelling/gangtok.",
+      "• Complementary Breakfast & Dinner."
     ],
     "exclusions": [
       "Any personal expenses.",
