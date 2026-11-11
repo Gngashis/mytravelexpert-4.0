@@ -6,8 +6,9 @@ import { Seo } from './components/seo/Seo';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
 
-// Route-level code splitting: heavy interactive pages load on demand.
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+import { HomePage } from './pages/HomePage';
+
+// Route-level code splitting: secondary pages load on demand.
 const DestinationsIndexPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsIndexPage })));
 const DestinationDetailPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationDetailPage })));
 const PackagesIndexPage = lazy(() => import('./pages/PackagesPage').then((m) => ({ default: m.PackagesIndexPage })));
@@ -31,8 +32,8 @@ const ScrollToTop: React.FC = () => {
 };
 
 const Loading: React.FC = () => (
-  <div className="min-h-screen flex items-center justify-center font-mono text-xs uppercase tracking-[0.25em] text-[#153D35]/70 bg-[#FFFDF7]" role="status">
-    Loading Himalayan Experience…
+  <div className="min-h-screen flex items-center justify-center font-mono text-xs uppercase tracking-[0.25em] text-[#0F2922]/70 bg-[#FBF9F4]" role="status" aria-label="Loading Himalayan Experience">
+    <span className="inline-block animate-pulse">Loading Himalayan Experience…</span>
   </div>
 );
 
@@ -41,7 +42,7 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <Seo />
       <ScrollToTop />
-      <div className="mte-app min-h-screen flex flex-col bg-[#FFFDF7] text-[#153D35] selection:bg-[#00A99D] selection:text-[#FFFDF7]">
+      <div className="mte-app min-h-screen flex flex-col bg-[#FBF9F4] text-[#0F2922] selection:bg-[#0D7A6F] selection:text-[#FBF9F4]">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#153D35] focus:text-[#FFFDF7] focus:px-4 focus:py-2 focus:rounded-lg"
