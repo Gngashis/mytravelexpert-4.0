@@ -56,7 +56,7 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
   let extraLinks = '';
   if (pathname === '/' || pathname === '/destinations') {
     extraLinks += `<section><h2>Eastern Himalayan Destinations</h2><ul>${DESTINATIONS.map(
-      (d) => `<li><a href="/destinations/${d.slug}">${esc(d.name)} (${esc(d.state_or_country)})</a></li>`
+      (d) => `<li><a href="/destinations/${d.slug}">${esc(d.name)} (${esc(d.state_region)})</a></li>`
     ).join('')}</ul></section>`;
   }
   if (pathname === '/' || pathname === '/packages') {
@@ -82,7 +82,7 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
     ${extraLinks}
     <section>
       <h2>Bagdogra (IXB) &amp; NJP Operations Desk</h2>
-      <p>${esc(COMPANY_INFO.name)} — Eastern Himalayan travel operator and booking desk covering Darjeeling, Sikkim, Dooars, Bhutan, and Zuluk Old Silk Route. WhatsApp/Phone: ${esc(COMPANY_INFO.phone_display)} | Email: ${esc(COMPANY_INFO.email)} | Hours: ${esc(COMPANY_INFO.hours)}.</p>
+      <p>${esc(COMPANY_INFO.brand_name)} — Eastern Himalayan travel operator and booking desk covering Darjeeling, Sikkim, Dooars, Bhutan, and Zuluk Old Silk Route. WhatsApp/Phone: ${esc(COMPANY_INFO.phone_display)} | Email: ${esc(COMPANY_INFO.email)} | Hours: ${esc(COMPANY_INFO.operating_hours.mon_sat)}.</p>
     </section>
     ${coreLinks}
   </main></div>`;
