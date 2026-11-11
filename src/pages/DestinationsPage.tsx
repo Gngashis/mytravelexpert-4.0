@@ -23,7 +23,6 @@ import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { EasternHimalayasMap } from '../components/motionsites/EasternHimalayasMap';
-import { HimalayanGatewayGlobe } from '../components/motionsites/HimalayanGatewayGlobe';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { NotFoundPage } from './NotFoundPage';
@@ -263,7 +262,6 @@ export const DestinationsIndexPage: React.FC = () => {
       </div>
 
       <div className="mt-20">
-        <HimalayanGatewayGlobe />
         <EasternHimalayasMap />
       </div>
     </div>
