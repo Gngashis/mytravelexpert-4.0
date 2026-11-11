@@ -143,7 +143,10 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
     p: 0,
     target: 0,
     dragging: false,
+    dragLocked: false,
+    isTouch: false,
     startX: 0,
+    startY: 0,
     startT: 0,
     moved: 0,
     wheelAcc: 0,
@@ -253,6 +256,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
   return (
     <section
       id="circuits-lookbook"
+      data-runway-lookbook="true"
       ref={containerRef}
       className="relative w-full h-[640px] sm:h-[740px] lg:h-[820px] bg-[#E9E4DC] text-[#141312] overflow-hidden select-none border-y border-[#141312]/10"
       onPointerMove={(e) => {
@@ -332,28 +336,61 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
         </div>
       </div>
 
-      {/* Left 78% Runway Stage (Pointer Drag + Click-to-Center) */}
+      {/* Left 78% Runway Stage (Pointer Drag + Click-to-Center with touch-pan-y guard) */}
       <div
         ref={stageRef}
-        className="absolute top-0 left-0 w-full lg:w-[76%] h-full cursor-grab active:cursor-grabbing z-10"
+        className="absolute top-0 left-0 w-full lg:w-[76%] h-full cursor-grab active:cursor-grabbing z-10 touch-pan-y"
+        style={{ touchAction: 'pan-y' }}
         onPointerEnter={() => setCursorMode('drag')}
         onPointerDown={(e) => {
           physicsRef.current.dragging = true;
+          physicsRef.current.dragLocked = false;
+          physicsRef.current.isTouch = e.pointerType === 'touch';
           physicsRef.current.startX = e.clientX;
+          physicsRef.current.startY = e.clientY;
           physicsRef.current.startT = physicsRef.current.target;
           physicsRef.current.moved = 0;
-          e.currentTarget.setPointerCapture(e.pointerId);
+          if (e.pointerType !== 'touch') {
+            try {
+              e.currentTarget.setPointerCapture(e.pointerId);
+            } catch {}
+          }
         }}
         onPointerMove={(e) => {
           if (!physicsRef.current.dragging) return;
           const dx = e.clientX - physicsRef.current.startX;
+          const dy = e.clientY - physicsRef.current.startY;
+
+          if (physicsRef.current.isTouch && !physicsRef.current.dragLocked) {
+            // If swiping vertically, let natural page scroll handle it
+            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 7) {
+              physicsRef.current.dragging = false;
+              return;
+            }
+            // If swiping horizontally, capture pointer for runway
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 7) {
+              physicsRef.current.dragLocked = true;
+              try {
+                e.currentTarget.setPointerCapture(e.pointerId);
+              } catch {}
+            } else {
+              return;
+            }
+          }
+
           physicsRef.current.moved = Math.abs(dx);
           physicsRef.current.target =
             physicsRef.current.startT - dx / (210 * Math.max(0.5, physicsRef.current.u));
         }}
         onPointerUp={(e) => {
-          if (!physicsRef.current.dragging) return;
+          if (!physicsRef.current.dragging && !physicsRef.current.dragLocked) return;
           physicsRef.current.dragging = false;
+          physicsRef.current.dragLocked = false;
+          try {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+          } catch {}
           if (physicsRef.current.moved < 6) {
             const targetEl = (e.target as HTMLElement).closest('[data-fig-index]') as HTMLElement | null;
             if (targetEl) {
@@ -370,6 +407,15 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             }
           }
           physicsRef.current.target = Math.round(physicsRef.current.target);
+        }}
+        onPointerCancel={(e) => {
+          physicsRef.current.dragging = false;
+          physicsRef.current.dragLocked = false;
+          try {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+          } catch {}
         }}
       >
         <div className="absolute left-[50%] lg:left-[51.5%] top-[55%] w-0 h-0">

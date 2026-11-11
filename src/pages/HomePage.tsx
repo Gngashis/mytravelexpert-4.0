@@ -145,13 +145,13 @@ export const HomePage: React.FC = () => {
   });
 
   return (
-    <div className="aurora-shell bg-[#FFFDF7] text-[#153D35]">
+    <div className="aurora-shell bg-[#FBF9F4] text-[#14211D] max-w-full overflow-x-hidden">
       {/* =====================================================================
           SECTION 1: HERO WITH ANIMATED VIDEO & QUICK SEARCH DOCK
          ===================================================================== */}
       <section
         id="hero-stage"
-        className="aurora-hero relative min-h-screen w-full bg-[#0B2621] text-[#FFFDF7] flex flex-col justify-between pt-28 sm:pt-32 pb-12 overflow-hidden"
+        className="aurora-hero relative min-h-screen w-full bg-[#0F2922] text-[#FBF9F4] flex flex-col justify-between pt-28 sm:pt-32 pb-12 overflow-hidden"
       >
         <div className="absolute inset-0 z-0">
           <FadingVideo
@@ -160,30 +160,30 @@ export const HomePage: React.FC = () => {
             poster="/images/himalayas/kanchenjunga_sunrise.jpg"
             showControl={true}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#071C18]/78 via-[#11332C]/45 to-[#0B2621]/92 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922]/85 via-[#14211D]/55 to-[#0F2922]/95 pointer-events-none" />
         </div>
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 w-full relative z-10 my-auto py-6 sm:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             {/* Left 7 Columns: Display Headline & CTAs */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-[0.2em] text-[#F5B82E] border border-[#00A99D]/40">
-                <span className="w-2 h-2 rounded-full bg-[#00C4B4] animate-pulse" />
-                <span>Eastern Himalaya &amp; Bhutan Travel Desk · Bagdogra (IXB) &amp; NJP</span>
+              <div className="inline-flex max-w-full items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full liquid-glass text-[10px] sm:text-xs font-mono-tech uppercase tracking-wider sm:tracking-[0.16em] text-[#D96B27] border border-[#0D7A6F]/40 flex-wrap">
+                <span className="w-2 h-2 rounded-full bg-[#0D7A6F] animate-pulse shrink-0" />
+                <span className="truncate sm:overflow-visible">Eastern Himalaya &amp; Bhutan Travel Desk · Bagdogra (IXB) &amp; NJP</span>
               </div>
 
-              <h1 className="font-serif-display text-5xl sm:text-7xl xl:text-[88px] font-normal leading-[0.92] tracking-tight text-[#FFFDF7]">
+              <h1 className="font-serif-display text-5xl sm:text-7xl xl:text-[88px] font-normal leading-[0.92] tracking-tight text-[#FBF9F4]">
                 Sacred Peaks <br />
-                <span className="italic font-light text-[#F5B82E]">&amp; Emerald Trails.</span>
+                <span className="italic font-light text-[#D96B27]">&amp; Emerald Trails.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#FFFDF7]/90 max-w-2xl leading-relaxed font-light">
-                Direct local ground operations across <strong className="font-semibold text-[#00C4B4]">Darjeeling, Sikkim, Dooars, Zuluk Old Silk Route &amp; Bhutan</strong>. Curated mountain tour packages, hill-experienced taxi transfers, and partner stays coordinated from our Bagdogra (IXB) and NJP travel desk.
+              <p className="text-base sm:text-lg text-[#FBF9F4]/90 max-w-2xl leading-relaxed font-light">
+                Direct local ground operations across <strong className="font-semibold text-[#0D7A6F]">Darjeeling, Sikkim, Dooars, Zuluk Old Silk Route &amp; Bhutan</strong>. Curated mountain tour packages, hill-experienced taxi transfers, and partner stays coordinated from our Bagdogra (IXB) and NJP travel desk.
               </p>
 
               {/* Interactive Corridor Dispatch Pills */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#F5B82E] mr-1">
+              <div className="flex flex-wrap items-center gap-2 pt-1 max-w-full">
+                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#D96B27] mr-1">
                   Featured Routes:
                 </span>
                 {heroCorridors.map((c, idx) => (
@@ -191,10 +191,10 @@ export const HomePage: React.FC = () => {
                     key={c.tag}
                     type="button"
                     onClick={() => setHeroCorridorIdx(idx)}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-full font-mono-tech text-xs tracking-wider transition-all cursor-pointer ${
+                    className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs tracking-wider transition-all cursor-pointer ${
                       heroCorridorIdx === idx
-                        ? 'bg-[#FF704F] text-[#FFFDF7] font-bold shadow-lg'
-                        : 'bg-[#FFFDF7]/15 text-[#FFFDF7]/90 hover:bg-[#00A99D]/40 border border-[#FFFDF7]/20'
+                        ? 'bg-[#D96B27] text-[#FBF9F4] font-bold shadow-lg'
+                        : 'bg-[#FBF9F4]/15 text-[#FBF9F4]/90 hover:bg-[#0D7A6F]/40 border border-[#FBF9F4]/20'
                     }`}
                   >
                     {c.tag}
@@ -230,15 +230,15 @@ export const HomePage: React.FC = () => {
 
                 <Link
                   to="/planner"
-                  className="text-xs text-[#FFFDF7]/80 hover:text-[#F5B82E] underline underline-offset-4 transition-colors font-mono-tech uppercase tracking-wider"
+                  className="text-xs text-[#FBF9F4]/80 hover:text-[#D96B27] underline underline-offset-4 transition-colors font-mono-tech uppercase tracking-wider min-h-[44px] flex items-center"
                 >
-                  Trip Planner &amp; Cost Calculator →
+                  Trip Planner &amp; Route Matcher →
                 </Link>
               </div>
 
               {/* Catalogue Summary Pill */}
-              <div className="inline-flex items-center gap-4 p-3 rounded-2xl liquid-glass max-w-md">
-                <div className="flex -space-x-2.5" aria-hidden="true">
+              <div className="inline-flex max-w-full items-center gap-4 p-3 rounded-2xl liquid-glass">
+                <div className="flex -space-x-2.5 shrink-0" aria-hidden="true">
                   {[
                     '/images/himalayas/darjeeling.jpg',
                     '/images/himalayas/sikkim.jpg',
@@ -250,15 +250,15 @@ export const HomePage: React.FC = () => {
                       alt=""
                       width={36}
                       height={36}
-                      className="w-9 h-9 rounded-full object-cover border-2 border-[#00A99D]"
+                      className="w-9 h-9 rounded-full object-cover border-2 border-[#0D7A6F]"
                     />
                   ))}
                 </div>
-                <div className="text-xs">
-                  <div className="font-mono-tech text-[#F5B82E] font-bold">
+                <div className="text-xs min-w-0">
+                  <div className="font-mono-tech text-[#D96B27] font-bold truncate">
                     12 DESTINATIONS · 16 PACKAGES · 6 STAYS · 17 CABS
                   </div>
-                  <div className="text-[#FFFDF7]/85 text-[11px]">
+                  <div className="text-[#FBF9F4]/85 text-[11px] truncate">
                     Direct Bagdogra Airport (IXB) &amp; NJP Railway Station Pickups
                   </div>
                 </div>
@@ -269,7 +269,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-5 flex flex-col gap-4">
               <div
                 onClick={() => navigate(`/packages/${activeHeroCorridor.slug}`)}
-                className="group p-4 rounded-2xl liquid-glass hover:border-[#F5B82E] transition-all cursor-pointer border border-[#00A99D]/35"
+                className="group p-4 rounded-2xl liquid-glass hover:border-[#D96B27] transition-all cursor-pointer border border-[#0D7A6F]/35"
               >
                 <div className="relative h-48 rounded-xl overflow-hidden mb-2">
                   <img
@@ -279,25 +279,26 @@ export const HomePage: React.FC = () => {
                     height={heroImgMeta.imageHeight}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B2621]/95 via-[#0B2621]/30 to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#0B2621]/85 font-mono-tech text-[10px] uppercase text-[#00C4B4] border border-[#00A99D]/40">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/95 via-[#0F2922]/30 to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#0F2922]/85 font-mono-tech text-[10px] uppercase text-[#FBF9F4] border border-[#0D7A6F]/40">
                     {activeHeroCorridor.tag}
                   </span>
-                  <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FF704F] text-[#FFFDF7] flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#D96B27] text-[#FBF9F4] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                   <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
                     <div className="max-w-[68%]">
-                      <p className="font-serif-display text-xl text-[#FFFDF7] leading-snug">
+                      <p className="font-serif-display text-xl text-[#FBF9F4] leading-snug">
                         {activeHeroCorridor.title}
                       </p>
-                      <p className="font-mono-tech text-[11px] text-[#FFFDF7]/85 truncate mt-0.5">
+                      <p className="font-mono-tech text-[11px] text-[#FBF9F4]/85 truncate mt-0.5">
                         {activeHeroCorridor.subtitle}
                       </p>
                     </div>
                     <div className="text-right font-mono-tech">
-                      <span className="block text-[10px] line-through text-[#FFFDF7]/60">{activeHeroCorridor.origPrice}</span>
-                      <span className="text-sm font-bold text-[#F5B82E]">{activeHeroCorridor.price}</span>
+                      <span className="block text-[10px] line-through text-[#FBF9F4]/60">{activeHeroCorridor.origPrice}</span>
+                      <span className="text-sm font-bold text-[#D96B27]">{activeHeroCorridor.price}</span>
+                      <span className="block text-[9px] text-[#FBF9F4]/70">Party of 6 rate</span>
                     </div>
                   </div>
                 </div>
@@ -305,25 +306,25 @@ export const HomePage: React.FC = () => {
 
               {/* Bottom Spatial Card: Regional Commitments */}
               <div className="p-5 rounded-2xl liquid-glass-strong space-y-3">
-                <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[#00C4B4]">
+                <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[#0D7A6F]">
                   <span>Local Ground Desk</span>
-                  <span className="text-[#F5B82E]">BAGDOGRA 734014</span>
+                  <span className="text-[#D96B27]">BAGDOGRA 734014</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  <Link to="/packages" className="p-3 rounded-xl bg-[#FFFDF7]/10 hover:bg-[#FFFDF7]/15 border border-[#00A99D]/30 transition-colors block">
-                    <div className="font-mono-tech text-xs text-[#F5B82E] font-bold">₹7,500 – ₹27,500</div>
-                    <div className="text-xs font-medium text-[#FFFDF7] mt-0.5">16 Fixed Tours</div>
-                    <div className="text-[11px] text-[#FFFDF7]/75">2N/3D to 6N/7D</div>
+                  <Link to="/packages" className="p-3 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/30 transition-colors block">
+                    <div className="font-mono-tech text-xs text-[#D96B27] font-bold">₹7,500 – ₹27,500</div>
+                    <div className="text-xs font-medium text-[#FBF9F4] mt-0.5">16 Fixed Tours</div>
+                    <div className="text-[11px] text-[#FBF9F4]/75">2N/3D to 6N/7D</div>
                   </Link>
-                  <Link to="/hotels" className="p-3 rounded-xl bg-[#FFFDF7]/10 hover:bg-[#FFFDF7]/15 border border-[#00A99D]/30 transition-colors block">
-                    <div className="font-mono-tech text-xs text-[#00C4B4] font-bold">₹2,500 – ₹3,800</div>
-                    <div className="text-xs font-medium text-[#FFFDF7] mt-0.5">6 Partner Stays</div>
-                    <div className="text-[11px] text-[#FFFDF7]/75">Sikkim &amp; Darjeeling</div>
+                  <Link to="/hotels" className="p-3 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/30 transition-colors block">
+                    <div className="font-mono-tech text-xs text-[#0D7A6F] font-bold">₹2,500 – ₹3,800</div>
+                    <div className="text-xs font-medium text-[#FBF9F4] mt-0.5">6 Partner Stays</div>
+                    <div className="text-[11px] text-[#FBF9F4]/75">Sikkim &amp; Darjeeling</div>
                   </Link>
-                  <Link to="/taxi" className="p-3 rounded-xl bg-[#FFFDF7]/10 hover:bg-[#FFFDF7]/15 border border-[#00A99D]/30 transition-colors block">
-                    <div className="font-mono-tech text-xs text-[#FF704F] font-bold">12 India · 5 Bhutan</div>
-                    <div className="text-xs font-medium text-[#FFFDF7] mt-0.5">17 Mountain Cabs</div>
-                    <div className="text-[11px] text-[#FFFDF7]/75">IXB / NJP / Thimphu</div>
+                  <Link to="/taxi" className="p-3 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/30 transition-colors block">
+                    <div className="font-mono-tech text-xs text-[#D96B27] font-bold">12 India · 5 Bhutan</div>
+                    <div className="text-xs font-medium text-[#FBF9F4] mt-0.5">17 Mountain Cabs</div>
+                    <div className="text-[11px] text-[#FBF9F4]/75">IXB / NJP / Thimphu</div>
                   </Link>
                 </div>
               </div>
@@ -333,74 +334,74 @@ export const HomePage: React.FC = () => {
           {/* 4-Segment Horizontal Quick Search Dock */}
           <form
             onSubmit={handleQuickSearch}
-            className="mt-10 p-3 sm:p-4 rounded-2xl liquid-glass-strong border border-[#00A99D]/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center shadow-2xl"
+            className="mt-10 p-3 sm:p-4 rounded-2xl liquid-glass-strong border border-[#0D7A6F]/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center shadow-2xl"
           >
-            <div className="px-3 py-2 border-b sm:border-b-0 sm:border-r border-[#FFFDF7]/15">
-              <label htmlFor="quick-region-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#F5B82E]">
+            <div className="px-3 py-2 border-b sm:border-b-0 sm:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-region-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#D96B27]">
                 01 Destination Corridor
               </label>
               <select
                 id="quick-region-select"
                 value={quickRegion}
                 onChange={(e) => setQuickRegion(e.target.value)}
-                className="w-full bg-transparent text-sm text-[#FFFDF7] font-medium focus:outline-none mt-1 cursor-pointer"
+                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
               >
-                <option value="All" className="bg-[#0B2621]">All 12 Himalayan Destinations</option>
-                <option value="Sikkim" className="bg-[#0B2621]">Sikkim (Gangtok, Lachung, Lachen, Pelling)</option>
-                <option value="Darjeeling" className="bg-[#0B2621]">Darjeeling, Kalimpong, Kurseong &amp; Mirik</option>
-                <option value="Bhutan" className="bg-[#0B2621]">Bhutan (Phuentsholing, Thimphu, Paro)</option>
-                <option value="Zuluk" className="bg-[#0B2621]">Zuluk — Old Silk Route</option>
-                <option value="Dooars" className="bg-[#0B2621]">Dooars — Wildlife Safaris</option>
+                <option value="All" className="bg-[#0F2922]">All 12 Himalayan Destinations</option>
+                <option value="Sikkim" className="bg-[#0F2922]">Sikkim (Gangtok, Lachung, Lachen, Pelling)</option>
+                <option value="Darjeeling" className="bg-[#0F2922]">Darjeeling, Kalimpong, Kurseong &amp; Mirik</option>
+                <option value="Bhutan" className="bg-[#0F2922]">Bhutan (Phuentsholing, Thimphu, Paro)</option>
+                <option value="Zuluk" className="bg-[#0F2922]">Zuluk — Old Silk Route</option>
+                <option value="Dooars" className="bg-[#0F2922]">Dooars — Wildlife Safaris</option>
               </select>
             </div>
 
-            <div className="px-3 py-2 border-b sm:border-b-0 lg:border-r border-[#FFFDF7]/15">
-              <label htmlFor="quick-duration-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#00C4B4]">
+            <div className="px-3 py-2 border-b sm:border-b-0 lg:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-duration-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F]">
                 02 Duration Window
               </label>
               <select
                 id="quick-duration-select"
                 value={quickDuration}
                 onChange={(e) => setQuickDuration(e.target.value)}
-                className="w-full bg-transparent text-sm text-[#FFFDF7] font-medium focus:outline-none mt-1 cursor-pointer"
+                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
               >
-                <option value="All" className="bg-[#0B2621]">Any Duration (2N/3D to 6N/7D)</option>
-                <option value="3 Days" className="bg-[#0B2621]">Short Escape (2N/3D – 3 Days)</option>
-                <option value="4 Days" className="bg-[#0B2621]">Classic Break (3N/4D – 4 Days)</option>
-                <option value="5 Days" className="bg-[#0B2621]">Circuit Tour (4N/5D – 5 Days)</option>
-                <option value="6 Days" className="bg-[#0B2621]">Grand Expedition (5N/6D – 6N/7D)</option>
+                <option value="All" className="bg-[#0F2922]">Any Duration (2N/3D to 6N/7D)</option>
+                <option value="3 Days" className="bg-[#0F2922]">Short Escape (2N/3D – 3 Days)</option>
+                <option value="4 Days" className="bg-[#0F2922]">Classic Break (3N/4D – 4 Days)</option>
+                <option value="5 Days" className="bg-[#0F2922]">Circuit Tour (4N/5D – 5 Days)</option>
+                <option value="6 Days" className="bg-[#0F2922]">Grand Expedition (5N/6D – 6N/7D)</option>
               </select>
             </div>
 
-            <div className="px-3 py-2 border-b sm:border-b-0 sm:border-r border-[#FFFDF7]/15">
-              <label htmlFor="quick-guests-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#F5B82E]">
+            <div className="px-3 py-2 border-b sm:border-b-0 sm:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-guests-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#D96B27]">
                 03 Travellers &amp; Group
               </label>
               <select
                 id="quick-guests-select"
                 value={quickGuests}
                 onChange={(e) => setQuickGuests(e.target.value)}
-                className="w-full bg-transparent text-sm text-[#FFFDF7] font-medium focus:outline-none mt-1 cursor-pointer"
+                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
               >
-                <option value="2 Adults" className="bg-[#0B2621]">2 Adults · Private Cab</option>
-                <option value="4 Adults" className="bg-[#0B2621]">4 Adults · SUV (Innova/Crysta)</option>
-                <option value="6 Adults" className="bg-[#0B2621]">Group of 6 (Standard Package Cap)</option>
-                <option value="8+ Group" className="bg-[#0B2621]">8–12 Pax (Tempo Traveller / HiAce)</option>
+                <option value="2 Adults" className="bg-[#0F2922]">2 Adults · Private Cab</option>
+                <option value="4 Adults" className="bg-[#0F2922]">4 Adults · SUV (Innova/Crysta)</option>
+                <option value="6 Adults" className="bg-[#0F2922]">Group of 6 (Standard Package Cap)</option>
+                <option value="8+ Group" className="bg-[#0F2922]">8–12 Pax (Tempo Traveller / HiAce)</option>
               </select>
             </div>
 
             <div className="px-3 py-2">
-              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#00C4B4]">
+              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F]">
                 04 Pickup Gateway
               </div>
-              <div className="text-sm font-medium text-[#FFFDF7] mt-1">
+              <div className="text-sm font-medium text-[#FBF9F4] mt-1">
                 IXB Airport / NJP Rail / Paro
               </div>
             </div>
 
             <button
               type="submit"
-              className="btn-himalayan-coral h-12 rounded-xl text-xs uppercase tracking-[0.16em] cursor-pointer"
+              className="btn-himalayan-coral min-h-[48px] rounded-xl text-xs uppercase tracking-[0.16em] cursor-pointer"
             >
               <span>Search Packages</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -414,9 +415,9 @@ export const HomePage: React.FC = () => {
          ===================================================================== */}
       <nav
         aria-label="Section Quick Jump"
-        className="sticky top-[52px] sm:top-[60px] z-30 bg-[#0B2621]/95 backdrop-blur-md border-y border-[#00A99D]/30 py-2.5 px-3 sm:px-6 shadow-lg overflow-x-auto no-scrollbar flex items-center gap-2"
+        className="sticky top-[52px] sm:top-[60px] z-30 w-full max-w-full bg-[#0F2922]/95 backdrop-blur-md border-y border-[#0D7A6F]/30 py-2.5 px-3 sm:px-6 shadow-lg overflow-x-auto no-scrollbar flex items-center gap-2"
       >
-        <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#F5B82E] font-bold shrink-0 hidden xs:inline px-1">
+        <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#D96B27] font-bold shrink-0 hidden xs:inline px-1">
           Jump to:
         </span>
         {[
@@ -429,7 +430,7 @@ export const HomePage: React.FC = () => {
           <a
             key={sec.href}
             href={sec.href}
-            className="min-h-[44px] px-3.5 py-2.5 rounded-full bg-[#153D35] hover:bg-[#00A99D] hover:text-[#FFFDF7] text-[#FFFDF7] font-mono-tech text-[11px] uppercase tracking-wider font-semibold border border-[#00A99D]/30 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2.5 rounded-full bg-[#14211D] hover:bg-[#0D7A6F] hover:text-[#FBF9F4] text-[#FBF9F4] font-mono-tech text-[11px] uppercase tracking-wider font-semibold border border-[#0D7A6F]/30 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             {sec.label}
           </a>
@@ -439,17 +440,17 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           SECTION 2: DESTINATION DISCOVERY (12 Eastern Himalayan Territories)
          ===================================================================== */}
-      <section id="destinations" className="aurora-destinations scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#FFFDF7] text-[#153D35] border-b border-[#00A99D]/20">
+      <section id="destinations" className="aurora-destinations scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#FBF9F4] text-[#14211D] border-b border-[#0D7A6F]/20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#00A99D]/20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#0D7A6F]/20">
             <div>
-              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#087F5B] font-bold">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
                 Territory Index · Eastern Himalayas
               </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#153D35] mt-1">
+              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#14211D] mt-1">
                 12 Eastern Himalayan Destinations
               </h2>
-              <p className="text-sm text-[#153D35]/75 mt-2 max-w-xl font-light">
+              <p className="text-sm text-[#14211D]/75 mt-2 max-w-xl font-light">
                 High-altitude alpine valleys in Sikkim, heritage tea hill stations in Darjeeling and Kalimpong, the 32 hairpin switchbacks of Zuluk on the Old Silk Route, Dooars wildlife reserves, and Bhutan.
               </p>
             </div>
@@ -461,10 +462,10 @@ export const HomePage: React.FC = () => {
                   key={tab}
                   type="button"
                   onClick={() => setDestFilter(tab)}
-                  className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer ${
                     destFilter === tab
-                      ? 'bg-[#00A99D] text-[#FFFDF7] font-bold shadow-md'
-                      : 'bg-[#E6F4EF] text-[#153D35] hover:bg-[#00A99D]/20'
+                      ? 'bg-[#0D7A6F] text-[#FBF9F4] font-bold shadow-md'
+                      : 'bg-[#F3EFE6] text-[#14211D] hover:bg-[#0D7A6F]/20'
                   }`}
                 >
                   {tab === 'All' ? 'All Territories (12)' : tab}
@@ -480,7 +481,7 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={dest.slug}
-                  className={`group rounded-2xl bg-[#F3FAF7] border-2 border-[#00A99D]/20 overflow-hidden flex-col justify-between hover:shadow-xl hover:border-[#00A99D] transition-all ${
+                  className={`group rounded-2xl bg-[#F3EFE6] border-2 border-[#0D7A6F]/20 overflow-hidden flex-col justify-between hover:shadow-xl hover:border-[#0D7A6F] transition-all ${
                     idx >= 6 && !showAllDestinations ? 'hidden md:flex' : 'flex'
                   }`}
                 >
@@ -495,34 +496,34 @@ export const HomePage: React.FC = () => {
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B2621]/90 via-[#0B2621]/25 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/90 via-[#0F2922]/25 to-transparent" />
 
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                        <span className="px-2.5 py-1 rounded-md bg-[#0B2621]/85 text-[#FFFDF7] font-mono-tech text-[10px] uppercase tracking-wider border border-[#00A99D]/30">
+                        <span className="px-2.5 py-1 rounded-md bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#0D7A6F]/30">
                           0{idx + 1} · {dest.state_region}
                         </span>
-                        <span className="px-2.5 py-1 rounded-full bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-[10px] font-bold">
+                        <span className="px-2.5 py-1 rounded-full bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-[10px] font-bold">
                           {dest.package_count > 0 ? `${dest.package_count} ${dest.package_count === 1 ? 'Tour' : 'Tours'}` : 'Bespoke Route'}
                         </span>
                       </div>
 
-                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between text-[#FFFDF7]">
+                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between text-[#FBF9F4]">
                         <div>
-                          <span className="font-mono-tech text-[11px] text-[#F5B82E] block font-semibold">
+                          <span className="font-mono-tech text-[11px] text-[#D96B27] block font-semibold">
                             {dest.altitude || 'Eastern Himalayas'}
                           </span>
-                          <h3 className="font-serif-display text-2xl text-[#FFFDF7] leading-tight">
+                          <h3 className="font-serif-display text-2xl text-[#FBF9F4] leading-tight">
                             {dest.name}
                           </h3>
                         </div>
-                        <span className="text-[10px] font-mono-tech text-[#00C4B4]">
+                        <span className="text-[10px] font-mono-tech text-[#0D7A6F]">
                           {(dest.best_time || 'All Seasons').split('·')[0].trim()}
                         </span>
                       </div>
                     </div>
 
                     <div className="p-5">
-                      <p className="text-xs text-[#153D35]/80 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#14211D]/80 line-clamp-2 leading-relaxed">
                         {dest.overview}
                       </p>
 
@@ -530,7 +531,7 @@ export const HomePage: React.FC = () => {
                         {dest.attractions.slice(0, 3).map((hl: string, i: number) => (
                           <span
                             key={i}
-                            className="px-2 py-0.5 rounded-md bg-[#FFFDF7] border border-[#00A99D]/25 text-[11px] text-[#153D35] truncate max-w-[190px]"
+                            className="px-2 py-0.5 rounded-md bg-[#FBF9F4] border border-[#0D7A6F]/25 text-[11px] text-[#14211D] truncate max-w-[190px]"
                           >
                             {hl}
                           </span>
@@ -539,9 +540,9 @@ export const HomePage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-5 pt-3 border-t border-[#00A99D]/15 bg-[#E6F4EF]/65 flex items-center justify-between gap-2">
-                    <div className="font-mono-tech text-[11px] text-[#153D35]/80 truncate">
-                      <MapPin className="w-3.5 h-3.5 inline mr-1 text-[#087F5B]" />
+                  <div className="p-5 pt-3 border-t border-[#0D7A6F]/15 bg-[#F3EFE6]/90 flex items-center justify-between gap-2">
+                    <div className="font-mono-tech text-[11px] text-[#14211D]/80 truncate">
+                      <MapPin className="w-3.5 h-3.5 inline mr-1 text-[#0D7A6F]" />
                       {dest.coordinates.label}
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -555,13 +556,13 @@ export const HomePage: React.FC = () => {
                             defaultDestination: dest.name
                           })
                         }
-                        className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-[11px] uppercase font-bold hover:brightness-110 transition cursor-pointer"
+                        className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-[11px] uppercase font-bold hover:brightness-110 transition cursor-pointer"
                       >
                         Enquire
                       </button>
                       <Link
                         to={`/destinations/${dest.slug}`}
-                        className="text-xs font-mono-tech text-[#087F5B] hover:text-[#153D35] transition-colors underline underline-offset-2 flex items-center gap-0.5"
+                        className="min-h-[44px] text-xs font-mono-tech text-[#0D7A6F] hover:text-[#14211D] transition-colors underline underline-offset-2 flex items-center gap-0.5 px-1"
                       >
                         {dest.city} Guide <ArrowUpRight className="w-3 h-3" />
                       </Link>
@@ -577,7 +578,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAllDestinations(!showAllDestinations)}
-                className="w-full min-h-[44px] py-3 rounded-xl border border-[#00A99D]/40 bg-[#E6F4EF] text-[#153D35] font-mono-tech text-xs uppercase tracking-wider font-bold cursor-pointer"
+                className="w-full min-h-[44px] py-3 rounded-xl border border-[#0D7A6F]/40 bg-[#F3EFE6] text-[#14211D] font-mono-tech text-xs uppercase tracking-wider font-bold cursor-pointer"
               >
                 {showAllDestinations ? 'Show Featured 6 Territories' : `Show All 12 Territories (${filteredDestinations.length})`}
               </button>
@@ -682,23 +683,23 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           SECTION 4: HOTELS & BOUTIQUE STAYS SHOWCASE (6 Partner Properties)
          ===================================================================== */}
-      <section id="stays" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#11332C] text-[#FFFDF7]">
+      <section id="stays" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#0F2922] text-[#FBF9F4]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#FFFDF7]/15">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#FBF9F4]/15">
             <div>
-              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F5B82E]">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#D96B27]">
                 Hospitality Partners · Sikkim &amp; Darjeeling
               </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#FFFDF7] mt-1">
+              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#FBF9F4] mt-1">
                 6 Partner Hotels &amp; Mountain Resorts
               </h2>
-              <p className="text-sm text-[#FFFDF7]/80 mt-2 max-w-xl font-light">
+              <p className="text-sm text-[#FBF9F4]/80 mt-2 max-w-xl font-light">
                 Direct booking coordination for partner properties in Gangtok, Namchi, Pelling, and Darjeeling with published room tariffs (₹2,500–₹3,800/night).
               </p>
             </div>
             <Link
               to="/hotels"
-              className="btn-himalayan-coral px-5 py-3 font-mono-tech text-xs uppercase tracking-wider self-start md:self-auto"
+              className="btn-himalayan-coral px-5 py-3 font-mono-tech text-xs uppercase tracking-wider self-start md:self-auto min-h-[44px] flex items-center"
             >
               <span>Browse All 6 Partner Hotels</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -715,7 +716,7 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={hotel.slug}
-                  className={`group rounded-2xl bg-[#FFFDF7]/8 border border-[#00A99D]/35 overflow-hidden flex-col justify-between hover:border-[#F5B82E] transition-all ${
+                  className={`group rounded-2xl bg-[#FBF9F4]/8 border border-[#0D7A6F]/35 overflow-hidden flex-col justify-between hover:border-[#D96B27] transition-all ${
                     idx >= 3 && !showAllHotels ? 'hidden md:flex' : 'flex'
                   }`}
                 >
@@ -730,10 +731,10 @@ export const HomePage: React.FC = () => {
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B2621]/95 via-[#0B2621]/30 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/95 via-[#0F2922]/30 to-transparent" />
 
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                        <span className="px-2.5 py-1 rounded-md bg-[#0B2621]/85 text-[#00C4B4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#00A99D]/40">
+                        <span className="px-2.5 py-1 rounded-md bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#0D7A6F]/40">
                           {hotelLoc}
                         </span>
                         <button
@@ -750,28 +751,28 @@ export const HomePage: React.FC = () => {
                             })
                           }
                           aria-label={`Save ${hotel.name} to shortlist`}
-                          className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                          className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                             saved
-                              ? 'bg-[#FF704F] text-[#FFFDF7]'
-                              : 'bg-[#0B2621]/75 text-[#FFFDF7] hover:bg-[#FF704F]'
+                              ? 'bg-[#D96B27] text-[#FBF9F4]'
+                              : 'bg-[#0F2922]/85 text-[#FBF9F4] hover:bg-[#D96B27]'
                           }`}
                           title="Save to Shortlist"
                         >
-                          <Bookmark className="w-3.5 h-3.5 fill-current" />
+                          <Bookmark className="w-4 h-4 fill-current" />
                         </button>
                       </div>
 
-                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between text-[#FFFDF7]">
+                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between text-[#FBF9F4]">
                         <div>
-                          <span className="text-[9.5px] font-mono-tech text-[#00C4B4] block">
+                          <span className="text-[9.5px] font-mono-tech text-[#0D7A6F] block">
                             {hotel.image_caption}
                           </span>
-                          <h3 className="font-serif-display text-2xl text-[#FFFDF7] leading-tight">
+                          <h3 className="font-serif-display text-2xl text-[#FBF9F4] leading-tight">
                             {hotel.name}
                           </h3>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="font-mono-tech text-base font-bold text-[#F5B82E]">
+                          <span className="font-mono-tech text-base font-bold text-[#D96B27]">
                             {hotelPrice}
                           </span>
                         </div>
@@ -779,7 +780,7 @@ export const HomePage: React.FC = () => {
                     </div>
 
                     <div className="p-5">
-                      <p className="text-xs text-[#FFFDF7]/80 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#FBF9F4]/80 line-clamp-2 leading-relaxed">
                         {hotel.description}
                       </p>
 
@@ -787,14 +788,14 @@ export const HomePage: React.FC = () => {
                         {hotel.amenities.slice(0, 3).map((amenity, i) => (
                           <span
                             key={i}
-                            className="px-2 py-0.5 rounded bg-[#FFFDF7]/12 border border-[#FFFDF7]/15 text-[11px] text-[#FFFDF7]"
+                            className="px-2 py-0.5 rounded bg-[#FBF9F4]/12 border border-[#FBF9F4]/15 text-[11px] text-[#FBF9F4]"
                           >
                             {amenity}
                           </span>
                         ))}
                       </div>
 
-                      <div className="mt-4 p-2.5 rounded-lg bg-[#0B2621]/60 border border-[#00A99D]/25 text-[11px] font-mono-tech text-[#FFFDF7]/75">
+                      <div className="mt-4 p-2.5 rounded-lg bg-[#0F2922]/60 border border-[#0D7A6F]/25 text-[11px] font-mono-tech text-[#FBF9F4]/75">
                         {hotel.room_types
                           ? `Room Types: ${hotel.room_types.join(', ')}`
                           : 'Room categories & meal plans (EP/CP/MAP) confirmed on enquiry.'}
@@ -802,10 +803,10 @@ export const HomePage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-5 pt-3 border-t border-[#FFFDF7]/15 bg-[#0B2621]/50 flex items-center justify-between gap-3">
+                  <div className="p-5 pt-3 border-t border-[#FBF9F4]/15 bg-[#0F2922]/50 flex items-center justify-between gap-3">
                     <Link
                       to={`/hotels/${hotel.slug}`}
-                      className="text-xs font-mono-tech text-[#00C4B4] hover:text-[#F5B82E] transition-colors"
+                      className="text-xs font-mono-tech text-[#0D7A6F] hover:text-[#D96B27] transition-colors min-h-[44px] flex items-center"
                     >
                       {hotel.name} Details &rarr;
                     </Link>
@@ -820,7 +821,7 @@ export const HomePage: React.FC = () => {
                           defaultDestination: hotel.city
                         })
                       }
-                      className="min-h-[38px] px-3.5 py-2 rounded-xl bg-[#FF704F] text-[#FFFDF7] hover:brightness-110 transition-all font-mono-tech text-xs uppercase font-bold tracking-wider flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#D96B27] text-[#FBF9F4] hover:brightness-110 transition-all font-mono-tech text-xs uppercase font-bold tracking-wider flex items-center gap-1.5 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Book Stay</span>
@@ -836,7 +837,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAllHotels(!showAllHotels)}
-                className="w-full min-h-[44px] py-3 rounded-xl border border-[#FFFDF7]/25 bg-[#FFFDF7]/10 text-[#FFFDF7] font-mono-tech text-xs uppercase tracking-wider font-semibold cursor-pointer"
+                className="w-full min-h-[44px] py-3 rounded-xl border border-[#FBF9F4]/25 bg-[#FBF9F4]/10 text-[#FBF9F4] font-mono-tech text-xs uppercase tracking-wider font-semibold cursor-pointer"
               >
                 {showAllHotels ? 'Show Top 3 Stays' : `Show All ${HOTELS.length} Partner Stays`}
               </button>
@@ -848,18 +849,18 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           SECTION 5: MOUNTAIN TRANSPORT FLEET (17 Cabs & Vehicles)
          ===================================================================== */}
-      <section id="fleet" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#E6F4EF] text-[#153D35] border-b border-[#00A99D]/20">
+      <section id="fleet" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#F3EFE6] text-[#14211D] border-b border-[#0D7A6F]/20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#00A99D]/25">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#0D7A6F]/25">
             <div>
-              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#087F5B] font-bold">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
                 Dedicated Mountain Fleet · 12 India &amp; 5 Bhutan Vehicles
               </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#153D35] mt-1">
+              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#14211D] mt-1">
                 17 Mountain Taxis &amp; Airport Transfers
               </h2>
-              <p className="text-sm text-[#153D35]/80 mt-2 max-w-xl font-light">
-                Direct transfers from Bagdogra Airport (IXB) and NJP Railway Station to Darjeeling, Gangtok, Pelling, Zuluk, and Thimphu (Bhutan) with hill-experienced drivers.
+              <p className="text-sm text-[#14211D]/80 mt-2 max-w-xl font-light">
+                Direct transfers from Bagdogra Airport (IXB) and NJP Railway Station to Darjeeling, Gangtok, Pelling, Zuluk, and Thimphu (Bhutan) with hill-experienced drivers and 4WD mountain capability.
               </p>
             </div>
 
@@ -870,10 +871,10 @@ export const HomePage: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => setTaxiFilter(cat)}
-                  className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer ${
                     taxiFilter === cat
-                      ? 'bg-[#153D35] text-[#FFFDF7] font-bold shadow-md'
-                      : 'bg-[#FFFDF7] text-[#153D35] hover:bg-[#00A99D]/20'
+                      ? 'bg-[#14211D] text-[#FBF9F4] font-bold shadow-md'
+                      : 'bg-[#FBF9F4] text-[#14211D] hover:bg-[#0D7A6F]/20'
                   }`}
                 >
                   {cat === 'All' ? 'All 17 Vehicles' : cat}
@@ -886,48 +887,48 @@ export const HomePage: React.FC = () => {
             {filteredTaxis.slice(0, 6).map((taxi, idx) => (
               <div
                 key={taxi.id}
-                className={`rounded-2xl bg-[#FFFDF7] border-2 border-[#00A99D]/25 p-6 flex-col justify-between hover:border-[#00A99D] hover:shadow-xl transition-all ${
+                className={`rounded-2xl bg-[#FBF9F4] border-2 border-[#0D7A6F]/25 p-6 flex-col justify-between hover:border-[#0D7A6F] hover:shadow-xl transition-all ${
                   idx >= 3 && !showAllTaxis ? 'hidden md:flex' : 'flex'
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-[#E6F4EF] border border-[#00A99D]/30 flex items-center justify-center text-[#087F5B]">
+                    <div className="w-12 h-12 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 flex items-center justify-center text-[#0D7A6F]">
                       <Car className="w-6 h-6" />
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[#E6F4EF] font-mono-tech text-[10px] uppercase text-[#087F5B] font-bold border border-[#00A99D]/25">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F3EFE6] font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold border border-[#0D7A6F]/25">
                       {taxi.category_tag} · {taxi.region}
                     </span>
                   </div>
 
                   <div className="mt-4">
-                    <h3 className="font-serif-display text-2xl text-[#153D35] leading-tight">
+                    <h3 className="font-serif-display text-2xl text-[#14211D] leading-tight">
                       #{taxi.id} {taxi.name}
                     </h3>
-                    <p className="text-xs text-[#153D35]/75 mt-1 font-mono-tech">
+                    <p className="text-xs text-[#14211D]/75 mt-1 font-mono-tech">
                       Capacity: {taxi.seats} Passengers · Stationed Hub: <strong>{taxi.hub}</strong>
                     </p>
                   </div>
 
-                  <p className="text-xs text-[#153D35]/80 mt-3 leading-relaxed">
+                  <p className="text-xs text-[#14211D]/80 mt-3 leading-relaxed">
                     {taxi.make} ({taxi.year}) · {taxi.features.slice(0, 3).join(' · ')}
                   </p>
 
-                  <div className="mt-4 pt-3 border-t border-[#00A99D]/15">
-                    <div className="font-mono-tech text-xs text-[#087F5B] font-bold">
+                  <div className="mt-4 pt-3 border-t border-[#0D7A6F]/15">
+                    <div className="font-mono-tech text-xs text-[#0D7A6F] font-bold">
                       Published Base Tariff: {formatINR(taxi.base_fare_inr)}
                       {taxi.hourly_rate_inr > 0 ? ` + ${formatINR(taxi.hourly_rate_inr)}/hr` : ''}
                     </div>
-                    <div className="text-[11px] text-[#153D35]/70 mt-0.5">
+                    <div className="text-[11px] text-[#14211D]/70 mt-0.5">
                       {taxi.rate_note}
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#00A99D]/15 flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-[#0D7A6F]/15 flex items-center justify-between">
                   <Link
                     to="/taxi"
-                    className="font-mono-tech text-xs font-bold text-[#087F5B] hover:text-[#FF704F] transition-colors"
+                    className="font-mono-tech text-xs font-bold text-[#0D7A6F] hover:text-[#D96B27] transition-colors min-h-[44px] flex items-center"
                   >
                     Taxi Route Calculator &rarr;
                   </Link>
@@ -941,7 +942,7 @@ export const HomePage: React.FC = () => {
                         priceLabel: `Base ${formatINR(taxi.base_fare_inr)}`
                       })
                     }
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#FF704F] text-[#FFFDF7] hover:brightness-110 transition-all font-mono-tech text-xs uppercase font-bold tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#D96B27] text-[#FBF9F4] hover:brightness-110 transition-all font-mono-tech text-xs uppercase font-bold tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Book Cab</span>
                   </button>
@@ -955,7 +956,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAllTaxis(!showAllTaxis)}
-                className="w-full min-h-[44px] py-3 rounded-xl border border-[#00A99D]/40 bg-[#FFFDF7] text-[#153D35] font-mono-tech text-xs uppercase tracking-wider font-bold cursor-pointer"
+                className="w-full min-h-[44px] py-3 rounded-xl border border-[#0D7A6F]/40 bg-[#FBF9F4] text-[#14211D] font-mono-tech text-xs uppercase tracking-wider font-bold cursor-pointer"
               >
                 {showAllTaxis ? 'Show Top 3 Vehicles' : 'Show All 6 Featured Vehicles'}
               </button>
@@ -977,52 +978,52 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           SECTION 6: TRUST, INTERNAL HUB LINKS & BAGDOGRA GROUND DESK
          ===================================================================== */}
-      <section id="desk" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-gradient-to-br from-[#0B2621] via-[#153D35] to-[#087F5B] text-[#FFFDF7] relative overflow-hidden">
+      <section id="desk" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-gradient-to-br from-[#0F2922] via-[#14211D] to-[#0D7A6F] text-[#FBF9F4] relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10 space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#F5B82E]">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#D96B27]">
                 Truthful Himalayan Travel · Direct Desk
               </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#FFFDF7] leading-tight">
+              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#FBF9F4] leading-tight">
                 Authentic Mountain Journeys With Transparent Local Coordination
               </h2>
-              <p className="text-base text-[#FFFDF7]/85 leading-relaxed font-light">
+              <p className="text-base text-[#FBF9F4]/85 leading-relaxed font-light">
                 We operate from Bagdogra (IXB) with a network of hill-experienced drivers and partner hotels in Sikkim and Darjeeling. Every itinerary, high-altitude road permit, and room request is coordinated directly by our local booking desk.
               </p>
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-6 h-6 rounded-full bg-[#00A99D]/30 border border-[#00C4B4] flex items-center justify-center text-[#00C4B4] shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0D7A6F]/30 border border-[#0D7A6F] flex items-center justify-center text-[#0D7A6F] shrink-0 mt-0.5">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#FFFDF7]">Restricted Area Permits Handled Locally</h3>
-                    <p className="text-xs text-[#FFFDF7]/75 mt-0.5">
+                    <h3 className="text-sm font-semibold text-[#FBF9F4]">Restricted Area Permits Handled Locally</h3>
+                    <p className="text-xs text-[#FBF9F4]/75 mt-0.5">
                       Permits for Nathula Pass, Tsomgo Lake, North Sikkim (Lachung/Lachen), Zuluk Old Silk Route, and Bhutan cross-border entry are coordinated by our operations desk.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-6 h-6 rounded-full bg-[#00A99D]/30 border border-[#00C4B4] flex items-center justify-center text-[#00C4B4] shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0D7A6F]/30 border border-[#0D7A6F] flex items-center justify-center text-[#0D7A6F] shrink-0 mt-0.5">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#FFFDF7]">100% Refund on Cabs Prior to 24 Hours</h3>
-                    <p className="text-xs text-[#FFFDF7]/75 mt-0.5">
+                    <h3 className="text-sm font-semibold text-[#FBF9F4]">100% Refund on Cabs Prior to 24 Hours</h3>
+                    <p className="text-xs text-[#FBF9F4]/75 mt-0.5">
                       Weather and flight delays happen in the hills. Cancel your taxi booking 24+ hours before scheduled pickup for a 100% full refund.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-6 h-6 rounded-full bg-[#00A99D]/30 border border-[#00C4B4] flex items-center justify-center text-[#00C4B4] shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0D7A6F]/30 border border-[#0D7A6F] flex items-center justify-center text-[#0D7A6F] shrink-0 mt-0.5">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#FFFDF7]">Direct Human Desk via WhatsApp &amp; Phone</h3>
-                    <p className="text-xs text-[#FFFDF7]/75 mt-0.5">
+                    <h3 className="text-sm font-semibold text-[#FBF9F4]">Direct Human Desk via WhatsApp &amp; Phone</h3>
+                    <p className="text-xs text-[#FBF9F4]/75 mt-0.5">
                       Speak directly with our local travel specialists Monday through Saturday from 8:00 AM to 8:00 PM IST.
                     </p>
                   </div>
@@ -1031,43 +1032,43 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="p-8 rounded-3xl liquid-glass-strong border border-[#00A99D]/40 space-y-6">
-                <div className="flex items-center justify-between border-b border-[#FFFDF7]/15 pb-4">
+              <div className="p-8 rounded-3xl liquid-glass-strong border border-[#0D7A6F]/40 space-y-6">
+                <div className="flex items-center justify-between border-b border-[#FBF9F4]/15 pb-4">
                   <div>
-                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[#F5B82E]">
+                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[#D96B27]">
                       Ground Operations Office
                     </span>
-                    <h3 className="font-serif-display text-2xl text-[#FFFDF7] mt-0.5">
+                    <h3 className="font-serif-display text-2xl text-[#FBF9F4] mt-0.5">
                       Bagdogra (IXB) &amp; NJP Travel Desk
                     </h3>
                   </div>
-                  <div className="text-right font-mono-tech text-xs text-[#00C4B4]">
+                  <div className="text-right font-mono-tech text-xs text-[#0D7A6F]">
                     PIN 734014
                   </div>
                 </div>
 
-                <div className="space-y-4 text-sm text-[#FFFDF7]/90">
+                <div className="space-y-4 text-sm text-[#FBF9F4]/90">
                   <div className="flex items-center gap-3">
-                    <MapPin className="w-4 h-4 text-[#F5B82E] shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#D96B27] shrink-0" />
                     <span>{COMPANY_INFO.address}</span>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Phone className="w-4 h-4 text-[#00C4B4] shrink-0" />
-                    <a href="tel:+918001247778" className="hover:text-[#F5B82E] transition-colors font-mono-tech font-bold">
+                    <Phone className="w-4 h-4 text-[#0D7A6F] shrink-0" />
+                    <a href="tel:+918001247778" className="hover:text-[#D96B27] transition-colors font-mono-tech font-bold min-h-[44px] flex items-center">
                       {COMPANY_INFO.phone_display}
                     </a>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Clock className="w-4 h-4 text-[#FF704F] shrink-0" />
+                    <Clock className="w-4 h-4 text-[#D96B27] shrink-0" />
                     <span className="text-xs">
                       Monday – Saturday: 8:00 AM – 8:00 PM IST · Sunday: Closed
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#FFFDF7]/15 space-y-3">
+                <div className="pt-4 border-t border-[#FBF9F4]/15 space-y-3">
                   <button
                     type="button"
                     onClick={() =>
@@ -1077,7 +1078,7 @@ export const HomePage: React.FC = () => {
                         subtitle: 'Prepared for direct WhatsApp & phone confirmation with our Bagdogra desk'
                       })
                     }
-                    className="btn-himalayan-coral w-full py-3.5 text-xs font-mono-tech uppercase tracking-wider cursor-pointer"
+                    className="btn-himalayan-coral w-full py-3.5 text-xs font-mono-tech uppercase tracking-wider cursor-pointer min-h-[48px]"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Start Custom Trip Enquiry</span>
@@ -1090,14 +1091,14 @@ export const HomePage: React.FC = () => {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] py-3 px-4 rounded-full bg-[#FFFDF7]/12 hover:bg-[#FFFDF7]/20 text-[#FFFDF7] font-mono-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors border border-[#FFFDF7]/25"
+                      className="min-h-[44px] py-3 px-4 rounded-full bg-[#FBF9F4]/12 hover:bg-[#FBF9F4]/20 text-[#FBF9F4] font-mono-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors border border-[#FBF9F4]/25"
                     >
-                      <MessageCircle className="w-4 h-4 text-[#00C4B4]" />
+                      <MessageCircle className="w-4 h-4 text-[#0D7A6F]" />
                       <span>Chat on WhatsApp</span>
                     </a>
                     <Link
                       to="/contact"
-                      className="min-h-[44px] py-3 px-4 rounded-full bg-[#FFFDF7]/12 hover:bg-[#FFFDF7]/20 text-[#FFFDF7] font-mono-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors border border-[#FFFDF7]/25"
+                      className="min-h-[44px] py-3 px-4 rounded-full bg-[#FBF9F4]/12 hover:bg-[#FBF9F4]/20 text-[#FBF9F4] font-mono-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors border border-[#FBF9F4]/25"
                     >
                       <span>Contact Bagdogra Desk →</span>
                     </Link>
@@ -1108,53 +1109,53 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Complete Internal Link Graph Strip */}
-          <div className="pt-10 border-t border-[#FFFDF7]/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="pt-10 border-t border-[#FBF9F4]/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Link
               to="/planner"
-              className="p-5 rounded-2xl bg-[#FFFDF7]/10 hover:bg-[#FFFDF7]/15 border border-[#00A99D]/35 transition flex flex-col justify-between gap-2"
+              className="p-5 rounded-2xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/35 transition flex flex-col justify-between gap-2 min-h-[140px]"
             >
-              <div className="flex items-center justify-between text-[#F5B82E] font-mono-tech text-xs uppercase">
+              <div className="flex items-center justify-between text-[#D96B27] font-mono-tech text-xs uppercase">
                 <span>Interactive Tool</span>
                 <Calculator className="w-4 h-4" />
               </div>
-              <h3 className="font-serif-display text-xl text-[#FFFDF7]">Himalayan Trip Planner &amp; Budget Calculator</h3>
-              <p className="text-xs text-[#FFFDF7]/75">Combine tour packages, extra hotel nights, and mountain cabs with transparent INR math.</p>
+              <h3 className="font-serif-display text-xl text-[#FBF9F4]">Himalayan Route Matcher &amp; Cost Calculator</h3>
+              <p className="text-xs text-[#FBF9F4]/75">Combine tour packages, extra hotel nights, and mountain cabs with transparent INR math.</p>
             </Link>
 
             <Link
               to="/magazine"
-              className="p-5 rounded-2xl bg-[#FFFDF7]/10 hover:bg-[#FFFDF7]/15 border border-[#00A99D]/35 transition flex flex-col justify-between gap-2"
+              className="p-5 rounded-2xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/35 transition flex flex-col justify-between gap-2 min-h-[140px]"
             >
-              <div className="flex items-center justify-between text-[#00C4B4] font-mono-tech text-xs uppercase">
+              <div className="flex items-center justify-between text-[#0D7A6F] font-mono-tech text-xs uppercase">
                 <span>Editorial Guides</span>
                 <BookOpen className="w-4 h-4" />
               </div>
-              <h3 className="font-serif-display text-xl text-[#FFFDF7]">Eastern Himalayan Travel Journal</h3>
-              <p className="text-xs text-[#FFFDF7]/75">Read field guides for Sikkim, Darjeeling, the 32 hairpin bends of Zuluk, and Dooars wildlife.</p>
+              <h3 className="font-serif-display text-xl text-[#FBF9F4]">Eastern Himalayan Travel Journal</h3>
+              <p className="text-xs text-[#FBF9F4]/75">Read field guides for Sikkim, Darjeeling, the 32 hairpin bends of Zuluk, and Dooars wildlife.</p>
             </Link>
 
             <Link
               to="/destinations"
-              className="p-5 rounded-2xl bg-[#FFFDF7]/10 hover:bg-[#FFFDF7]/15 border border-[#00A99D]/35 transition flex flex-col justify-between gap-2"
+              className="p-5 rounded-2xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/35 transition flex flex-col justify-between gap-2 min-h-[140px]"
             >
-              <div className="flex items-center justify-between text-[#F5B82E] font-mono-tech text-xs uppercase">
+              <div className="flex items-center justify-between text-[#D96B27] font-mono-tech text-xs uppercase">
                 <span>12 Regional Hubs</span>
                 <Compass className="w-4 h-4" />
               </div>
-              <h3 className="font-serif-display text-xl text-[#FFFDF7]">Darjeeling, Sikkim, Dooars &amp; Bhutan</h3>
-              <p className="text-xs text-[#FFFDF7]/75">Compare altitudes, best travel seasons, attractions, and linked packages by destination.</p>
+              <h3 className="font-serif-display text-xl text-[#FBF9F4]">Darjeeling, Sikkim, Dooars &amp; Bhutan</h3>
+              <p className="text-xs text-[#FBF9F4]/75">Compare altitudes, best travel seasons, attractions, and linked packages by destination.</p>
             </Link>
 
             <Link
               to="/contact"
-              className="p-5 rounded-2xl bg-[#FFFDF7]/10 hover:bg-[#FFFDF7]/15 border border-[#00A99D]/35 transition flex flex-col justify-between gap-2"
+              className="p-5 rounded-2xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/35 transition flex flex-col justify-between gap-2 min-h-[140px]"
             >
-              <div className="flex items-center justify-between text-[#FF704F] font-mono-tech text-xs uppercase">
+              <div className="flex items-center justify-between text-[#D96B27] font-mono-tech text-xs uppercase">
                 <span>Direct Assistance</span>
                 <Phone className="w-4 h-4" />
               </div>
-              <h3 className="font-serif-display text-xl text-[#FFFDF7]">Contact MyTravelExpert Desk</h3>
-              <p className="text-xs text-[#FFFDF7]/75">Send a custom group enquiry or message our Bagdogra (IXB) and NJP pickup support team.</p>
+              <h3 className="font-serif-display text-xl text-[#FBF9F4]">Contact MyTravelExpert Desk</h3>
+              <p className="text-xs text-[#FBF9F4]/75">Send a custom group enquiry or message our Bagdogra (IXB) and NJP pickup support team.</p>
             </Link>
           </div>
         </div>

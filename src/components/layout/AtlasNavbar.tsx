@@ -778,7 +778,7 @@ export const AtlasNavbar: React.FC = () => {
                           </p>
                         </div>
                       </div>
-                      <span className="w-9 h-9 rounded-full border border-[#FBF9F4]/15 flex items-center justify-center group-hover:bg-[#D96B27] group-hover:border-[#D96B27] group-hover:text-[#0F2922] transition-all shrink-0">
+                      <span className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full border border-[#FBF9F4]/15 flex items-center justify-center group-hover:bg-[#D96B27] group-hover:border-[#D96B27] group-hover:text-[#0F2922] transition-all shrink-0">
                         <ArrowUpRight className="w-4 h-4" />
                       </span>
                     </Link>
@@ -798,14 +798,14 @@ export const AtlasNavbar: React.FC = () => {
                   <Link
                     to="/terms"
                     onClick={() => setDrawerOpen(false)}
-                    className="px-3 py-1.5 rounded border border-[#FBF9F4]/15 hover:border-[#D96B27] transition-colors"
+                    className="min-h-[44px] px-3.5 py-2 rounded border border-[#FBF9F4]/15 hover:border-[#D96B27] transition-colors inline-flex items-center"
                   >
                     Terms &amp; Refund Policy
                   </Link>
                   <Link
                     to="/contact"
                     onClick={() => setDrawerOpen(false)}
-                    className="px-3 py-1.5 rounded bg-[#FBF9F4]/8 border border-[#D96B27]/40 text-[#D96B27] hover:bg-[#D96B27] hover:text-[#0F2922] transition-colors flex items-center gap-1.5 font-mono-tech"
+                    className="min-h-[44px] px-3.5 py-2 rounded bg-[#FBF9F4]/8 border border-[#D96B27]/40 text-[#D96B27] hover:bg-[#D96B27] hover:text-[#0F2922] transition-colors inline-flex items-center gap-1.5 font-mono-tech"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Bagdogra Desk</span>
@@ -919,9 +919,10 @@ export const AtlasNavbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSavedDrawerOpen(false)}
-                  className="p-2 rounded-lg bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/20 cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/20 cursor-pointer flex items-center justify-center text-[#FBF9F4]"
+                  aria-label="Close saved shortlist drawer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
@@ -961,8 +962,9 @@ export const AtlasNavbar: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => toggleSavedPlace(item)}
-                        className="p-2 text-[#EAE5DC]/50 hover:text-rose-400 cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#EAE5DC]/50 hover:text-rose-400 cursor-pointer"
                         title="Remove"
+                        aria-label={`Remove ${item.title}`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

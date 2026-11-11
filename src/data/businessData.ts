@@ -51,6 +51,7 @@ export interface DestinationItem {
   altitude: string | null;
   attractions: string[];
   packages: string[];
+  package_slugs?: string[];
   // Enriched verified fields from 02-destinations.md
   overview: string;
   why_visit: string[];

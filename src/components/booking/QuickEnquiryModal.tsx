@@ -13,9 +13,15 @@ import {
   Car,
   Building2,
   Compass,
-  ArrowRight
+  ArrowRight,
+  Copy,
+  Check,
+  Mail,
+  PhoneCall,
+  ExternalLink
 } from 'lucide-react';
 import { COMPANY_INFO, PACKAGES, DESTINATIONS, buildWhatsAppUrl, formatINR } from '../../data/businessData';
+import { saveSubmission } from '../../data/storage';
 
 export interface QuickEnquiryPayload {
   type?: 'package' | 'destination' | 'hotel' | 'taxi' | 'custom';
@@ -36,7 +42,9 @@ export function openQuickEnquiry(payload: QuickEnquiryPayload = {}) {
 export const QuickEnquiryModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [payload, setPayload] = useState<QuickEnquiryPayload>({});
-  const [step, setStep] = useState<1 | 2>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [draftId, setDraftId] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const [destination, setDestination] = useState('Sikkim & Darjeeling');
   const [selectedPackageSlug, setSelectedPackageSlug] = useState('');
@@ -168,9 +176,36 @@ export const QuickEnquiryModal: React.FC = () => {
       return;
     }
     setValidationError('');
+
+    const saved = saveSubmission({
+      type: payload.type === 'taxi' ? 'taxi_booking' : payload.type === 'hotel' ? 'hotel_booking' : 'package_booking',
+      customerName: travellerName || 'Himalayan Traveller',
+      email: travellerEmail,
+      phone: travellerPhone,
+      subjectOrItem: payload.title || destination,
+      amountLabel: payload.priceLabel,
+      details: {
+        destination,
+        duration,
+        travelDate: travelDate || 'Flexible',
+        adults,
+        children,
+        hotelTier,
+        pickupHub,
+        specialRequests
+      }
+    });
+
+    setDraftId(saved.id);
     setSubmitted(true);
+    setStep(3);
+
     const url = buildWhatsAppUrl(buildEnquirySummary());
-    window.open(url, '_blank', 'noopener,noreferrer');
+    try {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch {
+      // Popup blocked or not supported; user is on Step 3 with direct links & copy
+    }
   };
 
   return (
@@ -233,35 +268,49 @@ export const QuickEnquiryModal: React.FC = () => {
         )}
 
         {/* Step Indicator */}
-        <div className="px-5 sm:px-7 pt-4 pb-2 flex items-center justify-between border-b border-[#153D35]/10 bg-[#FFFDF7]">
-          <div className="flex items-center gap-2 sm:gap-3">
+        <div className="px-5 sm:px-7 pt-4 pb-2 flex items-center justify-between border-b border-[#0F2922]/10 bg-[#FBF9F4]">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
+              className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
                 step === 1
-                  ? 'bg-[#00A99D] text-[#FFFDF7] shadow-sm'
-                  : 'bg-[#E6F4EF] text-[#153D35] hover:bg-[#00A99D]/20'
+                  ? 'bg-[#0D7A6F] text-[#FBF9F4] shadow-sm'
+                  : 'bg-[#F3EFE6] text-[#0F2922] hover:bg-[#0D7A6F]/20'
               }`}
             >
-              <span className="w-5 h-5 rounded-full bg-[#FFFDF7]/20 flex items-center justify-center font-mono-tech text-[11px]">1</span>
+              <span className="w-5 h-5 rounded-full bg-[#FBF9F4]/20 flex items-center justify-center font-mono-tech text-[11px]">1</span>
               Trip Parameters
             </button>
             <button
               type="button"
               onClick={() => setStep(2)}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
+              className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
                 step === 2
-                  ? 'bg-[#FF704F] text-[#FFFDF7] shadow-sm'
-                  : 'bg-[#E6F4EF] text-[#153D35] hover:bg-[#FF704F]/20'
+                  ? 'bg-[#D96B27] text-[#FBF9F4] shadow-sm'
+                  : 'bg-[#F3EFE6] text-[#0F2922] hover:bg-[#D96B27]/20'
               }`}
             >
-              <span className="w-5 h-5 rounded-full bg-[#FFFDF7]/20 flex items-center justify-center font-mono-tech text-[11px]">2</span>
-              Traveller Details & Confirm
+              <span className="w-5 h-5 rounded-full bg-[#FBF9F4]/20 flex items-center justify-center font-mono-tech text-[11px]">2</span>
+              Traveller Details
             </button>
+            {submitted && (
+              <button
+                type="button"
+                onClick={() => setStep(3)}
+                className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
+                  step === 3
+                    ? 'bg-[#0F2922] text-[#FBF9F4] shadow-sm'
+                    : 'bg-[#F3EFE6] text-[#0F2922] hover:bg-[#0F2922]/20'
+                }`}
+              >
+                <span className="w-5 h-5 rounded-full bg-[#D96B27] text-[#FBF9F4] flex items-center justify-center font-mono-tech text-[11px]">3</span>
+                Dispatch &amp; Confirm
+              </button>
+            )}
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-[#087F5B]">
-            <ShieldCheck className="w-3.5 h-3.5" /> Zero Hidden Markups
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-[#0D7A6F] font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0D7A6F]" /> Zero Hidden Markups
           </span>
         </div>
 
@@ -478,7 +527,7 @@ export const QuickEnquiryModal: React.FC = () => {
                 </button>
               </div>
             </>
-          ) : (
+          ) : step === 2 ? (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -569,33 +618,15 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#FFF8E7] border border-[#F5B82E]/50 text-xs text-[#153D35] leading-relaxed">
-                <strong>Transparent Booking Process:</strong> Submitting prepares your structured itinerary request for direct confirmation with our Bagdogra operations desk via WhatsApp (<span className="font-mono-tech">{COMPANY_INFO.phone_display}</span>) or email. Per Terms &amp; Conditions §1–2, bookings are confirmed upon deposit/payment after permit &amp; room verification; applicable GST is added to final invoicing.
+              <div className="p-3.5 rounded-2xl bg-[#F3EFE6] border border-[#D96B27]/40 text-xs text-[#0F2922] leading-relaxed">
+                <strong>Transparent Booking Process:</strong> Submitting formats your itinerary request for direct confirmation with our Bagdogra operations desk via WhatsApp (<span className="font-mono-tech font-semibold">{COMPANY_INFO.phone_display}</span>), direct call, or email. Per Terms &amp; Conditions §1–2, bookings are confirmed upon deposit/payment after permit &amp; room verification; applicable GST is added to final invoicing.
               </div>
-
-              {submitted && (
-                <div className="p-3.5 rounded-2xl bg-[#E6F4EF] border border-[#087F5B] text-xs text-[#153D35] flex items-center gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-[#087F5B] shrink-0" />
-                  <span>
-                    Your enquiry summary has been prepared! If WhatsApp did not open automatically, click{' '}
-                    <a
-                      href={buildWhatsAppUrl(buildEnquirySummary())}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline font-bold text-[#087F5B]"
-                    >
-                      Open WhatsApp Dispatch
-                    </a>{' '}
-                    or call {COMPANY_INFO.phone_display}.
-                  </span>
-                </div>
-              )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#153D35]/20 text-xs font-semibold text-[#153D35] hover:bg-[#E6F4EF] cursor-pointer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#0F2922]/20 text-xs font-semibold text-[#0F2922] hover:bg-[#F3EFE6] cursor-pointer"
                 >
                   ← Back to Trip Parameters
                 </button>
@@ -603,10 +634,113 @@ export const QuickEnquiryModal: React.FC = () => {
                   type="submit"
                   className="btn-himalayan-coral px-6 py-3 text-xs sm:text-sm uppercase tracking-wider cursor-pointer"
                 >
-                  Send Enquiry via WhatsApp Desk <ArrowRight className="w-4 h-4" />
+                  Stage &amp; Dispatch Request <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </>
+          ) : (
+            <div className="space-y-5 py-2">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F]/30 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="px-3 py-1 rounded-full bg-[#0F2922] text-[#D96B27] font-mono-tech text-xs font-bold">
+                    Local Device Draft Ref: #{draftId || 'READY'}
+                  </span>
+                  <span className="font-mono-tech text-xs text-[#0D7A6F] font-semibold">
+                    Bagdogra Travel Desk
+                  </span>
+                </div>
+                <h3 className="font-serif-display text-xl sm:text-2xl text-[#0F2922]">
+                  Your Itinerary Request is Ready
+                </h3>
+                <p className="text-xs sm:text-sm text-[#14211D] leading-relaxed">
+                  <strong>Important Notice:</strong> To ensure direct local coordination, your request is compiled and saved locally on this device as a draft. Our Bagdogra desk receives and reviews your request once dispatched via WhatsApp, phone, or email below.
+                </p>
+              </div>
+
+              {/* Formatted Summary Box */}
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0F2922]/70 font-bold">
+                    Compiled Itinerary Summary
+                  </span>
+                  <span className="text-[10px] text-[#0D7A6F] font-mono-tech">
+                    Ready to send or copy
+                  </span>
+                </div>
+                <div className="p-4 rounded-xl bg-[#0F2922] text-[#FBF9F4] font-mono-tech text-xs leading-relaxed max-h-44 overflow-y-auto whitespace-pre-wrap select-all border border-[#0D7A6F]/40 shadow-inner">
+                  {buildEnquirySummary()}
+                </div>
+              </div>
+
+              {/* Delivery Actions */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <a
+                  href={buildWhatsAppUrl(buildEnquirySummary())}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-himalayan-coral min-h-[48px] px-5 py-3 text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Open WhatsApp &amp; Send</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.writeText(buildEnquirySummary());
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 3000);
+                  }}
+                  className="min-h-[48px] px-5 py-3 rounded-full bg-[#F3EFE6] border-2 border-[#0F2922]/20 hover:border-[#0D7A6F] text-[#0F2922] font-mono-tech text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#0D7A6F]" />
+                      <span className="text-[#0D7A6F]">Copied to Clipboard!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-[#D96B27]" />
+                      <span>Copy Text to Clipboard</span>
+                    </>
+                  )}
+                </button>
+
+                <a
+                  href={`tel:${COMPANY_INFO.phone}`}
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FBF9F4] border border-[#0F2922]/20 hover:border-[#0D7A6F] text-[#0F2922] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  <PhoneCall className="w-4 h-4 text-[#0D7A6F]" />
+                  <span>Call Desk: {COMPANY_INFO.phone_display}</span>
+                </a>
+
+                <a
+                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Himalayan Tour Enquiry - ' + destination)}&body=${encodeURIComponent(buildEnquirySummary())}`}
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FBF9F4] border border-[#0F2922]/20 hover:border-[#0D7A6F] text-[#0F2922] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  <Mail className="w-4 h-4 text-[#D96B27]" />
+                  <span>Email Dispatch Desk</span>
+                </a>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 border-t border-[#0F2922]/10">
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="text-xs text-[#0F2922]/70 hover:text-[#0F2922] underline cursor-pointer"
+                >
+                  ← Edit Traveller Details
+                </button>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="min-h-[44px] px-6 py-2 rounded-full bg-[#0F2922] text-[#FBF9F4] text-xs font-semibold hover:bg-[#0F2922]/90 cursor-pointer"
+                >
+                  Done / Close
+                </button>
+              </div>
+            </div>
           )}
         </form>
       </div>
