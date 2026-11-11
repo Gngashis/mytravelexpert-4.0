@@ -11,7 +11,12 @@ import {
   Send,
   Sparkles
 } from 'lucide-react';
-import { COMPANY_INFO, DESTINATIONS, PACKAGES, HOTELS, buildWhatsAppUrl } from '../../data/businessData';
+import { COMPANY_INFO, DESTINATIONS, PACKAGES, HOTELS } from '../../data/businessData';
+import {
+  buildDirectWhatsAppUrl,
+  buildBusinessEmailMailto,
+  VERIFIED_BUSINESS_CONTACT
+} from '../../services/businessCommunication';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 
 export const MonolithFooter: React.FC = () => {
@@ -92,13 +97,24 @@ export const MonolithFooter: React.FC = () => {
             </Link>
 
             <a
-              href={buildWhatsAppUrl('Hello! I want to explore bespoke travel packages.')}
+              href={buildDirectWhatsAppUrl('*Namaste MyTravelExpert Bagdogra Operations Desk!*\nI would like to explore bespoke Himalayan travel packages and permit options.')}
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-[44px] px-6 py-3.5 rounded-full bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/20 border border-[#D96B27]/40 text-[#FBF9F4] font-semibold text-xs uppercase tracking-[0.16em] flex items-center gap-2 transition-all cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 text-[#D96B27]" />
-              <span>WhatsApp +91 8001247778</span>
+              <span>WhatsApp {VERIFIED_BUSINESS_CONTACT.phoneDisplay}</span>
+            </a>
+
+            <a
+              href={buildBusinessEmailMailto({
+                subject: 'Bespoke Himalayan Travel Packages Enquiry',
+                body: `Dear MyTravelExpert Bagdogra Operations Desk,\n\nI would like to request information on customized tour packages for Sikkim, Darjeeling, Dooars or Bhutan.\n\nPlease share options and permit requirements.\n\nThank you!`
+              })}
+              className="min-h-[44px] px-6 py-3.5 rounded-full bg-[#0D7A6F]/20 hover:bg-[#0D7A6F]/40 border border-[#0D7A6F]/50 text-[#FBF9F4] font-semibold text-xs uppercase tracking-[0.16em] flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <Mail className="w-4 h-4 text-[#0D7A6F]" />
+              <span>Email Desk</span>
             </a>
           </div>
         </div>
@@ -154,18 +170,28 @@ export const MonolithFooter: React.FC = () => {
               Ask Us for Seasonal Sikkim, Darjeeling &amp; Bhutan Updates
             </h3>
             <p className="text-xs text-[#FFFDF7]/80 mt-1">
-              Message our Bagdogra operations desk directly for current Nathula / North Sikkim permit windows, seasonal tariffs, and custom itinerary planning.
+              Message our Bagdogra operations desk directly for current Nathula / North Sikkim permit windows, seasonal itineraries, and custom travel planning.
             </p>
           </div>
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 flex flex-col sm:flex-row gap-3">
             <a
-              href={buildWhatsAppUrl('Hello MyTravelExpert! Please share seasonal travel advisories and new package updates for the Eastern Himalayas.')}
+              href={buildDirectWhatsAppUrl('*Namaste MyTravelExpert!*\nPlease share seasonal travel advisories and permit updates for the Eastern Himalayas.')}
               target="_blank"
               rel="noreferrer"
-              className="btn-himalayan-coral h-12 px-6 w-full text-xs uppercase tracking-wider"
+              className="btn-himalayan-coral h-12 px-6 flex-1 text-xs uppercase tracking-wider flex items-center justify-center gap-2"
             >
-              <span>Ask Our Desk on WhatsApp</span>
+              <span>Ask Desk on WhatsApp</span>
               <Send className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={buildBusinessEmailMailto({
+                subject: 'Seasonal Sikkim, Darjeeling & Bhutan Travel Updates',
+                body: `Dear MyTravelExpert Operations Desk,\n\nPlease share current seasonal travel advisories, permit windows, and road conditions for the Eastern Himalayas.\n\nThank you!`
+              })}
+              className="min-h-[48px] px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#FBF9F4] text-xs font-mono-tech uppercase tracking-wider flex items-center justify-center gap-2 transition"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#D96B27]" />
+              <span>Email Desk</span>
             </a>
           </div>
         </div>

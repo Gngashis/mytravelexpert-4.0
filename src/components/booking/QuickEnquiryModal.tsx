@@ -21,6 +21,14 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { COMPANY_INFO, PACKAGES, DESTINATIONS, buildWhatsAppUrl, formatINR } from '../../data/businessData';
+import {
+  formatPackageEnquiry,
+  formatHotelEnquiry,
+  formatTaxiEnquiry,
+  VERIFIED_BUSINESS_CONTACT,
+  buildDirectWhatsAppUrl,
+  buildBusinessEmailMailto
+} from '../../services/businessCommunication';
 import { saveSubmission } from '../../data/storage';
 
 export interface QuickEnquiryPayload {
@@ -143,25 +151,55 @@ export const QuickEnquiryModal: React.FC = () => {
 
   const selectedPkg = PACKAGES.find((p) => p.slug === selectedPackageSlug);
 
+  const getFormattedEnquiry = () => {
+    if (payload.type === 'taxi') {
+      return formatTaxiEnquiry({
+        pickupLocation: pickupHub || destination,
+        dropDestination: destination,
+        pickupDate: travelDate || 'Flexible Upcoming Date',
+        pickupTime: 'Standard Mountain Transfer',
+        passengers: adults + (children || 0),
+        customerName: travellerName,
+        customerPhone: travellerPhone,
+        customerEmail: travellerEmail,
+        specialRequests
+      });
+    }
+
+    if (payload.type === 'hotel') {
+      return formatHotelEnquiry({
+        hotelName: payload.title || destination,
+        roomType: hotelTier,
+        location: destination,
+        checkIn: travelDate || 'Flexible Upcoming Season',
+        checkOut: 'As per itinerary duration',
+        guests: adults + (children || 0),
+        rooms: Math.max(1, Math.ceil(adults / 2)),
+        customerName: travellerName,
+        customerPhone: travellerPhone,
+        customerEmail: travellerEmail,
+        specialRequests
+      });
+    }
+
+    return formatPackageEnquiry({
+      packageName: selectedPkg ? selectedPkg.name : (payload.title || destination),
+      destination,
+      duration,
+      travelDate: travelDate || 'Flexible / Upcoming Season',
+      adults,
+      children,
+      stayTier: hotelTier,
+      pickupHub,
+      customerName: travellerName,
+      customerPhone: travellerPhone,
+      customerEmail: travellerEmail,
+      specialRequests
+    });
+  };
+
   const buildEnquirySummary = () => {
-    const lines = [
-      `Namaste MyTravelExpert Bagdogra Desk!`,
-      `I would like to request a confirmed Himalayan travel quote:`,
-      payload.title ? `• Selected Item: ${payload.title} (${payload.priceLabel || 'Published Tariff'})` : null,
-      selectedPkg ? `• Tour Package: ${selectedPkg.name} (${selectedPkg.price_current})` : null,
-      `• Region / Circuit: ${destination}`,
-      `• Duration: ${duration}`,
-      `• Preferred Travel Date: ${travelDate || 'Flexible / Upcoming Season'}`,
-      `• Travellers: ${adults} Adults${children > 0 ? `, ${children} Children` : ''}`,
-      `• Preferred Stay Tier: ${hotelTier}`,
-      `• Arrival Pickup Hub: ${pickupHub}`,
-      travellerName ? `• Name: ${travellerName}` : null,
-      travellerPhone ? `• Phone / WhatsApp: ${travellerPhone}` : null,
-      travellerEmail ? `• Email: ${travellerEmail}` : null,
-      specialRequests ? `• Notes / Custom Requests: ${specialRequests}` : null,
-      `Please confirm permit requirements, hotel availability, and total INR quote (+ applicable GST).`
-    ].filter(Boolean);
-    return lines.join('\n');
+    return getFormattedEnquiry().bodyText;
   };
 
   const handleDispatchWhatsApp = (e: React.FormEvent) => {
@@ -200,7 +238,8 @@ export const QuickEnquiryModal: React.FC = () => {
     setSubmitted(true);
     setStep(3);
 
-    const url = buildWhatsAppUrl(buildEnquirySummary());
+    const formatted = getFormattedEnquiry();
+    const url = formatted.whatsappUrl;
     try {
       window.open(url, '_blank', 'noopener,noreferrer');
     } catch {
@@ -361,7 +400,7 @@ export const QuickEnquiryModal: React.FC = () => {
                     <option value="">Custom / Tailor-Made Itinerary</option>
                     {PACKAGES.map((p) => (
                       <option key={p.slug} value={p.slug}>
-                        {p.name} — {p.price_current}
+                        {p.name} ({p.duration})
                       </option>
                     ))}
                   </select>
@@ -495,13 +534,13 @@ export const QuickEnquiryModal: React.FC = () => {
               {selectedPkg && (
                 <div className="p-4 rounded-2xl bg-[#E6F4EF] border border-[#00A99D]/30 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11px] font-mono-tech uppercase tracking-wider text-[#087F5B]">
-                      Indicative Package Tariff ({adults} Adults)
+                    <div className="text-[11px] font-mono-tech uppercase tracking-wider text-[#087F5B] font-semibold">
+                      Selected Curated Tour Package
                     </div>
-                    <div className="text-lg font-bold text-[#153D35]">
-                      {formatINR(selectedPkg.price_current_num * adults)}{' '}
-                      <span className="text-xs font-normal text-[#153D35]/75">
-                        ({selectedPkg.price_current} · + applicable GST per Terms §2)
+                    <div className="text-sm font-bold text-[#153D35]">
+                      {selectedPkg.name}
+                      <span className="block text-xs font-normal text-[#153D35]/75 mt-0.5">
+                        Tailored quotation prepared upon permit and stay allocation by our Bagdogra desk
                       </span>
                     </div>
                   </div>
@@ -675,7 +714,7 @@ export const QuickEnquiryModal: React.FC = () => {
               {/* Delivery Actions */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <a
-                  href={buildWhatsAppUrl(buildEnquirySummary())}
+                  href={getFormattedEnquiry().whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-himalayan-coral min-h-[48px] px-5 py-3 text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
@@ -708,19 +747,19 @@ export const QuickEnquiryModal: React.FC = () => {
                 </button>
 
                 <a
-                  href={`tel:${COMPANY_INFO.phone}`}
+                  href={`tel:${VERIFIED_BUSINESS_CONTACT.phonePrimary}`}
                   className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FBF9F4] border border-[#0F2922]/20 hover:border-[#0D7A6F] text-[#0F2922] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
                 >
                   <PhoneCall className="w-4 h-4 text-[#0D7A6F]" />
-                  <span>Call Desk: {COMPANY_INFO.phone_display}</span>
+                  <span>Call Desk: {VERIFIED_BUSINESS_CONTACT.phoneDisplay}</span>
                 </a>
 
                 <a
-                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Himalayan Tour Enquiry - ' + destination)}&body=${encodeURIComponent(buildEnquirySummary())}`}
+                  href={getFormattedEnquiry().mailtoUrl}
                   className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FBF9F4] border border-[#0F2922]/20 hover:border-[#0D7A6F] text-[#0F2922] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
                 >
                   <Mail className="w-4 h-4 text-[#D96B27]" />
-                  <span>Email Dispatch Desk</span>
+                  <span>Send via Business Email</span>
                 </a>
               </div>
 

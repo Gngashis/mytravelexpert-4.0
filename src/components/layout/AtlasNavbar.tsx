@@ -16,7 +16,14 @@ import {
   MessageCircle,
   X
 } from 'lucide-react';
-import { COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
+import { COMPANY_INFO } from '../../data/businessData';
+import {
+  formatShortlistExport,
+  buildDirectWhatsAppUrl,
+  buildBusinessEmailMailto,
+  VERIFIED_BUSINESS_CONTACT
+} from '../../services/businessCommunication';
+import { BusinessCommunicationWidget } from '../communication/BusinessCommunicationWidget';
 import { getSavedPlaces, toggleSavedPlace, SavedPlaceItem } from '../../data/storage';
 
 interface DrawerNavItem {
@@ -42,7 +49,7 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
   {
     index: '02',
     label: 'Tour Packages',
-    sublabel: '16 Fixed Itineraries · ₹7,500 to ₹27,500 / person',
+    sublabel: '16 Curated Itineraries · 2N/3D to 6N/7D Tours',
     path: '/packages',
     previewImage: '/images/himalayas/sikkim.jpg',
     previewBadge: '2N/3D to 6N/7D Curated Tours',
@@ -261,11 +268,18 @@ export const AtlasNavbar: React.FC = () => {
 
   const handleExportSavedToWhatsApp = () => {
     if (savedItems.length === 0) return;
-    const listText = savedItems.map((it, i) => `${i + 1}. [${it.kind.toUpperCase()}] ${it.title} (${it.priceLabel})`).join('\n');
-    const url = buildWhatsAppUrl(
-      `Hello MyTravelExpert! Here is my saved Himalayan shortlist (${savedItems.length} items):\n\n${listText}\n\nPlease share availability and a combined quote.`
-    );
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const formatted = formatShortlistExport({
+      items: savedItems.map((it) => ({ title: it.title, kind: it.kind }))
+    });
+    window.open(formatted.whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleExportSavedToEmail = () => {
+    if (savedItems.length === 0) return;
+    const formatted = formatShortlistExport({
+      items: savedItems.map((it) => ({ title: it.title, kind: it.kind }))
+    });
+    window.location.href = formatted.mailtoUrl;
   };
 
   // Helper to calculate exact transition state for morphing panels (fixes blank content)
@@ -475,13 +489,13 @@ export const AtlasNavbar: React.FC = () => {
             </button>
 
             <a
-              href={buildWhatsAppUrl('Hello MyTravelExpert! I want to plan a Darjeeling, Sikkim or Bhutan trip.')}
+              href={buildDirectWhatsAppUrl('*Namaste MyTravelExpert Bagdogra Operations Desk!*\nI would like to enquire about planning a customized Darjeeling, Sikkim or Bhutan tour.')}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:flex min-h-[44px] px-3.5 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-600/40 transition-all items-center gap-2 text-xs font-medium shrink-0"
             >
               <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
-              <span>WhatsApp</span>
+              <span>WhatsApp Desk</span>
             </a>
 
             <Link
@@ -976,14 +990,24 @@ export const AtlasNavbar: React.FC = () => {
 
             <div className="pt-4 border-t border-[#FBF9F4]/12 space-y-2.5">
               {savedItems.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handleExportSavedToWhatsApp}
-                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#D96B27] text-[#0F2922] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Send Shortlist to WhatsApp Desk</span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={handleExportSavedToWhatsApp}
+                    className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#0D7A6F] text-[#FBF9F4] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer hover:bg-[#0F2922] transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#D96B27]" />
+                    <span>Send Shortlist to WhatsApp Desk</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportSavedToEmail}
+                    className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#D96B27] text-[#0F2922] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer hover:bg-[#d88c59] transition-colors"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>Email Shortlist to Desk</span>
+                  </button>
+                </>
               )}
               <Link
                 to="/planner"
@@ -997,6 +1021,9 @@ export const AtlasNavbar: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Globally Accessible Business Communication & Live Chat Widget */}
+      <BusinessCommunicationWidget />
     </>
   );
 };
