@@ -6,6 +6,7 @@ import { Seo } from './components/seo/Seo';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 import { HomePage } from './pages/HomePage';
 
@@ -52,12 +53,14 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <Seo />
         <ScrollToTop />
-        <Suspense fallback={<Loading />}>
-          <Routes>
-            <Route path="/" element={<UnderDevelopmentPage />} />
-            <Route path="*" element={<UnderDevelopmentPage />} />
-          </Routes>
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route path="/" element={<UnderDevelopmentPage />} />
+              <Route path="*" element={<UnderDevelopmentPage />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </BrowserRouter>
     );
   }
@@ -75,41 +78,43 @@ export const App: React.FC = () => {
         </a>
         <AtlasNavbar />
         <main id="main" className="flex-1 min-h-screen">
-          <Suspense fallback={<Loading />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/home-preview" element={<Navigate to="/" replace />} />
-              <Route
-                path="/destinations/zuluk-silk-route-advanture-amp-himalayan-views"
-                element={<Navigate to="/destinations/zuluk-silk-route-adventure-himalayan-views" replace />}
-              />
-              <Route path="/destinations" element={<DestinationsIndexPage />} />
-              <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
-              <Route
-                path="/packages/darjeeling-sikkim-via-peeling"
-                element={<Navigate to="/packages/darjeeling-sikkim-via-pelling" replace />}
-              />
-              <Route path="/packages" element={<PackagesIndexPage />} />
-              <Route path="/packages/:slug" element={<PackageDetailPage />} />
-              <Route
-                path="/hotels/divine-peeling-veg-viewpoint"
-                element={<Navigate to="/hotels/divine-pelling-veg-viewpoint" replace />}
-              />
-              <Route path="/hotels" element={<HotelsPage />} />
-              <Route path="/hotels/:slug" element={<HotelsPage />} />
-              <Route path="/taxi" element={<TaxiPage />} />
-              <Route path="/planner" element={<PlannerPage />} />
-              <Route path="/travel-studio" element={<Navigate to="/planner" replace />} />
-              <Route path="/magazine" element={<MagazineIndexPage />} />
-              <Route path="/magazine/:slug" element={<MagazineDetailPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/under-development" element={<UnderDevelopmentPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={<Loading />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/home-preview" element={<Navigate to="/" replace />} />
+                <Route
+                  path="/destinations/zuluk-silk-route-advanture-amp-himalayan-views"
+                  element={<Navigate to="/destinations/zuluk-silk-route-adventure-himalayan-views" replace />}
+                />
+                <Route path="/destinations" element={<DestinationsIndexPage />} />
+                <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
+                <Route
+                  path="/packages/darjeeling-sikkim-via-peeling"
+                  element={<Navigate to="/packages/darjeeling-sikkim-via-pelling" replace />}
+                />
+                <Route path="/packages" element={<PackagesIndexPage />} />
+                <Route path="/packages/:slug" element={<PackageDetailPage />} />
+                <Route
+                  path="/hotels/divine-peeling-veg-viewpoint"
+                  element={<Navigate to="/hotels/divine-pelling-veg-viewpoint" replace />}
+                />
+                <Route path="/hotels" element={<HotelsPage />} />
+                <Route path="/hotels/:slug" element={<HotelsPage />} />
+                <Route path="/taxi" element={<TaxiPage />} />
+                <Route path="/planner" element={<PlannerPage />} />
+                <Route path="/travel-studio" element={<Navigate to="/planner" replace />} />
+                <Route path="/magazine" element={<MagazineIndexPage />} />
+                <Route path="/magazine/:slug" element={<MagazineDetailPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/under-development" element={<UnderDevelopmentPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </main>
         <MonolithFooter />
         <QuickEnquiryModal />

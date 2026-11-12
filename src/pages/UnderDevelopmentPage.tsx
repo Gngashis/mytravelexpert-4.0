@@ -48,6 +48,7 @@ export const UnderDevelopmentPage: React.FC = () => {
   const [uptime, setUptime] = useState('00:00:00');
   const [pulse, setPulse] = useState(1);
   const [systemLoad, setSystemLoad] = useState(94.8);
+  const [webglSupported, setWebglSupported] = useState<boolean>(true);
 
   // Time & telemetry ticker
   useEffect(() => {
@@ -69,27 +70,52 @@ export const UnderDevelopmentPage: React.FC = () => {
 
   // Three.js Interactive 3D Holographic Globe & Network
   useEffect(() => {
+    // Probe WebGL availability cleanly on an offscreen canvas first
+    try {
+      const probeCanvas = document.createElement('canvas');
+      const gl =
+        probeCanvas.getContext('webgl2') ||
+        probeCanvas.getContext('webgl') ||
+        probeCanvas.getContext('experimental-webgl');
+      if (!gl) {
+        setWebglSupported(false);
+        return;
+      }
+    } catch {
+      setWebglSupported(false);
+      return;
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x060d0b, 0.0028);
 
-    const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(45, (canvas.clientWidth || 800) / (canvas.clientHeight || 600), 0.1, 1000);
     camera.position.set(0, 30, 240);
 
     let renderer: THREE.WebGLRenderer | null = null;
+    const origConsoleError = console.error;
     try {
+      console.error = (...args: unknown[]) => {
+        const msg = String(args[0] ?? '');
+        if (msg.includes('THREE.WebGLRenderer')) return;
+        origConsoleError.apply(console, args);
+      };
       renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
         antialias: true,
         powerPreference: 'high-performance'
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(canvas.clientWidth || 800, canvas.clientHeight || 600);
     } catch {
+      setWebglSupported(false);
       return;
+    } finally {
+      console.error = origConsoleError;
     }
 
     const globeRadius = 78;
@@ -312,11 +338,18 @@ export const UnderDevelopmentPage: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-[#060D0B] text-[#FBF9F4] font-sans overflow-x-hidden selection:bg-[#0D7A6F] selection:text-white flex flex-col justify-between">
-      {/* Background Interactive 3D Canvas */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-80"
-      />
+      {/* Background Interactive 3D Canvas / Technical Grid Fallback */}
+      {webglSupported ? (
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-80"
+        />
+      ) : (
+        <div className="absolute inset-0 pointer-events-none z-0 flex items-center justify-center opacity-20">
+          <div className="w-[500px] h-[500px] rounded-full border border-[#0D7A6F]/40 animate-pulse" />
+          <div className="absolute w-[360px] h-[360px] rounded-full border border-[#D96B27]/30" />
+        </div>
+      )}
 
       {/* Subtle Radial Glows & Technical Grid Overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(13,122,111,0.22),transparent_70%)] pointer-events-none z-0" />
