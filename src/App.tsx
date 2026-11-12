@@ -12,12 +12,10 @@ import { UnderDevelopmentPage } from './pages/UnderDevelopmentPage';
 
 /**
  * UNDER DEVELOPMENT SWITCH:
- * When set to `true`, the public homepage renders the cinematic Under Development experience.
- * All underlying routes (/destinations, /packages, /hotels, /taxi, /planner, /magazine, /contact, etc.)
- * remain 100% intact and functional.
- * To restore full public website instantly, set this flag to `false`.
+ * Set to `false` for normal full live production website.
+ * Set to `true` to display the maintenance screen if ever required in the future.
  */
-export const IS_UNDER_DEVELOPMENT = true;
+export const IS_UNDER_DEVELOPMENT = false;
 
 // Route-level code splitting: secondary pages load on demand.
 const DestinationsIndexPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsIndexPage })));
