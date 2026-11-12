@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { listAllRoutes, BASE_URL } from '../src/seo/routeMeta.ts';
 
-const routes = listAllRoutes();
+const routes = listAllRoutes().filter((r) => r !== '/under-development');
 const dupes = routes.filter((r, i) => routes.indexOf(r) !== i);
 if (dupes.length) throw new Error('Duplicate routes: ' + dupes.join(', '));
 const xml =

@@ -328,6 +328,20 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
         { name: 'Privacy Policy', path: '/privacy' }
       ]
     }
+  },
+  {
+    match: /^\/under-development\/?$/,
+    meta: {
+      title: 'Under Scheduled Maintenance | MyTravelExpert',
+      description:
+        'MyTravelExpert platform maintenance and updates. Our Bagdogra operations desk remains available via phone and WhatsApp for all urgent bookings.',
+      ...getImageMeta('/og-image.jpg'),
+      noindex: true,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Maintenance', path: '/under-development' }
+      ]
+    }
   }
 ];
 
@@ -998,7 +1012,8 @@ export function listAllRoutes(): string[] {
     '/about',
     '/contact',
     '/terms',
-    '/privacy'
+    '/privacy',
+    '/under-development'
   ];
   return [
     ...staticPaths,
