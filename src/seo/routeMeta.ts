@@ -362,6 +362,11 @@ const DESTINATION_META_DESCRIPTIONS: Record<string, { title: string; description
     description:
       "Discover Kurseong in West Bengal's Darjeeling hills with Eagle's Crag, Dow Hill pine forests & tea estates. View our 4N/5D tour and enquire now."
   },
+  'zuluk-silk-route-adventure-himalayan-views': {
+    title: 'Zuluk & Old Silk Route Travel Guide — East Sikkim | MyTravelExpert',
+    description:
+      'Experience Zuluk and the 32 hairpin bends of the Old Silk Route in East Sikkim, including Thambi View Point & Kupup Lake. View our 4N/5D tour and enquire.'
+  },
   'zuluk-silk-route-advanture-amp-himalayan-views': {
     title: 'Zuluk & Old Silk Route Travel Guide — East Sikkim | MyTravelExpert',
     description:
@@ -481,6 +486,11 @@ const PACKAGE_META_DESCRIPTIONS: Record<string, { title: string; description: st
     description:
       'Cover Gangtok, Tsomgo Lake, Pelling Skywalk & Darjeeling Tiger Hill on a 5N/6D Himalayan tour with IXB/NJP pickup & stays—request a quote.'
   },
+  'darjeeling-sikkim-via-pelling': {
+    title: 'Sikkim & Darjeeling 4N/5D Circuit Tour | MyTravelExpert',
+    description:
+      'Explore Gangtok, Tsomgo Lake, Pelling & Darjeeling on our curated circuit with Bagdogra (IXB) / NJP transfers & MAP hotel stays—enquire.'
+  },
   'darjeeling-sikkim-via-peeling': {
     title: 'Sikkim & Darjeeling 4N/5D Circuit Tour | MyTravelExpert',
     description:
@@ -509,6 +519,11 @@ const HOTEL_META_DESCRIPTIONS: Record<string, { title: string; description: stri
     title: 'Divine Himalayan Resort Darjeeling | MyTravelExpert',
     description:
       'Reserve Divine Himalayan Resort in Darjeeling, West Bengal featuring mountain views, restaurant dining & parking—check room dates on WhatsApp.'
+  },
+  'divine-pelling-veg-viewpoint': {
+    title: 'Divine The Celeste Pelling (West Sikkim) | MyTravelExpert',
+    description:
+      'Book Divine The Celeste boutique hotel in Pelling, West Sikkim near Pemayangtse Monastery & Kanchenjunga viewpoints—enquire for room rates.'
   },
   'divine-peeling-veg-viewpoint': {
     title: 'Divine The Celeste Pelling (West Sikkim) | MyTravelExpert',

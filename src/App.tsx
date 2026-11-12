@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AtlasNavbar } from './components/layout/AtlasNavbar';
 import { MonolithFooter } from './components/layout/MonolithFooter';
 import { Seo } from './components/seo/Seo';
@@ -8,14 +8,13 @@ import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
 
 import { HomePage } from './pages/HomePage';
-import { UnderDevelopmentPage } from './pages/UnderDevelopmentPage';
 
 /**
  * UNDER DEVELOPMENT SWITCH:
  * Set to `false` for normal full live production website.
  * Set to `true` to display the maintenance screen if ever required in the future.
  */
-export const IS_UNDER_DEVELOPMENT = true;
+export const IS_UNDER_DEVELOPMENT = false;
 
 // Route-level code splitting: secondary pages load on demand.
 const DestinationsIndexPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsIndexPage })));
@@ -31,6 +30,7 @@ const ContactPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) =
 const AboutPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.AboutPage })));
 const TermsPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.PrivacyPage })));
+const UnderDevelopmentPage = lazy(() => import('./pages/UnderDevelopmentPage').then((m) => ({ default: m.UnderDevelopmentPage })));
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -52,36 +52,12 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <Seo />
         <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<UnderDevelopmentPage />} />
-          <Route path="/home-preview" element={
-            <div className="mte-app min-h-screen flex flex-col bg-[#FBF9F4] text-[#0F2922] selection:bg-[#0D7A6F] selection:text-[#FBF9F4]">
-              <AtlasNavbar />
-              <main id="main" className="flex-1 min-h-screen">
-                <HomePage />
-              </main>
-              <MonolithFooter />
-              <QuickEnquiryModal />
-              <LiveChatWidget />
-            </div>
-          } />
-          {/* All underlying routes remain 100% accessible for internal inspection & staging */}
-          <Route path="/destinations" element={<DestinationsIndexPage />} />
-          <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
-          <Route path="/packages" element={<PackagesIndexPage />} />
-          <Route path="/packages/:slug" element={<PackageDetailPage />} />
-          <Route path="/hotels" element={<HotelsPage />} />
-          <Route path="/hotels/:slug" element={<HotelsPage />} />
-          <Route path="/taxi" element={<TaxiPage />} />
-          <Route path="/planner" element={<PlannerPage />} />
-          <Route path="/magazine" element={<MagazineIndexPage />} />
-          <Route path="/magazine/:slug" element={<MagazineDetailPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="*" element={<UnderDevelopmentPage />} />
-        </Routes>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            <Route path="/" element={<UnderDevelopmentPage />} />
+            <Route path="*" element={<UnderDevelopmentPage />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     );
   }
@@ -93,7 +69,7 @@ export const App: React.FC = () => {
       <div className="mte-app min-h-screen flex flex-col bg-[#FBF9F4] text-[#0F2922] selection:bg-[#0D7A6F] selection:text-[#FBF9F4]">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#153D35] focus:text-[#FFFDF7] focus:px-4 focus:py-2 focus:rounded-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#153D35] focus:text-[#FFFDF7] focus:px-4 focus:py-2 focus:rounded-lg shadow-lg"
         >
           Skip to content
         </a>
@@ -102,20 +78,35 @@ export const App: React.FC = () => {
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/home-preview" element={<Navigate to="/" replace />} />
+              <Route
+                path="/destinations/zuluk-silk-route-advanture-amp-himalayan-views"
+                element={<Navigate to="/destinations/zuluk-silk-route-adventure-himalayan-views" replace />}
+              />
               <Route path="/destinations" element={<DestinationsIndexPage />} />
               <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
+              <Route
+                path="/packages/darjeeling-sikkim-via-peeling"
+                element={<Navigate to="/packages/darjeeling-sikkim-via-pelling" replace />}
+              />
               <Route path="/packages" element={<PackagesIndexPage />} />
               <Route path="/packages/:slug" element={<PackageDetailPage />} />
+              <Route
+                path="/hotels/divine-peeling-veg-viewpoint"
+                element={<Navigate to="/hotels/divine-pelling-veg-viewpoint" replace />}
+              />
               <Route path="/hotels" element={<HotelsPage />} />
               <Route path="/hotels/:slug" element={<HotelsPage />} />
               <Route path="/taxi" element={<TaxiPage />} />
               <Route path="/planner" element={<PlannerPage />} />
+              <Route path="/travel-studio" element={<Navigate to="/planner" replace />} />
               <Route path="/magazine" element={<MagazineIndexPage />} />
               <Route path="/magazine/:slug" element={<MagazineDetailPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/under-development" element={<UnderDevelopmentPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

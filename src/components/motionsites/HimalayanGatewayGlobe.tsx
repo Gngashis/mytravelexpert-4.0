@@ -136,7 +136,7 @@ const HIMALAYAN_GLOBE_HUBS: GlobeHub[] = [
     altitude: '1,250 m (Kalimpong) – 4,115 m (Kupup)',
     transferFromIXB: '75 km to Kalimpong · 145 km to Zuluk Loops',
     color: '#FF704F',
-    slug: 'zuluk-silk-route-advanture-amp-himalayan-views',
+    slug: 'zuluk-silk-route-adventure-himalayan-views',
     packageSlug: 'zuluk-namchi-darjeeling',
     summary:
       'Climb the 32 dramatic hairpin switchbacks of the historic Old Silk Route from Zuluk to Thambi View Point, Nathang Valley, and Elephant-shaped Kupup Lake.',

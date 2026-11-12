@@ -477,7 +477,7 @@ export const UnderDevelopmentPage: React.FC = () => {
         </div>
 
         <p className="mt-4 text-xs font-mono-tech text-white/50">
-          Urgent bookings & ongoing expeditions remain active 24/7 via our Bagdogra Hub: {COMPANY_INFO.phone_display}
+          Operating Hours: Monday–Saturday: 8 AM–8 PM IST (Sunday: Closed) · Urgent bookings via our Bagdogra Hub: {COMPANY_INFO.phone_display}
         </p>
       </main>
 

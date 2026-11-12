@@ -44,7 +44,7 @@ p['highlights']=hl
 p=by['lachung-yumthang-valley-tour']; p['exclusions']=[]
 
 # 3.16 only Days 1-3 published; Days 4-6 outlined strictly from the published overview sentences
-p=by['darjeeling-sikkim-via-peeling']
+p=by.get('darjeeling-sikkim-via-pelling', by.get('darjeeling-sikkim-via-peeling'))
 tpl=lambda n,t,desc:{'day':n,'title':t,'description':desc,'bullets':[],'stops_text':None,'meals':None,'stay':None,
                      'note':'Outline taken from the published overview; detailed day text, meals and stay are not published.'}
 p['days']=p['days'][:3]+[

@@ -506,6 +506,7 @@ export const PackagesIndexPage: React.FC = () => {
                           openQuickEnquiry({
                             type: 'package',
                             title: pkg.name,
+                            packageSlug: pkg.slug,
                             subtitle: `${pkg.destination} · ${pkg.duration}`,
                             priceLabel: 'Bespoke Circuit',
                             defaultDestination: pkg.destination,
@@ -1286,8 +1287,11 @@ export const PackageDetailPage: React.FC = () => {
                 openQuickEnquiry({
                   type: 'package',
                   title: pkg.name,
+                  packageSlug: pkg.slug,
                   subtitle: `${pkg.destination} · ${pkg.duration}`,
-                  priceLabel: 'Bespoke Circuit'
+                  priceLabel: 'Bespoke Circuit',
+                  defaultDestination: pkg.destination,
+                  defaultDuration: pkg.duration
                 });
               }
             }}

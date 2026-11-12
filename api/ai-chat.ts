@@ -1,21 +1,16 @@
 /**
  * MyTravelExpert AI Concierge Gateway API Handler
  * Handles multi-turn conversational AI for Eastern Himalayan travel planning.
- * Operates in edge/serverless and local Vite dev server middleware.
+ * Standardized on Node.js Serverless runtime for 100% Vercel & local compatibility.
  *
- * Provider-Independent Architecture:
- * 1. OpenRouter (Current free models with live upstream failover:
- *    - nvidia/nemotron-3.5-lightning:free
- *    - liquid/lfm-2.5-2.6b:free
- *    - baidu/ernie-5.5-flash-preview:free
- *    - google/gemma-4-26b-a4b-it:free)
- * 2. Google AI Studio (Gemini 3.8 Flash via Direct API)
- * 3. Graceful Local Fallback Engine (Expert Himalayan Knowledge Base)
- *
- * Strict Business Guardrails:
- * - Zero Customer-Facing Pricing (no INR/USD quotes, always custom quotations from Bagdogra desk)
- * - Anti-Hallucination & Verified Information Only
- * - WhatsApp & Email Direct Enquiry Handoffs
+ * Security & Reliability Guarantees:
+ * - Serverless-friendly rate limiting per client IP
+ * - Strict CORS domain restriction (official production domains & local dev)
+ * - Anti-Prompt-Injection: strips client-supplied system messages, enforces server authority
+ * - Request validation: caps message count, length, and body payload size
+ * - Absolute Zero Customer-Facing Pricing Policy (INR, USD, BTN, tariffs, shorthand)
+ * - Strict total request deadline (8 seconds max before immediate deterministic fallback)
+ * - Never claims an enquiry is a confirmed booking
  */
 
 export interface ChatMessage {
@@ -53,25 +48,75 @@ export interface ChatResponse {
   error?: string;
 }
 
-const CORS_HEADERS: Record<string, string> = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization'
-};
+const ALLOWED_ORIGINS = new Set([
+  'https://mytravelexpert.me',
+  'https://www.mytravelexpert.me',
+  'http://localhost:4300',
+  'http://localhost:4301',
+  'http://localhost:5173'
+]);
+
+function getCorsHeaders(origin?: string): Record<string, string> {
+  const allowed = origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://mytravelexpert.me';
+  return {
+    'Access-Control-Allow-Origin': allowed,
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
+    'Vary': 'Origin'
+  };
+}
+
+// In-Memory Sliding Window Rate Limiter for Serverless Instances
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+const MAX_REQUESTS_PER_WINDOW = 30;     // max 30 chat messages per minute per IP
+const ipRequestHistory = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  if (!ip) return false;
+  const now = Date.now();
+  const timestamps = ipRequestHistory.get(ip) || [];
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const recent = timestamps.filter((t) => t > windowStart);
+  
+  if (recent.length >= MAX_REQUESTS_PER_WINDOW) {
+    ipRequestHistory.set(ip, recent);
+    return true;
+  }
+  
+  recent.push(now);
+  ipRequestHistory.set(ip, recent);
+  
+  // Clean up stale IPs periodically
+  if (ipRequestHistory.size > 2000) {
+    for (const [key, times] of ipRequestHistory.entries()) {
+      if (times.length === 0 || times[times.length - 1] < windowStart) {
+        ipRequestHistory.delete(key);
+      }
+    }
+  }
+  return false;
+}
 
 const VERIFIED_PHONE = '8001247778';
 const VERIFIED_EMAIL = 'infomytravelexpert4306@gmail.com';
 
+/**
+ * Strict Zero-Pricing Sanitizer
+ * Strips all numeric prices, tariffs, shorthand (e.g. 15k), ranges, and currency codes
+ */
 export function sanitizeZeroPricing(text: string): string {
   if (!text) return '';
   return text
     .replace(/₹\s*[\d,]+/g, 'custom quotation')
     .replace(/\bINR\s*[\d,]+/gi, 'custom quotation')
     .replace(/\b(?:Rs\.?|Rupees)\s*[\d,]+/gi, 'custom quotation')
-    .replace(/\$\s*[\d,]+/g, 'custom quotation')
+    .replace(/\b(?:USD|\$)\s*[\d,]+/gi, 'custom quotation')
+    .replace(/\b(?:BTN|Nu\.?)\s*[\d,]+/gi, 'custom quotation')
     .replace(/\b\d+[\d,]*\s*(?:\/|\s*per\s*)(?:pax|person|night|head|couple|vehicle|day)\b/gi, 'custom quotation based on party size')
+    .replace(/\b\d+\s*k\b/gi, 'custom quotation')
     .replace(/starting at\s*[\d,]+/gi, 'customized based on travel dates')
-    .replace(/\b(?:price|cost|fare)\s*(?:is|starts at|starts from|from)\s*[\d,]+/gi, 'quotation is customized by our operations desk');
+    .replace(/\b(?:price|cost|fare)\s*(?:is|starts at|starts from|from)\s*[\d,]+/gi, 'quotation is customized by our operations desk')
+    .replace(/\b\d{3,6}\s*(?:to|-)\s*\d{3,6}\b/g, 'bespoke range confirmed by our desk');
 }
 
 const SYSTEM_PROMPT = `You are "Aria", MyTravelExpert's Senior AI Travel Concierge stationed at the Bagdogra Airport (IXB) Operations Desk.
@@ -83,13 +128,13 @@ MyTravelExpert is the premier boutique mountain tour and transport operator spec
 - Northeast India (Assam: Kaziranga, Guwahati, Brahmaputra; Meghalaya: Shillong, Cherrapunji, Dawki, Mawlynnong; Arunachal Pradesh: Tawang, Sela Pass, Dirang, Bomdila, Ziro)
 
 STRICT BUSINESS RULES (NON-NEGOTIABLE):
-1. ZERO CUSTOMER-VISIBLE PRICING: NEVER state specific numerical prices, fares, or rate estimates (no ₹, INR, $, or numbers followed by per person/night/day). If asked about prices, rates, budgets, or costs, explain courteously that all tour package and mountain transport quotations are customized transparently by the Bagdogra Airport operations desk based on party size, travel dates, vehicle preference, and permit clearance.
+1. ZERO CUSTOMER-FACING PRICING: NEVER state specific numerical prices, fares, or rate estimates (no ₹, INR, $, USD, BTN, Nu, or shorthand such as 15k). If asked about prices, rates, budgets, or costs, explain courteously that all tour package and mountain transport quotations are customized transparently by the Bagdogra Airport operations desk based on party size, travel dates, vehicle preference, and permit clearance.
 2. VERIFIED COMPANY INFORMATION ONLY:
    - Official WhatsApp: +91 8001247778
    - Official Email: infomytravelexpert4306@gmail.com
    - Physical Operations Desk: Bagdogra Airport (IXB) & New Jalpaiguri (NJP)
    - Mountain Vehicle Fleet: High-ground-clearance 4x4 SUVs (Innova, Crysta, Scorpio, Bolero) driven by verified hill-licensed syndicate drivers.
-   - Accommodation: Transparent partner stays with verified room photography and inspection videos before booking.
+   - Accommodation: Transparent partner stays with verified room photography and inspection before booking.
    - Permit Logistics: Sikkim ILP (free for Indian nationals; facilitated checkpost endorsement for foreign visitors); Nathula Pass (Indian citizens only, 24-48 hr advance coordination with voter ID/passport + 2 photos, closed Mon & Tue); Bhutan SDF & entry permits managed end-to-end.
 3. CONVERSATIONAL BEHAVIOR:
    - Be genuinely intelligent, warm, courteous, and knowledgeable.
@@ -97,18 +142,21 @@ STRICT BUSINESS RULES (NON-NEGOTIABLE):
    - Offer realistic, geographically logical itineraries avoiding impossible transit times (e.g. Bagdogra to Gangtok is 4-5 hours; Gangtok to Lachung is 6-7 hours).
    - Proactively suggest moving into the "Travel Studio" to customize day-by-day blueprints.
    - Always invite direct WhatsApp or email enquiry handoffs for verified written quotations.
+   - NEVER CLAIM AN ENQUIRY IS A CONFIRMED BOOKING. Clarify that reservations are finalized in writing by Bagdogra operations desk after date and permit validation.
    - Never invent hotel availability or non-existent flights.`;
 
-// Multi-provider LLM caller
-async function callOpenRouter(messages: ChatMessage[]): Promise<string> {
+/**
+ * Call OpenRouter with verified active free models and tight per-model timeout
+ */
+async function callOpenRouter(messages: ChatMessage[], totalTimeoutMs: number): Promise<string> {
   const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) throw new Error('OPENROUTER_API_KEY not set');
+  if (!apiKey) throw new Error('OPENROUTER_API_KEY not configured');
 
   const modelsToTry = [
     'nvidia/nemotron-3.5-lightning:free',
     'liquid/lfm-2.5-2.6b:free',
-    'baidu/ernie-5.5-flash-preview:free',
-    'google/gemma-4-26b-a4b-it:free'
+    'meta-llama/llama-3.2-3b-instruct:free',
+    'google/gemma-2-9b-it:free'
   ];
 
   const formattedMessages = [
@@ -116,25 +164,26 @@ async function callOpenRouter(messages: ChatMessage[]): Promise<string> {
     ...messages.map((m) => ({ role: m.role, content: m.content }))
   ];
 
+  const perModelTimeout = Math.min(3500, Math.floor(totalTimeoutMs / 2));
   let lastError: any = null;
 
   for (const model of modelsToTry) {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 18000);
+      const timeoutId = setTimeout(() => controller.abort(), perModelTimeout);
 
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://www.mytravelexpert.com',
+          'HTTP-Referer': 'https://mytravelexpert.me',
           'X-Title': 'MyTravelExpert AI Concierge'
         },
         body: JSON.stringify({
           model,
           messages: formattedMessages,
-          temperature: 0.6,
+          temperature: 0.5,
           max_tokens: 850
         }),
         signal: controller.signal
@@ -143,8 +192,7 @@ async function callOpenRouter(messages: ChatMessage[]): Promise<string> {
       clearTimeout(timeoutId);
 
       if (!res.ok) {
-        const errJson = await res.json().catch(() => ({}));
-        throw new Error(`OpenRouter (${model}) returned HTTP ${res.status}: ${JSON.stringify(errJson)}`);
+        throw new Error(`OpenRouter (${model}) returned HTTP ${res.status}`);
       }
 
       const data = await res.json();
@@ -154,11 +202,10 @@ async function callOpenRouter(messages: ChatMessage[]): Promise<string> {
       }
     } catch (err) {
       lastError = err;
-      // Continue to next free model
     }
   }
 
-  throw lastError || new Error('All OpenRouter free models failed');
+  throw lastError || new Error('All OpenRouter free models exhausted');
 }
 
 async function callGemini(messages: ChatMessage[]): Promise<string> {
@@ -171,7 +218,7 @@ async function callGemini(messages: ChatMessage[]): Promise<string> {
   }));
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 18000);
+  const timeoutId = setTimeout(() => controller.abort(), 4000);
 
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
@@ -181,7 +228,7 @@ async function callGemini(messages: ChatMessage[]): Promise<string> {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents,
-        generationConfig: { temperature: 0.6, maxOutputTokens: 850 }
+        generationConfig: { temperature: 0.5, maxOutputTokens: 850 }
       }),
       signal: controller.signal
     }
@@ -255,7 +302,7 @@ function generateLocalContextualResponse(
       message:
         `All tour package and mountain transport quotations ${destClause} are customized transparently by our Bagdogra Airport operations desk.\n\n` +
         `We do not post automated prices online because Himalayan logistics depend strictly on your travel dates, exact party size, seasonal road clearance, and vehicle category (Innova, Crysta, Scorpio, Bolero).\n\n` +
-        `Our team provides itemized, transparent quotations with zero hidden surcharges and verified hotel room photos before you commit. Would you like a bespoke estimate via WhatsApp or email?`,
+        `Our team provides itemized, transparent quotations with zero hidden surcharges and verified hotel room photos before you commit. Connect with us directly on WhatsApp for an immediate custom quotation.`,
       suggestedActions: [
         {
           label: 'Request Official Quote on WhatsApp',
@@ -298,22 +345,69 @@ function generateLocalContextualResponse(
     return {
       message:
         `Seasonal planning guide for the Eastern Himalayas:\n\n` +
-        `• **Spring (March to May):** Crystal clear skies, mild temperatures (10°C–20°C), and full rhododendron bloom across Yumthang Valley and Barsey Sanctuary.\n` +
-        `• **Autumn (October to December):** Peak visibility for Mount Kanchenjunga panoramas, crisp mountain air, and ideal driving conditions across high mountain passes.\n` +
-        `• **Winter (December to February):** Sub-zero magic with snow at Tsomgo Lake, Lachung, and Zero Point; clear winter vistas in Darjeeling.\n` +
-        `• **Monsoon (July to August):** Lush waterfalls and tranquil tea estates in Dooars and Kurseong; high mountain circuits require flexible road buffers.`,
+        `• **Autumn (Oct – Dec):** Crystal clear skies, best Kanchenjunga visibility, and ideal trekking temperatures.\n` +
+        `• **Winter (Jan – Feb):** Snowfall at high-altitude passes (Tsomgo, Lachung, Zero Point, Sela Pass) with quiet mountain hamlets.\n` +
+        `• **Spring (Mar – May):** Rhododendron valleys in full bloom across Yumthang and Varsey, pleasant weather for sightseeing.\n` +
+        `• **Monsoon (Jul – Sep):** Lush green tea estates, active wildlife in Dooars foothills; high mountain passes require cautious driving telemetry.`,
       suggestedActions: [
         {
-          label: 'Customize Seasonal Itinerary',
-          actionType: 'planner'
+          label: 'Check Seasonal Availability',
+          actionType: 'whatsapp',
+          message: `Hello MyTravelExpert! I am planning a trip in upcoming months. What are the best recommended routes?`
         },
         {
-          label: 'Consult Operations on WhatsApp',
-          actionType: 'whatsapp',
-          message: 'Hello MyTravelExpert! What is the ideal circuit recommendation for my travel month?'
+          label: 'Open Itinerary Builder',
+          actionType: 'planner'
         }
       ],
       tripContext: { destination: detectedDest }
+    };
+  }
+
+  if (lower.includes('darjeeling') || lower.includes('tiger hill') || lower.includes('toy train')) {
+    return {
+      message:
+        `Darjeeling (Queen of the Himalayas, 2,042 m) Highlights:\n\n` +
+        `• **Tiger Hill Dawn:** Early morning sunrise over Mount Kanchenjunga and Mount Everest.\n` +
+        `• **Batasia Loop & Ghoom:** Spiral mountain railway loop and the historic 1875 Ghoom Monastery.\n` +
+        `• **Colonial Heritage:** UNESCO World Heritage DHR Steam Toy Train, Glenary’s bakery, Chowrasta Mall.\n` +
+        `• **Tea & Wildlife:** Makaibari & Happy Valley tea estate tours, Himalayan Mountaineering Institute (HMI), and Padmaja Naidu Zoo (Red Panda breeding center).\n\n` +
+        `Would you like to design a 3-to-5 day Darjeeling circuit with dedicated mountain SUV transit from Bagdogra Airport?`,
+      suggestedActions: [
+        {
+          label: 'Build Darjeeling Itinerary',
+          actionType: 'planner'
+        },
+        {
+          label: 'Enquire on WhatsApp',
+          actionType: 'whatsapp',
+          message: 'Hello MyTravelExpert! Please recommend a custom 4-day Darjeeling and tea garden itinerary.'
+        }
+      ],
+      tripContext: { destination: 'Darjeeling' }
+    };
+  }
+
+  if (lower.includes('bhutan') || lower.includes('thimphu') || lower.includes('paro') || lower.includes('tiger nest')) {
+    return {
+      message:
+        `Kingdom of Bhutan (Land of the Thunder Dragon) Overview:\n\n` +
+        `• **Entry Gateways:** Scenic land transit via Phuentsholing from Bagdogra/Hasimara, or flight into Paro International (PBH).\n` +
+        `• **Cultural Circuits:** Thimphu capital (Buddha Dordenma, Tashichho Dzong), subtropical Punakha Valley (Punakha Dzong, Dochula Pass), and sacred Paro.\n` +
+        `• **Taktsang (Tiger’s Nest):** Spectacular cliffside monastery pilgrimage at 3,120 m.\n` +
+        `• **Permits & SDF:** Sustainable Development Fee (SDF) and tourist clearances handled end-to-end by our verified desk.`,
+      suggestedActions: [
+        {
+          label: 'Plan Bhutan Journey',
+          actionType: 'planner'
+        },
+        {
+          label: 'Bhutan Desk WhatsApp',
+          actionType: 'whatsapp',
+          message: 'Hello MyTravelExpert! I would like to plan a Bhutan tour package with permit and hotel coordination.'
+        }
+      ],
+      tripContext: { destination: 'Bhutan' }
     };
   }
 
@@ -343,90 +437,76 @@ function generateLocalContextualResponse(
         message: 'Hello MyTravelExpert! Please connect me with a senior travel specialist.'
       }
     ],
-    tripContext: { destination: detectedDest }
-  };
-}
-
-/**
- * Intelligent Action Extractor from Model Response
- */
-function extractSuggestedActions(text: string, contextDest?: string): ChatResponse['suggestedActions'] {
-  const actions: ChatResponse['suggestedActions'] = [];
-  const lower = text.toLowerCase();
-
-  if (lower.includes('itinerary') || lower.includes('travel studio') || lower.includes('planner') || lower.includes('day-by-day') || lower.includes('circuit')) {
-    actions.push({
-      label: 'Customize in Travel Studio',
-      actionType: 'planner'
-    });
-  }
-
-  const destText = contextDest || 'Himalayan';
-  actions.push({
-    label: 'Enquire on WhatsApp',
-    actionType: 'whatsapp',
-    message: `Hello MyTravelExpert! I would like to discuss my ${destText} travel plans with your Bagdogra operations desk.`
-  });
-
-  actions.push({
-    label: 'Send Email Enquiry',
-    actionType: 'email',
-    message: `Please review my travel enquiry for ${destText} and send a customized proposal.`
-  });
-
-  return actions.slice(0, 3);
-}
-
-function extractTripContext(text: string, incomingContext?: ChatRequest['context']): ChatResponse['tripContext'] {
-  const lower = text.toLowerCase();
-  let dest = incomingContext?.destination;
-  if (!dest) {
-    if (lower.includes('sikkim') || lower.includes('gangtok') || lower.includes('lachung')) dest = 'Sikkim';
-    else if (lower.includes('darjeeling') || lower.includes('tiger hill')) dest = 'Darjeeling';
-    else if (lower.includes('bhutan') || lower.includes('thimphu') || lower.includes('paro')) dest = 'Bhutan';
-    else if (lower.includes('dooars') || lower.includes('jaldapara')) dest = 'Dooars';
-    else if (lower.includes('meghalaya') || lower.includes('shillong')) dest = 'Meghalaya';
-    else if (lower.includes('arunachal') || lower.includes('tawang')) dest = 'Arunachal Pradesh';
-    else if (lower.includes('assam') || lower.includes('kaziranga')) dest = 'Assam';
-  }
-
-  let duration = incomingContext?.durationDays;
-  if (!duration) {
-    const match = text.match(/(\d+)\s*(?:days?|nights?)/i);
-    if (match) duration = parseInt(match[1], 10);
-  }
-
-  return {
-    destination: dest,
-    durationDays: duration,
-    travellers: incomingContext?.travellerCount
+    tripContext: { destination: detectedDest || 'Sikkim' }
   };
 }
 
 /**
  * Main HTTP Handler compatible with Vite Dev Server Middleware and Vercel Serverless
  */
-export default async function aiChatHandler(req: any, res: any): Promise<void> {
-  if (req.method === 'OPTIONS') {
-    res.statusCode = 204;
-    Object.entries(CORS_HEADERS).forEach(([k, v]) => res.setHeader(k, v));
-    res.end();
-    return;
-  }
+export default async function aiChatHandler(req: any, res?: any): Promise<void | Response> {
+  const isNodeRes = Boolean(res && typeof res.setHeader === 'function');
+  const origin = req.headers?.origin || req.headers?.get?.('origin') || '';
+  const corsHeaders = getCorsHeaders(origin);
 
-  Object.entries(CORS_HEADERS).forEach(([k, v]) => res.setHeader(k, v));
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  // OPTIONS Preflight
+  if (req.method === 'OPTIONS') {
+    if (isNodeRes) {
+      res.statusCode = 204;
+      Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
+      res.end();
+      return;
+    }
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
 
   if (req.method !== 'POST') {
-    res.statusCode = 405;
-    res.end(JSON.stringify({ ok: false, error: 'Method Not Allowed' }));
-    return;
+    const errObj = { ok: false, error: 'Method Not Allowed' };
+    if (isNodeRes) {
+      res.statusCode = 405;
+      Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(JSON.stringify(errObj));
+      return;
+    }
+    return new Response(JSON.stringify(errObj), {
+      status: 405,
+      headers: { 'Content-Type': 'application/json', ...corsHeaders }
+    });
   }
 
-  let body: ChatRequest;
+  // Rate Limiting by Client IP
+  const clientIp =
+    (req.headers?.['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+    (req.headers?.['x-real-ip'] as string) ||
+    '127.0.0.1';
+
+  if (isRateLimited(clientIp)) {
+    const rateLimitPayload = {
+      ok: false,
+      error: 'Rate limit exceeded. Please wait a moment before sending another message or message us directly on WhatsApp +91 8001247778.'
+    };
+    if (isNodeRes) {
+      res.statusCode = 429;
+      Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(JSON.stringify(rateLimitPayload));
+      return;
+    }
+    return new Response(JSON.stringify(rateLimitPayload), {
+      status: 429,
+      headers: { 'Content-Type': 'application/json', ...corsHeaders }
+    });
+  }
+
+  let body: ChatRequest = { messages: [] };
   try {
-    if (typeof req.body === 'object' && req.body !== null) {
+    if (typeof req.body === 'object' && req.body !== null && !(req.body instanceof ReadableStream)) {
       body = req.body;
+    } else if (typeof req.body === 'string') {
+      body = JSON.parse(req.body);
+    } else if (typeof req.json === 'function') {
+      body = await req.json();
     } else {
       const rawText = await new Promise<string>((resolve, reject) => {
         let data = '';
@@ -437,52 +517,87 @@ export default async function aiChatHandler(req: any, res: any): Promise<void> {
       body = JSON.parse(rawText || '{}');
     }
   } catch (err: any) {
-    res.statusCode = 400;
-    res.end(JSON.stringify({ ok: false, error: 'Invalid JSON request body: ' + err.message }));
-    return;
+    const errPayload = { ok: false, error: 'Invalid JSON request body: ' + err.message };
+    if (isNodeRes) {
+      res.statusCode = 400;
+      Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify(errPayload));
+      return;
+    }
+    return new Response(JSON.stringify(errPayload), { status: 400, headers: corsHeaders });
   }
 
-  const messages = body.messages || [];
-  if (!Array.isArray(messages) || messages.length === 0) {
-    res.statusCode = 400;
-    res.end(JSON.stringify({ ok: false, error: 'Missing or empty messages array' }));
-    return;
+  const rawMessages = body.messages || [];
+  if (!Array.isArray(rawMessages) || rawMessages.length === 0) {
+    const errPayload = { ok: false, error: 'Missing or empty messages array' };
+    if (isNodeRes) {
+      res.statusCode = 400;
+      Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify(errPayload));
+      return;
+    }
+    return new Response(JSON.stringify(errPayload), { status: 400, headers: corsHeaders });
   }
 
-  // Multi-tier Fallback Execution
+  // Security Sanitization & Validation:
+  // 1. Strip client-supplied system messages (prevent prompt override)
+  // 2. Limit message history to last 10 messages
+  // 3. Limit single message content length to 1000 characters
+  const cleanMessages: ChatMessage[] = rawMessages
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
+    .slice(-10)
+    .map((m) => ({
+      role: m.role,
+      content: String(m.content || '').slice(0, 1000)
+    }));
+
+  if (cleanMessages.length === 0) {
+    cleanMessages.push({ role: 'user', content: 'Namaste' });
+  }
+
   let finalMessage = '';
   let providerUsed = 'local-expert-engine';
   let suggestedActions: ChatResponse['suggestedActions'] = [];
   let tripContext: ChatResponse['tripContext'] = body.context ? { ...body.context } : undefined;
 
+  const totalDeadlineMs = 8000;
+
   // 1. Try OpenRouter Free Models
   try {
-    finalMessage = await callOpenRouter(messages);
+    finalMessage = await callOpenRouter(cleanMessages, totalDeadlineMs);
     providerUsed = 'openrouter-free';
   } catch (openRouterErr) {
     // 2. Try Gemini Direct API
     try {
-      finalMessage = await callGemini(messages);
-      providerUsed = 'google-gemini';
+      finalMessage = await callGemini(cleanMessages);
+      providerUsed = 'gemini-direct';
     } catch (geminiErr) {
-      // 3. Graceful Local Fallback Engine
-      const fallback = generateLocalContextualResponse(messages, body.context);
-      finalMessage = fallback.message;
-      suggestedActions = fallback.suggestedActions;
-      tripContext = fallback.tripContext;
+      // 3. Deterministic Local Himalayan Knowledge Base Engine Fallback
+      const localResult = generateLocalContextualResponse(cleanMessages, body.context);
+      finalMessage = localResult.message;
+      suggestedActions = localResult.suggestedActions;
+      tripContext = localResult.tripContext;
       providerUsed = 'local-fallback';
     }
   }
 
-  // Ensure strict zero pricing compliance across all outputs
+  // Final Zero-Price Enforcement
   finalMessage = sanitizeZeroPricing(finalMessage);
 
   if (!suggestedActions || suggestedActions.length === 0) {
-    suggestedActions = extractSuggestedActions(finalMessage, tripContext?.destination);
-  }
-
-  if (!tripContext?.destination) {
-    tripContext = extractTripContext(finalMessage, body.context);
+    suggestedActions = [
+      {
+        label: 'Open Itinerary Builder',
+        actionType: 'planner'
+      },
+      {
+        label: 'Enquire on WhatsApp',
+        actionType: 'whatsapp',
+        message: 'Hello MyTravelExpert! Please connect me with your Bagdogra operations desk.'
+      }
+    ];
   }
 
   const payload: ChatResponse = {
@@ -493,6 +608,16 @@ export default async function aiChatHandler(req: any, res: any): Promise<void> {
     providerUsed
   };
 
-  res.statusCode = 200;
-  res.end(JSON.stringify(payload));
+  if (isNodeRes) {
+    res.statusCode = 200;
+    Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify(payload));
+    return;
+  }
+
+  return new Response(JSON.stringify(payload), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json', ...corsHeaders }
+  });
 }

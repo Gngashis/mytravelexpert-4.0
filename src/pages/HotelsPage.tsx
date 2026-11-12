@@ -72,6 +72,11 @@ export const HotelsPage: React.FC = () => {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) {
+        return;
+      }
       if (e.key === 'ArrowLeft') {
         setActiveIndex((prev) => (prev - 1 + HOTELS.length) % HOTELS.length);
       } else if (e.key === 'ArrowRight') {

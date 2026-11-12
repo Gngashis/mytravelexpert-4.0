@@ -124,7 +124,7 @@ const DISCOVER_ROWS = [
     captionTitle: 'Zuluk Switchbacks & Rhino Reserves',
     captionSub: '3N/4D to 5N/6D · Bespoke Quotes',
     image: '/images/himalayas/zuluk.jpg',
-    path: '/destinations/zuluk-silk-route-advanture-amp-himalayan-views'
+    path: '/destinations/zuluk-silk-route-adventure-himalayan-views'
   }
 ];
 
@@ -492,11 +492,12 @@ export const AtlasNavbar: React.FC = () => {
                 setDrawerOpen(false);
                 setSavedDrawerOpen(true);
               }}
-              className="hidden sm:flex relative min-w-[44px] min-h-[44px] px-2.5 sm:px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
+              className="flex relative min-w-[44px] min-h-[44px] px-2.5 sm:px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
               title="Saved Himalayan Shortlist"
+              aria-label="Open saved places shortlist"
             >
               <Bookmark className="w-4 h-4 text-[#D96B27]" />
-              <span className="hidden sm:inline text-xs font-mono-tech">{savedItems.length}</span>
+              <span className="text-xs font-mono-tech">{savedItems.length}</span>
             </button>
 
             <a
@@ -923,6 +924,24 @@ export const AtlasNavbar: React.FC = () => {
                   </div>
                 </div>
               </div>
+
+              {/* Mobile Shortlist Drawer Trigger */}
+              <button
+                type="button"
+                onClick={() => {
+                  setDrawerOpen(false);
+                  setSavedDrawerOpen(true);
+                }}
+                className="w-full mt-4 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#D96B27]/15 border border-[#D96B27]/30 text-[#D96B27] hover:bg-[#D96B27]/25 flex items-center justify-between font-mono-tech text-xs uppercase tracking-wider cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  <Bookmark className="w-4 h-4 text-[#D96B27]" />
+                  <span>Saved Himalayan Shortlist</span>
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-[#D96B27] text-[#0F2922] font-bold text-[10px]">
+                  {savedItems.length} Saved
+                </span>
+              </button>
             </div>
           </div>
         </div>

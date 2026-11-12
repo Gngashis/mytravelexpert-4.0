@@ -30,6 +30,7 @@ export interface QuickEnquiryPayload {
   priceLabel?: string;
   defaultDestination?: string;
   defaultDuration?: string;
+  packageSlug?: string;
   notes?: string;
 }
 
@@ -78,6 +79,16 @@ export const QuickEnquiryModal: React.FC = () => {
       setPayload(detail);
       if (detail.defaultDestination) setDestination(detail.defaultDestination);
       if (detail.defaultDuration) setDuration(detail.defaultDuration);
+      if (detail.packageSlug) {
+        setSelectedPackageSlug(detail.packageSlug);
+      } else if (detail.title) {
+        const found = PACKAGES.find(
+          (p) => p.name.toLowerCase() === detail.title?.toLowerCase() || p.slug === detail.title
+        );
+        if (found) setSelectedPackageSlug(found.slug);
+      } else {
+        setSelectedPackageSlug('');
+      }
       if (detail.notes) setSpecialRequests(detail.notes);
       setSubmitted(false);
       setStep(1);

@@ -295,7 +295,7 @@ export const DestinationDetailPage: React.FC = () => {
     };
   }, []);
 
-  const toggleAmbientSound = () => {
+  const toggleAmbientSound = async () => {
     if (audioOn) {
       if (gainNodeRef.current && audioCtxRef.current) {
         gainNodeRef.current.gain.setTargetAtTime(0.0001, audioCtxRef.current.currentTime, 0.15);
@@ -306,8 +306,15 @@ export const DestinationDetailPage: React.FC = () => {
 
     try {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-      if (!audioCtxRef.current && AudioCtx) {
+      if (!AudioCtx) {
+        setAudioOn(false);
+        return;
+      }
+      if (!audioCtxRef.current) {
         const ctx: AudioContext = new AudioCtx();
+        if (ctx.state === 'suspended') {
+          await ctx.resume().catch(() => {});
+        }
         const bufferSize = ctx.sampleRate * 2;
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const output = noiseBuffer.getChannelData(0);
@@ -337,12 +344,14 @@ export const DestinationDetailPage: React.FC = () => {
         audioCtxRef.current = ctx;
         gainNodeRef.current = gain;
       } else if (audioCtxRef.current && gainNodeRef.current) {
-        audioCtxRef.current.resume().catch(() => {});
+        if (audioCtxRef.current.state === 'suspended') {
+          await audioCtxRef.current.resume().catch(() => {});
+        }
         gainNodeRef.current.gain.setTargetAtTime(0.08, audioCtxRef.current.currentTime, 0.2);
       }
       setAudioOn(true);
     } catch {
-      setAudioOn((prev) => !prev);
+      setAudioOn(false);
     }
   };
 

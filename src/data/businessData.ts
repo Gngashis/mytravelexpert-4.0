@@ -265,6 +265,24 @@ const DESTINATION_VISUALS: Record<
       { id: '03', title: 'Makaibari Tea Estate', metric: 'World’s First Tea Factory', x: 50, y: 68, description: 'Pioneering organic biodynamic tea garden on the slopes below Kurseong.' }
     ]
   },
+  'zuluk-silk-route-adventure-himalayan-views': {
+    image: '/images/himalayas/zuluk.jpg',
+    video: '',
+    overview:
+      'Zuluk is a beautiful offbeat destination in East Sikkim, famous for its winding mountain roads, peaceful valleys, dense forests, and spectacular Himalayan views. Located at a high altitude, Zuluk offers tourists a unique experience away from crowded hill stations, with beautiful landscapes, traditional villages, and breathtaking viewpoints. It is especially popular among nature lovers, photographers, adventure seekers, and travellers looking for an offbeat Himalayan experience.',
+    why_visit: [
+      '32-hairpin-bend Old Silk Route switchbacks',
+      'Thambi View Point (11,200 ft) Kanchenjunga sunrise',
+      'Nathang Valley, Lungthung & Elephant-shaped Kupup Lake',
+      'Authentic East Sikkim high-altitude homestay hospitality'
+    ],
+    coordinates: { lat: 27.2519, lon: 88.7764, label: '27.25°N · 88.77°E · 9,400–13,500 FT' },
+    blueprint_hotspots: [
+      { id: '01', title: 'Zuluk 32 Hairpin Loops', metric: '9,400 ft → 11,200 ft', x: 30, y: 60, description: 'Iconic engineering ascent of 32 consecutive switchbacks climbing out of Zuluk village.' },
+      { id: '02', title: 'Thambi View Point & Lungthung', metric: '11,200 ft – 11,500 ft', x: 52, y: 40, description: 'Premier eastern sunrise vantage point facing the full Kanchenjunga massif.' },
+      { id: '03', title: 'Nathang Valley & Kupup Lake', metric: '13,000 ft · Elephant Lake', x: 75, y: 28, description: 'High-altitude Tibetan plateau meadow and glacial lake near Old Baba Mandir.' }
+    ]
+  },
   'zuluk-silk-route-advanture-amp-himalayan-views': {
     image: '/images/himalayas/zuluk.jpg',
     video: '',
@@ -487,6 +505,8 @@ const PACKAGE_AUDIT_NOTES: Record<string, string> = {
     'Published Note (Flag B6): Day 4 departure lists Breakfast & Dinner in the source archive; final departure-day meal arrangement depends on your flight/train schedule from IXB/NJP.',
   'kalimpong-orchid-monastery-tour':
     'Source Contradiction & Route Choice (Flag B2): The published overview describes Kalimpong → Gangtok → Darjeeling, while the published day-by-day lists Zuluk → Namchi → Darjeeling. Both routes are preserved; our Bagdogra desk confirms your preferred 4N/5D route prior to booking.',
+  'darjeeling-sikkim-via-pelling':
+    'Source Disclosure (Flag B1): Days 1–3 carry full published day text, while Days 4–6 (Pelling → Gangtok, Tsomgo Lake & Baba Mandir, and IXB/NJP departure) are outlined from the published overview. Detailed meals and hotel names for Days 4–6 are confirmed at booking.',
   'darjeeling-sikkim-via-peeling':
     'Source Disclosure (Flag B1): Days 1–3 carry full published day text, while Days 4–6 (Pelling → Gangtok, Tsomgo Lake & Baba Mandir, and IXB/NJP departure) are outlined from the published overview. Detailed meals and hotel names for Days 4–6 are confirmed at booking.',
   'darjeeling-pelling-zuluk':
@@ -594,7 +614,7 @@ const HOTEL_DESCRIPTIONS: Record<
   },
   'rufina-premiere-hotels-amp-resorts': {
     description:
-      'Rufina Premiere Hotels & Resorts in Gangtok features full-service resort hospitality including Lounge Bar, Fine Dining Restaurant, 24/7 Room Service, Complimentary Parking, and panoramic valley views.',
+      'Rufina Premiere Hotels & Resorts in Gangtok features full-service resort hospitality including Lounge Bar, Fine Dining Restaurant, Dedicated Room Service, Complimentary Parking, and panoramic valley views.',
     exterior_image: '/images/himalayas/resort.jpg',
     suite_image: '/images/himalayas/nathula.jpg',
     image_caption: 'Representative Regional Illustration · East Sikkim Valley Setting (0 property photos in source archive)'
@@ -608,6 +628,8 @@ const HOTEL_KEY_BY_RAW_SLUG: Record<string, string> = {
   'gangtok-rufina': 'rufina-pinasa-residency',
   'Divine-darjeeling-vintage property': 'divine-himalayan-resort',
   'DIVINE -PEELING-VEG-VIEWPOINT': 'divine-the-celeste',
+  'DIVINE -PELLING-VEG-VIEWPOINT': 'divine-the-celeste',
+  'divine-pelling-veg-viewpoint': 'divine-the-celeste',
   'rufina-premiere-hotels-amp-resorts': 'rufina-premiere-hotels-amp-resorts'
 };
 
@@ -636,7 +658,8 @@ export function findHotelByAnySlug(rawParam?: string): HotelProperty | undefined
       h.slug === normalized ||
       h.canonical_slug === normalized ||
       h.raw_slug.toLowerCase() === decoded.toLowerCase() ||
-      slugify(h.name) === normalized
+      slugify(h.name) === normalized ||
+      (normalized === 'divine-peeling-veg-viewpoint' && (h.canonical_slug === 'divine-the-celeste' || h.slug === 'divine-pelling-veg-viewpoint'))
   );
 }
 

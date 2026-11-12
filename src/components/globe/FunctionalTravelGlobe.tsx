@@ -151,9 +151,22 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
 
   // Detect prefers-reduced-motion
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      reducedMotionRef.current = true;
-      setIsRotating(false);
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => {
+      const prefersReduced = mediaQuery.matches;
+      reducedMotionRef.current = prefersReduced;
+      if (prefersReduced) {
+        setIsRotating(false);
+      }
+    };
+    updateMotion();
+    try {
+      mediaQuery.addEventListener('change', updateMotion);
+      return () => mediaQuery.removeEventListener('change', updateMotion);
+    } catch {
+      mediaQuery.addListener(updateMotion);
+      return () => mediaQuery.removeListener(updateMotion);
     }
   }, []);
 
@@ -448,15 +461,16 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
 
     // 10. Animation Render Loop
     let animationFrameId: number;
-    let clock = new THREE.Clock();
+    const clock = (THREE as any).Timer ? new (THREE as any).Timer() : new THREE.Clock();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
-      const elapsed = clock.getElapsedTime();
+      if ((clock as any).update) (clock as any).update();
+      const delta = (clock as any).getDelta ? (clock as any).getDelta() : 0.016;
+      const elapsed = (clock as any).getElapsedTime ? (clock as any).getElapsedTime() : performance.now() * 0.001;
 
-      // Atmospheric cloud drift
-      if (cloudsMeshRef.current) {
+      // Atmospheric cloud drift (paused on reduced motion)
+      if (cloudsMeshRef.current && !reducedMotionRef.current) {
         cloudsMeshRef.current.rotation.y += 0.00045;
       }
 
@@ -467,7 +481,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
         if (slerpProgressRef.current >= 0.99) {
           targetQuaternionRef.current = null;
         }
-      } else if (isRotatingRef.current && !isPointerDownRef.current && globeGroupRef.current) {
+      } else if (isRotatingRef.current && !isPointerDownRef.current && !reducedMotionRef.current && globeGroupRef.current) {
         // Gentle horizontal auto-rotation
         globeGroupRef.current.rotation.y += 0.0012;
       } else if (globeGroupRef.current) {
@@ -510,9 +524,26 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
-      renderer.dispose();
+      if (globeGroupRef.current) {
+        globeGroupRef.current.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh || (child as THREE.Line).isLine) {
+            const mesh = child as THREE.Mesh;
+            if (mesh.geometry) {
+              mesh.geometry.dispose();
+            }
+            if (mesh.material) {
+              if (Array.isArray(mesh.material)) {
+                mesh.material.forEach((mat) => mat.dispose());
+              } else {
+                mesh.material.dispose();
+              }
+            }
+          }
+        });
+      }
       earthTexture.dispose();
       cloudTexture.dispose();
+      renderer.dispose();
     };
   }, []);
 

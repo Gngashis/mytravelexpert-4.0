@@ -105,7 +105,7 @@ export const GLOBE_DESTINATIONS: GlobeDestinationMarker[] = [
   },
   {
     id: 'zuluk',
-    slug: 'zuluk-silk-route-advanture-amp-himalayan-views',
+    slug: 'zuluk-silk-route-adventure-himalayan-views',
     name: 'Zuluk - Silk Route Adventure & Himalayan Views',
     shortName: 'Zuluk',
     region: 'Sikkim',

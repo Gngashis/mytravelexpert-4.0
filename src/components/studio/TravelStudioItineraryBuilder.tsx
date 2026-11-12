@@ -47,6 +47,9 @@ export type SavedItinerary = {
   days: ItineraryDay[];
   totalCost: number;
   savedAt: string;
+  extraHotelSlug?: string;
+  extraHotelNights?: number;
+  extraTaxiId?: number;
 };
 
 const STORAGE_KEY = 'mte_itineraries_v3';
@@ -196,38 +199,41 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
     setGeneratingDayIdx(dayIdx);
     try {
       const targetDay = itineraryDays[dayIdx];
-      const res = await fetch('/api/ai-chat', {
+      const res = await fetch('/api/ai-gateway', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: [
-            {
-              role: 'user',
-              content: `Give 3 fresh, realistic cultural and scenic activities for Day ${targetDay.dayNumber} in ${targetDay.destination}. No prices.`
-            }
-          ]
+          regenerateDay: true,
+          dayIndex: dayIdx,
+          destination: targetDay.destination || destinationChoice,
+          targetDay
         })
       });
 
       if (res.ok) {
         const data = await res.json();
-        if (data.ok && data.message) {
-          const freshActivities = data.message
-            .split('\n')
-            .map((line: string) => line.replace(/^[-•*0-9.]+\s*/, '').trim())
-            .filter((line: string) => line.length > 15)
-            .slice(0, 3);
-
-          if (freshActivities.length > 0) {
-            updateDay(dayIdx, {
-              activities: freshActivities,
-              aiSuggestions: ['Updated with authentic local sightseeing recommendations.']
-            });
-          }
+        if (data.ok && data.day) {
+          updateDay(dayIdx, {
+            activities: data.day.activities,
+            aiSuggestions: data.day.aiSuggestions || ['Updated with authentic local sightseeing recommendations.']
+          });
+          setAiStatusMessage(`✨ Refreshed Day ${dayIdx + 1} with regional sightseeing recommendations.`);
+          return;
         }
       }
+      throw new Error('Fallback to local regeneration');
     } catch {
-      // Keep existing day content on error
+      // Local fallback: provide fresh activities
+      const fallbackActivities = [
+        'Scenic morning viewpoint excursion with mountain photography',
+        'Guided monastery or tea estate cultural walk with local tea tasting',
+        'Evening stroll through the mountain bazaar and traditional craft shops'
+      ];
+      updateDay(dayIdx, {
+        activities: fallbackActivities,
+        aiSuggestions: ['Updated with authentic local sightseeing recommendations.']
+      });
+      setAiStatusMessage(`✨ Refreshed Day ${dayIdx + 1} with regional sightseeing recommendations.`);
     } finally {
       setGeneratingDayIdx(null);
     }
@@ -243,7 +249,10 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
       travellers: safeTravellers,
       days: itineraryDays,
       totalCost: 0, // Zero price enforcement
-      savedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      savedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      extraHotelSlug: extraHotelSlug !== 'none' ? extraHotelSlug : undefined,
+      extraHotelNights: extraHotelNights,
+      extraTaxiId: extraTaxiId > 0 ? extraTaxiId : undefined
     };
     const updated = [next, ...savedItineraries.filter((item) => item.id !== next.id)].slice(0, 15);
     saveItineraries(updated);
@@ -268,6 +277,9 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
     setTravellerCount(item.travellers);
     setItineraryDays(item.days);
     setDraftTitle(item.title);
+    if (item.extraHotelSlug) setExtraHotelSlug(item.extraHotelSlug);
+    if (item.extraHotelNights) setExtraHotelNights(item.extraHotelNights);
+    if (item.extraTaxiId) setExtraTaxiId(item.extraTaxiId);
     setActiveItineraryId(item.id);
     setAiStatusMessage(`Loaded saved itinerary: ${item.title}`);
   };
@@ -401,8 +413,9 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               type="button"
               onClick={handlePrintPdf}
               className="min-h-[44px] px-4 rounded-xl border border-[#0F2922]/20 hover:bg-[#FBF9F4] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 text-[#0F2922] transition cursor-pointer"
+              title="Print itinerary or save as PDF via high-resolution print stylesheet"
             >
-              <FileDown className="w-4 h-4 text-[#0D7A6F]" /> Download PDF
+              <FileDown className="w-4 h-4 text-[#0D7A6F]" /> Print / Save as PDF
             </button>
             <button
               type="button"
