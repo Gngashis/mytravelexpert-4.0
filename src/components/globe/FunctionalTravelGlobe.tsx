@@ -153,18 +153,6 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     const container = mountRef.current;
     if (!canvas || !container) return;
 
-    // Check WebGL availability
-    try {
-      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-      if (!gl) {
-        setWebglSupported(false);
-        return;
-      }
-    } catch {
-      setWebglSupported(false);
-      return;
-    }
-
     // 1. Scene, Camera, Renderer
     const scene = new THREE.Scene();
     sceneRef.current = scene;
@@ -176,12 +164,19 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     camera.position.set(0, 0, 240);
     cameraRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance'
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+    } catch (e) {
+      console.warn('WebGL initialization failed, falling back to 2D view:', e);
+      setWebglSupported(false);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     rendererRef.current = renderer;
