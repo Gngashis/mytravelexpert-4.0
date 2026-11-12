@@ -1116,40 +1116,85 @@ STRICT RULES (NON-NEGOTIABLE):
 4. No repeated days or duplicate activities. Day ${days} must be the departure day.
 5. Output raw JSON only with no markdown backticks.`;
 
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
+  // 1. Primary Engine: Groq LPU API (openai/gpt-oss-120b -> qwen/qwen3.8-27b)
+  const groqApiKey = process.env.GROQ_API_KEY;
+  if (groqApiKey) {
+    for (const groqModel of ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b']) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
 
-    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://mytravelexpert.me',
-        'X-Title': 'MyTravelExpert Itinerary Builder'
-      },
-      body: JSON.stringify({
-        model: 'nvidia/nemotron-3.5-lightning:free',
-        messages: [{ role: 'user', content: prompt }],
-        temperature: 0.4,
-        max_tokens: 1800
-      }),
-      signal: controller.signal
-    });
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${groqApiKey}`,
+            'Content-Type': 'application/json',
+            'User-Agent': 'MyTravelExpert-Gateway/1.0'
+          },
+          body: JSON.stringify({
+            model: groqModel,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.4,
+            max_tokens: 1800,
+            response_format: { type: 'json_object' }
+          }),
+          signal: controller.signal
+        });
 
-    clearTimeout(timeoutId);
+        clearTimeout(timeoutId);
 
-    if (res.ok) {
-      const data = await res.json();
-      const content = data?.choices?.[0]?.message?.content || '';
-      const cleaned = content.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-      const parsed = JSON.parse(cleaned);
-      if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
-        return parsed;
+        if (res.ok) {
+          const data = await res.json();
+          const content = data?.choices?.[0]?.message?.content || '';
+          const cleaned = content.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+            return parsed;
+          }
+        }
+      } catch {
+        // Try next Groq model or fall through to OpenRouter
       }
     }
-  } catch {
-    // Seamless fallback to expert circuit blueprint
+  }
+
+  // 2. Secondary Engine: OpenRouter Free Models
+  if (apiKey) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://mytravelexpert.me',
+          'X-Title': 'MyTravelExpert Itinerary Builder'
+        },
+        body: JSON.stringify({
+          model: 'nvidia/nemotron-3.5-lightning:free',
+          messages: [{ role: 'user', content: prompt }],
+          temperature: 0.4,
+          max_tokens: 1800
+        }),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      if (res.ok) {
+        const data = await res.json();
+        const content = data?.choices?.[0]?.message?.content || '';
+        const cleaned = content.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // Seamless fallback to expert circuit blueprint
+    }
   }
 
   return null;

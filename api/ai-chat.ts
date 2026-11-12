@@ -146,6 +146,67 @@ STRICT BUSINESS RULES (NON-NEGOTIABLE):
    - Never invent hotel availability or non-existent flights.`;
 
 /**
+ * Call Groq API with verified production models (Ultra-low latency LPU inference)
+ */
+async function callGroq(messages: ChatMessage[], totalTimeoutMs: number): Promise<string> {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) throw new Error('GROQ_API_KEY not configured');
+
+  const modelsToTry = [
+    'openai/gpt-oss-120b',
+    'qwen/qwen3.8-27b',
+    'openai/gpt-oss-20b'
+  ];
+
+  const formattedMessages = [
+    { role: 'system', content: SYSTEM_PROMPT },
+    ...messages.map((m) => ({ role: m.role, content: m.content }))
+  ];
+
+  const perModelTimeout = Math.min(3500, Math.floor(totalTimeoutMs / 2));
+  let lastError: any = null;
+
+  for (const model of modelsToTry) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), perModelTimeout);
+
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'User-Agent': 'MyTravelExpert-Concierge/1.0'
+        },
+        body: JSON.stringify({
+          model,
+          messages: formattedMessages,
+          temperature: 0.6,
+          max_tokens: 850
+        }),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        throw new Error(`Groq (${model}) returned HTTP ${res.status}`);
+      }
+
+      const data = await res.json();
+      const text = data?.choices?.[0]?.message?.content;
+      if (text && text.trim().length > 0) {
+        return text.trim();
+      }
+    } catch (err) {
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error('All Groq models exhausted');
+}
+
+/**
  * Call OpenRouter with verified active free models and tight per-model timeout
  */
 async function callOpenRouter(messages: ChatMessage[], totalTimeoutMs: number): Promise<string> {
@@ -154,9 +215,9 @@ async function callOpenRouter(messages: ChatMessage[], totalTimeoutMs: number): 
 
   const modelsToTry = [
     'nvidia/nemotron-3.5-lightning:free',
-    'liquid/lfm-2.5-2.6b:free',
     'meta-llama/llama-3.2-3b-instruct:free',
-    'google/gemma-2-9b-it:free'
+    'google/gemma-2-9b-it:free',
+    'mistralai/mistral-7b-instruct:free'
   ];
 
   const formattedMessages = [
@@ -564,22 +625,28 @@ export default async function aiChatHandler(req: any, res?: any): Promise<void |
 
   const totalDeadlineMs = 8000;
 
-  // 1. Try OpenRouter Free Models
+  // 1. Primary Engine: Groq LPU API (openai/gpt-oss-120b -> qwen/qwen3.8-27b)
   try {
-    finalMessage = await callOpenRouter(cleanMessages, totalDeadlineMs);
-    providerUsed = 'openrouter-free';
-  } catch (openRouterErr) {
-    // 2. Try Gemini Direct API
+    finalMessage = await callGroq(cleanMessages, 4500);
+    providerUsed = 'groq-primary';
+  } catch (groqErr) {
+    // 2. Secondary Engine: OpenRouter Free Models
     try {
-      finalMessage = await callGemini(cleanMessages);
-      providerUsed = 'gemini-direct';
-    } catch (geminiErr) {
-      // 3. Deterministic Local Himalayan Knowledge Base Engine Fallback
-      const localResult = generateLocalContextualResponse(cleanMessages, body.context);
-      finalMessage = localResult.message;
-      suggestedActions = localResult.suggestedActions;
-      tripContext = localResult.tripContext;
-      providerUsed = 'local-fallback';
+      finalMessage = await callOpenRouter(cleanMessages, 4000);
+      providerUsed = 'openrouter-fallback';
+    } catch (openRouterErr) {
+      // 3. Tertiary Engine: Gemini Direct API (if configured)
+      try {
+        finalMessage = await callGemini(cleanMessages);
+        providerUsed = 'gemini-fallback';
+      } catch (geminiErr) {
+        // 4. Infallible Deterministic Local Himalayan Knowledge Base Engine Fallback
+        const localResult = generateLocalContextualResponse(cleanMessages, body.context);
+        finalMessage = localResult.message;
+        suggestedActions = localResult.suggestedActions;
+        tripContext = localResult.tripContext;
+        providerUsed = 'local-fallback';
+      }
     }
   }
 

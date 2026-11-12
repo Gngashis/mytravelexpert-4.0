@@ -43,8 +43,8 @@ export const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
 /** Verified pixel dimensions of local public image assets */
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number; alt: string }> = {
   '/og-image.jpg': {
-    width: 1376,
-    height: 768,
+    width: 1200,
+    height: 669,
     alt: 'Sunrise over Mount Kanchenjunga in the Eastern Himalayas'
   },
   '/images/himalayas/bhutan.jpg': {
