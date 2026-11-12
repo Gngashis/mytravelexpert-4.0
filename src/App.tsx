@@ -8,6 +8,16 @@ import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
 
 import { HomePage } from './pages/HomePage';
+import { UnderDevelopmentPage } from './pages/UnderDevelopmentPage';
+
+/**
+ * UNDER DEVELOPMENT SWITCH:
+ * When set to `true`, the public homepage renders the cinematic Under Development experience.
+ * All underlying routes (/destinations, /packages, /hotels, /taxi, /planner, /magazine, /contact, etc.)
+ * remain 100% intact and functional.
+ * To restore full public website instantly, set this flag to `false`.
+ */
+export const IS_UNDER_DEVELOPMENT = true;
 
 // Route-level code splitting: secondary pages load on demand.
 const DestinationsIndexPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsIndexPage })));
@@ -39,6 +49,45 @@ const Loading: React.FC = () => (
 );
 
 export const App: React.FC = () => {
+  if (IS_UNDER_DEVELOPMENT) {
+    return (
+      <BrowserRouter>
+        <Seo />
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<UnderDevelopmentPage />} />
+          <Route path="/home-preview" element={
+            <div className="mte-app min-h-screen flex flex-col bg-[#FBF9F4] text-[#0F2922] selection:bg-[#0D7A6F] selection:text-[#FBF9F4]">
+              <AtlasNavbar />
+              <main id="main" className="flex-1 min-h-screen">
+                <HomePage />
+              </main>
+              <MonolithFooter />
+              <QuickEnquiryModal />
+              <LiveChatWidget />
+            </div>
+          } />
+          {/* All underlying routes remain 100% accessible for internal inspection & staging */}
+          <Route path="/destinations" element={<DestinationsIndexPage />} />
+          <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
+          <Route path="/packages" element={<PackagesIndexPage />} />
+          <Route path="/packages/:slug" element={<PackageDetailPage />} />
+          <Route path="/hotels" element={<HotelsPage />} />
+          <Route path="/hotels/:slug" element={<HotelsPage />} />
+          <Route path="/taxi" element={<TaxiPage />} />
+          <Route path="/planner" element={<PlannerPage />} />
+          <Route path="/magazine" element={<MagazineIndexPage />} />
+          <Route path="/magazine/:slug" element={<MagazineDetailPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="*" element={<UnderDevelopmentPage />} />
+        </Routes>
+      </BrowserRouter>
+    );
+  }
+
   return (
     <BrowserRouter>
       <Seo />
