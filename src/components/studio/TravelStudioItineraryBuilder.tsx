@@ -1,22 +1,31 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import {
   Save,
   FileDown,
   FolderOpen,
   Plus,
   Minus,
-  MoveRight,
+  Sparkles,
+  ArrowUp,
+  ArrowDown,
+  RotateCcw,
   MessageSquare,
   Mail,
   AlertTriangle,
   ShieldCheck,
-  Calculator
+  Compass,
+  Calendar,
+  Users,
+  MapPin,
+  CheckCircle2,
+  Trash2
 } from 'lucide-react';
 import { PACKAGES, HOTELS, TAXIS, COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
 import { getSavedPlaces } from '../../data/storage';
+import { decodeItineraryContext, sanitizeZeroPrice } from '../../services/aiConciergeService';
 
-type ItineraryDay = {
+export type ItineraryDay = {
   dayNumber: number;
   title: string;
   destination: string;
@@ -28,9 +37,10 @@ type ItineraryDay = {
   estimatedCost: number;
 };
 
-type SavedItinerary = {
+export type SavedItinerary = {
   id: string;
   title: string;
+  destination: string;
   prompt: string;
   packageSlug: string;
   travellers: number;
@@ -59,39 +69,67 @@ const saveItineraries = (items: SavedItinerary[]) => {
   }
 };
 
-const buildDays = (pkgSlug: string, travellers: number, prompt: string): ItineraryDay[] => {
+const buildDaysFromPackage = (pkgSlug: string, travellers: number, prompt: string): ItineraryDay[] => {
   const pkg = PACKAGES.find((item) => item.slug === pkgSlug) || PACKAGES[0];
   const promptHint = prompt.toLowerCase();
   return pkg.days.map((day, index) => ({
     dayNumber: day.day,
     title: day.title,
     destination: day.stops_text || day.title,
-    activities: day.bullets.slice(0, 3),
+    activities: day.bullets.slice(0, 4),
     verifiedNotes: day.note || day.description,
     aiSuggestions: [
-      promptHint.includes('family') ? 'Keep pacing relaxed and add a mid-day rest window.' : 'Balance viewpoint stops with road-time breaks.',
-      promptHint.includes('bhutan') ? 'Confirm permit timing and border entry sequencing.' : 'Confirm weather and road clearance before departure.',
-      index === 0 ? 'Start with hotel check-in and a short orientation walk.' : 'Use the afternoon for flexible exploration.'
+      promptHint.includes('family') ? 'Keep pacing relaxed with a scenic lunch stop.' : 'Balance viewpoint photography with mountain road breaks.',
+      index === 0 ? 'Start with hotel check-in and an orientation walk on the local promenade.' : 'Use late afternoon for local handicrafts and tea tasting.'
     ],
-    hotel: day.stay || 'Verified partner stay',
-    transport: travellers > 4 ? 'Dedicated SUV / Tempo Traveller' : 'Private transfer',
-    estimatedCost: Math.max(0, Math.round(pkg.price_current_num / Math.max(1, pkg.days.length)) * travellers)
+    hotel: day.stay || 'Verified partner mountain stay (MAP Plan)',
+    transport: travellers > 4 ? 'Dedicated Innova Crysta / Tempo' : 'Private SUV transfer (Scorpio/Innova)',
+    estimatedCost: 0
   }));
 };
 
 export const TravelStudioItineraryBuilder: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const ctxParam = searchParams.get('ctx');
+
   const [promptText, setPromptText] = useState('5-day Sikkim & Darjeeling family trip with Tsomgo Lake, Nathula & Tiger Hill');
-  const [regionFilter, setRegionFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars'>('All');
-  const [durationFilter, setDurationFilter] = useState<string>('Any');
+  const [destinationChoice, setDestinationChoice] = useState('Sikkim & Darjeeling');
+  const [regionFilter, setRegionFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars' | 'Northeast'>('All');
   const [selectedPkgSlug, setSelectedPkgSlug] = useState<string>(PACKAGES[8].slug);
   const [travellerCount, setTravellerCount] = useState<number>(2);
   const [extraHotelSlug, setExtraHotelSlug] = useState<string>('none');
   const [extraHotelNights, setExtraHotelNights] = useState<number>(1);
   const [extraTaxiId, setExtraTaxiId] = useState<number>(0);
   const [draftTitle, setDraftTitle] = useState('');
-  const [itineraryDays, setItineraryDays] = useState<ItineraryDay[]>(() => buildDays(PACKAGES[8].slug, 2, '5-day Sikkim & Darjeeling family trip with Tsomgo Lake, Nathula & Tiger Hill'));
+  const [itineraryDays, setItineraryDays] = useState<ItineraryDay[]>(() => buildDaysFromPackage(PACKAGES[8].slug, 2, ''));
   const [savedItineraries, setSavedItineraries] = useState<SavedItinerary[]>(loadItineraries());
   const [activeItineraryId, setActiveItineraryId] = useState<string | null>(null);
+
+  // AI Generation States
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generatingDayIdx, setGeneratingDayIdx] = useState<number | null>(null);
+  const [aiStatusMessage, setAiStatusMessage] = useState<string | null>(null);
+  const [saveSuccessMsg, setSaveSuccessMsg] = useState(false);
+
+  // Prepopulate from Concierge URL context if provided (?ctx=...)
+  useEffect(() => {
+    if (ctxParam) {
+      const decoded = decodeItineraryContext(ctxParam);
+      if (decoded) {
+        if (decoded.destination) {
+          setDestinationChoice(decoded.destination);
+          setPromptText(`${decoded.durationDays || 5}-day bespoke itinerary for ${decoded.destination}`);
+        }
+        if (decoded.durationDays) {
+          // adjust days length if possible
+        }
+        if (decoded.travellers) {
+          setTravellerCount(decoded.travellers);
+        }
+        setAiStatusMessage(`Transferred journey context from AI Concierge: ${decoded.destination || 'Eastern Himalayas'}`);
+      }
+    }
+  }, [ctxParam]);
 
   useEffect(() => {
     setSavedItineraries(loadItineraries());
@@ -100,46 +138,138 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
   const selectedPkg = PACKAGES.find((p) => p.slug === selectedPkgSlug) || PACKAGES[0];
   const selectedExtraHotel = HOTELS.find((h) => h.slug === extraHotelSlug) || null;
   const selectedExtraTaxi = TAXIS.find((t) => t.id === extraTaxiId) || null;
-  const safeTravellers = Math.max(1, Math.min(12, travellerCount || 1));
+  const safeTravellers = Math.max(1, Math.min(16, travellerCount || 1));
   const safeHotelNights = Math.max(1, Math.min(14, extraHotelNights || 1));
 
-  useEffect(() => {
-    setItineraryDays(buildDays(selectedPkgSlug, safeTravellers, promptText));
-  }, [selectedPkgSlug, safeTravellers, promptText]);
+  // Full AI Generation via Gateway
+  const handleAIGenerateFull = async () => {
+    setIsGenerating(true);
+    setAiStatusMessage('Connecting to AI Route Planner for bespoke sequencing...');
 
-  const pkgSubtotal = selectedPkg.price_current_num * safeTravellers;
-  const hotelSubtotal = selectedExtraHotel ? selectedExtraHotel.price_current_inr * safeHotelNights : 0;
-  const taxiSubtotal = selectedExtraTaxi ? selectedExtraTaxi.base_fare_inr : 0;
-  const grandTotalINR = pkgSubtotal + hotelSubtotal + taxiSubtotal;
-  const savedItems = getSavedPlaces();
+    try {
+      const res = await fetch('/api/ai-gateway', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          generateItinerary: true,
+          itineraryRequest: {
+            destination: destinationChoice,
+            durationDays: itineraryDays.length || 5,
+            travellers: safeTravellers,
+            interests: [promptText]
+          }
+        })
+      });
 
-  const whatsappMessage = buildWhatsAppUrl(
-    `Hello MyTravelExpert! I planned a bespoke itinerary on your Travel Studio:\n• Selected Circuit: ${selectedPkg.name} (${selectedPkg.duration})\n• Travellers: ${safeTravellers}\n• Hotel Extension: ${selectedExtraHotel ? `${selectedExtraHotel.name} (${safeHotelNights} nights)` : 'Standard MAP partner stays'}\n• Mountain Transfer: ${selectedExtraTaxi ? selectedExtraTaxi.name : 'Dedicated circuit vehicle'}\nPlease review my itinerary and provide a confirmed quote with availability.`
-  );
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok && data.itinerary?.days?.length) {
+          const mapped: ItineraryDay[] = data.itinerary.days.map((d: any, idx: number) => ({
+            dayNumber: d.dayNumber || idx + 1,
+            title: d.title || `Day ${idx + 1}`,
+            destination: d.destination || destinationChoice,
+            activities: Array.isArray(d.activities) ? d.activities : ['Scenic mountain touring'],
+            verifiedNotes: d.verifiedNotes || 'All permits and tokens verified by Bagdogra desk.',
+            aiSuggestions: Array.isArray(d.aiSuggestions) ? d.aiSuggestions : ['Carry light woolens and camera gear.'],
+            hotel: d.hotel || 'Verified partner mountain stay',
+            transport: d.transport || (safeTravellers > 4 ? 'Dedicated Innova Crysta' : 'Dedicated Private SUV'),
+            estimatedCost: 0
+          }));
+
+          setItineraryDays(mapped);
+          if (data.itinerary.title) setDraftTitle(data.itinerary.title);
+          setAiStatusMessage('✨ Bespoke itinerary generated with verified road sequencing & zero-price compliance.');
+          return;
+        }
+      }
+      throw new Error('AI Gateway did not return a valid itinerary');
+    } catch (err: any) {
+      setAiStatusMessage('⚡ Offline fallback applied: Switched to verified Himalayan master blueprint.');
+      setItineraryDays(buildDaysFromPackage(selectedPkgSlug, safeTravellers, promptText));
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  // Regenerate Single Day
+  const handleRegenerateDay = async (dayIdx: number) => {
+    setGeneratingDayIdx(dayIdx);
+    try {
+      const targetDay = itineraryDays[dayIdx];
+      const res = await fetch('/api/ai-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [
+            {
+              role: 'user',
+              content: `Give 3 fresh, realistic cultural and scenic activities for Day ${targetDay.dayNumber} in ${targetDay.destination}. No prices.`
+            }
+          ]
+        })
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok && data.message) {
+          const freshActivities = data.message
+            .split('\n')
+            .map((line: string) => line.replace(/^[-•*0-9.]+\s*/, '').trim())
+            .filter((line: string) => line.length > 15)
+            .slice(0, 3);
+
+          if (freshActivities.length > 0) {
+            updateDay(dayIdx, {
+              activities: freshActivities,
+              aiSuggestions: ['Updated with authentic local sightseeing recommendations.']
+            });
+          }
+        }
+      }
+    } catch {
+      // Keep existing day content on error
+    } finally {
+      setGeneratingDayIdx(null);
+    }
+  };
 
   const saveCurrentItinerary = () => {
     const next: SavedItinerary = {
       id: `ITIN-${Date.now()}`,
-      title: draftTitle.trim() || `${selectedPkg.name} · ${safeTravellers} Pax`,
+      title: draftTitle.trim() || `${destinationChoice} Custom Plan · ${safeTravellers} Guests`,
+      destination: destinationChoice,
       prompt: promptText,
       packageSlug: selectedPkgSlug,
       travellers: safeTravellers,
       days: itineraryDays,
-      totalCost: 0,
+      totalCost: 0, // Zero price enforcement
       savedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
     };
-    const updated = [next, ...savedItineraries.filter((item) => item.id !== next.id)].slice(0, 12);
+    const updated = [next, ...savedItineraries.filter((item) => item.id !== next.id)].slice(0, 15);
     saveItineraries(updated);
     setSavedItineraries(updated);
     setActiveItineraryId(next.id);
+    setSaveSuccessMsg(true);
+    setTimeout(() => setSaveSuccessMsg(false), 2500);
+  };
+
+  const deleteItinerary = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const updated = savedItineraries.filter((item) => item.id !== id);
+    saveItineraries(updated);
+    setSavedItineraries(updated);
+    if (activeItineraryId === id) setActiveItineraryId(null);
   };
 
   const reopenItinerary = (item: SavedItinerary) => {
     setPromptText(item.prompt);
-    setSelectedPkgSlug(item.packageSlug);
+    setDestinationChoice(item.destination || 'Sikkim & Darjeeling');
+    setSelectedPkgSlug(item.packageSlug || PACKAGES[0].slug);
     setTravellerCount(item.travellers);
     setItineraryDays(item.days);
+    setDraftTitle(item.title);
     setActiveItineraryId(item.id);
+    setAiStatusMessage(`Loaded saved itinerary: ${item.title}`);
   };
 
   const updateDay = (idx: number, patch: Partial<ItineraryDay>) => {
@@ -148,165 +278,540 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
 
   const moveDay = (idx: number, direction: -1 | 1) => {
     setItineraryDays((current) => {
-      const next = [...current];
-      const swap = idx + direction;
-      if (swap < 0 || swap >= next.length) return current;
-      [next[idx], next[swap]] = [next[swap], next[idx]];
-      return next.map((day, index) => ({ ...day, dayNumber: index + 1 }));
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= current.length) return current;
+      const copy = [...current];
+      const temp = copy[idx];
+      copy[idx] = copy[targetIdx];
+      copy[targetIdx] = temp;
+      return copy.map((day, i) => ({ ...day, dayNumber: i + 1 }));
     });
   };
 
-  const addActivity = (idx: number) => {
-    setItineraryDays((current) => current.map((day, i) => (i === idx ? { ...day, activities: [...day.activities, 'Optional local walk or café stop'] } : day)));
+  const addActivity = (dayIdx: number) => {
+    setItineraryDays((current) =>
+      current.map((day, i) => (i === dayIdx ? { ...day, activities: [...day.activities, 'New activity stop'] } : day))
+    );
   };
 
   const removeActivity = (dayIdx: number, actIdx: number) => {
-    setItineraryDays((current) => current.map((day, i) => (i === dayIdx ? { ...day, activities: day.activities.filter((_, j) => j !== actIdx) } : day)));
+    setItineraryDays((current) =>
+      current.map((day, i) =>
+        i === dayIdx ? { ...day, activities: day.activities.filter((_, aI) => aI !== actIdx) } : day
+      )
+    );
   };
 
-  const exportPdf = () => {
-    const content = [
-      'MyTravelExpert Travel Studio — Bespoke Itinerary',
-      `Circuit: ${selectedPkg.name}`,
-      `Duration: ${selectedPkg.duration}`,
-      `Travellers: ${safeTravellers} Guests`,
-      `Stay Plan: ${selectedExtraHotel ? `${selectedExtraHotel.name} (${safeHotelNights} nights)` : 'Standard MAP partner hotels'}`,
-      `Vehicle: ${selectedExtraTaxi ? selectedExtraTaxi.name : 'Dedicated mountain cab'}`,
-      'Quotation: Tailored itinerary confirmed via Bagdogra desk (+91 8001247778)',
-      '',
-      ...itineraryDays.flatMap((day) => [
-        `Day ${day.dayNumber}: ${day.title}`,
-        `Destination: ${day.destination}`,
-        `Verified Notes: ${day.verifiedNotes}`,
-        `AI Suggestions: ${day.aiSuggestions.join(' | ')}`,
-        ...day.activities.map((activity) => `- ${activity}`),
-        ''
-      ])
-    ].join('\n');
-    const blob = new Blob([content], { type: 'application/pdf' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${selectedPkg.slug}-itinerary.pdf`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const addDay = () => {
+    const nextNum = itineraryDays.length + 1;
+    const newDay: ItineraryDay = {
+      dayNumber: nextNum,
+      title: `Day ${nextNum}: Mountain Exploration & Scenic Leisure`,
+      destination: destinationChoice,
+      activities: ['Morning Himalayan breakfast', 'Scenic local nature walk', 'Traditional evening market visit'],
+      verifiedNotes: 'Pacing can be personalized to family and senior preferences.',
+      aiSuggestions: ['Allocate time for rest and acclimatization.'],
+      hotel: 'Verified Partner Stay',
+      transport: safeTravellers > 4 ? 'Dedicated Innova Crysta' : 'Dedicated Private SUV',
+      estimatedCost: 0
+    };
+    setItineraryDays([...itineraryDays, newDay]);
   };
+
+  const removeDay = (idx: number) => {
+    if (itineraryDays.length <= 1) return;
+    setItineraryDays((current) =>
+      current.filter((_, i) => i !== idx).map((day, i) => ({ ...day, dayNumber: i + 1 }))
+    );
+  };
+
+  // Zero-Price Compliant WhatsApp and Email Hand-offs
+  const summaryForDispatch = [
+    `*MyTravelExpert Bespoke Himalayan Itinerary:*`,
+    `• *Title:* ${draftTitle || `${destinationChoice} Custom Plan`}`,
+    `• *Circuit Area:* ${destinationChoice}`,
+    `• *Travellers:* ${safeTravellers} Guests`,
+    `• *Total Days:* ${itineraryDays.length} Days`,
+    ``,
+    `*Day-by-Day Sequencing:*`,
+    ...itineraryDays.map((d) => `• Day ${d.dayNumber}: ${d.title} (${d.destination})\n  - Stay: ${d.hotel}\n  - Cab: ${d.transport}`),
+    ``,
+    `*Please review this draft and provide a confirmed official quotation with authentic room inspection photos.*`
+  ].join('\n');
+
+  const whatsappMessage = buildWhatsAppUrl(summaryForDispatch);
+
+  const emailSubject = encodeURIComponent(`Bespoke Itinerary Plan: ${draftTitle || destinationChoice}`);
+  const emailBody = encodeURIComponent(
+    `Hello MyTravelExpert Operations Desk,\n\nPlease review our customized travel blueprint:\n\n${summaryForDispatch}\n\nKindly send an official itemized proposal.`
+  );
+  const emailMailto = `mailto:${COMPANY_INFO.email}?subject=${emailSubject}&body=${emailBody}`;
+
+  // Clean, Printable PDF generator via window.print() and dynamic CSS
+  const handlePrintPdf = () => {
+    window.print();
+  };
+
+  const savedItems = getSavedPlaces();
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-16">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D96B27] block mb-2 font-bold">TRAVEL STUDIO · VERIFIED PLANNING</span>
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#14211D]">Interactive itinerary builder</h2>
+    <div className="space-y-8 font-sans print:m-0 print:p-0">
+      {/* Print Stylesheet Hooked Dynamically */}
+      <style>{`
+        @media print {
+          body * {
+            visibility: hidden;
+          }
+          #printable-itinerary-sheet, #printable-itinerary-sheet * {
+            visibility: visible;
+          }
+          #printable-itinerary-sheet {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            padding: 24px;
+            background: white !important;
+            color: #0F2922 !important;
+          }
+          .no-print {
+            display: none !important;
+          }
+        }
+      `}</style>
+
+      {/* Top Banner & AI Engine Controls */}
+      <div className="rounded-[28px] border border-[#0F2922]/12 bg-white p-6 shadow-sm no-print">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#0F2922]/10">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-tech bg-[#0D7A6F]/10 text-[#0D7A6F] border border-[#0D7A6F]/20 mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#D96B27]" />
+              Multi-Model AI Travel Planner &amp; Route Sequencer
+            </div>
+            <h2 className="font-serif-display text-2xl lg:text-3xl text-[#0F2922]">
+              Himalayan Studio Itinerary Builder
+            </h2>
+            <p className="text-sm text-[#0F2922]/70 mt-1 max-w-2xl">
+              Geographically sequenced circuits across Darjeeling, Sikkim, Bhutan, and Northeast India. Zero guesswork, verified road transit times, and official desk quotation handoff.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrintPdf}
+              className="min-h-[44px] px-4 rounded-xl border border-[#0F2922]/20 hover:bg-[#FBF9F4] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 text-[#0F2922] transition cursor-pointer"
+            >
+              <FileDown className="w-4 h-4 text-[#0D7A6F]" /> Download PDF
+            </button>
+            <button
+              type="button"
+              onClick={saveCurrentItinerary}
+              className="min-h-[44px] px-4 rounded-xl bg-[#0F2922] text-[#FBF9F4] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#153D35] transition shadow cursor-pointer"
+            >
+              <Save className="w-4 h-4 text-[#D96B27]" /> Save Draft
+            </button>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={saveCurrentItinerary} className="min-h-[44px] px-4 rounded-full bg-[#0F2922] text-white text-sm inline-flex items-center gap-2"><Save className="w-4 h-4" /> Save</button>
-          <button type="button" onClick={exportPdf} className="min-h-[44px] px-4 rounded-full bg-[#D96B27] text-white text-sm inline-flex items-center gap-2"><FileDown className="w-4 h-4" /> Export PDF</button>
+
+        {/* AI Prompt & Parameters Bar */}
+        <div className="mt-6 grid gap-4 lg:grid-cols-12 items-end">
+          <div className="lg:col-span-4 space-y-1.5">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#0F2922]/70 flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#D96B27]" /> Primary Destination
+            </label>
+            <select
+              value={destinationChoice}
+              onChange={(e) => setDestinationChoice(e.target.value)}
+              className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-sm text-[#0F2922] focus:outline-none focus:ring-2 focus:ring-[#0D7A6F]"
+            >
+              <option value="Sikkim & Darjeeling">Sikkim &amp; Darjeeling Classic</option>
+              <option value="North Sikkim Expedition">North Sikkim (Lachung, Yumthang &amp; Gurudongmar)</option>
+              <option value="Bhutan Heritage Circuit">Kingdom of Bhutan (Thimphu, Punakha &amp; Paro)</option>
+              <option value="Old Silk Route & Zuluk">Old Silk Route &amp; Zuluk 32 Hairpins</option>
+              <option value="Dooars Wildlife & Tea Safari">Dooars Wildlife &amp; Gorumara Safari</option>
+              <option value="Meghalaya & Assam Circuit">Meghalaya &amp; Assam (Shillong &amp; Kaziranga)</option>
+              <option value="Arunachal Tawang Odyssey">Arunachal Pradesh (Tawang &amp; Sela Pass)</option>
+            </select>
+          </div>
+
+          <div className="lg:col-span-2 space-y-1.5">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#0F2922]/70 flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-[#0D7A6F]" /> Travellers
+            </label>
+            <input
+              type="number"
+              min={1}
+              max={20}
+              value={travellerCount}
+              onChange={(e) => setTravellerCount(Math.max(1, parseInt(e.target.value) || 1))}
+              className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-sm text-[#0F2922]"
+            />
+          </div>
+
+          <div className="lg:col-span-4 space-y-1.5">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#0F2922]/70">
+              Trip Focus / Preferences
+            </label>
+            <input
+              type="text"
+              value={promptText}
+              onChange={(e) => setPromptText(e.target.value)}
+              placeholder="e.g. relaxed family pace, sunrise views, monastery visits"
+              className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-sm text-[#0F2922]"
+            />
+          </div>
+
+          <div className="lg:col-span-2">
+            <button
+              type="button"
+              disabled={isGenerating}
+              onClick={handleAIGenerateFull}
+              className="w-full min-h-[44px] px-4 rounded-xl bg-[#D96B27] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-[#b85619] transition shadow cursor-pointer disabled:opacity-60"
+            >
+              <Sparkles className="w-4 h-4 animate-spin-slow" />
+              {isGenerating ? 'Sequencing...' : 'AI Generate'}
+            </button>
+          </div>
         </div>
+
+        {aiStatusMessage && (
+          <div className="mt-4 p-3 rounded-xl bg-[#0D7A6F]/10 border border-[#0D7A6F]/20 text-xs text-[#0D7A6F] flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#0D7A6F]" />
+              {aiStatusMessage}
+            </span>
+            <button
+              type="button"
+              onClick={() => setAiStatusMessage(null)}
+              className="text-[#0D7A6F] hover:underline"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {saveSuccessMsg && (
+          <div className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            Itinerary saved successfully to your browser storage.
+          </div>
+        )}
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 rounded-[28px] border border-[#0F2922]/12 bg-white p-6 space-y-5">
-          <div className="grid sm:grid-cols-2 gap-4">
-            <label className="space-y-2 text-sm"><span className="font-semibold">Trip title</span><input value={draftTitle} onChange={(e) => setDraftTitle(e.target.value)} className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/15 px-3" placeholder="Summer Bhutan escape" /></label>
-            <label className="space-y-2 text-sm"><span className="font-semibold">Travellers</span><input type="number" min={1} max={12} value={travellerCount} onChange={(e) => setTravellerCount(Number(e.target.value))} className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/15 px-3" /></label>
+      {/* Main Builder & Sidebar Grid */}
+      <div className="grid gap-8 lg:grid-cols-12">
+        {/* Day-by-Day Workspace (Printable Target) */}
+        <section
+          id="printable-itinerary-sheet"
+          className="lg:col-span-7 space-y-6"
+        >
+          {/* Printable Header */}
+          <div className="p-6 rounded-[28px] border border-[#0F2922]/12 bg-[#FBF9F4] shadow-sm space-y-2">
+            <div className="flex items-center justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-xs uppercase tracking-widest font-mono-tech text-[#D96B27]">
+                  MyTravelExpert Operations Blueprint
+                </span>
+                <input
+                  type="text"
+                  value={draftTitle || `${destinationChoice} Custom Journey`}
+                  onChange={(e) => setDraftTitle(e.target.value)}
+                  className="font-serif-display text-2xl lg:text-3xl text-[#0F2922] bg-transparent border-b border-transparent hover:border-[#0F2922]/20 focus:border-[#0D7A6F] focus:outline-none w-full"
+                />
+              </div>
+              <span className="px-3 py-1 rounded-full text-xs font-mono-tech bg-[#0F2922] text-[#FBF9F4] shrink-0">
+                {itineraryDays.length} Days · {safeTravellers} Guests
+              </span>
+            </div>
+            <p className="text-xs text-[#0F2922]/70 font-mono-tech">
+              Circuit: {destinationChoice} · Official desk inquiry reference: MTE-DESK-IXB
+            </p>
           </div>
-          <label className="space-y-2 text-sm block"><span className="font-semibold">Package</span><select value={selectedPkgSlug} onChange={(e) => setSelectedPkgSlug(e.target.value)} className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/15 px-3">{PACKAGES.map((pkg) => <option key={pkg.slug} value={pkg.slug}>{pkg.name}</option>)}</select></label>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <label className="space-y-2 text-sm block"><span className="font-semibold">Hotel extension</span><select value={extraHotelSlug} onChange={(e) => setExtraHotelSlug(e.target.value)} className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/15 px-3"><option value="none">None</option>{HOTELS.map((hotel) => <option key={hotel.slug} value={hotel.slug}>{hotel.name}</option>)}</select></label>
-            <label className="space-y-2 text-sm block"><span className="font-semibold">Hotel nights</span><input type="number" min={1} max={14} value={extraHotelNights} onChange={(e) => setExtraHotelNights(Number(e.target.value))} className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/15 px-3" /></label>
-          </div>
-          <label className="space-y-2 text-sm block"><span className="font-semibold">Transfer vehicle</span><select value={extraTaxiId} onChange={(e) => setExtraTaxiId(Number(e.target.value))} className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/15 px-3"><option value={0}>Standard package vehicle</option>{TAXIS.map((taxi) => <option key={taxi.id} value={taxi.id}>{taxi.name}</option>)}</select></label>
 
-          <div className="grid gap-3">
+          {/* Cards for each day */}
+          <div className="space-y-4">
             {itineraryDays.map((day, idx) => (
-              <article key={day.dayNumber} className="rounded-2xl border border-[#0F2922]/10 p-4 bg-[#FBF9F4]">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D96B27]">Day {day.dayNumber}</p>
-                    <h3 className="font-serif text-xl">{day.title}</h3>
+              <article
+                key={`day-${day.dayNumber}-${idx}`}
+                className="rounded-2xl border border-[#0F2922]/12 bg-white p-5 shadow-sm transition hover:shadow-md space-y-4"
+              >
+                {/* Day Header */}
+                <div className="flex items-center justify-between gap-2 border-b border-[#0F2922]/10 pb-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-7 h-7 rounded-full bg-[#0D7A6F] text-white text-xs font-bold flex items-center justify-center">
+                      {day.dayNumber}
+                    </span>
+                    <input
+                      type="text"
+                      value={day.title}
+                      onChange={(e) => updateDay(idx, { title: e.target.value })}
+                      className="font-serif font-bold text-base text-[#0F2922] bg-transparent border-b border-transparent hover:border-[#0F2922]/20 focus:border-[#0D7A6F] focus:outline-none"
+                    />
                   </div>
-                  <div className="flex items-center gap-2 text-[#0F2922]/70">
-                    <button type="button" onClick={() => moveDay(idx, -1)} className="w-9 h-9 rounded-full border border-[#0F2922]/15 inline-flex items-center justify-center"><MoveRight className="w-4 h-4 rotate-180" /></button>
-                    <button type="button" onClick={() => moveDay(idx, 1)} className="w-9 h-9 rounded-full border border-[#0F2922]/15 inline-flex items-center justify-center"><MoveRight className="w-4 h-4" /></button>
+
+                  <div className="flex items-center gap-1 no-print">
+                    <button
+                      type="button"
+                      title="Move earlier"
+                      disabled={idx === 0}
+                      onClick={() => moveDay(idx, -1)}
+                      className="w-8 h-8 rounded-lg border border-[#0F2922]/15 flex items-center justify-center text-[#0F2922] disabled:opacity-30 hover:bg-[#FBF9F4] cursor-pointer"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      title="Move later"
+                      disabled={idx === itineraryDays.length - 1}
+                      onClick={() => moveDay(idx, 1)}
+                      className="w-8 h-8 rounded-lg border border-[#0F2922]/15 flex items-center justify-center text-[#0F2922] disabled:opacity-30 hover:bg-[#FBF9F4] cursor-pointer"
+                    >
+                      <ArrowDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      title="Regenerate this day with AI"
+                      disabled={generatingDayIdx === idx}
+                      onClick={() => handleRegenerateDay(idx)}
+                      className="w-8 h-8 rounded-lg border border-[#0D7A6F]/30 bg-[#0D7A6F]/10 flex items-center justify-center text-[#0D7A6F] hover:bg-[#0D7A6F]/20 cursor-pointer"
+                    >
+                      <RotateCcw className={`w-3.5 h-3.5 ${generatingDayIdx === idx ? 'animate-spin' : ''}`} />
+                    </button>
+                    {itineraryDays.length > 1 && (
+                      <button
+                        type="button"
+                        title="Remove day"
+                        onClick={() => removeDay(idx)}
+                        className="w-8 h-8 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 flex items-center justify-center cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
-                <div className="mt-3 grid gap-2 text-sm">
-                  <label className="space-y-1"><span className="font-medium">Destination</span><input value={day.destination} onChange={(e) => updateDay(idx, { destination: e.target.value })} className="w-full min-h-[44px] rounded-lg border border-[#0F2922]/15 px-3" /></label>
-                  <label className="space-y-1"><span className="font-medium">Verified notes</span><textarea value={day.verifiedNotes} onChange={(e) => updateDay(idx, { verifiedNotes: e.target.value })} className="w-full min-h-[82px] rounded-lg border border-[#0F2922]/15 px-3 py-2" /></label>
-                  <div className="rounded-xl bg-white p-3 border border-[#0F2922]/10">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6F] mb-2">AI suggestions</p>
-                    <ul className="grid gap-1 text-sm list-disc pl-5">
-                      {day.aiSuggestions.map((suggestion) => <li key={suggestion}>{suggestion}</li>)}
-                    </ul>
+
+                {/* Day Details Grid */}
+                <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                  <div>
+                    <label className="font-semibold text-[#0F2922]/70 block mb-1">Destination &amp; Corridor</label>
+                    <input
+                      type="text"
+                      value={day.destination}
+                      onChange={(e) => updateDay(idx, { destination: e.target.value })}
+                      className="w-full min-h-[38px] rounded-lg border border-[#0F2922]/15 px-3 bg-[#FBF9F4] text-[#0F2922]"
+                    />
                   </div>
-                  <div className="rounded-xl bg-white p-3 border border-[#0F2922]/10">
-                    <div className="flex items-center justify-between gap-2 mb-2"><span className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6F]">Activities</span><button type="button" onClick={() => addActivity(idx)} className="text-xs inline-flex items-center gap-1"><Plus className="w-3.5 h-3.5" /> Add activity</button></div>
-                    <div className="grid gap-2">
-                      {day.activities.map((activity, actIdx) => (
-                        <div key={`${day.dayNumber}-${actIdx}`} className="flex items-center gap-2"><input value={activity} onChange={(e) => updateDay(idx, { activities: day.activities.map((a, i) => (i === actIdx ? e.target.value : a)) })} className="flex-1 min-h-[44px] rounded-lg border border-[#0F2922]/15 px-3" /><button type="button" onClick={() => removeActivity(idx, actIdx)} className="w-9 h-9 rounded-full border border-[#0F2922]/15 inline-flex items-center justify-center"><Minus className="w-4 h-4" /></button></div>
-                      ))}
-                    </div>
+                  <div>
+                    <label className="font-semibold text-[#0F2922]/70 block mb-1">Partner Mountain Stay</label>
+                    <input
+                      type="text"
+                      value={day.hotel}
+                      onChange={(e) => updateDay(idx, { hotel: e.target.value })}
+                      className="w-full min-h-[38px] rounded-lg border border-[#0F2922]/15 px-3 bg-[#FBF9F4] text-[#0F2922]"
+                    />
                   </div>
-                  <div className="grid sm:grid-cols-2 gap-2 text-xs text-[#0F2922]/75">
-                    <div className="rounded-xl bg-white p-3 border border-[#0F2922]/10">Hotel: {day.hotel}</div>
-                    <div className="rounded-xl bg-white p-3 border border-[#0F2922]/10">Transport: {day.transport}</div>
+                </div>
+
+                {/* Activities List */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#0D7A6F]">
+                      Key Highlights &amp; Activities
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => addActivity(idx)}
+                      className="no-print text-xs text-[#0D7A6F] font-semibold hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Add Stop
+                    </button>
                   </div>
+                  <div className="grid gap-1.5">
+                    {day.activities.map((act, actIdx) => (
+                      <div key={`act-${idx}-${actIdx}`} className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D96B27] shrink-0" />
+                        <input
+                          type="text"
+                          value={act}
+                          onChange={(e) => {
+                            const newActs = [...day.activities];
+                            newActs[actIdx] = e.target.value;
+                            updateDay(idx, { activities: newActs });
+                          }}
+                          className="flex-1 min-h-[34px] rounded-md border border-[#0F2922]/10 px-2.5 text-xs text-[#0F2922] bg-white focus:outline-none focus:border-[#0D7A6F]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeActivity(idx, actIdx)}
+                          className="no-print w-7 h-7 rounded-md border border-[#0F2922]/10 hover:bg-red-50 hover:text-red-600 text-[#0F2922]/50 inline-flex items-center justify-center cursor-pointer"
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Verified Operational Notes */}
+                <div className="p-3 rounded-xl bg-[#FBF9F4] border border-[#0F2922]/10 space-y-1">
+                  <span className="text-[11px] font-mono-tech uppercase tracking-wide text-[#0F2922]/60 block">
+                    Operational Note &amp; Permits
+                  </span>
+                  <textarea
+                    rows={2}
+                    value={day.verifiedNotes}
+                    onChange={(e) => updateDay(idx, { verifiedNotes: e.target.value })}
+                    className="w-full text-xs text-[#0F2922]/80 bg-transparent border-0 p-0 focus:ring-0 resize-none font-sans"
+                  />
                 </div>
               </article>
-              ))}
+            ))}
+          </div>
+
+          {/* Add Day Button */}
+          <div className="text-center no-print">
+            <button
+              type="button"
+              onClick={addDay}
+              className="min-h-[44px] px-6 rounded-full border-2 border-dashed border-[#0D7A6F]/40 hover:border-[#0D7A6F] text-xs font-bold uppercase tracking-wider text-[#0D7A6F] inline-flex items-center gap-2 transition hover:bg-[#0D7A6F]/5 cursor-pointer"
+            >
+              <Plus className="w-4 h-4" /> Add Next Journey Day
+            </button>
+          </div>
+
+          {/* Printable Official Footer Notice */}
+          <div className="p-4 rounded-xl border border-[#0F2922]/20 text-[11px] text-[#0F2922]/80 space-y-1">
+            <strong className="block text-[#0F2922]">MyTravelExpert Official Bagdogra Operations Desk</strong>
+            <p>Direct Coordination: WhatsApp +91 8001247778 · Email: infomytravelexpert4306@gmail.com</p>
+            <p>All tour package and mountain vehicle quotes are personalized with transparent terms and verified room photos.</p>
+          </div>
+        </section>
+
+        {/* Sidebar: Summary & Enquiries & Saved Itineraries */}
+        <aside className="lg:col-span-5 space-y-6 no-print">
+          {/* Official Handoff Card */}
+          <div className="rounded-[28px] border border-[#0F2922]/12 bg-[#0F2922] text-[#FBF9F4] p-6 space-y-5 shadow-lg">
+            <div className="flex items-center gap-2 text-[#D96B27] font-mono-tech text-xs uppercase tracking-[0.2em]">
+              <ShieldCheck className="w-4 h-4" /> Official Desk Quotation
+            </div>
+
+            <div className="space-y-1">
+              <span className="text-xs text-white/70">Journey Status</span>
+              <h3 className="text-2xl font-serif-display text-white">Bespoke Blueprint Ready</h3>
+            </div>
+
+            <div className="grid gap-2.5 text-xs text-white/85 font-mono-tech border-y border-white/10 py-3.5">
+              <div className="flex justify-between">
+                <span>Party Size:</span>
+                <span className="text-white font-bold">{safeTravellers} Guests</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Duration:</span>
+                <span className="text-white font-bold">{itineraryDays.length} Days / {Math.max(1, itineraryDays.length - 1)} Nights</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Circuit:</span>
+                <span className="text-white font-bold">{destinationChoice}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Fleet Category:</span>
+                <span className="text-white font-bold">{safeTravellers > 4 ? 'Dedicated Innova Crysta' : 'Dedicated Private SUV'}</span>
+              </div>
+            </div>
+
+            <p className="text-xs text-white/75 leading-relaxed">
+              In accordance with our verified operational standards, zero prices are displayed online. Connect with our Bagdogra desk for an official itemized quotation including verified hotel room photos.
+            </p>
+
+            <div className="grid gap-2 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => window.open(whatsappMessage, '_blank', 'noopener,noreferrer')}
+                className="min-h-[46px] rounded-full bg-[#D96B27] text-white inline-flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider hover:bg-[#b85619] transition cursor-pointer shadow"
+              >
+                <MessageSquare className="w-4 h-4" /> WhatsApp Quote
+              </button>
+              <a
+                href={emailMailto}
+                className="min-h-[46px] rounded-full bg-white/15 text-white inline-flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider hover:bg-white/25 transition cursor-pointer"
+              >
+                <Mail className="w-4 h-4" /> Email Quote
+              </a>
             </div>
           </div>
 
-          <aside className="lg:col-span-5 space-y-6">
-            <div className="rounded-[28px] border border-[#0F2922]/12 bg-[#0F2922] text-[#FBF9F4] p-6 space-y-4">
-              <div className="flex items-center gap-2 text-[#D96B27] font-mono text-[11px] uppercase tracking-[0.2em]"><Calculator className="w-4 h-4" /> Circuit Summary</div>
-              <div className="flex items-end justify-between gap-4"><span className="text-sm text-white/70">Custom Circuit</span><strong className="text-2xl text-[#D96B27]">Bespoke Plan</strong></div>
-              <div className="grid gap-2 text-sm text-white/80">
-                <div className="flex justify-between"><span>Travellers</span><span>{safeTravellers} Guests</span></div>
-                <div className="flex justify-between"><span>Duration</span><span>{selectedPkg.duration}</span></div>
-                <div className="flex justify-between"><span>Stay Extension</span><span>{selectedExtraHotel ? `${selectedExtraHotel.name} (${safeHotelNights}N)` : 'Included in Plan'}</span></div>
-                <div className="flex justify-between"><span>Mountain Transfer</span><span>{selectedExtraTaxi ? selectedExtraTaxi.name : 'Included in Plan'}</span></div>
-              </div>
-              <div className="p-3 rounded-xl bg-white/10 text-xs text-white/85 leading-relaxed font-mono">
-                Custom itinerary tailored to party size, selected vehicle &amp; travel season. Confirmed directly by our Bagdogra desk.
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2">
-                <button type="button" onClick={() => window.open(whatsappMessage, '_blank', 'noopener,noreferrer')} className="min-h-[44px] rounded-full bg-[#D96B27] text-white inline-flex items-center justify-center gap-2 font-medium text-xs uppercase tracking-wider"><MessageSquare className="w-4 h-4" /> WhatsApp Quote</button>
-                <a href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(`Itinerary enquiry: ${selectedPkg.name}`)}&body=${encodeURIComponent(`Please review this customized itinerary plan:\n\nCircuit: ${selectedPkg.name}\nDuration: ${selectedPkg.duration}\nTravellers: ${safeTravellers}\n\nPlease confirm availability and quotation.`)}`} className="min-h-[44px] rounded-full bg-white/10 text-white inline-flex items-center justify-center gap-2 font-medium text-xs uppercase tracking-wider"><Mail className="w-4 h-4" /> Email Quote</a>
-              </div>
-              {selectedExtraTaxi && selectedExtraTaxi.region === 'Bhutan' && !selectedPkg.destination.toLowerCase().includes('bhutan') ? <p className="text-xs text-[#F5B82E] flex items-start gap-2"><AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" /> Vehicle region mismatch requires confirmation.</p> : null}
+          {/* Saved Itineraries Browser */}
+          <div className="rounded-[28px] border border-[#0F2922]/12 bg-white p-6 space-y-4 shadow-sm">
+            <div className="flex items-center justify-between">
+              <h3 className="font-serif-display text-xl text-[#0F2922] flex items-center gap-2">
+                <FolderOpen className="w-5 h-5 text-[#0D7A6F]" />
+                Saved Itineraries
+              </h3>
+              <span className="text-xs font-mono-tech text-[#0F2922]/60">
+                {savedItineraries.length} Saved
+              </span>
             </div>
 
-            <div className="rounded-[28px] border border-[#0F2922]/12 bg-white p-6 space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-serif text-2xl">Saved itineraries</h3>
-                <button type="button" onClick={() => setSavedItineraries(loadItineraries())} className="text-sm underline inline-flex items-center gap-1"><FolderOpen className="w-4 h-4" /> Refresh</button>
-              </div>
-              <div className="grid gap-3">
-                {savedItineraries.map((item) => (
-                  <button key={item.id} type="button" onClick={() => reopenItinerary(item)} className={`text-left rounded-2xl border px-4 py-3 transition ${activeItineraryId === item.id ? 'border-[#D96B27] bg-[#FFF6EE]' : 'border-[#0F2922]/10 hover:bg-[#FBF9F4]'}`}>
-                    <div className="flex items-center justify-between gap-2"><strong className="text-sm">{item.title}</strong><span className="text-xs text-[#0D7A6F] font-semibold">{item.travellers} Guests</span></div>
-                    <p className="text-xs text-[#0F2922]/60 mt-1">{item.days.length} days · saved {item.savedAt}</p>
+            <div className="grid gap-2.5 max-h-72 overflow-y-auto pr-1">
+              {savedItineraries.map((item) => (
+                <div
+                  key={item.id}
+                  onClick={() => reopenItinerary(item)}
+                  className={`p-3 rounded-xl border text-left cursor-pointer transition flex items-center justify-between gap-3 ${
+                    activeItineraryId === item.id
+                      ? 'border-[#D96B27] bg-[#FFF6EE]'
+                      : 'border-[#0F2922]/10 hover:bg-[#FBF9F4]'
+                  }`}
+                >
+                  <div className="space-y-0.5 min-w-0">
+                    <p className="font-semibold text-xs text-[#0F2922] truncate">{item.title}</p>
+                    <p className="text-[11px] text-[#0F2922]/60 font-mono-tech">
+                      {item.days.length} days · {item.travellers} guests · {item.savedAt}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    title="Delete saved plan"
+                    onClick={(e) => deleteItinerary(item.id, e)}
+                    className="p-1.5 rounded-lg text-[#0F2922]/40 hover:text-red-600 hover:bg-red-50 transition"
+                  >
+                    <Trash2 className="w-4 h-4" />
                   </button>
-                ))}
-                {savedItineraries.length === 0 && <p className="text-sm text-[#0F2922]/60">No saved itineraries yet.</p>}
-              </div>
+                </div>
+              ))}
+              {savedItineraries.length === 0 && (
+                <p className="text-xs text-[#0F2922]/60 py-4 text-center">
+                  No saved drafts yet. Click "Save Draft" to store plans locally.
+                </p>
+              )}
             </div>
+          </div>
 
-            <div className="rounded-[28px] border border-[#0F2922]/12 bg-white p-6 space-y-4">
-              <h3 className="font-serif text-2xl">Saved places</h3>
-              <div className="grid gap-2 max-h-80 overflow-auto pr-1">
-                {savedItems.slice(0, 6).map((item) => (
-                  <Link key={item.id} to={item.slugOrLink} className="rounded-2xl border border-[#0F2922]/10 p-3 hover:bg-[#FBF9F4]">
-                    <p className="font-medium">{item.title}</p>
-                    <p className="text-xs text-[#0F2922]/60">{item.subtitle}</p>
-                  </Link>
-                ))}
-              </div>
+          {/* Verified Saved Places */}
+          <div className="rounded-[28px] border border-[#0F2922]/12 bg-white p-6 space-y-4 shadow-sm">
+            <h3 className="font-serif-display text-xl text-[#0F2922] flex items-center gap-2">
+              <Compass className="w-5 h-5 text-[#D96B27]" />
+              Saved Himalayan Places
+            </h3>
+            <div className="grid gap-2 max-h-60 overflow-y-auto pr-1">
+              {savedItems.slice(0, 6).map((item) => (
+                <Link
+                  key={item.id}
+                  to={item.slugOrLink}
+                  className="rounded-xl border border-[#0F2922]/10 p-3 hover:bg-[#FBF9F4] block transition"
+                >
+                  <p className="font-medium text-xs text-[#0F2922]">{item.title}</p>
+                  <p className="text-[11px] text-[#0F2922]/60">{item.subtitle}</p>
+                </Link>
+              ))}
+              {savedItems.length === 0 && (
+                <p className="text-xs text-[#0F2922]/60 py-2">Bookmark attractions across the site to access them here.</p>
+              )}
             </div>
-          </aside>
-        </div>
+          </div>
+        </aside>
       </div>
+    </div>
   );
 };

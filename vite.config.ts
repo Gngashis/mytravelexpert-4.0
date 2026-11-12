@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import aiPhotoStudioHandler from './api/ai-photo-studio';
 import aiChatHandler from './api/ai-chat';
+import aiGatewayHandler from './api/ai-gateway';
 
 const slugify = (v: string): string =>
   v.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -73,6 +74,14 @@ function mteGenuine404Plugin(): Plugin {
     const rawUrl = (req.url || '/').split('?')[0].split('#')[0];
     if (rawUrl === '/api/ai-photo-studio') {
       Promise.resolve(aiPhotoStudioHandler(req, res)).catch((err) => {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
+      });
+      return;
+    }
+    if (rawUrl === '/api/ai-gateway') {
+      Promise.resolve(aiGatewayHandler(req, res)).catch((err) => {
         res.statusCode = 500;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
