@@ -147,5 +147,20 @@ for (const h of HOTELS) {
   }
 }
 
+// Prerender known route aliases
+const ROUTE_ALIASES: Record<string, string> = {
+  '/home-preview': '/',
+  '/travel-studio': '/planner',
+  '/destinations/zuluk-silk-route-advanture-amp-himalayan-views': '/destinations/zuluk-silk-route-adventure-himalayan-views',
+  '/packages/darjeeling-sikkim-via-peeling': '/packages/darjeeling-sikkim-via-pelling',
+  '/hotels/divine-peeling-veg-viewpoint': '/hotels/divine-pelling-veg-viewpoint'
+};
+
+for (const [alias, target] of Object.entries(ROUTE_ALIASES)) {
+  const html = render(target, resolveRouteMeta(target));
+  mkdirSync(join(dist, alias), { recursive: true });
+  writeFileSync(join(dist, alias, 'index.html'), html);
+}
+
 writeFileSync(join(dist, '404.html'), render('/404', NOT_FOUND));
 console.log(`prerendered ${routes.length} canonical routes + hotel aliases + 404.html`);
