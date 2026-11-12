@@ -9,13 +9,14 @@ import { LiveChatWidget } from './components/LiveChatWidget';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 import { HomePage } from './pages/HomePage';
+import { UnderDevelopmentPage } from './pages/UnderDevelopmentPage';
 
 /**
  * UNDER DEVELOPMENT SWITCH:
+ * Set to `true` to display the maintenance screen at root URL.
  * Set to `false` for normal full live production website.
- * Set to `true` to display the maintenance screen if ever required in the future.
  */
-export const IS_UNDER_DEVELOPMENT = false;
+export const IS_UNDER_DEVELOPMENT = true;
 
 // Route-level code splitting: secondary pages load on demand.
 const DestinationsIndexPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsIndexPage })));
@@ -31,7 +32,6 @@ const ContactPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) =
 const AboutPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.AboutPage })));
 const TermsPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.PrivacyPage })));
-const UnderDevelopmentPage = lazy(() => import('./pages/UnderDevelopmentPage').then((m) => ({ default: m.UnderDevelopmentPage })));
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
