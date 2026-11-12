@@ -15,7 +15,7 @@ import { UnderDevelopmentPage } from './pages/UnderDevelopmentPage';
  * Set to `false` for normal full live production website.
  * Set to `true` to display the maintenance screen if ever required in the future.
  */
-export const IS_UNDER_DEVELOPMENT = false;
+export const IS_UNDER_DEVELOPMENT = true;
 
 // Route-level code splitting: secondary pages load on demand.
 const DestinationsIndexPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsIndexPage })));
