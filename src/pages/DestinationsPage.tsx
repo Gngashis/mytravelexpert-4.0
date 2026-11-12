@@ -257,9 +257,8 @@ export const DestinationsIndexPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-20 space-y-16">
+      <div className="mt-20">
         <FunctionalTravelGlobe />
-        <HimalayanGatewayGlobe />
       </div>
     </div>
   );
@@ -401,7 +400,7 @@ export const DestinationDetailPage: React.FC = () => {
               className="min-h-[42px] px-4 py-2 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider flex items-center gap-2 hover:border-[#F5B82E]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All 12 Destinations</span>
+              <span>All 15 Destinations</span>
             </Link>
 
             <button
@@ -824,7 +823,7 @@ export const DestinationDetailPage: React.FC = () => {
                 to="/taxi"
                 className="btn-himalayan-teal px-5 py-3 text-xs uppercase tracking-wider"
               >
-                <span>Mountain Taxi Rates</span>
+                <span>Mountain Taxi Fleet</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <Link

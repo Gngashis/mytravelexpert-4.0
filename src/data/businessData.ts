@@ -790,8 +790,8 @@ export const VERIFIED_POLICIES = {
   booking_and_payment: [
     'Booking Confirmation: A booking is confirmed only after we receive full payment or a valid deposit.',
     'Payment Methods: Online payments, bank transfers, and cash payments.',
-    'Pricing & Currency: All prices are quoted in Indian Rupees (INR) and are subject to change without notice. Any currency conversion fees are the customer’s responsibility.',
-    'Taxes (GST): Applicable taxes (GST) will be added to the final booking amount.'
+    'Custom Quotations: All itineraries, partner stays, and mountain transfers are custom-quoted by our Bagdogra operations desk based on your travel dates, party size, and vehicle preference.',
+    'Inclusions & Permits: Applicable permit fees and taxes are clearly itemized in your written quotation prior to booking confirmation.'
   ],
   cancellation_table: [
     { product: 'Tour Packages', window: '15+ days before departure', refund: '90% Refund' },
@@ -803,7 +803,7 @@ export const VERIFIED_POLICIES = {
   ],
   refund_timeline: 'Approved refunds are processed within 7–10 business days via the original payment method. No refunds are issued for no-shows or unused services.',
   travel_insurance:
-    'Travel insurance is strongly recommended (not included in package price) covering medical expenses, trip cancellation, loss of baggage, and high-altitude adventure activities.',
+    'Travel insurance is strongly recommended (arranged separately from your tour itinerary) covering medical expenses, trip cancellation, loss of baggage, and high-altitude adventure activities.',
   customer_responsibilities: [
     'Carry valid passports, voter ID / government photo ID, visas, and Inner Line / Bhutan permit documents.',
     'Carry personal medication and consult a doctor before travelling to high-altitude areas (Nathula Pass, Gurudongmar Lake, Zero Point, Zuluk).',
@@ -817,6 +817,6 @@ export const VERIFIED_POLICIES = {
 export const AUDIT_FLAGS_SUMMARY = [
   { code: 'A1–A4', category: 'Business Identity', status: 'Harmonised to MyTravelExpert', detail: 'Unified brand name across all pages (replacing legacy TheTravelon/The Tripon title inconsistencies); About Us built strictly from verified Bagdogra operational facts without inventing founding dates or unverified legal IDs.' },
   { code: 'B1–B7', category: 'Package Itineraries', status: 'Reconciled + Transparent Advisory', detail: 'All 16 package names and curated circuits preserved verbatim; overnight stays reconciled with package night counts (3N/5N/6N) and Kalimpong-Gangtok-Darjeeling 4N-5D day blocks aligned with published overview.' },
-  { code: 'C1–C9', category: 'Pricing & Tax Rules', status: 'Explicitly Disclosed', detail: 'Per-person INR pricing, Terms §2 GST addition notice, and taxi base-fare vs. per-km/hr enquiry rules surfaced clearly without invented corridor multipliers.' },
+  { code: 'C1–C9', category: 'Quotation & Booking Transparency', status: 'Explicitly Disclosed', detail: 'Bespoke group quotations, Terms §2 booking confirmation rules, and dedicated mountain vehicle dispatch surfaced clearly without invented corridor multipliers.' },
   { code: 'D2', category: 'Zero-Package Destinations', status: 'Linked to Multi-Stop Itineraries', detail: 'Ravangla, Mirik, Pelling & Lachung display their verified 0 direct-package count while linking to the multi-city packages that visit them and offering bespoke enquiry.' }
 ];

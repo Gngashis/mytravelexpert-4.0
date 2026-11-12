@@ -733,7 +733,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                     Eastern Himalayas Geographic Gateway
                   </h3>
                   <p className="text-sm text-[#FBF9F4]/80 max-w-md mx-auto">
-                    WebGL acceleration is currently disabled or unavailable on this display. You can still explore all 12 destinations and linked tour packages using the quick-select system below.
+                    WebGL acceleration is currently disabled or unavailable on this display. You can still explore all 15 destinations and linked tour packages using the quick-select system below.
                   </p>
                 </div>
               )}
@@ -755,7 +755,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                     {hoveredMarker.altitude} · {hoveredMarker.region}
                   </div>
                   <div className="text-[9.5px] font-mono-tech text-[#F5B82E] mt-0.5">
-                    {hoveredMarker.packageCount} Tour Packages · Click to View
+                    {hoveredMarker.packageCount > 0 ? `${hoveredMarker.packageCount} Tour Packages` : "Custom Expedition Hub"} · Click to View
                   </div>
                 </div>
               )}
@@ -767,23 +767,26 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                     <Plane className="w-3.5 h-3.5" /> Metro Feeder Arcs (DEL/CCU/BOM/BLR/GAU)
                   </span>
                   <span className="inline-flex items-center gap-1 text-[#00C4B4]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#00C4B4] inline-block" /> Sikkim &amp; Bengal Circuits
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#00C4B4] inline-block" /> Sikkim, Bengal, Bhutan &amp; Northeast
                   </span>
                 </div>
                 <span className="text-[#D96B27]">Click any pin or drag globe</span>
               </div>
             </div>
 
-            {/* All 12 Destination Quick-Select Chips (One Consistent Source of Truth) */}
+            {/* All 15 Destination Quick-Select Chips (Connected to Region Filter Tabs) */}
             <div className="mt-5 pt-4 border-t border-[#FBF9F4]/15">
               <div className="flex items-center justify-between mb-2.5 font-mono-tech text-[10px] uppercase tracking-wider">
-                <span className="text-[#00C4B4]">SELECT ANY OF OUR 12 HIMALAYAN TERRITORIES</span>
+                <span className="text-[#00C4B4]">
+                  SELECT ANY OF OUR {visibleDestinations.length} {regionFilter === 'All' ? 'HIMALAYAN TERRITORIES' : `${regionFilter.toUpperCase()} TERRITORIES`}
+                </span>
                 <span className="text-[#D96B27]">
-                  #{activeIndex + 1} of 12 · {activeDest.package_count > 0 ? `${activeDest.package_count} Fixed Tours` : 'Custom Hub'}
+                  #{activeIndex + 1} of {DESTINATIONS.length} · {activeDest.package_count > 0 ? `${activeDest.package_count} Fixed Tours` : 'Custom Hub'}
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-                {DESTINATIONS.map((dest, idx) => {
+                {visibleDestinations.map((dest) => {
+                  const globalIdx = DESTINATIONS.findIndex((d) => d.slug === dest.slug);
                   const isSelected = dest.slug === activeDest.slug;
                   return (
                     <button
@@ -798,7 +801,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                       }`}
                     >
                       <span className="truncate">
-                        {String(idx + 1).padStart(2, '0')}. {dest.name.split('–')[0].split('-')[0].trim()}
+                        {String(globalIdx + 1).padStart(2, '0')}. {dest.name.split('–')[0].split('-')[0].trim()}
                       </span>
                       <span className="text-[9.5px] opacity-85 shrink-0">
                         {dest.package_count > 0 ? `${dest.package_count}P` : 'Guide'}
@@ -878,64 +881,68 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                     </Link>
                   </div>
 
-                  <div className="space-y-2.5">
+                  <div className="space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
                     {linkedPackages.map((pkg) => (
                       <div
                         key={pkg.slug}
-                        className="p-3 rounded-xl bg-[#F3EFE6] hover:bg-[#EAE5DC] border border-[#0D7A6F]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition"
+                        className="p-3.5 rounded-2xl bg-[#F3EFE6] hover:bg-[#EAE5DC] border border-[#0D7A6F]/25 space-y-2 transition"
                       >
-                        <Link to={`/packages/${pkg.slug}`} className="min-w-0 flex-1 group">
-                          <div className="text-xs font-bold text-[#14211D] group-hover:text-[#0D7A6F] transition-colors leading-snug">
-                            {pkg.name}
-                          </div>
-                          <div className="text-[10px] font-mono-tech text-[#14211D]/70 mt-0.5">
-                            {pkg.duration} · {pkg.days.length - 1} Nights Stay
-                          </div>
-                        </Link>
+                        <div className="flex items-start justify-between gap-3">
+                          <Link to={`/packages/${pkg.slug}`} className="min-w-0 flex-1 group">
+                            <div className="text-xs sm:text-[13px] font-bold text-[#14211D] group-hover:text-[#0D7A6F] transition-colors leading-snug">
+                              {pkg.name}
+                            </div>
+                          </Link>
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#0D7A6F] text-[#FBF9F4] font-mono-tech text-[10px] font-bold shrink-0">
+                            {pkg.duration}
+                          </span>
+                        </div>
 
-                        <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-0 border-[#14211D]/10">
-                          <span className="px-2.5 py-1 rounded-full bg-[#0D7A6F] text-[#FBF9F4] font-mono-tech text-[11px] font-bold shrink-0">
-                            Bespoke Circuit
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#14211D]/10">
+                          <span className="text-[10.5px] font-mono-tech text-[#14211D]/75 truncate">
+                            {pkg.days.length - 1} Nights Stay · Bespoke Circuit
                           </span>
 
-                          <button
-                            type="button"
-                            onClick={() =>
-                              openQuickEnquiry({
-                                type: 'package',
-                                title: pkg.name,
-                                subtitle: `${pkg.duration} · ${pkg.days.length - 1} Nights Stay`,
-                                priceLabel: 'Bespoke Tour Quotation',
-                                defaultDestination: activeDest.name
-                              })
-                            }
-                            aria-label={`Enquire about package ${pkg.name}`}
-                            className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#D96B27] text-[#FBF9F4] hover:bg-[#bf5a1c] font-mono-tech text-[10px] font-bold uppercase transition flex items-center gap-1 cursor-pointer"
-                          >
-                            <Sparkles className="w-3 h-3" /> Enquire
-                          </button>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openQuickEnquiry({
+                                  type: 'package',
+                                  title: pkg.name,
+                                  subtitle: `${pkg.duration} · ${pkg.days.length - 1} Nights Stay`,
+                                  priceLabel: 'Bespoke Tour Quotation',
+                                  defaultDestination: activeDest.name
+                                })
+                              }
+                              aria-label={`Enquire about package ${pkg.name}`}
+                              className="min-h-[34px] px-3 py-1 rounded-lg bg-[#D96B27] text-[#FBF9F4] hover:bg-[#bf5a1c] font-mono-tech text-[10px] font-bold uppercase transition flex items-center gap-1 cursor-pointer"
+                            >
+                              <Sparkles className="w-3 h-3" /> Enquire
+                            </button>
 
-                          <a
-                            href={buildWhatsAppUrl(
-                              `Hello MyTravelExpert! I am interested in ${pkg.name} for ${activeDest.name}. Please share itinerary details and departure dates.`
-                            )}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`WhatsApp enquiry for ${pkg.name}`}
-                            className="min-h-[34px] min-w-[34px] rounded-lg bg-[#25D366] text-white hover:brightness-110 flex items-center justify-center transition cursor-pointer"
-                            title="Chat on WhatsApp"
-                          >
-                            <MessageSquare className="w-3.5 h-3.5" />
-                          </a>
+                            <a
+                              href={buildWhatsAppUrl(
+                                `Hello MyTravelExpert! I am interested in ${pkg.name} for ${activeDest.name}. Please share itinerary details and departure dates.`
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`WhatsApp enquiry for ${pkg.name}`}
+                              className="min-h-[34px] min-w-[34px] rounded-lg bg-[#25D366] text-white hover:brightness-110 flex items-center justify-center transition cursor-pointer"
+                              title="Chat on WhatsApp"
+                            >
+                              <MessageSquare className="w-3.5 h-3.5" />
+                            </a>
 
-                          <Link
-                            to={`/packages/${pkg.slug}`}
-                            aria-label={`View full details of ${pkg.name}`}
-                            className="min-h-[34px] min-w-[34px] rounded-lg bg-[#14211D] text-[#FBF9F4] hover:bg-[#0D7A6F] flex items-center justify-center transition"
-                            title="View Package Itinerary"
-                          >
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </Link>
+                            <Link
+                              to={`/packages/${pkg.slug}`}
+                              aria-label={`View full details of ${pkg.name}`}
+                              className="min-h-[34px] min-w-[34px] rounded-lg bg-[#14211D] text-[#FBF9F4] hover:bg-[#0D7A6F] flex items-center justify-center transition"
+                              title="View Package Itinerary"
+                            >
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
                         </div>
                       </div>
                     ))}

@@ -117,7 +117,7 @@ export const HotelsPage: React.FC = () => {
       email,
       phone,
       subjectOrItem: `${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})`,
-      amountLabel: `${rooms} (${selectedRoomType}) × ${nightsCount} Night(s) — Availability & Tariff on Request`,
+      amountLabel: `${rooms} (${selectedRoomType}) × ${nightsCount} Night(s) — Availability & Custom Quote on Request`,
       details: {
         hotelSlug: activeHotel.slug,
         city: `${activeHotel.city}, ${activeHotel.state}`,
@@ -783,7 +783,7 @@ export const HotelsPage: React.FC = () => {
             <p className="text-xs text-[#14211D]/75 mt-1">Combine stays with 2N/3D to 6N/7D Sikkim, Darjeeling &amp; Bhutan packages.</p>
           </Link>
           <Link to="/destinations" className="p-4 rounded-2xl bg-white border border-[#14211D]/10 hover:border-[#D96B27] transition min-h-[44px]">
-            <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold">12 Destinations</span>
+            <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold">15 Destinations</span>
             <h3 className="font-serif-display text-xl text-[#14211D] mt-1">Sikkim &amp; Darjeeling Guides</h3>
             <p className="text-xs text-[#14211D]/75 mt-1">Explore Gangtok, Darjeeling, Pelling, Namchi, Lachung, and Zuluk.</p>
           </Link>

@@ -298,7 +298,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Terms & Cancellation Policy | MyTravelExpert',
       description:
-        'Review MyTravelExpert booking, INR payment, GST, and cancellation refund rules for Darjeeling, Sikkim, Dooars & Bhutan tours, hotels, and mountain taxis.',
+        'Review MyTravelExpert booking, reservation confirmation, and cancellation refund rules for Darjeeling, Sikkim, Dooars & Bhutan tours, hotels, and mountain taxis.',
       ...getImageMeta('/og-image.jpg'),
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -787,16 +787,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
                 description: d.description || d.details || ''
               }))
             },
-            offers: {
-              '@type': 'Offer',
-              priceSpecification: {
-                '@type': 'PriceSpecification',
-                priceCurrency: 'INR',
-                description: 'Custom quotation on enquiry'
-              },
-              url: canonicalUrl,
-              seller: { '@id': `${BASE_URL}/#organization` }
-            },
+
             provider: { '@id': `${BASE_URL}/#organization` }
           },
           buildBreadcrumbJsonLd(meta.breadcrumbs)

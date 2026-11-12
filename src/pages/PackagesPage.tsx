@@ -1216,7 +1216,7 @@ export const PackageDetailPage: React.FC = () => {
                 Customise Your Stays &amp; Airport Transfers
               </h2>
               <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 max-w-2xl leading-relaxed font-light">
-                Extend this {pkg.duration} circuit with partner hotels in Sikkim and Darjeeling, private chauffeured cabs from Bagdogra (IXB) or NJP, or our custom budget planner.
+                Extend this {pkg.duration} circuit with partner hotels in Sikkim and Darjeeling, private chauffeured cabs from Bagdogra (IXB) or NJP, or our Travel Studio itinerary planner.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">

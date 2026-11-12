@@ -172,7 +172,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
       `Travellers: ${safeTravellers} Guests`,
       `Stay Plan: ${selectedExtraHotel ? `${selectedExtraHotel.name} (${safeHotelNights} nights)` : 'Standard MAP partner hotels'}`,
       `Vehicle: ${selectedExtraTaxi ? selectedExtraTaxi.name : 'Dedicated mountain cab'}`,
-      'Quotation: Tailored pricing on confirmation via Bagdogra desk (+91 8001247778)',
+      'Quotation: Tailored itinerary confirmed via Bagdogra desk (+91 8001247778)',
       '',
       ...itineraryDays.flatMap((day) => [
         `Day ${day.dayNumber}: ${day.title}`,
@@ -269,7 +269,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 <div className="flex justify-between"><span>Mountain Transfer</span><span>{selectedExtraTaxi ? selectedExtraTaxi.name : 'Included in Plan'}</span></div>
               </div>
               <div className="p-3 rounded-xl bg-white/10 text-xs text-white/85 leading-relaxed font-mono">
-                Tariff tailored to party size, selected vehicle &amp; travel season. Confirmed directly by our Bagdogra desk.
+                Custom itinerary tailored to party size, selected vehicle &amp; travel season. Confirmed directly by our Bagdogra desk.
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
                 <button type="button" onClick={() => window.open(whatsappMessage, '_blank', 'noopener,noreferrer')} className="min-h-[44px] rounded-full bg-[#D96B27] text-white inline-flex items-center justify-center gap-2 font-medium text-xs uppercase tracking-wider"><MessageSquare className="w-4 h-4" /> WhatsApp Quote</button>

@@ -782,7 +782,7 @@ export const TaxiPage: React.FC = () => {
                           Verified Fleet Dispatch
                         </span>
                         <span className="font-mono-tech text-[10px] text-[#14211D]/65 block">
-                          Tariff quoted on request
+                          Custom route quote on request
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -815,7 +815,7 @@ export const TaxiPage: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold block">
-                    TAXI DISPATCH &amp; TARIFF CALCULATOR
+                    TAXI DISPATCH &amp; ROUTE PLANNER
                   </span>
                   <span className={`px-2 py-0.5 rounded-full border font-mono-tech text-[9px] uppercase font-bold ${activeMeta.badgeColor}`}>
                     {activeMeta.badgeText}
@@ -1181,7 +1181,7 @@ export const TaxiPage: React.FC = () => {
             </Link>
             <Link to="/destinations" className="p-4 rounded-2xl bg-[#FBF9F4] border border-[#0D7A6F]/20 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
               <div>
-                <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold">12 Destinations</span>
+                <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold">15 Destinations</span>
                 <h3 className="font-serif-display text-xl text-[#14211D] mt-1">Himalayan Route Guides</h3>
                 <p className="text-xs text-[#14211D]/75 mt-1">Check distances, altitudes, and permit guidelines for Sikkim, Darjeeling &amp; Bhutan.</p>
               </div>

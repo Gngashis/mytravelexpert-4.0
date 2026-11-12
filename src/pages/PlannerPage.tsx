@@ -62,18 +62,18 @@ export const PlannerPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FBF9F4] text-[#14211D] pb-24">
       {/* SECTION 1: MotionSites AI-Trip-Planner (#05) Liquid-Glass Hero */}
-      <section className="relative min-h-[60vh] pt-28 pb-16 px-4 sm:px-8 bg-[#0F2922] text-[#FBF9F4] overflow-hidden flex items-center">
+      <section className="relative min-h-[62vh] pt-28 pb-16 px-4 sm:px-8 bg-[#0F2922] text-[#FBF9F4] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0">
           <FadingVideo
             src="/media/ai-trip-planner/03_prompt_asset_769c564298c132f7919405cd9f17c1b1231f341d.769c5642.mp4"
             poster="/media/ai-trip-planner/01_preview_image_hf_20260724_023100_bb1ae266-812b-4801-9b5a-dbdff483018c.webp"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover opacity-30 mix-blend-luminosity"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922] via-[#0F2922]/70 to-[#0F2922]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922]/95 via-[#0F2922]/85 to-[#0F2922]" />
         </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full">
-          <Breadcrumbs className="mb-4 text-[#FBF9F4]/70" />
+          <Breadcrumbs variant="dark" className="mb-4" />
           <div className="max-w-3xl space-y-4">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D96B27] font-bold block">
               EASTERN HIMALAYAN EXPEDITION &amp; ITINERARY DESIGN

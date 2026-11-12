@@ -306,7 +306,7 @@ export const ContactPage: React.FC = () => {
             <ArrowUpRight className="w-4 h-4 text-[#C87D4B]" />
           </Link>
           <Link to="/destinations" className="p-4 rounded-2xl bg-white border border-[#0B1118]/10 hover:border-[#C87D4B] transition flex items-center justify-between">
-            <span className="font-serif text-lg text-[#0B1118]">12 Himalayan Destinations</span>
+            <span className="font-serif text-lg text-[#0B1118]">15 Himalayan Destinations</span>
             <ArrowUpRight className="w-4 h-4 text-[#C87D4B]" />
           </Link>
           <Link to="/hotels" className="p-4 rounded-2xl bg-white border border-[#0B1118]/10 hover:border-[#C87D4B] transition flex items-center justify-between">
@@ -439,7 +439,7 @@ export const AboutPage: React.FC = () => {
               to="/destinations"
               className="px-5 py-2.5 rounded-full border border-[#0B1118]/20 text-[#0B1118] font-mono text-xs uppercase tracking-wider hover:bg-[#0B1118] hover:text-white transition-colors"
             >
-              12 Destinations
+              15 Destinations
             </Link>
             <Link
               to="/contact"

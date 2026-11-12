@@ -27,7 +27,13 @@ export interface SavedPlaceItem {
 const BOOKINGS_KEY = 'mte_bookings_v4';
 const SAVED_KEY = 'mte_saved_items_v4';
 
-// No demo/fake submissions: drafts live only in this visitor's own browser.
+function sanitizeCustomerLabel(label?: string): string {
+  if (!label) return 'Bespoke Quote';
+  if (/₹|rs\.?\s*\d|inr|\/pax|\/night/i.test(label)) {
+    return 'Bespoke Quote';
+  }
+  return label;
+}
 
 export function getSubmissions(): BookingSubmission[] {
   try {
@@ -35,7 +41,11 @@ export function getSubmissions(): BookingSubmission[] {
     if (!raw) {
       return [];
     }
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw) as BookingSubmission[];
+    return parsed.map((item) => ({
+      ...item,
+      amountLabel: item.amountLabel ? sanitizeCustomerLabel(item.amountLabel) : undefined
+    }));
   } catch {
     return [];
   }
@@ -48,6 +58,7 @@ export function saveSubmission(
   const randomNum = Math.floor(1000 + Math.random() * 9000);
   const newEntry: BookingSubmission = {
     ...input,
+    amountLabel: input.amountLabel ? sanitizeCustomerLabel(input.amountLabel) : undefined,
     id: `DRAFT-${randomNum}`,
     createdAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
     status: 'New Enquiry'
@@ -77,7 +88,11 @@ export function getSavedPlaces(): SavedPlaceItem[] {
   try {
     const raw = localStorage.getItem(SAVED_KEY);
     if (!raw) return [];
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw) as SavedPlaceItem[];
+    return parsed.map((item) => ({
+      ...item,
+      priceLabel: sanitizeCustomerLabel(item.priceLabel)
+    }));
   } catch {
     return [];
   }
@@ -87,10 +102,14 @@ export function toggleSavedPlace(item: Omit<SavedPlaceItem, 'savedAt'>): { saved
   const current = getSavedPlaces();
   const exists = current.some((x) => x.id === item.id);
   let next: SavedPlaceItem[];
+  const sanitizedItem = {
+    ...item,
+    priceLabel: sanitizeCustomerLabel(item.priceLabel)
+  };
   if (exists) {
     next = current.filter((x) => x.id !== item.id);
   } else {
-    next = [{ ...item, savedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) }, ...current];
+    next = [{ ...sanitizedItem, savedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) }, ...current];
   }
   try {
     localStorage.setItem(SAVED_KEY, JSON.stringify(next));

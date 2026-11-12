@@ -12,18 +12,15 @@ import {
   Sparkles,
   BookOpen,
   Compass,
-  Calculator,
   Globe as GlobeIcon,
-  Search
+  Camera
 } from 'lucide-react';
 import {
   COMPANY_INFO,
   DESTINATIONS,
   HOTELS,
-  PACKAGES,
   TAXIS,
-  buildWhatsAppUrl,
-  formatINR
+  buildWhatsAppUrl
 } from '../data/businessData';
 import { toggleSavedPlace, isPlaceSaved } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
@@ -36,26 +33,52 @@ import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
 
+  // Hero Quick Search Dock State
   const [quickRegion, setQuickRegion] = useState('All');
   const [quickDuration, setQuickDuration] = useState('All');
-  const [quickQuery, setQuickQuery] = useState('');
+  const [quickGuests, setQuickGuests] = useState('2 Adults');
   const [interactiveMapTab, setInteractiveMapTab] = useState<'atlas' | 'globe'>('atlas');
+
+  // Hero Interactive Dispatch Switcher State (Zero customer-visible pricing)
   const [heroCorridorIdx, setHeroCorridorIdx] = useState(0);
   const heroCorridors = [
-    { slug: 'darjeeling-4n-5d', region: 'Darjeeling' },
-    { slug: 'gangtok-lachung-lachen', region: 'Sikkim' },
-    { slug: 'bhutan-phuentsholing-thimphu-paro-5n-6d', region: 'Bhutan' }
-  ].flatMap(({ slug, region }) => {
-    const tour = PACKAGES.find((item) => item.slug === slug);
-    return tour ? [{ ...tour, region }] : [];
-  });
-  const activeHeroCorridor = heroCorridors[heroCorridorIdx] ?? heroCorridors[0];
+    {
+      title: 'Bhutan (Phuentsholing–Thimphu–Paro) 5N/6D',
+      subtitle: 'Tiger’s Nest (3,120 m) · Tashichho Dzong · Dochula Pass',
+      tag: 'Kingdom of Bhutan',
+      slug: 'bhutan-phuentsholing-thimphu-paro-5n-6d',
+      image: '/images/himalayas/bhutan.jpg',
+      badgeLabel: 'Bespoke Circuit',
+      subBadge: 'Permit & Private Transfers'
+    },
+    {
+      title: 'Sikkim 6N-7D (Gangtok–Lachung–Lachen)',
+      subtitle: 'Gangtok (1,650 m) · Yumthang Valley · Gurudongmar Lake (5,430 m)',
+      tag: 'High Altitude Pass',
+      slug: 'gangtok-lachung-lachen',
+      image: '/images/himalayas/sikkim.jpg',
+      badgeLabel: 'Bespoke Circuit',
+      subBadge: 'High-Altitude SUV Included'
+    },
+    {
+      title: 'Darjeeling 4N-5D (Kalimpong–Darjeeling–Kurseong)',
+      subtitle: 'Tiger Hill Sunrise (2,590 m) · Batasia Loop · Makaibari Tea Estate',
+      tag: 'Queen of the Hills',
+      slug: 'darjeeling-4n-5d',
+      image: '/images/himalayas/darjeeling.jpg',
+      badgeLabel: 'Bespoke Circuit',
+      subBadge: 'IXB / NJP Pickup & Drop'
+    }
+  ];
+
+  const activeHeroCorridor = heroCorridors[heroCorridorIdx];
+  const heroImgMeta = getImageMeta(activeHeroCorridor.image);
 
   // Taxi Fleet Filter State
   const [taxiFilter, setTaxiFilter] = useState<string>('All');
 
   // Destination Discovery Filter State
-  const [destFilter, setDestFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars'>('All');
+  const [destFilter, setDestFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars' | 'Northeast'>('All');
   const [showAllDestinations, setShowAllDestinations] = useState(false);
   const [showAllHotels, setShowAllHotels] = useState(false);
   const [showAllTaxis, setShowAllTaxis] = useState(false);
@@ -65,7 +88,6 @@ export const HomePage: React.FC = () => {
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
-    if (quickQuery.trim()) params.set('q', quickQuery.trim());
     if (quickRegion !== 'All') params.set('region', quickRegion);
     if (quickDuration !== 'All') params.set('duration', quickDuration);
     navigate(params.size ? `/packages?${params.toString()}` : '/packages');
@@ -107,6 +129,8 @@ export const HomePage: React.FC = () => {
         d.slug.includes('bhutan')
       );
     if (destFilter === 'Dooars') return d.slug.includes('dooars');
+    if (destFilter === 'Northeast')
+      return ['Assam', 'Meghalaya', 'Arunachal Pradesh'].includes(d.state_region);
     return true;
   });
 
@@ -119,110 +143,265 @@ export const HomePage: React.FC = () => {
   return (
     <div className="aurora-shell bg-[#FBF9F4] text-[#14211D] max-w-full overflow-x-hidden">
       {/* =====================================================================
-          SECTION 1: HERO WITH ANIMATED VIDEO & QUICK SEARCH DOCK
+          SECTION 1: HERO WITH ANIMATED VIDEO & QUICK SEARCH DOCK (RESTORED)
          ===================================================================== */}
-      <section id="hero-stage" aria-labelledby="home-heading" className="bg-[#FBF9F4] pt-28 sm:pt-36 pb-10 sm:pb-16">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div className="min-w-0 py-2 lg:py-8">
-              <p className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#0D7A6F]">
-                <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                Eastern Himalayas &amp; Bhutan
-              </p>
-              <h1 id="home-heading" className="font-serif-display text-6xl sm:text-7xl xl:text-[96px] font-normal leading-[0.98] tracking-tight text-[#0F2922] mt-6 max-w-[11ch]">
-                A little closer to <span className="italic text-[#A64D1A]">the Himalayas.</span>
+      <section
+        id="hero-stage"
+        className="aurora-hero relative min-h-screen w-full bg-[#0F2922] text-[#FBF9F4] flex flex-col justify-between pt-28 sm:pt-32 pb-12 overflow-hidden"
+      >
+        <div className="absolute inset-0 z-0">
+          <FadingVideo
+            src="/media/aetheris-voyage-hero/05_prompt_asset_hf_20260418_094631_d30ab262-45ee-4b7d-99f3-5d5848c8ef13.mp4"
+            secondarySrc="/media/wanderful-hero/03_prompt_asset_hf_20260510_060007_60275ce7-030c-4668-a160-8f364ec537d3.mp4"
+            poster="/images/himalayas/kanchenjunga_sunrise.jpg"
+            showControl={true}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922]/85 via-[#14211D]/55 to-[#0F2922]/95 pointer-events-none" />
+        </div>
+
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 w-full relative z-10 my-auto py-6 sm:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            {/* Left 7 Columns: Display Headline & CTAs */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex max-w-full items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full liquid-glass text-[10px] sm:text-xs font-mono-tech uppercase tracking-wider sm:tracking-[0.16em] text-[#D96B27] border border-[#0D7A6F]/40 flex-wrap">
+                <span className="w-2 h-2 rounded-full bg-[#0D7A6F] animate-pulse shrink-0" />
+                <span className="truncate sm:overflow-visible">Eastern Himalaya &amp; Bhutan Travel Desk · Bagdogra (IXB) &amp; NJP</span>
+              </div>
+
+              <h1 className="font-serif-display text-5xl sm:text-7xl xl:text-[88px] font-normal leading-[0.92] tracking-tight text-[#FBF9F4]">
+                Sacred Peaks <br />
+                <span className="italic font-light text-[#D96B27]">&amp; Emerald Trails.</span>
               </h1>
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#14211D]/75 max-w-lg">
-                Tea country, mountain trails and a kingdom beyond. Discover Darjeeling, Sikkim, Dooars, the Old Silk Route and Bhutan with MyTravelExpert, based in Bagdogra.
+
+              <p className="text-base sm:text-lg text-[#FBF9F4]/90 max-w-2xl leading-relaxed font-light">
+                Direct local ground operations across <strong className="font-semibold text-[#0D7A6F]">Darjeeling, Sikkim, Dooars, Zuluk Old Silk Route, Bhutan &amp; the Northeast</strong>. Curated mountain tour packages, hill-experienced taxi transfers, and partner stays coordinated from our Bagdogra (IXB) and NJP travel desk.
               </p>
-              <div className="flex flex-wrap items-center gap-4 mt-8">
-                <a href="#trip-search" className="btn-himalayan-teal px-6 py-3.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D7A6F]">
-                  Find your journey <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-                <Link to="/planner" className="min-h-[44px] inline-flex items-center gap-2 text-sm underline underline-offset-4 text-[#0F2922]">
-                  Make it your own <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+
+              {/* Interactive Corridor Dispatch Pills */}
+              <div className="flex flex-wrap items-center gap-2 pt-1 max-w-full">
+                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#D96B27] mr-1">
+                  Featured Routes:
+                </span>
+                {heroCorridors.map((c, idx) => (
+                  <button
+                    key={c.tag}
+                    type="button"
+                    onClick={() => setHeroCorridorIdx(idx)}
+                    className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs tracking-wider transition-all cursor-pointer ${
+                      heroCorridorIdx === idx
+                        ? 'bg-[#D96B27] text-[#FBF9F4] font-bold shadow-lg'
+                        : 'bg-[#FBF9F4]/15 text-[#FBF9F4]/90 hover:bg-[#0D7A6F]/40 border border-[#FBF9F4]/20'
+                    }`}
+                  >
+                    {c.tag}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openQuickEnquiry({
+                      type: 'package',
+                      title: activeHeroCorridor.title,
+                      subtitle: activeHeroCorridor.subtitle,
+                      priceLabel: activeHeroCorridor.badgeLabel
+                    })
+                  }
+                  className="btn-himalayan-coral px-6 py-3.5 text-xs uppercase tracking-[0.16em] cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Book / Enquire Now</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+
+                <Link
+                  to="/packages"
+                  className="btn-himalayan-teal px-6 py-3.5 text-xs uppercase tracking-[0.16em]"
+                >
+                  <span>Explore 16 Tour Packages</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+
+                <Link
+                  to="/planner"
+                  className="text-xs text-[#FBF9F4]/80 hover:text-[#D96B27] underline underline-offset-4 transition-colors font-mono-tech uppercase tracking-wider min-h-[44px] flex items-center"
+                >
+                  Travel Studio &amp; Itinerary Builder →
                 </Link>
               </div>
-              <div className="flex flex-wrap gap-x-7 gap-y-4 mt-10 pt-6 border-t border-[#0F2922]/15">
-                {[
-                  { count: DESTINATIONS.length, label: 'Destinations', to: '/destinations' },
-                  { count: PACKAGES.length, label: 'Tour packages', to: '/packages' },
-                  { count: HOTELS.length, label: 'Partner stays', to: '/hotels' },
-                  { count: TAXIS.length, label: 'Fleet vehicles', to: '/taxi' }
-                ].map((item) => (
-                  <Link key={item.to} to={item.to} className="min-h-[44px] group">
-                    <span className="block font-serif-display text-3xl text-[#0F2922]">{item.count}</span>
-                    <span className="text-xs text-[#14211D]/70 group-hover:underline">{item.label}</span>
-                  </Link>
-                ))}
+
+              {/* Catalogue Summary Pill */}
+              <div className="inline-flex max-w-full items-center gap-4 p-3 rounded-2xl liquid-glass">
+                <div className="flex -space-x-2.5 shrink-0" aria-hidden="true">
+                  {[
+                    '/images/himalayas/darjeeling.jpg',
+                    '/images/himalayas/sikkim.jpg',
+                    '/images/himalayas/bhutan.jpg'
+                  ].map((src, i) => (
+                    <img
+                      key={i}
+                      src={src}
+                      alt=""
+                      width={36}
+                      height={36}
+                      className="w-9 h-9 rounded-full object-cover border-2 border-[#0D7A6F]"
+                    />
+                  ))}
+                </div>
+                <div className="text-xs min-w-0">
+                  <div className="font-mono-tech text-[#D96B27] font-bold truncate">
+                    15 DESTINATIONS · 16 PACKAGES · 6 STAYS · 17 CABS
+                  </div>
+                  <div className="text-[#FBF9F4]/85 text-[11px] truncate">
+                    Direct Bagdogra Airport (IXB) &amp; NJP Railway Station Pickups
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="min-w-0">
-              <div className="relative h-64 sm:h-80 lg:h-[380px] rounded-t-[2rem] overflow-hidden bg-[#0F2922]">
-                <FadingVideo
-                  src="/media/aetheris-voyage-hero/05_prompt_asset_hf_20260418_094631_d30ab262-45ee-4b7d-99f3-5d5848c8ef13.mp4"
-                  secondarySrc="/media/wanderful-hero/03_prompt_asset_hf_20260510_060007_60275ce7-030c-4668-a160-8f364ec537d3.mp4"
-                  poster="/images/himalayas/kanchenjunga_sunrise.jpg"
-                  showControl
-                />
-              </div>
-              {activeHeroCorridor && (
-                <div className="rounded-b-[2rem] border border-t-0 border-[#0F2922]/15 bg-[#F3EFE6] p-5 sm:p-6">
-                  <div role="group" aria-label="Featured journeys" className="flex flex-wrap gap-2 mb-4">
-                    {heroCorridors.map((tour, idx) => (
-                      <button key={tour.slug} type="button" onClick={() => setHeroCorridorIdx(idx)} aria-pressed={activeHeroCorridor.slug === tour.slug} aria-controls="featured-journey" className={`min-h-[44px] rounded-full px-4 py-2 text-xs border transition-colors cursor-pointer ${activeHeroCorridor.slug === tour.slug ? 'bg-[#0F2922] text-[#FBF9F4] border-[#0F2922]' : 'text-[#0F2922] border-[#0F2922]/25 hover:bg-[#0F2922]/10'}`}>
-                        {tour.region}
-                      </button>
-                    ))}
-                  </div>
-                  <div id="featured-journey" aria-live="polite" aria-atomic="true">
-                    <Link to={`/packages/${activeHeroCorridor.slug}`} className="group flex items-start gap-4 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D7A6F]">
-                      <img src={activeHeroCorridor.image} alt="" width={80} height={96} className="w-16 sm:w-20 h-24 rounded-xl object-cover shrink-0" />
-                      <div className="min-w-0 flex-1">
-                        <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F]">Featured journey</span>
-                        <h2 className="font-serif-display text-xl sm:text-2xl leading-tight mt-1 group-hover:underline">{activeHeroCorridor.name}</h2>
-                        <p className="text-sm font-semibold mt-2 text-[#0D7A6F]">Bespoke Himalayan Circuit</p>
-                        <p className="text-xs text-[#14211D]/70 mt-1">Published group size: {activeHeroCorridor.group_size}</p>
-                      </div>
-                      <ArrowUpRight className="w-5 h-5 shrink-0 mt-1 text-[#0D7A6F]" aria-hidden="true" />
-                    </Link>
-                    {activeHeroCorridor.audit_note && (
-                      <details key={activeHeroCorridor.slug} className="text-xs leading-relaxed text-[#14211D]/75 mt-3">
-                        <summary className="min-h-[44px] py-3 cursor-pointer font-semibold">Published itinerary needs confirmation</summary>
-                        <p>{activeHeroCorridor.audit_note}</p>
-                      </details>
-                    )}
-                    <button type="button" onClick={() => openQuickEnquiry({ type: 'package', title: activeHeroCorridor.name, subtitle: activeHeroCorridor.destination, priceLabel: 'Bespoke Tour Quotation', defaultDestination: activeHeroCorridor.destination, defaultDuration: activeHeroCorridor.duration })} className="min-h-[44px] mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#0D7A6F] underline underline-offset-4 cursor-pointer">
-                      Enquire about this journey <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
+            {/* Right 5 Columns: Dynamic Spatial Card Connected to Interactive Corridor */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div
+                onClick={() => navigate(`/packages/${activeHeroCorridor.slug}`)}
+                className="group p-4 rounded-2xl liquid-glass hover:border-[#D96B27] transition-all cursor-pointer border border-[#0D7A6F]/35"
+              >
+                <div className="relative h-48 rounded-xl overflow-hidden mb-2">
+                  <img
+                    src={activeHeroCorridor.image}
+                    alt={`${activeHeroCorridor.title} — ${heroImgMeta.imageAlt}`}
+                    width={heroImgMeta.imageWidth}
+                    height={heroImgMeta.imageHeight}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/95 via-[#0F2922]/30 to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#0F2922]/85 font-mono-tech text-[10px] uppercase text-[#FBF9F4] border border-[#0D7A6F]/40">
+                    {activeHeroCorridor.tag}
+                  </span>
+                  <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#D96B27] text-[#FBF9F4] flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                  <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                    <div className="max-w-[65%]">
+                      <p className="font-serif-display text-xl text-[#FBF9F4] leading-snug">
+                        {activeHeroCorridor.title}
+                      </p>
+                      <p className="font-mono-tech text-[11px] text-[#FBF9F4]/85 truncate mt-0.5">
+                        {activeHeroCorridor.subtitle}
+                      </p>
+                    </div>
+                    <div className="text-right font-mono-tech shrink-0">
+                      <span className="text-xs font-bold text-[#D96B27] block">{activeHeroCorridor.badgeLabel}</span>
+                      <span className="block text-[9.5px] text-[#FBF9F4]/75">{activeHeroCorridor.subBadge}</span>
+                    </div>
                   </div>
                 </div>
-              )}
+              </div>
+
+              {/* Bottom Spatial Card: Regional Commitments */}
+              <div className="p-5 rounded-2xl liquid-glass-strong space-y-3">
+                <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[#0D7A6F]">
+                  <span>Local Ground Desk</span>
+                  <span className="text-[#D96B27]">BAGDOGRA 734014</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <Link to="/packages" className="p-3 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/30 transition-colors block">
+                    <div className="font-mono-tech text-xs text-[#D96B27] font-bold">Bespoke Circuits</div>
+                    <div className="text-xs font-medium text-[#FBF9F4] mt-0.5">16 Fixed Tours</div>
+                    <div className="text-[11px] text-[#FBF9F4]/75">2N/3D to 6N/7D</div>
+                  </Link>
+                  <Link to="/hotels" className="p-3 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/30 transition-colors block">
+                    <div className="font-mono-tech text-xs text-[#0D7A6F] font-bold">Verified Rooms</div>
+                    <div className="text-xs font-medium text-[#FBF9F4] mt-0.5">6 Partner Stays</div>
+                    <div className="text-[11px] text-[#FBF9F4]/75">Sikkim &amp; Darjeeling</div>
+                  </Link>
+                  <Link to="/taxi" className="p-3 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/30 transition-colors block">
+                    <div className="font-mono-tech text-xs text-[#D96B27] font-bold">12 India · 5 Bhutan</div>
+                    <div className="text-xs font-medium text-[#FBF9F4] mt-0.5">17 Mountain Cabs</div>
+                    <div className="text-[11px] text-[#FBF9F4]/75">IXB / NJP / Thimphu</div>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
 
-          <form id="trip-search" role="search" aria-label="Find a tour package" onSubmit={handleQuickSearch} className="scroll-mt-28 mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] gap-4 items-end rounded-2xl border border-[#0F2922]/20 bg-white p-5 sm:p-6 shadow-sm">
-            <div className="min-w-0">
-              <label htmlFor="quick-query" className="block text-xs font-semibold text-[#0F2922]">What would you like to explore?</label>
-              <input id="quick-query" type="search" value={quickQuery} onChange={(e) => setQuickQuery(e.target.value)} placeholder="Try Gangtok or tea gardens" className="w-full min-h-[48px] mt-2 px-3 rounded-lg border border-[#0F2922]/20 bg-[#FBF9F4] text-sm focus-visible:outline-2 focus-visible:outline-[#0D7A6F]" />
-            </div>
-            <div className="min-w-0">
-              <label htmlFor="quick-region-select" className="block text-xs font-semibold text-[#0F2922]">Region</label>
-              <select id="quick-region-select" value={quickRegion} onChange={(e) => setQuickRegion(e.target.value)} className="w-full min-h-[48px] mt-2 px-3 rounded-lg border border-[#0F2922]/20 bg-[#FBF9F4] text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0D7A6F]">
-                <option value="All">All regions</option>
-                {['Sikkim', 'Darjeeling', 'Bhutan', 'Zuluk', 'Dooars'].map((region) => <option key={region} value={region}>{region}</option>)}
+          {/* 5-Column Horizontal Quick Search Dock */}
+          <form
+            id="trip-search"
+            onSubmit={handleQuickSearch}
+            className="mt-10 p-3 sm:p-4 rounded-2xl liquid-glass-strong border border-[#0D7A6F]/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center shadow-2xl"
+          >
+            <div className="px-3 py-2 border-b sm:border-b-0 sm:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-region-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#D96B27]">
+                01 Destination Corridor
+              </label>
+              <select
+                id="quick-region-select"
+                value={quickRegion}
+                onChange={(e) => setQuickRegion(e.target.value)}
+                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
+              >
+                <option value="All" className="bg-[#0F2922]">All 15 Himalayan Destinations</option>
+                <option value="Sikkim" className="bg-[#0F2922]">Sikkim (Gangtok, Lachung, Lachen, Pelling)</option>
+                <option value="Darjeeling" className="bg-[#0F2922]">Darjeeling, Kalimpong, Kurseong &amp; Mirik</option>
+                <option value="Bhutan" className="bg-[#0F2922]">Bhutan (Phuentsholing, Thimphu, Paro)</option>
+                <option value="Zuluk" className="bg-[#0F2922]">Zuluk — Old Silk Route</option>
+                <option value="Dooars" className="bg-[#0F2922]">Dooars — Wildlife Safaris</option>
               </select>
             </div>
-            <div className="min-w-0">
-              <label htmlFor="quick-duration-select" className="block text-xs font-semibold text-[#0F2922]">Time away</label>
-              <select id="quick-duration-select" value={quickDuration} onChange={(e) => setQuickDuration(e.target.value)} className="w-full min-h-[48px] mt-2 px-3 rounded-lg border border-[#0F2922]/20 bg-[#FBF9F4] text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0D7A6F]">
-                <option value="All">Any duration</option>
-                {[3, 4, 5, 6, 7].map((days) => <option key={days} value={`${days - 1}N/${days}D`}>{days - 1} nights / {days} days</option>)}
+
+            <div className="px-3 py-2 border-b sm:border-b-0 lg:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-duration-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F]">
+                02 Duration Window
+              </label>
+              <select
+                id="quick-duration-select"
+                value={quickDuration}
+                onChange={(e) => setQuickDuration(e.target.value)}
+                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
+              >
+                <option value="All" className="bg-[#0F2922]">Any Duration (2N/3D to 6N/7D)</option>
+                <option value="2N/3D" className="bg-[#0F2922]">Short Escape (2N/3D – 3 Days)</option>
+                <option value="3N/4D" className="bg-[#0F2922]">Classic Break (3N/4D – 4 Days)</option>
+                <option value="4N/5D" className="bg-[#0F2922]">Circuit Tour (4N/5D – 5 Days)</option>
+                <option value="5N/6D" className="bg-[#0F2922]">Extended Expedition (5N/6D – 6 Days)</option>
+                <option value="6N/7D" className="bg-[#0F2922]">Grand Expedition (6N/7D – 7 Days)</option>
               </select>
             </div>
-            <button type="submit" className="btn-himalayan-teal min-h-[48px] px-6 text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D7A6F]">
-              <Search className="w-4 h-4" aria-hidden="true" /> Search packages
+
+            <div className="px-3 py-2 border-b sm:border-b-0 sm:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-guests-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#D96B27]">
+                03 Travellers &amp; Group
+              </label>
+              <select
+                id="quick-guests-select"
+                value={quickGuests}
+                onChange={(e) => setQuickGuests(e.target.value)}
+                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
+              >
+                <option value="2 Adults" className="bg-[#0F2922]">2 Adults · Private Cab</option>
+                <option value="4 Adults" className="bg-[#0F2922]">4 Adults · SUV (Innova/Crysta)</option>
+                <option value="6 Adults" className="bg-[#0F2922]">Group of 6 · Dedicated SUV</option>
+                <option value="8+ Group" className="bg-[#0F2922]">8–12 Pax (Tempo Traveller / HiAce)</option>
+              </select>
+            </div>
+
+            <div className="px-3 py-2">
+              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F]">
+                04 Pickup Gateway
+              </div>
+              <div className="text-sm font-medium text-[#FBF9F4] mt-1">
+                IXB Airport / NJP Rail / Paro
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="btn-himalayan-coral min-h-[48px] rounded-xl text-xs uppercase tracking-[0.16em] cursor-pointer"
+            >
+              <span>Search Packages</span>
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </form>
         </div>
@@ -240,6 +419,7 @@ export const HomePage: React.FC = () => {
         </span>
         {[
           { label: 'Destinations', href: '#destinations' },
+          { label: '3D Travel Globe', href: '#himalayan-route-atlas' },
           { label: 'Tour Packages', href: '#circuits' },
           { label: 'Partner Hotels', href: '#stays' },
           { label: 'Mountain Fleet', href: '#fleet' },
@@ -256,26 +436,26 @@ export const HomePage: React.FC = () => {
       </nav>
 
       {/* =====================================================================
-          SECTION 2: DESTINATION DISCOVERY (12 Eastern Himalayan Territories)
+          SECTION 2: DESTINATION DISCOVERY (15 Eastern Himalayan Territories)
          ===================================================================== */}
-      <section id="destinations" className="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#FBF9F4] text-[#14211D] border-b border-[#0D7A6F]/20">
+      <section id="destinations" className="aurora-destinations scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#FBF9F4] text-[#14211D] border-b border-[#0D7A6F]/20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#0D7A6F]/20">
             <div>
               <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
-                Territory Index · Eastern Himalayas
+                Territory Index · Eastern Himalayas &amp; Northeast
               </span>
               <h2 className="font-serif-display text-4xl sm:text-5xl text-[#14211D] mt-1">
-                {DESTINATIONS.length} places, endless possibilities
+                {DESTINATIONS.length} Eastern Himalayan Destinations
               </h2>
               <p className="text-sm text-[#14211D]/75 mt-2 max-w-xl font-light">
-                High-altitude alpine valleys in Sikkim, heritage tea hill stations in Darjeeling and Kalimpong, the 32 hairpin switchbacks of Zuluk on the Old Silk Route, Dooars wildlife reserves, and Bhutan.
+                High-altitude alpine valleys in Sikkim, heritage tea hill stations in Darjeeling and Kalimpong, the 32 hairpin switchbacks of Zuluk on the Old Silk Route, Dooars wildlife reserves, Bhutan, and Northeast frontiers in Assam, Meghalaya &amp; Arunachal Pradesh.
               </p>
             </div>
 
             {/* Region Filter Tabs */}
             <div className="flex flex-wrap items-center gap-2">
-              {(['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars'] as const).map((tab) => (
+              {(['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars', 'Northeast'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
@@ -291,14 +471,13 @@ export const HomePage: React.FC = () => {
                       : 'bg-[#F3EFE6] text-[#14211D] hover:bg-[#0D7A6F]/20'
                   }`}
                 >
-                  {tab === 'All' ? `All destinations (${DESTINATIONS.length})` : tab}
+                  {tab === 'All' ? `All Territories (${DESTINATIONS.length})` : tab}
                 </button>
               ))}
             </div>
           </div>
 
-          <p role="status" className="mt-6 text-sm text-[#14211D]/75">{filteredDestinations.length} destinations{destFilter !== 'All' ? ` in ${destFilter}` : ' to explore'}</p>
-          <div id="home-destination-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+          <div id="home-destination-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
             {filteredDestinations.map((dest, idx) => {
               const imgMeta = getImageMeta(dest.image);
               return (
@@ -376,6 +555,7 @@ export const HomePage: React.FC = () => {
                             type: 'destination',
                             title: dest.name,
                             subtitle: `${dest.state_region} · ${dest.altitude || 'Himalayan Hub'}`,
+                            priceLabel: 'Bespoke Himalayan Circuit',
                             defaultDestination: dest.name
                           })
                         }
@@ -405,7 +585,7 @@ export const HomePage: React.FC = () => {
                 onClick={() => setShowAllDestinations(!showAllDestinations)}
                 className="w-full min-h-[44px] py-3 rounded-xl border border-[#0D7A6F]/40 bg-[#F3EFE6] text-[#14211D] font-mono-tech text-xs uppercase tracking-wider font-bold cursor-pointer"
               >
-                {showAllDestinations ? 'Show first 6 destinations' : `Show all ${filteredDestinations.length} destinations`}
+                {showAllDestinations ? 'Show Featured 6 Territories' : `Show All ${filteredDestinations.length} Territories`}
               </button>
             </div>
           )}
@@ -415,7 +595,7 @@ export const HomePage: React.FC = () => {
               to="/destinations"
               className="btn-himalayan-teal px-7 py-3.5 font-mono-tech text-xs uppercase tracking-wider"
             >
-              <span>Explore all {DESTINATIONS.length} destinations</span>
+              <span>Explore All {DESTINATIONS.length} Eastern Himalayan Destinations</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -423,7 +603,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 2.5: INTERACTIVE HIMALAYAN ROUTE ATLAS & GATEWAY HUBS
+          SECTION 2.5: INTERACTIVE HIMALAYAN ROUTE ATLAS & 3D GATEWAY GLOBE
          ===================================================================== */}
       <section id="himalayan-route-atlas" className="scroll-mt-24 py-16 sm:py-24 bg-[#0F2922] text-[#FBF9F4] relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
@@ -431,13 +611,13 @@ export const HomePage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 text-[#D96B27] font-mono-tech text-xs uppercase tracking-[0.2em] font-semibold">
                 <Compass className="w-4 h-4" />
-                <span>Geographic Navigation · Eastern Himalayas</span>
+                <span>Geographic Navigation · All 15 Himalayan Territories</span>
               </div>
               <h2 className="font-serif-display text-3xl sm:text-5xl text-[#FBF9F4] mt-2">
-                Himalayan Circuit Atlas &amp; Gateway Corridors
+                Himalayan Circuit Atlas &amp; 3D Gateway Corridors
               </h2>
               <p className="text-sm sm:text-base text-[#FBF9F4]/80 mt-2 max-w-2xl font-light">
-                Explore real driving routes and elevation profiles from Bagdogra (IXB) and NJP (126 m) through Darjeeling, Gangtok, high passes, and the Kingdom of Bhutan.
+                Explore real driving routes and elevation profiles from Bagdogra (IXB) and NJP (126 m) through Darjeeling, Gangtok, high passes, the Kingdom of Bhutan, and Northeast India.
               </p>
             </div>
             {/* View Switcher Tabs */}
@@ -452,7 +632,7 @@ export const HomePage: React.FC = () => {
                 }`}
               >
                 <Compass className="w-4 h-4" />
-                <span>Topographic Atlas</span>
+                <span>3D Travel Globe &amp; Atlas</span>
               </button>
               <button
                 type="button"
@@ -464,7 +644,7 @@ export const HomePage: React.FC = () => {
                 }`}
               >
                 <GlobeIcon className="w-4 h-4" />
-                <span>3D Gateway Globe</span>
+                <span>Feeder Corridor Radar</span>
               </button>
             </div>
           </div>
@@ -535,7 +715,7 @@ export const HomePage: React.FC = () => {
             {HOTELS.map((hotel, idx) => {
               const saved = isPlaceSaved(`hotel-${hotel.slug}`);
               const hotelLoc = `${hotel.city}, ${hotel.state}`;
-              const hotelPrice = 'Partner Stay Availability';
+              const hotelBadge = 'Partner Stay';
               const imgMeta = getImageMeta(hotel.exterior_image);
 
               return (
@@ -570,7 +750,7 @@ export const HomePage: React.FC = () => {
                               kind: 'hotel',
                               title: hotel.name,
                               subtitle: hotelLoc,
-                              priceLabel: hotelPrice,
+                              priceLabel: hotelBadge,
                               slugOrLink: `/hotels/${hotel.slug}`,
                               image: hotel.exterior_image || '/images/himalayas/sikkim.jpg'
                             })
@@ -597,8 +777,8 @@ export const HomePage: React.FC = () => {
                           </h3>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="font-mono-tech text-base font-bold text-[#D96B27]">
-                            {hotelPrice}
+                          <span className="font-mono-tech text-xs font-bold text-[#D96B27]">
+                            {hotelBadge}
                           </span>
                         </div>
                       </div>
@@ -642,7 +822,7 @@ export const HomePage: React.FC = () => {
                           type: 'hotel',
                           title: hotel.name,
                           subtitle: `${hotel.city}, ${hotel.state} · ${hotel.category}`,
-                          priceLabel: hotelPrice,
+                          priceLabel: hotelBadge,
                           defaultDestination: hotel.city
                         })
                       }
@@ -754,7 +934,7 @@ export const HomePage: React.FC = () => {
                     to="/taxi"
                     className="font-mono-tech text-xs font-bold text-[#0D7A6F] hover:text-[#D96B27] transition-colors min-h-[44px] flex items-center"
                   >
-                    Taxi Route Fleet &rarr;
+                    Taxi Route Planner &rarr;
                   </Link>
                   <button
                     type="button"
@@ -792,7 +972,7 @@ export const HomePage: React.FC = () => {
               to="/taxi"
               className="btn-himalayan-teal px-7 py-3.5 font-mono-tech text-xs uppercase tracking-wider"
             >
-              <span>Open Interactive Route Fare Calculator (All 17 Vehicles)</span>
+              <span>Explore All 17 Mountain Fleet Vehicles &amp; Route Planner</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -824,7 +1004,7 @@ export const HomePage: React.FC = () => {
                   <div>
                     <h3 className="text-sm font-semibold text-[#FBF9F4]">Restricted Area Permits Handled Locally</h3>
                     <p className="text-xs text-[#FBF9F4]/75 mt-0.5">
-                      Permits for Nathula Pass, Tsomgo Lake, North Sikkim (Lachung/Lachen), Zuluk Old Silk Route, and Bhutan cross-border entry are coordinated by our operations desk.
+                      Permits for Nathula Pass, Tsomgo Lake, North Sikkim (Lachung/Lachen), Zuluk Old Silk Route, Bhutan cross-border entry, and Arunachal Pradesh ILP are coordinated by our operations desk.
                     </p>
                   </div>
                 </div>
@@ -939,11 +1119,11 @@ export const HomePage: React.FC = () => {
               className="p-5 rounded-2xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/35 transition flex flex-col justify-between gap-2 min-h-[140px]"
             >
               <div className="flex items-center justify-between text-[#D96B27] font-mono-tech text-xs uppercase">
-                <span>Interactive Tool</span>
-                <Calculator className="w-4 h-4" />
+                <span>Travel Studio &amp; AI</span>
+                <Camera className="w-4 h-4" />
               </div>
-              <h3 className="font-serif-display text-xl text-[#FBF9F4]">Himalayan Route Matcher &amp; Cost Calculator</h3>
-              <p className="text-xs text-[#FBF9F4]/75">Combine tour packages, extra hotel nights, and mountain cabs with transparent INR math.</p>
+              <h3 className="font-serif-display text-xl text-[#FBF9F4]">Travel Studio &amp; Itinerary Builder</h3>
+              <p className="text-xs text-[#FBF9F4]/75">Design day-by-day circuits, generate AI concept photos, and request tailored group quotes.</p>
             </Link>
 
             <Link
@@ -963,11 +1143,11 @@ export const HomePage: React.FC = () => {
               className="p-5 rounded-2xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 border border-[#0D7A6F]/35 transition flex flex-col justify-between gap-2 min-h-[140px]"
             >
               <div className="flex items-center justify-between text-[#D96B27] font-mono-tech text-xs uppercase">
-                <span>12 Regional Hubs</span>
+                <span>15 Regional Hubs</span>
                 <Compass className="w-4 h-4" />
               </div>
-              <h3 className="font-serif-display text-xl text-[#FBF9F4]">Darjeeling, Sikkim, Dooars &amp; Bhutan</h3>
-              <p className="text-xs text-[#FBF9F4]/75">Compare altitudes, best travel seasons, attractions, and linked packages by destination.</p>
+              <h3 className="font-serif-display text-xl text-[#FBF9F4]">Darjeeling, Sikkim, Bhutan &amp; Northeast</h3>
+              <p className="text-xs text-[#FBF9F4]/75">Compare altitudes, best travel seasons, attractions, and linked packages across all 15 territories.</p>
             </Link>
 
             <Link

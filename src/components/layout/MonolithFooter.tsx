@@ -123,9 +123,9 @@ export const MonolithFooter: React.FC = () => {
             {
               num: '03',
               tilt: 'md:rotate-2',
-              title: 'Flexible INR Payment Modes',
-              metric: 'Online · Bank Transfer · Cash',
-              desc: 'All prices published transparently in Indian Rupees (INR). Booking confirmed upon full payment or valid deposit; applicable GST added to final booking amount.'
+              title: 'Transparent Bespoke Quotations',
+              metric: 'Direct Desk Confirmation',
+              desc: 'Every itinerary is tailored to your travel dates, group size, and preferred stay tier, with written inclusions confirmed directly by our Bagdogra operations desk.'
             }
           ].map((card) => (
             <div
@@ -154,7 +154,7 @@ export const MonolithFooter: React.FC = () => {
               Ask Us for Seasonal Sikkim, Darjeeling &amp; Bhutan Updates
             </h3>
             <p className="text-xs text-[#FFFDF7]/80 mt-1">
-              Message our Bagdogra operations desk directly for current Nathula / North Sikkim permit windows, seasonal tariffs, and custom itinerary planning.
+              Message our Bagdogra operations desk directly for current Nathula / North Sikkim permit windows, road advisories, and custom itinerary planning.
             </p>
           </div>
           <div className="lg:col-span-5">
@@ -235,7 +235,7 @@ export const MonolithFooter: React.FC = () => {
           {/* Col 2: Destinations */}
           <div>
             <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#0D7A6F] font-bold mb-4">
-              12 Destinations
+              15 Destinations
             </h3>
             <ul className="space-y-2 text-[#FBF9F4]/80">
               {DESTINATIONS.slice(0, 8).map((d) => (
@@ -247,7 +247,7 @@ export const MonolithFooter: React.FC = () => {
               ))}
               <li>
                 <Link to="/destinations" className="text-[#D96B27] font-semibold hover:underline">
-                  View All 12 Destinations →
+                  View All 15 Destinations →
                 </Link>
               </li>
             </ul>
@@ -289,12 +289,12 @@ export const MonolithFooter: React.FC = () => {
               ))}
               <li className="pt-2 border-t border-[#FBF9F4]/15">
                 <Link to="/taxi" className="hover:text-[#D96B27] transition-colors">
-                  17 Mountain Taxis &amp; Fare Calculator
+                  17 Mountain Taxis &amp; Route Planner
                 </Link>
               </li>
               <li>
                 <Link to="/planner" className="hover:text-[#D96B27] transition-colors">
-                  Trip Planner &amp; Budget Calculator
+                  Travel Studio &amp; Trip Planner
                 </Link>
               </li>
               <li>

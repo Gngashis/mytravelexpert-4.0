@@ -2,13 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Compass,
-  MapPin,
-  Briefcase,
-  Building2,
   Car,
-  Calculator,
-  BookOpen,
-  Phone,
   Bookmark,
   ArrowUpRight,
   Trash2,
@@ -33,11 +27,11 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
   {
     index: '01',
     label: 'Destinations',
-    sublabel: '12 Himalayan Hubs · Darjeeling, Sikkim, Dooars & Bhutan',
+    sublabel: '15 Himalayan Hubs · Sikkim, Darjeeling, Bhutan & Northeast',
     path: '/destinations',
     previewImage: '/images/himalayas/darjeeling.jpg',
-    previewBadge: 'Sikkim, Darjeeling & Bhutan',
-    previewCoords: '27.3389° N · 88.6065° E · 12 GUIDES'
+    previewBadge: 'Sikkim, Darjeeling, Bhutan & Northeast',
+    previewCoords: '27.3389° N · 88.6065° E · 15 GUIDES'
   },
   {
     index: '02',
@@ -68,12 +62,12 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
   },
   {
     index: '05',
-    label: 'Trip Planner & Calculator',
-    sublabel: 'Route Matcher & Transparent INR Budget Estimator',
+    label: 'Travel Studio & Planner',
+    sublabel: 'Interactive Day-by-Day Itinerary Builder & AI Photo Studio',
     path: '/planner',
     previewImage: '/images/himalayas/bhutan.jpg',
-    previewBadge: 'Interactive Route & Cost Configurator',
-    previewCoords: 'INSTANT PACKAGE + STAY + CAB ESTIMATE'
+    previewBadge: 'Interactive Route & Itinerary Studio',
+    previewCoords: 'CUSTOM DAY-BY-DAY CIRCUIT DESIGN'
   },
   {
     index: '06',
@@ -279,28 +273,31 @@ export const AtlasNavbar: React.FC = () => {
     return 'idle';
   };
 
+  const isDarkHeroRoute = location.pathname === '/';
+
   return (
     <>
-      {/* Pinned Top Header Bar (z-index: 60 — Reused from atlas-nav #01) */}
+      {/* Pinned Top Header Bar (z-index: 60 — Reused from atlas-nav #01 with non-overlapping 3-zone geometry) */}
       <header
+        id="atlas-navbar"
         ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-60 transition-all duration-500 ${
           drawerOpen
-            ? 'bg-[#0F2922]/95 border-b border-[#FBF9F4]/10 py-3 sm:py-3.5'
-            : scrolled || activePanel
-              ? 'bg-[#0F2922]/90 backdrop-blur-xl border-b border-[#FBF9F4]/12 py-2.5 sm:py-3 shadow-lg'
-              : 'bg-gradient-to-b from-[#0F2922]/85 via-[#0F2922]/45 to-transparent py-3 sm:py-4'
+            ? 'bg-[#0F2922]/98 border-b border-[#FBF9F4]/12 py-3 sm:py-3.5'
+            : scrolled || activePanel || !isDarkHeroRoute
+              ? 'bg-[#0F2922]/95 backdrop-blur-xl border-b border-[#FBF9F4]/12 py-2.5 sm:py-3 shadow-lg'
+              : 'bg-gradient-to-b from-[#0F2922]/95 via-[#0F2922]/75 to-[#0F2922]/25 backdrop-blur-sm py-3 sm:py-3.5'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-8 flex items-center justify-between gap-1.5 sm:gap-4 relative w-full">
-          {/* Left: Atlas Menu Trigger + Morphing Dropdown Triggers (Reused from atlas-nav #01) */}
-          <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 shrink-0">
+        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 lg:gap-3 relative w-full">
+          {/* Left: Atlas Menu Trigger + Morphing Dropdown Triggers */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setDrawerOpen((prev) => !prev)}
               aria-expanded={drawerOpen}
               aria-label="Toggle Atlas Navigation Drawer"
-              className={`min-h-[44px] px-2.5 sm:px-4 rounded-lg border flex items-center gap-2 sm:gap-3 text-xs uppercase tracking-[0.12em] sm:tracking-[0.2em] font-medium transition-all duration-300 cursor-pointer shrink-0 ${
+              className={`min-h-[44px] px-2.5 sm:px-3.5 rounded-lg border flex items-center gap-2 text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em] font-medium transition-all duration-300 cursor-pointer shrink-0 ${
                 drawerOpen
                   ? 'bg-[#D96B27] border-[#D96B27] text-[#0F2922] font-bold shadow'
                   : 'bg-[#FBF9F4]/10 border-[#FBF9F4]/25 text-[#FBF9F4] hover:border-[#D96B27] hover:bg-[#FBF9F4]/15'
@@ -317,7 +314,7 @@ export const AtlasNavbar: React.FC = () => {
             </button>
 
             <nav
-              className="hidden xl:flex items-center gap-1 text-[13px] font-normal text-[#FBF9F4]/85"
+              className="hidden xl:flex items-center gap-0.5 text-[12.5px] font-normal text-[#FBF9F4]/90"
               onMouseLeave={scheduleCloseAtlasPanel}
             >
               <button
@@ -335,10 +332,10 @@ export const AtlasNavbar: React.FC = () => {
                     openAtlasPanel('discover');
                   }
                 }}
-                className={`min-h-[44px] px-3.5 py-2 rounded-md inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
                   activePanel === 'discover'
-                    ? 'bg-[#FBF9F4]/10 text-[#FBF9F4]'
-                    : 'text-[#FBF9F4]/80 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/6'
+                    ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
+                    : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
                 }`}
               >
                 <span>Discover</span>
@@ -368,10 +365,10 @@ export const AtlasNavbar: React.FC = () => {
                     openAtlasPanel('journeys');
                   }
                 }}
-                className={`min-h-[44px] px-3.5 py-2 rounded-md inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
                   activePanel === 'journeys'
-                    ? 'bg-[#FBF9F4]/10 text-[#FBF9F4]'
-                    : 'text-[#FBF9F4]/80 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/6'
+                    ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
+                    : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
                 }`}
               >
                 <span>Journeys</span>
@@ -401,13 +398,13 @@ export const AtlasNavbar: React.FC = () => {
                     openAtlasPanel('regions');
                   }
                 }}
-                className={`min-h-[44px] px-3.5 py-2 rounded-md inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
                   activePanel === 'regions'
-                    ? 'bg-[#FBF9F4]/10 text-[#FBF9F4]'
-                    : 'text-[#FBF9F4]/80 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/6'
+                    ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
+                    : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
                 }`}
               >
-                <span>Stays & Fleet</span>
+                <span>Stays &amp; Fleet</span>
                 <svg
                   className={`w-2.5 h-2.5 transition-transform duration-300 ${
                     activePanel === 'regions' ? 'rotate-180 opacity-100' : 'opacity-55'
@@ -422,39 +419,39 @@ export const AtlasNavbar: React.FC = () => {
               <Link
                 to="/planner"
                 onMouseEnter={scheduleCloseAtlasPanel}
-                className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-md text-[#FBF9F4]/80 hover:text-[#00C4B4] transition-colors"
+                className="min-h-[44px] inline-flex items-center px-2.5 py-2 rounded-md text-[#FBF9F4]/85 hover:text-[#00C4B4] transition-colors whitespace-nowrap"
               >
                 Planner
               </Link>
               <Link
                 to="/magazine"
                 onMouseEnter={scheduleCloseAtlasPanel}
-                className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-md text-[#FBF9F4]/80 hover:text-[#00C4B4] transition-colors"
+                className="min-h-[44px] inline-flex items-center px-2.5 py-2 rounded-md text-[#FBF9F4]/85 hover:text-[#00C4B4] transition-colors whitespace-nowrap"
               >
                 Stories
               </Link>
             </nav>
           </div>
 
-          {/* Center: Brand Wordmark Lockup */}
+          {/* Center: Brand Wordmark Lockup (Protected with shrink-0 so it never collides with adjacent links) */}
           <Link
             to="/"
-            className="flex flex-col items-center text-center group min-w-0 shrink px-1"
+            className="flex flex-col items-center text-center group shrink-0 px-2"
             aria-label="MyTravelExpert Home"
           >
-            <span className="font-serif-display text-xs sm:text-2xl md:text-[26px] font-semibold tracking-[0.10em] sm:tracking-[0.22em] uppercase text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors leading-none whitespace-nowrap block">
+            <span className="font-serif-display text-xs sm:text-xl md:text-2xl font-semibold tracking-[0.10em] sm:tracking-[0.18em] uppercase text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors leading-none whitespace-nowrap block">
               MYTRAVELEXPERT
             </span>
-            <span className="hidden sm:block font-mono-tech text-[9px] tracking-[0.32em] uppercase text-[#D96B27] mt-1 whitespace-nowrap">
+            <span className="hidden sm:block font-mono-tech text-[8.5px] tracking-[0.24em] uppercase text-[#D96B27] mt-1 whitespace-nowrap">
               {COMPANY_INFO.tagline} · IXB / SIKKIM / BHUTAN
             </span>
           </Link>
 
           {/* Right: Live IST Clock + Saved Shortlist + Primary CTA */}
-          <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
-            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#FBF9F4]/6 border border-[#FBF9F4]/12 font-mono-tech text-[11px] text-[#EAE5DC] whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[#FBF9F4]/70">IXB / GANGTOK</span>
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#FBF9F4]/8 border border-[#FBF9F4]/15 font-mono-tech text-[10.5px] text-[#EAE5DC] whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              <span className="text-[#FBF9F4]/75">IXB</span>
               <span className="text-[#FBF9F4] font-semibold">
                 {istTime.hours}
                 <span className={colonVisible ? 'opacity-100' : 'opacity-25'}>:</span>
@@ -463,11 +460,11 @@ export const AtlasNavbar: React.FC = () => {
               <span className="text-[#D96B27]">IST</span>
             </div>
 
-            {/* Saved Shortlist Button (Place Saver #17 integration) - Hidden on mobile bar, visible inside drawer & bottom nav */}
+            {/* Saved Shortlist Button (Place Saver #17 integration) */}
             <button
               type="button"
               onClick={() => setSavedDrawerOpen(true)}
-              className="hidden sm:flex relative min-w-[44px] min-h-[44px] px-3 sm:px-3.5 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-2 cursor-pointer shrink-0"
+              className="hidden sm:flex relative min-w-[44px] min-h-[44px] px-2.5 sm:px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
               title="Saved Himalayan Shortlist"
             >
               <Bookmark className="w-4 h-4 text-[#D96B27]" />
@@ -478,7 +475,7 @@ export const AtlasNavbar: React.FC = () => {
               href={buildWhatsAppUrl('Hello MyTravelExpert! I want to plan a Darjeeling, Sikkim or Bhutan trip.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:flex min-h-[44px] px-3.5 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-600/40 transition-all items-center gap-2 text-xs font-medium shrink-0"
+              className="hidden md:flex min-h-[44px] px-3 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-600/40 transition-all items-center gap-1.5 text-xs font-medium shrink-0"
             >
               <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
               <span>WhatsApp</span>
@@ -486,7 +483,7 @@ export const AtlasNavbar: React.FC = () => {
 
             <Link
               to="/planner"
-              className="min-h-[44px] px-3 sm:px-5 rounded-lg bg-[#D96B27] hover:bg-[#d88c59] text-[#0F2922] font-bold text-[11px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.14em] flex items-center justify-center gap-1 sm:gap-2 transition-all shadow-md shrink-0 whitespace-nowrap cursor-pointer"
+              className="min-h-[44px] px-3 sm:px-4 rounded-lg bg-[#D96B27] hover:bg-[#d88c59] text-[#0F2922] font-bold text-[11px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.12em] flex items-center justify-center gap-1 sm:gap-1.5 transition-all shadow-md shrink-0 whitespace-nowrap cursor-pointer"
             >
               <span>Book Now</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -557,7 +554,7 @@ export const AtlasNavbar: React.FC = () => {
                 })}
               </div>
               <div className="mt-1 pt-2.5 px-2.5 border-t border-white/10 flex items-center justify-between text-[11.5px] text-white/45">
-                <span>12 verified hubs</span>
+                <span>15 verified hubs</span>
                 <Link
                   to="/destinations"
                   onClick={() => setActivePanel(null)}
@@ -709,8 +706,8 @@ export const AtlasNavbar: React.FC = () => {
               onClick={() => setActivePanel(null)}
               className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] text-white/85 hover:bg-white/6 hover:text-white transition-colors"
             >
-              <span>AI Trip Planner &amp; Budget</span>
-              <span className="text-[11px] text-[#D96B27] font-mono-tech">INR</span>
+              <span>Travel Studio &amp; Planner</span>
+              <span className="text-[11px] text-[#D96B27] font-mono-tech">AI</span>
             </Link>
             <Link
               to="/contact"
@@ -989,8 +986,8 @@ export const AtlasNavbar: React.FC = () => {
                 onClick={() => setSavedDrawerOpen(false)}
                 className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 text-[#FBF9F4] text-xs uppercase tracking-wider flex items-center justify-center gap-2"
               >
-                <Calculator className="w-4 h-4 text-[#D96B27]" />
-                <span>Open Full Budget Calculator</span>
+                <Compass className="w-4 h-4 text-[#D96B27]" />
+                <span>Open Travel Studio &amp; Planner</span>
               </Link>
             </div>
           </div>
