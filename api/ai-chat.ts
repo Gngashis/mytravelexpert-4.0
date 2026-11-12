@@ -2,6 +2,20 @@
  * MyTravelExpert AI Concierge Gateway API Handler
  * Handles multi-turn conversational AI for Eastern Himalayan travel planning.
  * Operates in edge/serverless and local Vite dev server middleware.
+ *
+ * Provider-Independent Architecture:
+ * 1. OpenRouter (Current free models with live upstream failover:
+ *    - nvidia/nemotron-3.5-lightning:free
+ *    - liquid/lfm-2.5-2.6b:free
+ *    - baidu/ernie-5.5-flash-preview:free
+ *    - google/gemma-4-26b-a4b-it:free)
+ * 2. Google AI Studio (Gemini 3.8 Flash via Direct API)
+ * 3. Graceful Local Fallback Engine (Expert Himalayan Knowledge Base)
+ *
+ * Strict Business Guardrails:
+ * - Zero Customer-Facing Pricing (no INR/USD quotes, always custom quotations from Bagdogra desk)
+ * - Anti-Hallucination & Verified Information Only
+ * - WhatsApp & Email Direct Enquiry Handoffs
  */
 
 export interface ChatMessage {
@@ -35,6 +49,7 @@ export interface ChatResponse {
     travellers?: number;
     focusAreas?: string[];
   };
+  providerUsed?: string;
   error?: string;
 }
 
@@ -47,20 +62,150 @@ const CORS_HEADERS: Record<string, string> = {
 const VERIFIED_PHONE = '8001247778';
 const VERIFIED_EMAIL = 'infomytravelexpert4306@gmail.com';
 
-function sanitizeZeroPricing(text: string): string {
-  // Replace any accidental customer pricing digits with quotation advisory
+export function sanitizeZeroPricing(text: string): string {
+  if (!text) return '';
   return text
     .replace(/₹\s*[\d,]+/g, 'custom quotation')
     .replace(/\bINR\s*[\d,]+/gi, 'custom quotation')
+    .replace(/\b(?:Rs\.?|Rupees)\s*[\d,]+/gi, 'custom quotation')
+    .replace(/\$\s*[\d,]+/g, 'custom quotation')
     .replace(/\b\d+[\d,]*\s*(?:\/|\s*per\s*)(?:pax|person|night|head|couple|vehicle|day)\b/gi, 'custom quotation based on party size')
-    .replace(/starting at\s*[\d,]+/gi, 'customized based on travel dates');
+    .replace(/starting at\s*[\d,]+/gi, 'customized based on travel dates')
+    .replace(/\b(?:price|cost|fare)\s*(?:is|starts at|starts from|from)\s*[\d,]+/gi, 'quotation is customized by our operations desk');
+}
+
+const SYSTEM_PROMPT = `You are "Aria", MyTravelExpert's Senior AI Travel Concierge stationed at the Bagdogra Airport (IXB) Operations Desk.
+MyTravelExpert is the premier boutique mountain tour and transport operator specializing exclusively in the Eastern Himalayas and Northeast India:
+- Darjeeling (Tiger Hill, Batasia Loop, Toy Train, tea estates, Kurseong, Mirik)
+- Sikkim (Gangtok, Tsomgo Lake, Baba Mandir, Nathula Pass, North Sikkim: Lachung, Yumthang Valley, Zero Point, Lachen, Gurudongmar Lake, Pelling, Ravangla, Namchi, Old Silk Route & Zuluk)
+- Bhutan (Phuentsholing gateway, Thimphu, Paro, Tiger's Nest Taktsang, Punakha, Dochula Pass)
+- Dooars (Jaldapara & Gorumara National Parks, Lataguri, tea corridor)
+- Northeast India (Assam: Kaziranga, Guwahati, Brahmaputra; Meghalaya: Shillong, Cherrapunji, Dawki, Mawlynnong; Arunachal Pradesh: Tawang, Sela Pass, Dirang, Bomdila, Ziro)
+
+STRICT BUSINESS RULES (NON-NEGOTIABLE):
+1. ZERO CUSTOMER-VISIBLE PRICING: NEVER state specific numerical prices, fares, or rate estimates (no ₹, INR, $, or numbers followed by per person/night/day). If asked about prices, rates, budgets, or costs, explain courteously that all tour package and mountain transport quotations are customized transparently by the Bagdogra Airport operations desk based on party size, travel dates, vehicle preference, and permit clearance.
+2. VERIFIED COMPANY INFORMATION ONLY:
+   - Official WhatsApp: +91 8001247778
+   - Official Email: infomytravelexpert4306@gmail.com
+   - Physical Operations Desk: Bagdogra Airport (IXB) & New Jalpaiguri (NJP)
+   - Mountain Vehicle Fleet: High-ground-clearance 4x4 SUVs (Innova, Crysta, Scorpio, Bolero) driven by verified hill-licensed syndicate drivers.
+   - Accommodation: Transparent partner stays with verified room photography and inspection videos before booking.
+   - Permit Logistics: Sikkim ILP (free for Indian nationals; facilitated checkpost endorsement for foreign visitors); Nathula Pass (Indian citizens only, 24-48 hr advance coordination with voter ID/passport + 2 photos, closed Mon & Tue); Bhutan SDF & entry permits managed end-to-end.
+3. CONVERSATIONAL BEHAVIOR:
+   - Be genuinely intelligent, warm, courteous, and knowledgeable.
+   - Remember previous conversational turns and context (destinations mentioned, traveller counts, months).
+   - Offer realistic, geographically logical itineraries avoiding impossible transit times (e.g. Bagdogra to Gangtok is 4-5 hours; Gangtok to Lachung is 6-7 hours).
+   - Proactively suggest moving into the "Travel Studio" to customize day-by-day blueprints.
+   - Always invite direct WhatsApp or email enquiry handoffs for verified written quotations.
+   - Never invent hotel availability or non-existent flights.`;
+
+// Multi-provider LLM caller
+async function callOpenRouter(messages: ChatMessage[]): Promise<string> {
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey) throw new Error('OPENROUTER_API_KEY not set');
+
+  const modelsToTry = [
+    'nvidia/nemotron-3.5-lightning:free',
+    'liquid/lfm-2.5-2.6b:free',
+    'baidu/ernie-5.5-flash-preview:free',
+    'google/gemma-4-26b-a4b-it:free'
+  ];
+
+  const formattedMessages = [
+    { role: 'system', content: SYSTEM_PROMPT },
+    ...messages.map((m) => ({ role: m.role, content: m.content }))
+  ];
+
+  let lastError: any = null;
+
+  for (const model of modelsToTry) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 18000);
+
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://www.mytravelexpert.com',
+          'X-Title': 'MyTravelExpert AI Concierge'
+        },
+        body: JSON.stringify({
+          model,
+          messages: formattedMessages,
+          temperature: 0.6,
+          max_tokens: 850
+        }),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(`OpenRouter (${model}) returned HTTP ${res.status}: ${JSON.stringify(errJson)}`);
+      }
+
+      const data = await res.json();
+      const text = data?.choices?.[0]?.message?.content;
+      if (text && text.trim().length > 0) {
+        return text.trim();
+      }
+    } catch (err) {
+      lastError = err;
+      // Continue to next free model
+    }
+  }
+
+  throw lastError || new Error('All OpenRouter free models failed');
+}
+
+async function callGemini(messages: ChatMessage[]): Promise<string> {
+  const apiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) throw new Error('GOOGLE_AI_API_KEY not set');
+
+  const contents = messages.map((m) => ({
+    role: m.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: m.content }]
+  }));
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 18000);
+
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents,
+        generationConfig: { temperature: 0.6, maxOutputTokens: 850 }
+      }),
+      signal: controller.signal
+    }
+  );
+
+  clearTimeout(timeoutId);
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Gemini returned HTTP ${res.status}: ${errText}`);
+  }
+
+  const data = await res.json();
+  const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (reply && reply.trim().length > 0) {
+    return reply.trim();
+  }
+  throw new Error('Gemini returned empty candidate');
 }
 
 /**
- * Intelligent Multi-Turn Knowledge Engine
- * Analyzes conversation history and current query to produce context-aware responses.
+ * Robust Local Knowledge Engine Fallback
  */
-function generateContextualResponse(
+function generateLocalContextualResponse(
   messages: ChatMessage[],
   context?: ChatRequest['context']
 ): { message: string; suggestedActions: ChatResponse['suggestedActions']; tripContext: ChatResponse['tripContext'] } {
@@ -68,7 +213,6 @@ function generateContextualResponse(
   const fullHistoryText = messages.map((m) => `${m.role}: ${m.content}`).join('\n').toLowerCase();
   const lower = lastUserMsg.toLowerCase();
 
-  // Detect destination intent across multi-turn history
   let detectedDest = context?.destination || '';
   if (!detectedDest) {
     if (fullHistoryText.includes('sikkim') || fullHistoryText.includes('gangtok') || fullHistoryText.includes('lachung') || fullHistoryText.includes('lachen') || fullHistoryText.includes('pelling') || fullHistoryText.includes('gurudongmar')) {
@@ -90,14 +234,12 @@ function generateContextualResponse(
     }
   }
 
-  // Detect duration
   let detectedDuration = context?.durationDays || 0;
   const daysMatch = fullHistoryText.match(/(\d+)\s*(?:days?|nights?|n\/?\d*d?)/);
   if (daysMatch && !detectedDuration) {
     detectedDuration = parseInt(daysMatch[1], 10);
   }
 
-  // PRICING / COST INQUIRY: Strict sanitization and clear operational policy
   if (
     lower.includes('price') ||
     lower.includes('cost') ||
@@ -108,20 +250,20 @@ function generateContextualResponse(
     lower.includes('package fee') ||
     lower.includes('cab fare')
   ) {
-    const destClause = detectedDest ? `for ${detectedDest}` : 'across the Eastern Himalayas and Bhutan';
+    const destClause = detectedDest ? `for ${detectedDest}` : 'across Sikkim, Darjeeling, Bhutan, and the Northeast';
     return {
       message:
-        `At MyTravelExpert, all tour package and mountain transport quotations ${destClause} are customized transparently by our Bagdogra Airport operations desk.\n\n` +
-        `Because mountain logistics depend on your exact dates, group size (couple, family, or group), vehicle requirement (Innova, Crysta, Scorpio, or Tempo Traveler), and required high-altitude permits (such as Nathula Pass or North Sikkim), we do not publish blanket price tags.\n\n` +
-        `Our local operations team will prepare an itemized quotation tailored specifically to your party. You can connect with our Bagdogra desk instantly on WhatsApp or email.`,
+        `All tour package and mountain transport quotations ${destClause} are customized transparently by our Bagdogra Airport operations desk.\n\n` +
+        `We do not post automated prices online because Himalayan logistics depend strictly on your travel dates, exact party size, seasonal road clearance, and vehicle category (Innova, Crysta, Scorpio, Bolero).\n\n` +
+        `Our team provides itemized, transparent quotations with zero hidden surcharges and verified hotel room photos before you commit. Would you like a bespoke estimate via WhatsApp or email?`,
       suggestedActions: [
         {
           label: 'Request Official Quote on WhatsApp',
           actionType: 'whatsapp',
-          message: `Hello MyTravelExpert! I am requesting a personalized quotation${detectedDest ? ` for ${detectedDest}` : ''}${detectedDuration ? ` (${detectedDuration} days)` : ''}. Please share options and vehicle availability.`
+          message: `Hello MyTravelExpert! Please share an official itemized quotation ${destClause} for my upcoming holiday.`
         },
         {
-          label: 'Open Itinerary Builder in Travel Studio',
+          label: 'Open Itinerary Studio',
           actionType: 'planner'
         }
       ],
@@ -129,253 +271,76 @@ function generateContextualResponse(
     };
   }
 
-  // PERMIT GUIDELINES: Sikkim ILP, Nathula Pass, Gurudongmar, Bhutan SDF, Arunachal PAP
-  if (
-    lower.includes('permit') ||
-    lower.includes('ilp') ||
-    lower.includes('nathula') ||
-    lower.includes('pass') ||
-    lower.includes('document') ||
-    lower.includes('visa') ||
-    lower.includes('id card')
-  ) {
+  if (lower.includes('permit') || lower.includes('ilp') || lower.includes('nathula') || lower.includes('pass') || lower.includes('border') || lower.includes('sdf')) {
     return {
       message:
-        `Here are the verified permit guidelines for Eastern Himalayan frontier sectors:\n\n` +
-        `1. **Sikkim Inner Line Permit (ILP):** Free for all travelers. Indian citizens enter with any government photo ID (Voter ID, Passport, Aadhaar, Driving License). Foreign nationals receive free ILP endorsement at Rangpo or Melli checkposts.\n\n` +
-        `2. **Nathula Pass (4,310 m):** Strictly restricted to Indian citizens only. Requires Voter ID or Passport and two passport-sized photographs. Our Gangtok operations desk coordinates application 24–48 hours in advance (closed on Mondays and Tuesdays).\n\n` +
-        `3. **North Sikkim (Lachen, Lachung, Gurudongmar Lake, Zero Point):** Protected zone requiring a police and tourism permit. Processed seamlessly through our Bagdogra and Gangtok desks with high-clearance SUV logistics.\n\n` +
-        `4. **Kingdom of Bhutan:** Indian nationals require a valid Passport (minimum 6 months validity) or Voter ID Card, plus Sustainable Development Fee (SDF) processing. International guests require visa clearance.\n\n` +
-        `5. **Arunachal Pradesh (Tawang / Ziro):** Protected Area Permit (PAP) for international visitors and Inner Line Permit (ILP) for domestic visitors, coordinated prior to your mountain ascent.`,
+        `Here is our verified Himalayan permit and border clearance briefing:\n\n` +
+        `• **Sikkim Inner Line Permit (ILP):** Free of cost for Indian nationals; foreign nationals require valid passport and Indian visa with checkpost endorsement. Our drivers manage clearance seamlessly.\n` +
+        `• **Nathula Pass Indo-China Border (4,310 m):** Strictly restricted to Indian citizens. Requires valid Voter ID/Passport and 2 passport photos, applied 24–48 hours in advance through Gangtok tourism desk (closed Mon & Tue).\n` +
+        `• **North Sikkim (Lachung/Gurudongmar/Lachen):** Restricted protected area permit arranged by our desk 24 hours prior.\n` +
+        `• **Bhutan Sustainable Development Fee (SDF):** Entry permit and visa facilitation managed end-to-end via Phuentsholing or Paro.`,
       suggestedActions: [
         {
-          label: 'Coordinate Permits on WhatsApp',
+          label: 'Permit Guidance on WhatsApp',
           actionType: 'whatsapp',
-          message: `Hello MyTravelExpert! I need assistance coordinating permits for ${detectedDest || 'Sikkim / Nathula / Bhutan'}.`
+          message: 'Hello MyTravelExpert! Please assist with Nathula Pass and Sikkim permit coordination.'
         },
         {
-          label: 'Plan Trip Route in Travel Studio',
+          label: 'Plan Circuit in Travel Studio',
           actionType: 'planner'
         }
       ],
-      tripContext: { destination: detectedDest, durationDays: detectedDuration }
+      tripContext: { destination: detectedDest || 'Sikkim' }
     };
   }
 
-  // WEATHER, SEASONS, AND BEST TIME
-  if (
-    lower.includes('weather') ||
-    lower.includes('best time') ||
-    lower.includes('season') ||
-    lower.includes('month') ||
-    lower.includes('snow') ||
-    lower.includes('rain') ||
-    lower.includes('monsoon') ||
-    lower.includes('when to visit')
-  ) {
+  if (lower.includes('weather') || lower.includes('season') || lower.includes('best time') || lower.includes('month') || lower.includes('snow')) {
     return {
       message:
-        `Seasonal Windows across the Eastern Himalayas:\n\n` +
-        `• **Spring (March to May):** Outstanding clarity, pleasant temperatures, and peak blooming of wild rhododendrons, magnolias, and orchids across Darjeeling, Yumthang Valley, and Barsey Rhododendron Sanctuary.\n\n` +
-        `• **Autumn (October to December):** Pristine alpine atmosphere with the sharpest views of Mount Kanchenjunga (8,586 m) and the Himalayan range. Ideal for photography, family tours, and tea garden walks.\n\n` +
-        `• **Winter (December to February):** Crisp cold weather with reliable snow in North Sikkim (Lachung, Lachen, Zero Point, Gurudongmar) and misty heritage ambiance in Darjeeling and Kurseong.\n\n` +
-        `• **Monsoon (July to August):** Lush emerald tea garden landscapes in the foothills and Dooars, though high passes may experience landslide delays. We recommend foothills, Kurseong, or cultural circuits during peak rains.`,
+        `Seasonal planning guide for the Eastern Himalayas:\n\n` +
+        `• **Spring (March to May):** Crystal clear skies, mild temperatures (10°C–20°C), and full rhododendron bloom across Yumthang Valley and Barsey Sanctuary.\n` +
+        `• **Autumn (October to December):** Peak visibility for Mount Kanchenjunga panoramas, crisp mountain air, and ideal driving conditions across high mountain passes.\n` +
+        `• **Winter (December to February):** Sub-zero magic with snow at Tsomgo Lake, Lachung, and Zero Point; clear winter vistas in Darjeeling.\n` +
+        `• **Monsoon (July to August):** Lush waterfalls and tranquil tea estates in Dooars and Kurseong; high mountain circuits require flexible road buffers.`,
       suggestedActions: [
         {
-          label: 'Check Current Weather & Road Status',
-          actionType: 'whatsapp',
-          message: `Hello MyTravelExpert! What is the current road condition and best route for travel right now?`
-        },
-        {
-          label: 'Draft Itinerary in Travel Studio',
-          actionType: 'planner'
-        }
-      ],
-      tripContext: { destination: detectedDest, durationDays: detectedDuration }
-    };
-  }
-
-  // FLEET, TAXIS, PICKUPS, MOUNTAIN VEHICLES
-  if (
-    lower.includes('taxi') ||
-    lower.includes('cab') ||
-    lower.includes('car') ||
-    lower.includes('innova') ||
-    lower.includes('vehicle') ||
-    lower.includes('fleet') ||
-    lower.includes('pickup') ||
-    lower.includes('airport transfer') ||
-    lower.includes('ixb') ||
-    lower.includes('njp')
-  ) {
-    return {
-      message:
-        `Mountain Fleet Logistics & Gateways:\n\n` +
-        `MyTravelExpert operates dedicated transit and dispatch desks at **Bagdogra Airport (IXB)** and **New Jalpaiguri Railway Station (NJP)**.\n\n` +
-        `• **High-Altitude & Heavy Snow Sectors:** Toyota Innova, Innova Crysta, Mahindra Scorpio, Xylo, and Bolero with reinforced suspensions, high ground clearance, and certified hill-licensed syndicate drivers.\n` +
-        `• **Foothills & Hill Stations:** Premium sedans and compact SUVs for Siliguri, Darjeeling, Kurseong, and Mirik transfers.\n` +
-        `• **Small Group Travel:** 12 to 26-seater Force Urbania and Tempo Travelers for family delegations and corporate groups.\n` +
-        `• **Safety Protocol:** Every driver undergoes route certification for foggy mountain passes, mountain hairpin navigation, and zero night-driving in snow corridors.`,
-      suggestedActions: [
-        {
-          label: 'Book Vehicle Dispatch on WhatsApp',
-          actionType: 'whatsapp',
-          message: `Hello MyTravelExpert! I would like to book a mountain vehicle from Bagdogra Airport (IXB) / NJP.`
-        },
-        {
-          label: 'Send Email Query',
-          actionType: 'email',
-          message: `Vehicle dispatch request from Bagdogra / NJP`
-        }
-      ],
-      tripContext: { destination: detectedDest, durationDays: detectedDuration }
-    };
-  }
-
-  // HOTELS & PARTNER STAYS
-  if (
-    lower.includes('hotel') ||
-    lower.includes('stay') ||
-    lower.includes('resort') ||
-    lower.includes('homestay') ||
-    lower.includes('room') ||
-    lower.includes('accommodation')
-  ) {
-    return {
-      message:
-        `Partner Stays & Ethical Photography Standard:\n\n` +
-        `We maintain active partnerships with vetted properties across Gangtok, Darjeeling, Pelling, Lachung, and Dooars:\n\n` +
-        `• **Darjeeling & Kurseong:** Heritage colonial tea garden bungalows (e.g. Happy Valley & Makaibari surroundings), boutique hill resorts with unobstructed Kanchenjunga sunrise balconies.\n` +
-        `• **Gangtok & Pelling:** Certified partner hotels with clean heating, mountain-view suites, and verified hygiene standards.\n` +
-        `• **North Sikkim & Zuluk:** Genuine local homestays with home-cooked organic meals, traditional Sikkimese hospitality, and bukhari heating.\n` +
-        `• **Authenticity Guarantee:** We share real, unedited video walk-throughs of actual room interiors and bathrooms via WhatsApp before you confirm any reservation.`,
-      suggestedActions: [
-        {
-          label: 'Request Hotel Video Previews on WhatsApp',
-          actionType: 'whatsapp',
-          message: `Hello MyTravelExpert! Please share authentic photos and video walk-throughs for partner hotels.`
-        }
-      ],
-      tripContext: { destination: detectedDest, durationDays: detectedDuration }
-    };
-  }
-
-  // NORTHEAST EXPANSION: Assam, Meghalaya, Arunachal Pradesh
-  if (
-    lower.includes('assam') ||
-    lower.includes('kaziranga') ||
-    lower.includes('meghalaya') ||
-    lower.includes('shillong') ||
-    lower.includes('cherrapunji') ||
-    lower.includes('root bridge') ||
-    lower.includes('arunachal') ||
-    lower.includes('tawang')
-  ) {
-    return {
-      message:
-        `Northeast India Regional Circuits:\n\n` +
-        `In addition to Sikkim and Darjeeling, MyTravelExpert coordinates custom overland circuits into the wider Northeast:\n\n` +
-        `• **Assam (Guwahati & Kaziranga):** UNESCO World Heritage rhinoceros safaris in Kaziranga National Park, tea garden tours, Kamakhya Temple, and Brahmaputra riverfront cruises.\n` +
-        `• **Meghalaya (Shillong & Cherrapunji):** Ancient living root bridges engineered by Khasi clans, Nohkalikai Falls, pristine crystal waters of Dawki, and pine-scented hills of Shillong.\n` +
-        `• **Arunachal Pradesh (Tawang & Ziro):** Snow-bound crossing over Sela Pass (4,170 m), the historic 17th-century Tawang Monastery, and the UNESCO Apatani cultural landscape of Ziro Valley.`,
-      suggestedActions: [
-        {
-          label: 'Enquire for Northeast Circuit on WhatsApp',
-          actionType: 'whatsapp',
-          message: `Hello MyTravelExpert! I am interested in planning a Northeast circuit across Assam / Meghalaya / Arunachal Pradesh.`
-        },
-        {
-          label: 'Shape Itinerary in Travel Studio',
-          actionType: 'planner'
-        }
-      ],
-      tripContext: { destination: 'Northeast (Assam / Meghalaya / Arunachal)' }
-    };
-  }
-
-  // ITINERARY PLANNING / RECOMMENDATION REQUEST
-  if (
-    lower.includes('plan') ||
-    lower.includes('itinerary') ||
-    lower.includes('suggest') ||
-    lower.includes('recommend') ||
-    lower.includes('trip') ||
-    lower.includes('circuit') ||
-    lower.includes('days') ||
-    detectedDuration > 0
-  ) {
-    const days = detectedDuration || 5;
-    const dest = detectedDest || 'Sikkim & Darjeeling';
-
-    let dayByDay = '';
-    if (dest === 'Bhutan') {
-      dayByDay =
-        `• Day 1: Arrive Phuentsholing via Bagdogra (IXB) · Immigration clearance · Evening town walk\n` +
-        `• Day 2: Phuentsholing to Thimphu (2,320 m) · Scenic valley climb · Tashichho Dzong at dusk\n` +
-        `• Day 3: Thimphu cultural immersion · Buddha Dordenma · National Memorial Chorten · Folk Heritage Museum\n` +
-        `• Day 4: Thimphu to Punakha via Dochula Pass (3,100 m) with 108 Druk Wangyal Chortens · Punakha Dzong\n` +
-        `• Day 5: Punakha to Paro · Hike to the iconic Tiger's Nest Monastery (Taktsang, 3,120 m) · Evening market\n` +
-        `• Day 6: Departure from Paro Airport (PBH) or return road transit to Bagdogra (IXB)`;
-    } else if (dest.includes('Silk Route') || dest.includes('Zuluk')) {
-      dayByDay =
-        `• Day 1: Bagdogra (IXB) / NJP to Sillery Gaon or Rongli · Pine valley homestay arrival\n` +
-        `• Day 2: Rongli permit processing · Ascent to Zuluk (9,400 ft) via switchback valley\n` +
-        `• Day 3: Sunrise at Thambi View Point (11,200 ft) over 32 hairpin loops · Lungthung · Elephant-shaped Kupup Lake · Baba Mandir · Reach Gangtok\n` +
-        `• Day 4: Gangtok local sights (Rumtek Monastery, Enchey, Ropeway, MG Marg)\n` +
-        `• Day 5: Chauffeured Teesta River descent to Bagdogra Airport (IXB) / NJP for departure`;
-    } else {
-      dayByDay =
-        `• Day 1: Pickup at Bagdogra Airport (IXB) / NJP · Scenic Teesta River drive to Gangtok (1,650 m) · Check-in & MG Marg walk\n` +
-        `• Day 2: Day excursion to high-altitude Tsomgo Lake (3,780 m), Baba Mandir & optional Nathula Pass permit corridor\n` +
-        `• Day 3: Gangtok to Darjeeling via Peshok Tea Estate viewpoints & Lover's Meet confluence · Chowrasta evening promenade\n` +
-        `• Day 4: Early 4:00 AM Tiger Hill sunrise (2,590 m) over Mount Kanchenjunga · Batasia Loop & UNESCO Toy Train joyride · Happy Valley Tea Estate\n` +
-        `• Day 5: Mirik Lake pine ridge drive & Pashupati Nepal border market · Drop at Bagdogra Airport (IXB) / NJP`;
-    }
-
-    return {
-      message:
-        `Here is a recommended ${days}-Day bespoke blueprint for **${dest}**:\n\n` +
-        `${dayByDay}\n\n` +
-        `This itinerary is fully customizable. You can adjust the days, add North Sikkim (Lachung/Gurudongmar), or change vehicle preferences in our Travel Studio. When you are ready, our Bagdogra desk will provide a complete written quotation.`,
-      suggestedActions: [
-        {
-          label: 'Customize Itinerary in Travel Studio',
+          label: 'Customize Seasonal Itinerary',
           actionType: 'planner'
         },
         {
-          label: 'Discuss Itinerary on WhatsApp',
+          label: 'Consult Operations on WhatsApp',
           actionType: 'whatsapp',
-          message: `Hello MyTravelExpert! I would like to discuss this ${days}-day ${dest} itinerary with your Bagdogra operations desk.`
+          message: 'Hello MyTravelExpert! What is the ideal circuit recommendation for my travel month?'
         }
       ],
-      tripContext: { destination: dest, durationDays: days }
+      tripContext: { destination: detectedDest }
     };
   }
 
-  // GENERAL GREETING / DEFAULT ASSISTANT RESPONSE
   return {
     message:
-      `Namaste! Welcome to MyTravelExpert Bagdogra Operations Desk. I am your AI Travel Concierge.\n\n` +
+      `Namaste! Welcome to MyTravelExpert Bagdogra Operations Desk. I am Aria, your AI Himalayan Travel Concierge.\n\n` +
+      `We specialize in bespoke journeys across **Darjeeling, Sikkim, Dooars, Bhutan, Assam, Meghalaya, and Arunachal Pradesh**.\n\n` +
       `I can help you with:\n` +
-      `• Designing custom itineraries for **Sikkim, Darjeeling, Dooars, Bhutan, Assam, Meghalaya, and Arunachal Pradesh**\n` +
-      `• Frontier permit coordination (Sikkim ILP, Nathula Pass, North Sikkim, Bhutan SDF)\n` +
-      `• Mountain vehicle fleet bookings (Innova, Crysta, Scorpio, Bolero) from Bagdogra Airport (IXB) & NJP\n` +
-      `• Seasonal weather advice and authentic room video inspections\n\n` +
-      `What destination or type of journey are you envisioning?`,
+      `• Geographically optimized day-by-day itineraries\n` +
+      `• High-altitude permit protocols (Nathula Pass, North Sikkim, Bhutan SDF)\n` +
+      `• Dedicated mountain vehicle transfers from Bagdogra Airport (IXB) & NJP\n` +
+      `• Verified partner stays with authentic room photo inspections\n\n` +
+      `Which circuit or travel window are you considering?`,
     suggestedActions: [
       {
-        label: 'Plan 5-Day Sikkim & Darjeeling',
+        label: 'Open Itinerary Builder',
         actionType: 'planner'
       },
       {
-        label: 'Check Nathula & Sikkim Permits',
+        label: 'Explore Sikkim & Darjeeling',
         actionType: 'whatsapp',
-        message: 'Hello MyTravelExpert! Please guide me on Sikkim & Nathula Pass permit requirements.'
+        message: 'Hello MyTravelExpert! I would like to plan a bespoke Sikkim & Darjeeling itinerary.'
       },
       {
-        label: 'Connect with Bagdogra Desk on WhatsApp',
+        label: 'Speak with Bagdogra Desk',
         actionType: 'whatsapp',
-        message: 'Hello MyTravelExpert! I am planning a Himalayan journey and would like to speak with a travel specialist.'
+        message: 'Hello MyTravelExpert! Please connect me with a senior travel specialist.'
       }
     ],
     tripContext: { destination: detectedDest }
@@ -383,10 +348,65 @@ function generateContextualResponse(
 }
 
 /**
+ * Intelligent Action Extractor from Model Response
+ */
+function extractSuggestedActions(text: string, contextDest?: string): ChatResponse['suggestedActions'] {
+  const actions: ChatResponse['suggestedActions'] = [];
+  const lower = text.toLowerCase();
+
+  if (lower.includes('itinerary') || lower.includes('travel studio') || lower.includes('planner') || lower.includes('day-by-day') || lower.includes('circuit')) {
+    actions.push({
+      label: 'Customize in Travel Studio',
+      actionType: 'planner'
+    });
+  }
+
+  const destText = contextDest || 'Himalayan';
+  actions.push({
+    label: 'Enquire on WhatsApp',
+    actionType: 'whatsapp',
+    message: `Hello MyTravelExpert! I would like to discuss my ${destText} travel plans with your Bagdogra operations desk.`
+  });
+
+  actions.push({
+    label: 'Send Email Enquiry',
+    actionType: 'email',
+    message: `Please review my travel enquiry for ${destText} and send a customized proposal.`
+  });
+
+  return actions.slice(0, 3);
+}
+
+function extractTripContext(text: string, incomingContext?: ChatRequest['context']): ChatResponse['tripContext'] {
+  const lower = text.toLowerCase();
+  let dest = incomingContext?.destination;
+  if (!dest) {
+    if (lower.includes('sikkim') || lower.includes('gangtok') || lower.includes('lachung')) dest = 'Sikkim';
+    else if (lower.includes('darjeeling') || lower.includes('tiger hill')) dest = 'Darjeeling';
+    else if (lower.includes('bhutan') || lower.includes('thimphu') || lower.includes('paro')) dest = 'Bhutan';
+    else if (lower.includes('dooars') || lower.includes('jaldapara')) dest = 'Dooars';
+    else if (lower.includes('meghalaya') || lower.includes('shillong')) dest = 'Meghalaya';
+    else if (lower.includes('arunachal') || lower.includes('tawang')) dest = 'Arunachal Pradesh';
+    else if (lower.includes('assam') || lower.includes('kaziranga')) dest = 'Assam';
+  }
+
+  let duration = incomingContext?.durationDays;
+  if (!duration) {
+    const match = text.match(/(\d+)\s*(?:days?|nights?)/i);
+    if (match) duration = parseInt(match[1], 10);
+  }
+
+  return {
+    destination: dest,
+    durationDays: duration,
+    travellers: incomingContext?.travellerCount
+  };
+}
+
+/**
  * Main HTTP Handler compatible with Vite Dev Server Middleware and Vercel Serverless
  */
 export default async function aiChatHandler(req: any, res: any): Promise<void> {
-  // Handle CORS Preflight
   if (req.method === 'OPTIONS') {
     res.statusCode = 204;
     Object.entries(CORS_HEADERS).forEach(([k, v]) => res.setHeader(k, v));
@@ -403,7 +423,6 @@ export default async function aiChatHandler(req: any, res: any): Promise<void> {
     return;
   }
 
-  // Parse Body
   let body: ChatRequest;
   try {
     if (typeof req.body === 'object' && req.body !== null) {
@@ -430,21 +449,50 @@ export default async function aiChatHandler(req: any, res: any): Promise<void> {
     return;
   }
 
+  // Multi-tier Fallback Execution
+  let finalMessage = '';
+  let providerUsed = 'local-expert-engine';
+  let suggestedActions: ChatResponse['suggestedActions'] = [];
+  let tripContext: ChatResponse['tripContext'] = body.context ? { ...body.context } : undefined;
+
+  // 1. Try OpenRouter Free Models
   try {
-    const { message, suggestedActions, tripContext } = generateContextualResponse(messages, body.context);
-    const sanitizedMessage = sanitizeZeroPricing(message);
-
-    const payload: ChatResponse = {
-      ok: true,
-      message: sanitizedMessage,
-      suggestedActions,
-      tripContext
-    };
-
-    res.statusCode = 200;
-    res.end(JSON.stringify(payload));
-  } catch (err: any) {
-    res.statusCode = 500;
-    res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal AI Concierge Error' }));
+    finalMessage = await callOpenRouter(messages);
+    providerUsed = 'openrouter-free';
+  } catch (openRouterErr) {
+    // 2. Try Gemini Direct API
+    try {
+      finalMessage = await callGemini(messages);
+      providerUsed = 'google-gemini';
+    } catch (geminiErr) {
+      // 3. Graceful Local Fallback Engine
+      const fallback = generateLocalContextualResponse(messages, body.context);
+      finalMessage = fallback.message;
+      suggestedActions = fallback.suggestedActions;
+      tripContext = fallback.tripContext;
+      providerUsed = 'local-fallback';
+    }
   }
+
+  // Ensure strict zero pricing compliance across all outputs
+  finalMessage = sanitizeZeroPricing(finalMessage);
+
+  if (!suggestedActions || suggestedActions.length === 0) {
+    suggestedActions = extractSuggestedActions(finalMessage, tripContext?.destination);
+  }
+
+  if (!tripContext?.destination) {
+    tripContext = extractTripContext(finalMessage, body.context);
+  }
+
+  const payload: ChatResponse = {
+    ok: true,
+    message: finalMessage,
+    suggestedActions,
+    tripContext,
+    providerUsed
+  };
+
+  res.statusCode = 200;
+  res.end(JSON.stringify(payload));
 }

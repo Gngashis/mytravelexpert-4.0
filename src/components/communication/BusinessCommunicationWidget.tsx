@@ -2,37 +2,42 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   MessageSquare,
   Mail,
-  PhoneCall,
   X,
   Send,
   ExternalLink,
   ShieldCheck,
-  Clock,
   MapPin,
   Bot,
   User,
   Sparkles,
-  CheckCircle2
+  CheckCircle2,
+  Trash2,
+  Compass
 } from 'lucide-react';
 import {
   VERIFIED_BUSINESS_CONTACT,
   buildDirectWhatsAppUrl,
-  buildBusinessEmailMailto,
   formatGeneralContact
 } from '../../services/businessCommunication';
 import { sanitizeChatbotResponse } from '../../api/communicationContracts';
-import { sendConciergeMessage, buildConciergeWhatsAppUrl } from '../../services/aiConciergeService';
+import {
+  sendConciergeMessage,
+  buildConciergeWhatsAppUrl,
+  buildConciergeEmailUrl,
+  encodeItineraryContext,
+  ConciergeTripContext
+} from '../../services/aiConciergeService';
 
 interface ChatMessage {
   id: string;
   sender: 'user' | 'assistant';
   text: string;
   timestamp: string;
-  suggestedAction?: {
+  suggestedActions?: Array<{
     label: string;
     actionType: 'whatsapp' | 'email' | 'planner';
     message?: string;
-  };
+  }>;
 }
 
 export const BusinessCommunicationWidget: React.FC = () => {
@@ -43,12 +48,18 @@ export const BusinessCommunicationWidget: React.FC = () => {
       id: 'welcome-1',
       sender: 'assistant',
       text:
-        'Namaste! Welcome to MyTravelExpert Bagdogra Operations Desk. I can assist you with Himalayan destinations (Darjeeling, Sikkim, Dooars, Bhutan), permit guidance (Sikkim ILP, Nathula, Bhutan SDF), weather, and mountain vehicle transfers. How may I help you plan your journey?',
-      timestamp: 'Just now'
+        'Namaste! Welcome to MyTravelExpert Bagdogra Operations Desk. I am Aria, your AI Himalayan Concierge. How may I assist you with your holiday planning across Sikkim, Darjeeling, Bhutan, and the Northeast?',
+      timestamp: 'Just now',
+      suggestedActions: [
+        { label: 'Plan 5-Day Circuit', actionType: 'planner' },
+        { label: 'Sikkim & Nathula Permits', actionType: 'whatsapp', message: 'Hello MyTravelExpert! Please guide me on Sikkim & Nathula permits.' }
+      ]
     }
   ]);
   const [inputMessage, setInputMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [currentTripContext, setCurrentTripContext] = useState<ConciergeTripContext>({});
+  const [isOfflineEngine, setIsOfflineEngine] = useState(false);
 
   // Quick WhatsApp enquiry form state
   const [waName, setWaName] = useState('');
@@ -64,21 +75,18 @@ export const BusinessCommunicationWidget: React.FC = () => {
   const chatEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto-scroll chat to bottom
   useEffect(() => {
     if (activeTab === 'chat' && isOpen) {
       chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isTyping, activeTab, isOpen]);
 
-  // Focus input when chat opens
   useEffect(() => {
     if (isOpen && activeTab === 'chat') {
       setTimeout(() => inputRef.current?.focus(), 150);
     }
   }, [isOpen, activeTab]);
 
-  // Handle ESC key to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -91,98 +99,37 @@ export const BusinessCommunicationWidget: React.FC = () => {
 
   const toggleWidget = () => setIsOpen((prev) => !prev);
 
-  // Knowledge base for assistant responses
-  const generateAssistantReply = (userText: string): { reply: string; action?: ChatMessage['suggestedAction'] } => {
-    const lower = userText.toLowerCase();
-
-    // STRICT CHECK: Package prices or costs
-    if (
-      lower.includes('price') ||
-      lower.includes('cost') ||
-      lower.includes('rate') ||
-      lower.includes('tariff') ||
-      lower.includes('how much') ||
-      lower.includes('budget') ||
-      lower.includes('fee')
-    ) {
-      return {
-        reply: sanitizeChatbotResponse(
-          'All tour package and taxi quotations at MyTravelExpert are customized transparently by our Bagdogra operations desk based on your specific travel dates, group size, vehicle preference, and seasonal permit verification. We do not provide automated package prices in chat. Please connect directly with our desk on WhatsApp or email for an official itemized quotation.'
-        ),
-        action: {
-          label: 'Request Official Quote on WhatsApp',
-          actionType: 'whatsapp',
-          message: `Hello MyTravelExpert! I would like to request an official quotation for my upcoming Himalayan holiday. Please advise on requirements.`
-        }
-      };
-    }
-
-    // Permits (Sikkim, Nathula, Bhutan)
-    if (lower.includes('permit') || lower.includes('ilp') || lower.includes('nathula') || lower.includes('pass')) {
-      return {
-        reply:
-          'Permit Guidelines:\n• Sikkim Inner Line Permit (ILP): Free for Indian nationals; foreign nationals require valid passport & Indian visa. We assist with hassle-free issuance.\n• Nathula Pass: Strictly for Indian citizens only. Requires voter ID/passport & 2 passport photos, processed 24–48 hours prior at Gangtok (closed Mon & Tue).\n• Bhutan Sustainable Development Fee (SDF): Handled via verified tourism entry permits.',
-        action: {
-          label: 'Enquire About Permits on WhatsApp',
-          actionType: 'whatsapp',
-          message:
-            'Hello MyTravelExpert! I need guidance and permit coordination for Sikkim / Nathula Pass / Bhutan.'
-        }
-      };
-    }
-
-    // Weather / Best time to visit
-    if (lower.includes('weather') || lower.includes('best time') || lower.includes('season') || lower.includes('month') || lower.includes('snow')) {
-      return {
-        reply:
-          'Best Seasons in Eastern Himalayas:\n• Spring (March – May): Mild temperatures, blooming rhododendrons and orchids across Darjeeling and Yumthang Valley.\n• Autumn (October – December): Crystal-clear Himalayan views of Mount Kanchenjunga and festive mountain weather.\n• Winter (December – February): Snow in North Sikkim (Lachung, Lachen, Zero Point) and crisp cold in Darjeeling.',
-        action: {
-          label: 'Plan by Season on WhatsApp',
-          actionType: 'whatsapp',
-          message:
-            'Hello MyTravelExpert! Please suggest the best itinerary circuit for my travel dates.'
-        }
-      };
-    }
-
-    // Taxi / Fleet / Pickups
-    if (lower.includes('taxi') || lower.includes('cab') || lower.includes('car') || lower.includes('pickup') || lower.includes('airport') || lower.includes('ixb') || lower.includes('njp')) {
-      return {
-        reply:
-          'Mountain Fleet & Gateways:\nOur dedicated transport desk operates out of Bagdogra Airport (IXB) and New Jalpaiguri Railway Station (NJP). Fleet includes high-clearance 4x4 and mountain vehicles: Toyota Innova, Mahindra Scorpio, Xylo, and Bolero with verified hill-licensed syndicate drivers.',
-        action: {
-          label: 'Request Cab Dispatch on WhatsApp',
-          actionType: 'whatsapp',
-          message:
-            'Hello MyTravelExpert! I would like to book a mountain cab transfer from Bagdogra / NJP.'
-        }
-      };
-    }
-
-    // Hotels / Partner Stays
-    if (lower.includes('hotel') || lower.includes('stay') || lower.includes('resort') || lower.includes('room')) {
-      return {
-        reply:
-          'Partner Stays Transparency:\nWe partner with hand-picked hotels and mountain resorts across Gangtok, Darjeeling, Pelling, Lachung, and Dooars. We share authentic, real-time room photography and bathroom inspection videos directly via WhatsApp before you confirm any booking.',
-        action: {
-          label: 'Ask for Room Photos on WhatsApp',
-          actionType: 'whatsapp',
-          message:
-            'Hello MyTravelExpert! Please share partner hotel options and authentic room photos for my dates.'
-        }
-      };
-    }
-
-    // General default reply
-    return {
-      reply:
-        'Thank you for reaching out to MyTravelExpert! Our Bagdogra operations desk specializes in Darjeeling, Sikkim, Dooars, Zuluk Old Silk Route, and Bhutan holidays. For personalized assistance, you can message our local operations team directly on WhatsApp or email us.',
-      action: {
-        label: 'Connect with Local Travel Expert',
-        actionType: 'whatsapp',
-        message: `Hello MyTravelExpert! I am planning a holiday and would like to speak to a local travel specialist.`
+  const clearChat = () => {
+    setMessages([
+      {
+        id: `welcome-${Date.now()}`,
+        sender: 'assistant',
+        text: 'Conversation reset. Welcome back! Which Himalayan destination or circuit are you looking to explore?',
+        timestamp: 'Just now',
+        suggestedActions: [
+          { label: 'Open Itinerary Studio', actionType: 'planner' },
+          { label: 'Connect on WhatsApp', actionType: 'whatsapp', message: 'Hello MyTravelExpert! I would like to plan a Himalayan journey.' }
+        ]
       }
-    };
+    ]);
+    setCurrentTripContext({});
+  };
+
+  const handleActionClick = (action: { label: string; actionType: 'whatsapp' | 'email' | 'planner'; message?: string }) => {
+    if (action.actionType === 'planner') {
+      const encoded = encodeItineraryContext(currentTripContext);
+      window.location.href = `/planner?ctx=${encoded}`;
+      return;
+    }
+    if (action.actionType === 'whatsapp') {
+      const url = buildConciergeWhatsAppUrl(action.message || 'Hello MyTravelExpert! I would like to discuss my itinerary.');
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (action.actionType === 'email') {
+      const url = buildConciergeEmailUrl('Himalayan Holiday Enquiry', action.message || 'Please send itinerary details.');
+      window.location.href = url;
+    }
   };
 
   const handleSendMessage = async (e?: React.FormEvent, directText?: string) => {
@@ -203,23 +150,40 @@ export const BusinessCommunicationWidget: React.FC = () => {
     setIsTyping(true);
 
     try {
-      const res = await sendConciergeMessage(messages, text);
+      const res = await sendConciergeMessage(
+        messages.map((m) => ({ id: m.id, sender: m.sender, text: m.text, timestamp: m.timestamp })),
+        text,
+        currentTripContext
+      );
+
+      if (res.tripContext) {
+        setCurrentTripContext((prev) => ({ ...prev, ...res.tripContext }));
+      }
+      setIsOfflineEngine(res.providerUsed === 'client-fallback' || res.providerUsed === 'local-fallback');
+
       const assistantMsg: ChatMessage = {
         id: `assistant-${Date.now()}`,
         sender: 'assistant',
         text: res.text,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        suggestedAction: res.actions?.[0]
+        suggestedActions: res.actions
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch {
-      const { reply, action } = generateAssistantReply(text);
+      setIsOfflineEngine(true);
       const assistantMsg: ChatMessage = {
         id: `assistant-${Date.now()}`,
         sender: 'assistant',
-        text: reply,
+        text:
+          'Our operations desk specializes in verified circuits across Sikkim, Darjeeling, Bhutan, and the Northeast. Connect directly with our Bagdogra desk on WhatsApp for instant assistance.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        suggestedAction: action
+        suggestedActions: [
+          {
+            label: 'Connect on WhatsApp',
+            actionType: 'whatsapp',
+            message: 'Hello MyTravelExpert! Please connect me with your Bagdogra operations desk.'
+          }
+        ]
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } finally {
@@ -259,7 +223,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
 
   return (
     <>
-      {/* Floating Action Button (Compact & Elevated Above Mobile Sticky Bars so it never obscures CTAs) */}
+      {/* Floating Action Button */}
       <div className="fixed bottom-20 lg:bottom-4 right-3.5 lg:right-4 z-40 flex items-center gap-2 group">
         {!isOpen && (
           <div className="hidden xl:group-hover:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F2922]/95 text-[#FBF9F4] text-xs font-mono-tech shadow-md border border-[#0D7A6F]/40 backdrop-blur-sm animate-fadeIn pointer-events-none">
@@ -286,16 +250,16 @@ export const BusinessCommunicationWidget: React.FC = () => {
         </button>
       </div>
 
-      {/* Slide-out Communication Desk Modal */}
+      {/* Slide-out Communication Desk Modal (Responsive: Fullscreen on mobile, anchored on desktop) */}
       {isOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="MyTravelExpert Business Communication Desk"
-          className="fixed bottom-36 lg:bottom-20 right-3 sm:right-5 z-50 w-[94vw] sm:w-[420px] max-w-[440px] h-[560px] max-h-[78vh] bg-[#FBF9F4] rounded-2xl shadow-2xl border border-[#0D7A6F]/30 flex flex-col overflow-hidden animate-slideUp font-sans"
+          className="fixed inset-0 sm:inset-auto sm:bottom-20 sm:right-5 z-50 w-full sm:w-[440px] max-w-full sm:max-w-[450px] h-full sm:h-[600px] sm:max-h-[82vh] bg-[#FBF9F4] sm:rounded-2xl shadow-2xl border border-[#0D7A6F]/30 flex flex-col overflow-hidden animate-slideUp font-sans"
         >
           {/* Header */}
-          <header className="p-4 bg-[#0F2922] text-[#FBF9F4] border-b border-[#0D7A6F]/40">
+          <header className="p-4 bg-[#0F2922] text-[#FBF9F4] border-b border-[#0D7A6F]/40 shrink-0">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -303,392 +267,286 @@ export const BusinessCommunicationWidget: React.FC = () => {
                     MyTravelExpert Desk
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono-tech bg-[#0D7A6F]/40 text-[#FBF9F4] border border-[#0D7A6F]/50">
-                    <ShieldCheck className="w-3 h-3 text-[#D96B27]" />
-                    Verified Local Support
+                    <Sparkles className="w-3 h-3 text-[#D96B27]" />
+                    AI Concierge
                   </span>
                 </div>
                 <p className="text-xs text-[#FBF9F4]/75 flex items-center gap-1.5 font-mono-tech">
                   <MapPin className="w-3 h-3 text-[#D96B27]" />
-                  Bagdogra (IXB) Operations Desk
+                  Bagdogra Airport (IXB) Operations Desk
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={toggleWidget}
-                aria-label="Close desk dialog"
-                className="min-w-[44px] min-h-[44px] p-2 rounded-lg text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+
+              <div className="flex items-center gap-1">
+                {activeTab === 'chat' && (
+                  <button
+                    type="button"
+                    onClick={clearChat}
+                    title="Reset conversation"
+                    className="p-2 rounded-lg text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/10 transition cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={toggleWidget}
+                  aria-label="Close desk dialog"
+                  className="min-w-[44px] min-h-[44px] p-2 rounded-lg text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
-            {/* Operating Hours Strip */}
-            <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono-tech text-[#FBF9F4]/80">
-              <span className="flex items-center gap-1">
-                <Clock className="w-3 h-3 text-[#D96B27]" />
-                Mon–Sat: {VERIFIED_BUSINESS_CONTACT.operatingHours.monSat}
-              </span>
-              <span className="text-[#D96B27] font-semibold">Sunday Closed</span>
+            {/* Context Chip */}
+            {currentTripContext.destination && (
+              <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] bg-white/10 text-white font-mono-tech">
+                <Compass className="w-3 h-3 text-[#D96B27]" />
+                Planning: <strong>{currentTripContext.destination}</strong>
+                {currentTripContext.durationDays ? ` · ${currentTripContext.durationDays} Days` : ''}
+              </div>
+            )}
+
+            {/* Tab Navigation */}
+            <div className="flex items-center gap-1 mt-3 pt-2 border-t border-[#0D7A6F]/30 text-xs font-mono-tech">
+              <button
+                type="button"
+                onClick={() => setActiveTab('chat')}
+                className={`flex-1 py-1.5 px-2 rounded-lg text-center transition cursor-pointer ${
+                  activeTab === 'chat'
+                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-semibold'
+                    : 'text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/5'
+                }`}
+              >
+                AI Assistant
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('whatsapp')}
+                className={`flex-1 py-1.5 px-2 rounded-lg text-center transition cursor-pointer ${
+                  activeTab === 'whatsapp'
+                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-semibold'
+                    : 'text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/5'
+                }`}
+              >
+                WhatsApp Desk
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('email')}
+                className={`flex-1 py-1.5 px-2 rounded-lg text-center transition cursor-pointer ${
+                  activeTab === 'email'
+                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-semibold'
+                    : 'text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/5'
+                }`}
+              >
+                Email Desk
+              </button>
             </div>
           </header>
 
-          {/* Navigation Tabs */}
-          <nav className="flex border-b border-[#14211D]/10 bg-[#F3EFE6] p-1 gap-1">
-            <button
-              type="button"
-              onClick={() => setActiveTab('chat')}
-              className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-xs font-mono-tech font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer ${
-                activeTab === 'chat'
-                  ? 'bg-[#0F2922] text-[#FBF9F4] shadow-sm'
-                  : 'text-[#14211D]/75 hover:text-[#0F2922] hover:bg-[#FBF9F4]'
-              }`}
-            >
-              <Bot className="w-3.5 h-3.5 text-[#D96B27]" />
-              <span>Assistant</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('whatsapp')}
-              className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-xs font-mono-tech font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer ${
-                activeTab === 'whatsapp'
-                  ? 'bg-[#0F2922] text-[#FBF9F4] shadow-sm'
-                  : 'text-[#14211D]/75 hover:text-[#0F2922] hover:bg-[#FBF9F4]'
-              }`}
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-[#0D7A6F]" />
-              <span>WhatsApp Desk</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('email')}
-              className={`flex-1 min-h-[44px] py-2 px-2 rounded-xl text-xs font-mono-tech font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer ${
-                activeTab === 'email'
-                  ? 'bg-[#0F2922] text-[#FBF9F4] shadow-sm'
-                  : 'text-[#14211D]/75 hover:text-[#0F2922] hover:bg-[#FBF9F4]'
-              }`}
-            >
-              <Mail className="w-3.5 h-3.5 text-[#D96B27]" />
-              <span>Email Desk</span>
-            </button>
-          </nav>
-
-          {/* Tab 1: Assistant / Chat */}
+          {/* TAB 1: AI Chat Assistant */}
           {activeTab === 'chat' && (
-            <div className="flex-1 flex flex-col min-h-0 bg-[#FBF9F4]">
+            <div className="flex-1 flex flex-col justify-between overflow-hidden bg-[#FBF9F4]">
               {/* Message History */}
-              <div className="flex-1 p-3.5 overflow-y-auto space-y-3">
-                {messages.map((msg) => (
+              <div className="flex-1 p-4 overflow-y-auto space-y-3.5">
+                {messages.map((m) => (
                   <div
-                    key={msg.id}
-                    className={`flex flex-col ${
-                      msg.sender === 'user' ? 'items-end' : 'items-start'
-                    }`}
+                    key={m.id}
+                    className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-2xl p-3 text-xs leading-relaxed shadow-sm ${
-                        msg.sender === 'user'
-                          ? 'bg-[#0D7A6F] text-[#FBF9F4] rounded-br-sm'
-                          : 'bg-white text-[#14211D] border border-[#14211D]/10 rounded-bl-sm'
+                      className={`max-w-[85%] rounded-2xl p-3.5 text-xs leading-relaxed ${
+                        m.sender === 'user'
+                          ? 'bg-[#0D7A6F] text-white rounded-br-none shadow-sm'
+                          : 'bg-white text-[#0F2922] border border-[#0F2922]/10 rounded-bl-none shadow-sm'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 mb-1 font-mono-tech text-[10px] opacity-70">
-                        {msg.sender === 'user' ? (
-                          <>
-                            <span>You</span>
-                            <User className="w-2.5 h-2.5" />
-                          </>
-                        ) : (
-                          <>
-                            <Sparkles className="w-2.5 h-2.5 text-[#D96B27]" />
-                            <span>Himalayan Desk Assistant</span>
-                          </>
-                        )}
-                        <span>· {msg.timestamp}</span>
-                      </div>
-                      <p className="whitespace-pre-line">{msg.text}</p>
-
-                      {/* Escalate button */}
-                      {msg.suggestedAction && (
-                        <div className="mt-2.5 pt-2 border-t border-[#14211D]/10">
-                          {msg.suggestedAction.actionType === 'planner' ? (
-                            <a
-                              href="/planner"
-                              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0D7A6F] text-[#FBF9F4] text-[11px] font-mono-tech hover:bg-[#153D35] transition"
-                            >
-                              <Sparkles className="w-3 h-3 text-[#F5B82E]" />
-                              <span>{msg.suggestedAction.label}</span>
-                              <ExternalLink className="w-2.5 h-2.5 opacity-70" />
-                            </a>
-                          ) : (
-                            <a
-                              href={
-                                msg.suggestedAction.actionType === 'whatsapp'
-                                  ? buildDirectWhatsAppUrl(msg.suggestedAction.message || '')
-                                  : buildBusinessEmailMailto({
-                                      subject: 'Himalayan Travel Enquiry',
-                                      body: msg.suggestedAction.message || ''
-                                    })
-                              }
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F2922] text-[#FBF9F4] text-[11px] font-mono-tech hover:bg-[#153D35] transition"
-                            >
-                              <MessageSquare className="w-3 h-3 text-[#D96B27]" />
-                              <span>{msg.suggestedAction.label}</span>
-                              <ExternalLink className="w-2.5 h-2.5 opacity-70" />
-                            </a>
-                          )}
-                        </div>
-                      )}
+                      <p className="whitespace-pre-line">{m.text}</p>
+                      <span className={`block text-[10px] mt-1 ${m.sender === 'user' ? 'text-white/70' : 'text-[#0F2922]/50'} font-mono-tech`}>
+                        {m.timestamp}
+                      </span>
                     </div>
+
+                    {/* Action Pills */}
+                    {m.suggestedActions && m.suggestedActions.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-2 max-w-[88%]">
+                        {m.suggestedActions.map((act, aIdx) => (
+                          <button
+                            key={`act-${aIdx}`}
+                            type="button"
+                            onClick={() => handleActionClick(act)}
+                            className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-[#0D7A6F]/30 text-[#0D7A6F] hover:bg-[#0D7A6F] hover:text-white transition shadow-sm inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            {act.actionType === 'planner' && <Compass className="w-3 h-3 text-[#D96B27]" />}
+                            {act.actionType === 'whatsapp' && <MessageSquare className="w-3 h-3 text-emerald-600" />}
+                            {act.actionType === 'email' && <Mail className="w-3 h-3 text-blue-600" />}
+                            {act.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
 
                 {isTyping && (
-                  <div className="flex items-center gap-1.5 text-xs text-[#0F2922]/70 font-mono-tech py-1 px-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0D7A6F] animate-bounce" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0D7A6F] animate-bounce [animation-delay:0.2s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0D7A6F] animate-bounce [animation-delay:0.4s]" />
-                    <span>Desk assistant is preparing information...</span>
+                  <div className="flex items-center gap-1.5 p-3 rounded-2xl bg-white border border-[#0F2922]/10 w-24 text-[#0D7A6F]">
+                    <span className="w-2 h-2 rounded-full bg-[#0D7A6F] animate-bounce" />
+                    <span className="w-2 h-2 rounded-full bg-[#0D7A6F] animate-bounce [animation-delay:0.2s]" />
+                    <span className="w-2 h-2 rounded-full bg-[#0D7A6F] animate-bounce [animation-delay:0.4s]" />
                   </div>
                 )}
                 <div ref={chatEndRef} />
               </div>
 
-              {/* Quick Prompt Recommendation Chips */}
-              <div className="px-3 py-2 bg-[#F3EFE6] border-t border-[#14211D]/10 flex gap-1.5 overflow-x-auto no-scrollbar">
-                {[
-                  '5-day Sikkim itinerary',
-                  'Nathula Pass permits',
-                  'Best season for snow',
-                  'Mountain cab from IXB',
-                  'Assam & Meghalaya tours'
-                ].map((chip) => (
+              {/* Chat Input & Toolbar */}
+              <div className="p-3 bg-white border-t border-[#0F2922]/10 shrink-0 space-y-2">
+                <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={inputMessage}
+                    onChange={(e) => setInputMessage(e.target.value)}
+                    placeholder="Ask about Sikkim, Darjeeling, permits, routes..."
+                    className="flex-1 min-h-[44px] rounded-xl border border-[#0F2922]/15 px-3.5 text-xs text-[#0F2922] bg-[#FBF9F4] focus:outline-none focus:ring-2 focus:ring-[#0D7A6F]"
+                  />
                   <button
-                    key={chip}
-                    type="button"
-                    onClick={() => handleSendMessage(undefined, chip)}
-                    className="min-h-[38px] whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-[#0D7A6F]/30 text-[10.5px] font-mono-tech text-[#0F2922] hover:bg-[#0D7A6F] hover:text-white transition cursor-pointer"
+                    type="submit"
+                    aria-label="Send message"
+                    disabled={!inputMessage.trim() || isTyping}
+                    className="min-h-[44px] min-w-[44px] rounded-xl bg-[#0F2922] text-[#FBF9F4] hover:bg-[#153D35] disabled:opacity-40 transition flex items-center justify-center cursor-pointer"
                   >
-                    {chip}
+                    <Send className="w-4 h-4 text-[#D96B27]" />
                   </button>
-                ))}
-              </div>
+                </form>
 
-              {/* Chat Input */}
-              <form
-                onSubmit={handleSendMessage}
-                className="p-2.5 bg-white border-t border-[#14211D]/10 flex items-center gap-2"
-              >
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={inputMessage}
-                  onChange={(e) => setInputMessage(e.target.value)}
-                  placeholder="Ask about Sikkim ILP, Nathula, weather, cabs..."
-                  aria-label="Ask about permits, weather, transfers"
-                  className="flex-1 min-h-[44px] px-3.5 py-2 text-xs rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 focus:outline-none focus:border-[#0D7A6F] text-[#14211D]"
-                />
-                <button
-                  type="submit"
-                  disabled={!inputMessage.trim()}
-                  aria-label="Send query"
-                  className="min-h-[44px] min-w-[44px] rounded-xl bg-[#0F2922] text-[#FBF9F4] hover:bg-[#153D35] disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center justify-center cursor-pointer"
-                >
-                  <Send className="w-4 h-4 text-[#D96B27]" />
-                </button>
-              </form>
+                <div className="flex items-center justify-between text-[10px] text-[#0F2922]/60 font-mono-tech px-1">
+                  <span>Zero-price policy enforced</span>
+                  <a
+                    href={`/planner?ctx=${encodeItineraryContext(currentTripContext)}`}
+                    className="text-[#0D7A6F] hover:underline inline-flex items-center gap-1 font-semibold"
+                  >
+                    Open in Studio <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
             </div>
           )}
 
-          {/* Tab 2: Direct WhatsApp Desk */}
+          {/* TAB 2: WhatsApp Desk */}
           {activeTab === 'whatsapp' && (
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-[#FBF9F4]">
-              <div className="p-3 rounded-xl bg-white border border-[#0D7A6F]/30 space-y-1.5">
-                <div className="flex items-center gap-1.5 text-xs font-mono-tech font-bold text-[#0F2922]">
-                  <MessageSquare className="w-4 h-4 text-[#0D7A6F]" />
-                  <span>Direct WhatsApp Channel</span>
-                </div>
-                <p className="text-xs text-[#14211D]/80 leading-relaxed">
-                  Chat directly with our Bagdogra operations team at{' '}
-                  <span className="font-mono-tech font-semibold text-[#0F2922]">
-                    {VERIFIED_BUSINESS_CONTACT.phoneDisplay}
-                  </span>
-                  . Real-time assistance for custom itineraries, hotel videos, and mountain cab dispatch.
-                </p>
+            <div className="flex-1 p-5 overflow-y-auto space-y-4 bg-[#FBF9F4]">
+              <div className="p-3.5 rounded-xl bg-[#0D7A6F]/10 border border-[#0D7A6F]/20 text-xs text-[#0F2922]">
+                <strong className="block text-[#0D7A6F] mb-1">Direct Operational WhatsApp Desk</strong>
+                Chat directly with our senior mountain coordinators at Bagdogra Airport: <strong>+91 8001247778</strong>.
               </div>
 
-              <form onSubmit={handleDispatchQuickWhatsApp} className="space-y-3">
+              <form onSubmit={handleDispatchQuickWhatsApp} className="space-y-3 text-xs">
                 <div>
-                  <label htmlFor="wa-input-name" className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#0F2922]/80 font-bold mb-1">
-                    Your Name
-                  </label>
+                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Your Name</label>
                   <input
-                    id="wa-input-name"
                     type="text"
                     value={waName}
                     onChange={(e) => setWaName(e.target.value)}
-                    placeholder="e.g. Arun Kumar"
-                    className="w-full min-h-[44px] px-3 py-2 text-xs rounded-xl bg-white border border-[#14211D]/15 focus:outline-none focus:border-[#0D7A6F]"
+                    placeholder="Enter full name"
+                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
                   />
                 </div>
-
                 <div>
-                  <label htmlFor="wa-select-dest" className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#0F2922]/80 font-bold mb-1">
-                    Circuit / Region
-                  </label>
+                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Destination / Circuit</label>
                   <select
-                    id="wa-select-dest"
                     value={waDestination}
                     onChange={(e) => setWaDestination(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 text-xs rounded-xl bg-white border border-[#14211D]/15 focus:outline-none focus:border-[#0D7A6F]"
+                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
                   >
                     <option value="Sikkim & Darjeeling">Sikkim &amp; Darjeeling</option>
-                    <option value="North Sikkim (Lachung & Lachen)">North Sikkim (Lachung, Lachen, Zero Point)</option>
-                    <option value="Dooars Wildlife Circuit">Dooars Wildlife Circuit (Lataguri, Jaldapara)</option>
-                    <option value="Bhutan Cultural Gateway">Bhutan Cultural Gateway (Phuentsholing, Thimphu, Paro)</option>
-                    <option value="Zuluk Old Silk Route">Zuluk Old Silk Route</option>
-                    <option value="Bagdogra / NJP Cab Transfer">Bagdogra (IXB) / NJP Cab Transfer</option>
+                    <option value="North Sikkim (Lachung/Gurudongmar)">North Sikkim</option>
+                    <option value="Bhutan Cultural Circuit">Kingdom of Bhutan</option>
+                    <option value="Old Silk Route & Zuluk">Old Silk Route &amp; Zuluk</option>
+                    <option value="Dooars Wildlife & Tea Safari">Dooars Wildlife</option>
+                    <option value="Northeast (Assam/Meghalaya/Arunachal)">Northeast India</option>
                   </select>
                 </div>
-
                 <div>
-                  <label htmlFor="wa-input-note" className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#0F2922]/80 font-bold mb-1">
-                    Enquiry Details / Dates
-                  </label>
+                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Enquiry Notes / Travel Dates</label>
                   <textarea
-                    id="wa-input-note"
                     rows={3}
                     value={waNote}
                     onChange={(e) => setWaNote(e.target.value)}
-                    placeholder="e.g. 4 adults travelling in late November, need Innova cab from IXB and permit guidance."
-                    className="w-full p-3 text-xs rounded-xl bg-white border border-[#14211D]/15 focus:outline-none focus:border-[#0D7A6F]"
+                    placeholder="e.g. Travel dates, number of guests, cab requirements"
+                    className="w-full rounded-lg border border-[#0F2922]/15 p-2.5 bg-white resize-none"
                   />
                 </div>
-
                 <button
                   type="submit"
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-[#0D7A6F] text-[#FBF9F4] font-mono-tech text-xs uppercase tracking-wider font-bold hover:bg-[#0F2922] transition flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                  className="w-full min-h-[44px] rounded-xl bg-[#D96B27] text-white font-bold uppercase tracking-wider text-xs hover:bg-[#b85619] transition flex items-center justify-center gap-2 cursor-pointer shadow"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#D96B27]" />
-                  <span>Open WhatsApp &amp; Send Enquiry</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                  <MessageSquare className="w-4 h-4" /> Start WhatsApp Chat
                 </button>
               </form>
-
-              <div className="pt-2 border-t border-[#14211D]/10">
-                <a
-                  href={`tel:${VERIFIED_BUSINESS_CONTACT.phonePrimary}`}
-                  className="w-full min-h-[44px] px-4 py-2 rounded-full bg-white border border-[#14211D]/20 text-[#0F2922] font-mono-tech text-xs font-semibold hover:border-[#0D7A6F] transition flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <PhoneCall className="w-3.5 h-3.5 text-[#0D7A6F]" />
-                  <span>Call Desk: {VERIFIED_BUSINESS_CONTACT.phoneDisplay}</span>
-                </a>
-              </div>
             </div>
           )}
 
-          {/* Tab 3: Email Desk */}
+          {/* TAB 3: Email Desk */}
           {activeTab === 'email' && (
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-[#FBF9F4]">
-              <div className="p-3 rounded-xl bg-white border border-[#0D7A6F]/30 space-y-1.5">
-                <div className="flex items-center gap-1.5 text-xs font-mono-tech font-bold text-[#0F2922]">
-                  <Mail className="w-4 h-4 text-[#D96B27]" />
-                  <span>Official Business Email</span>
-                </div>
-                <p className="text-xs text-[#14211D]/80 leading-relaxed">
-                  Send your enquiry directly to{' '}
-                  <span className="font-mono-tech font-semibold text-[#0F2922] break-all">
-                    {VERIFIED_BUSINESS_CONTACT.businessEmail}
-                  </span>
-                  . Our operations team reviews all incoming itinerary requests within 24 hours.
-                </p>
+            <div className="flex-1 p-5 overflow-y-auto space-y-4 bg-[#FBF9F4]">
+              <div className="p-3.5 rounded-xl bg-[#0F2922]/10 border border-[#0F2922]/20 text-xs text-[#0F2922]">
+                <strong className="block text-[#0F2922] mb-1">Official Written Quotation Request</strong>
+                Sent directly to: <strong>infomytravelexpert4306@gmail.com</strong>.
               </div>
 
-              <form onSubmit={handleDispatchEmail} className="space-y-3">
+              <form onSubmit={handleDispatchEmail} className="space-y-3 text-xs">
                 <div>
-                  <label htmlFor="email-input-name" className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#0F2922]/80 font-bold mb-1">
-                    Full Name *
-                  </label>
+                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Your Name</label>
                   <input
-                    id="email-input-name"
                     type="text"
-                    required
                     value={emailName}
                     onChange={(e) => setEmailName(e.target.value)}
-                    placeholder="e.g. Arun Kumar"
-                    className="w-full min-h-[44px] px-3 py-2 text-xs rounded-xl bg-white border border-[#14211D]/15 focus:outline-none focus:border-[#0D7A6F]"
+                    placeholder="Enter full name"
+                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
                   />
                 </div>
-
                 <div>
-                  <label htmlFor="email-input-address" className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#0F2922]/80 font-bold mb-1">
-                    Your Email *
-                  </label>
+                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Your Email</label>
                   <input
-                    id="email-input-address"
                     type="email"
-                    required
                     value={emailAddress}
                     onChange={(e) => setEmailAddress(e.target.value)}
-                    placeholder="e.g. name@domain.com"
-                    className="w-full min-h-[44px] px-3 py-2 text-xs rounded-xl bg-white border border-[#14211D]/15 focus:outline-none focus:border-[#0D7A6F]"
+                    placeholder="e.g. yourname@example.com"
+                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
                   />
                 </div>
-
                 <div>
-                  <label htmlFor="email-input-subject" className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#0F2922]/80 font-bold mb-1">
-                    Subject
-                  </label>
+                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Subject</label>
                   <input
-                    id="email-input-subject"
                     type="text"
                     value={emailSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2 text-xs rounded-xl bg-white border border-[#14211D]/15 focus:outline-none focus:border-[#0D7A6F]"
+                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
                   />
                 </div>
-
                 <div>
-                  <label htmlFor="email-input-body" className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#0F2922]/80 font-bold mb-1">
-                    Message / Travel Requirements *
-                  </label>
+                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Message</label>
                   <textarea
-                    id="email-input-body"
-                    required
                     rows={3}
                     value={emailBody}
                     onChange={(e) => setEmailBody(e.target.value)}
-                    placeholder="Mention destination, dates, adults/children, pickup requirements..."
-                    className="w-full p-3 text-xs rounded-xl bg-white border border-[#14211D]/15 focus:outline-none focus:border-[#0D7A6F]"
+                    placeholder="Specify dates, party size, and requirements..."
+                    className="w-full rounded-lg border border-[#0F2922]/15 p-2.5 bg-white resize-none"
                   />
                 </div>
-
                 <button
                   type="submit"
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-[#0F2922] text-[#FBF9F4] font-mono-tech text-xs uppercase tracking-wider font-bold hover:bg-[#153D35] transition flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                  className="w-full min-h-[44px] rounded-xl bg-[#0F2922] text-white font-bold uppercase tracking-wider text-xs hover:bg-[#153D35] transition flex items-center justify-center gap-2 cursor-pointer shadow"
                 >
-                  <Mail className="w-4 h-4 text-[#D96B27]" />
-                  <span>Draft &amp; Send to Business Email</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                  <Mail className="w-4 h-4 text-[#D96B27]" /> Launch Email Client
                 </button>
               </form>
             </div>
           )}
-
-          {/* Footer Notice */}
-          <footer className="p-2.5 bg-[#F3EFE6] border-t border-[#14211D]/10 text-center">
-            <p className="text-[10px] text-[#14211D]/70 font-mono-tech">
-              MyTravelExpert Corporate Office · Bagdogra Bhujiapani, WB 734014
-            </p>
-          </footer>
         </div>
       )}
     </>
   );
-};
-
-// Re-export as LiveChatWidget for backwards compatibility
-export const LiveChatWidget: React.FC = () => {
-  return <BusinessCommunicationWidget />;
 };

@@ -35,6 +35,18 @@ export function buildConciergeEmailUrl(subject: string, body: string): string {
   return `mailto:${VERIFIED_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+export function encodeItineraryContext(ctx: ConciergeTripContext): string {
+  return encodeURIComponent(JSON.stringify(ctx));
+}
+
+export function decodeItineraryContext(queryParam: string): ConciergeTripContext | null {
+  try {
+    return JSON.parse(decodeURIComponent(queryParam));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Sanitizes any stray price pattern to preserve zero-pricing policy.
  */
@@ -42,6 +54,8 @@ export function sanitizeZeroPrice(text: string): string {
   return text
     .replace(/₹\s*[\d,]+/g, 'custom quotation')
     .replace(/\bINR\s*[\d,]+/gi, 'custom quotation')
+    .replace(/\b(?:Rs\.?|Rupees)\s*[\d,]+/gi, 'custom quotation')
+    .replace(/\$\s*[\d,]+/g, 'custom quotation')
     .replace(/\b\d+[\d,]*\s*(?:\/|\s*per\s*)(?:pax|person|night|head|couple|vehicle|day)\b/gi, 'custom quotation based on party size');
 }
 
@@ -52,7 +66,12 @@ export async function sendConciergeMessage(
   history: ConciergeMessage[],
   newMessage: string,
   context?: ConciergeTripContext
-): Promise<{ text: string; actions?: ConciergeMessage['suggestedActions']; tripContext?: ConciergeTripContext }> {
+): Promise<{
+  text: string;
+  actions?: ConciergeMessage['suggestedActions'];
+  tripContext?: ConciergeTripContext;
+  providerUsed?: string;
+}> {
   const payloadMessages = [
     ...history.map((m) => ({
       role: m.sender === 'user' ? ('user' as const) : ('assistant' as const),
@@ -77,7 +96,8 @@ export async function sendConciergeMessage(
         return {
           text: sanitizeZeroPrice(data.message),
           actions: data.suggestedActions,
-          tripContext: data.tripContext
+          tripContext: data.tripContext,
+          providerUsed: data.providerUsed
         };
       }
     }
@@ -95,7 +115,8 @@ export async function sendConciergeMessage(
     lower.includes('cost') ||
     lower.includes('rate') ||
     lower.includes('tariff') ||
-    lower.includes('how much')
+    lower.includes('how much') ||
+    lower.includes('budget')
   ) {
     reply =
       'All tour package and cab quotations are customized transparently by our Bagdogra Airport operations desk based on your specific travel dates, party size, and vehicle preference. Connect with us directly on WhatsApp for an itemized quotation.';
@@ -104,6 +125,10 @@ export async function sendConciergeMessage(
         label: 'Request Official Quote on WhatsApp',
         actionType: 'whatsapp',
         message: 'Hello MyTravelExpert! Please share a customized quotation for my upcoming holiday.'
+      },
+      {
+        label: 'Open Itinerary Builder',
+        actionType: 'planner'
       }
     ];
   } else if (lower.includes('permit') || lower.includes('nathula') || lower.includes('pass')) {
@@ -114,6 +139,10 @@ export async function sendConciergeMessage(
         label: 'Coordinate Permits on WhatsApp',
         actionType: 'whatsapp',
         message: 'Hello MyTravelExpert! I need guidance on Sikkim & Nathula permits.'
+      },
+      {
+        label: 'Plan Route in Studio',
+        actionType: 'planner'
       }
     ];
   } else {
@@ -124,9 +153,13 @@ export async function sendConciergeMessage(
         label: 'Connect with Local Travel Expert',
         actionType: 'whatsapp',
         message: 'Hello MyTravelExpert! I would like to plan a Himalayan holiday.'
+      },
+      {
+        label: 'Design in Travel Studio',
+        actionType: 'planner'
       }
     ];
   }
 
-  return { text: sanitizeZeroPrice(reply), actions, tripContext: context };
+  return { text: sanitizeZeroPrice(reply), actions, tripContext: context, providerUsed: 'client-fallback' };
 }
