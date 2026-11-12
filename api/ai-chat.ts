@@ -12,9 +12,8 @@
  * 3. Verified Contact Info: Bagdogra Airport operations desk details only.
  * 4. Multilingual: English, Hindi (हिन्दी), Nepali (नेपाली), Bengali (বাংলা).
  * 5. Zero Paid API Calls: strictly free tiers; no Gemini unpaid tier on raw customer chats.
+ * 6. Completely self-contained: Zero external local import dependencies for robust serverless runtime execution.
  */
-
-import { buildPromptContext, retrieveVerifiedKnowledge } from '../src/services/aiKnowledgeRetrieval';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -61,6 +60,242 @@ const CORS_HEADERS: Record<string, string> = {
 const VERIFIED_PHONE = '8001247778';
 const VERIFIED_EMAIL = 'infomytravelexpert4306@gmail.com';
 
+// ---------------------------------------------------------------------------
+// Verified In-Memory Knowledge Store (Eastern Himalayas Specialist)
+// ---------------------------------------------------------------------------
+const VERIFIED_DESTINATIONS = [
+  {
+    name: 'Darjeeling (Queen of the Hills)',
+    region: 'West Bengal Hills',
+    bestTime: 'October to May (Spring blooms & clear winter Kanchenjunga views)',
+    highlights: ['Tiger Hill sunrise', 'Batasia Loop spiral rail', 'Ghoom Monastery', 'Happy Valley Tea Estate', 'HMI & Himalayan Zoo']
+  },
+  {
+    name: 'Gangtok & East Sikkim',
+    region: 'Sikkim',
+    bestTime: 'March to June & September to December',
+    highlights: ['Tsomgo Lake (Changu)', 'Nathula Pass (4,310 m)', 'Baba Harbhajan Singh Mandir', 'MG Marg Promenade', 'Rumtek Monastery']
+  },
+  {
+    name: 'North Sikkim (Lachung, Lachen & Gurudongmar)',
+    region: 'Sikkim High Altitudes',
+    bestTime: 'April to June (Rhododendrons) & October to December (Clear skies)',
+    highlights: ['Yumthang Valley of Flowers', 'Zero Point (Yumesamdong 4,724 m)', 'Gurudongmar Sacred Lake (5,430 m)', 'Chopta Valley']
+  },
+  {
+    name: 'West Sikkim (Pelling & Yuksom)',
+    region: 'Sikkim',
+    bestTime: 'October to May',
+    highlights: ['Skywalk Chenrezig', 'Pemayangtse Monastery', 'Rabdentse Ruins', 'Khecheopalri Wish-Fulfilling Lake', 'Kanchenjunga Falls']
+  },
+  {
+    name: 'Zuluk & Old Silk Route',
+    region: 'East Sikkim',
+    bestTime: 'August to November & April to May',
+    highlights: ['32 Hairpin Bends', 'Thambi Viewpoint', 'Lungthung Sunrise', 'Kupup Elephant Lake', 'Old Baba Mandir']
+  },
+  {
+    name: 'Kingdom of Bhutan (Thimphu, Paro & Punakha)',
+    region: 'Bhutan',
+    bestTime: 'March to May & September to November',
+    highlights: ['Paro Taktsang (Tiger’s Nest)', 'Punakha Suspension Bridge & Dzong', 'Dochula Pass 108 Chortens', 'Buddha Dordenma Thimphu']
+  },
+  {
+    name: 'Dooars Wildlife & Tea Sanctuaries',
+    region: 'Sub-Himalayan Plains',
+    bestTime: 'October to April (Jungle safaris open)',
+    highlights: ['Jaldapara One-Horned Rhino Safari', 'Gorumara National Park', 'Buxa Tiger Reserve & Fort', 'Murti Riverbed']
+  },
+  {
+    name: 'Northeast Circuit (Assam & Meghalaya)',
+    region: 'Northeast India',
+    bestTime: 'October to May',
+    highlights: ['Kaziranga National Park Rhino Safari', 'Shillong Scotland of the East', 'Cherrapunji Nohkalikai Falls', 'Dawki Crystal Umngot River']
+  }
+];
+
+const VERIFIED_PACKAGES = [
+  {
+    title: 'Glimpse of Gangtok (2N/3D)',
+    duration: '2N/3D',
+    circuit: 'Bagdogra/NJP → Gangtok → Tsomgo Lake & Baba Mandir → Bagdogra/NJP',
+    keyStops: ['MG Marg', 'Tsomgo Lake', 'Baba Mandir', 'Enchey Monastery']
+  },
+  {
+    title: 'Darjeeling Delight (2N/3D)',
+    duration: '2N/3D',
+    circuit: 'Bagdogra/NJP → Darjeeling → Tiger Hill Sunrise & 7 Points → Bagdogra/NJP',
+    keyStops: ['Tiger Hill', 'Batasia Loop', 'Ghoom Monastery', 'Japanese Peace Pagoda']
+  },
+  {
+    title: 'Jewels of Sikkim & Darjeeling (4N/5D)',
+    duration: '4N/5D',
+    circuit: 'Bagdogra → Gangtok (2N) → Peshok Tea Route → Darjeeling (2N) → Bagdogra',
+    keyStops: ['Tsomgo Lake', 'Nathula Pass sector', 'Tiger Hill', 'Batasia Loop', 'Chowrasta Mall']
+  },
+  {
+    title: 'Exotic North Sikkim Expedition (5N/6D)',
+    duration: '5N/6D',
+    circuit: 'Bagdogra → Gangtok (1N) → Lachen (1N) → Gurudongmar Lake → Lachung (1N) → Yumthang & Zero Point → Gangtok (2N)',
+    keyStops: ['Gurudongmar Lake 5,430m', 'Yumthang Valley', 'Zero Point', 'Seven Sisters Waterfall']
+  },
+  {
+    title: 'Kingdom of Bhutan Cultural Discovery (6N/7D)',
+    duration: '6N/7D',
+    circuit: 'Bagdogra / Hasimara → Phuentsholing → Thimphu (2N) → Punakha (1N) → Paro (2N) → Phuentsholing',
+    keyStops: ['Tiger’s Nest Taktsang', 'Punakha Dzong', 'Dochula Pass', 'Buddha Dordenma']
+  },
+  {
+    title: 'Old Silk Route & Zuluk Circuit (4N/5D)',
+    duration: '4N/5D',
+    circuit: 'Bagdogra → Sillery Gaon (1N) → Zuluk (1N) → Gnathang Valley → Gangtok (2N) → Bagdogra',
+    keyStops: ['32 Hairpin Bends', 'Thambi Viewpoint', 'Kupup Elephant Lake', 'Tukla Valley']
+  }
+];
+
+const VERIFIED_HOTELS = [
+  {
+    name: 'The Elgin Nor-Khill / Mount Pandim Heritage',
+    location: 'Gangtok & Pelling, Sikkim',
+    category: 'Heritage Luxury Partner Stay',
+    features: ['Kanchenjunga views', 'Heated rooms & oak timber floors', 'Authentic Sikkimese & Tibetan cuisine']
+  },
+  {
+    name: 'Mayfair Himalayan Spa Resort',
+    location: 'Gangtok & Kalimpong',
+    category: '5-Star Mountain Resort',
+    features: ['Casino Mahjong & spa treatments', 'Lush landscaped valley gardens', 'Temperature-controlled indoor dining']
+  },
+  {
+    name: 'Windamere Hotel & Elgin Darjeeling',
+    location: 'Darjeeling Colonial Promenade',
+    category: 'Historic British Heritage Residence',
+    features: ['Original fireplace coal fires', 'Afternoon tea on the Daisy Terrace', 'Direct views of Mount Kanchenjunga']
+  },
+  {
+    name: 'Yarlam Resort & Apple Orchard',
+    location: 'Lachung, North Sikkim',
+    category: 'High-Altitude Luxury Sanctuary',
+    features: ['Individual room central heating', 'Enclosed glass viewing lounge', 'Fresh mountain spring water amenities']
+  }
+];
+
+const VERIFIED_FLEET = [
+  { vehicleName: 'Toyota Innova Crysta', category: 'High-Clearance Executive Mountain SUV', capacity: '6-7 passengers + luggage' },
+  { vehicleName: 'Mahindra Scorpio / Xylo', category: 'Robust 4x4 Hill Terrain Vehicle', capacity: '6 passengers + luggage' },
+  { vehicleName: 'Mahindra Bolero', category: 'High-Altitude Pass & Rough Route Workhorse', capacity: '6 passengers (Ideal for North Sikkim/Zuluk)' },
+  { vehicleName: 'Force Urbania / Tempo Traveller', category: 'Deluxe Small Group Cruiser', capacity: '12-16 passengers + rear boot' }
+];
+
+export function retrieveVerifiedKnowledge(userQuery: string) {
+  const queryLower = (userQuery || '').toLowerCase();
+
+  const matchedDestinations = VERIFIED_DESTINATIONS.filter((d) => {
+    const name = d.name.toLowerCase();
+    const region = d.region.toLowerCase();
+    return (
+      queryLower.includes(name) ||
+      queryLower.includes(region) ||
+      d.highlights.some((h) => queryLower.includes(h.toLowerCase()))
+    );
+  }).slice(0, 3);
+
+  if (matchedDestinations.length === 0) {
+    matchedDestinations.push(VERIFIED_DESTINATIONS[0], VERIFIED_DESTINATIONS[1]);
+  }
+
+  const matchedPackages = VERIFIED_PACKAGES.filter((p) => {
+    const title = p.title.toLowerCase();
+    return (
+      queryLower.includes(title) ||
+      matchedDestinations.some((d) => title.includes(d.name.toLowerCase().split(' ')[0]))
+    );
+  }).slice(0, 3);
+
+  if (matchedPackages.length === 0) {
+    matchedPackages.push(VERIFIED_PACKAGES[2], VERIFIED_PACKAGES[3]);
+  }
+
+  const permitProtocols = [
+    'Sikkim Inner Line Permit (ILP): Free for Indian nationals; foreign nationals require valid passport & Indian visa with checkpost endorsement (facilitated by our chauffeurs at Rangpo / Melli).',
+    'Nathula Pass Border (4,310 m): Restricted strictly to Indian citizens. Requires valid Voter ID/Passport and 2 passport photos, applied 24–48 hours prior at Gangtok tourism desk (closed Mon & Tue).',
+    'North Sikkim Protected Area (Lachung / Lachen / Gurudongmar Lake): Special military permits arranged by our Bagdogra desk 24 hours prior.',
+    'Bhutan Sustainable Development Fee (SDF) & Entry Permits: Handled end-to-end for entry via Phuentsholing or Paro.'
+  ];
+
+  const gatewayLogistics = [
+    'Bagdogra Airport (IXB) to Gangtok: Approx. 4.5 to 5 hours (125 km) via Sevoke & Teesta Valley corridor.',
+    'Bagdogra Airport (IXB) to Darjeeling: Approx. 3 hours (70 km) via Rohini or Mirik tea estate circuit.',
+    'NJP Railway Station to Gangtok: Approx. 4 to 4.5 hours (120 km).',
+    'Gangtok to Lachung (North Sikkim): Approx. 6 to 7 hours (120 km); requires high-clearance SUV.'
+  ];
+
+  return {
+    matchedDestinations,
+    matchedPackages,
+    matchedHotels: VERIFIED_HOTELS.slice(0, 3),
+    matchedFleet: VERIFIED_FLEET,
+    permitProtocols,
+    gatewayLogistics,
+    deskContact: {
+      phone: `+91 ${VERIFIED_PHONE}`,
+      whatsapp: `+91 ${VERIFIED_PHONE}`,
+      email: VERIFIED_EMAIL,
+      address: 'Bagdogra Bhujiapani, M.E.S. Colony, Darjeeling, West Bengal - 734014',
+      operatingHours: 'Mon–Sat: 9:00 AM – 7:00 PM (Sunday: Closed)'
+    }
+  };
+}
+
+export function buildPromptContext(query: string): string {
+  const data = retrieveVerifiedKnowledge(query);
+
+  const destText = data.matchedDestinations
+    .map((d) => `• ${d.name} (${d.region}) — Best time: ${d.bestTime}. Highlights: ${d.highlights.join(', ')}`)
+    .join('\n');
+
+  const pkgText = data.matchedPackages
+    .map((p) => `• ${p.title} (${p.duration}) — Circuit stops: ${p.keyStops.join(' → ')}`)
+    .join('\n');
+
+  const hotelText = data.matchedHotels
+    .map((h) => `• ${h.name} in ${h.location} (${h.category}) — Features: ${h.features.join(', ')} (Room videos shared via WhatsApp)`)
+    .join('\n');
+
+  const fleetText = data.matchedFleet
+    .map((f) => `• ${f.vehicleName} (${f.category}) — Capacity: ${f.capacity}`)
+    .join('\n');
+
+  return `
+VERIFIED MYTRAVELEXPERT KNOWLEDGE BASE (USE ACCURATELY):
+-------------------------------------------------------
+MATCHED DESTINATIONS:
+${destText}
+
+MATCHED PACKAGES (RECOMMEND BY NAME & DURATION; NEVER QUOTE PRICES):
+${pkgText}
+
+PARTNER HOTELS & RESORTS (ROOM INSPECTION VIDEOS PROVIDED):
+${hotelText}
+
+MOUNTAIN FLEET & CHAUFFEURS:
+${fleetText}
+
+TRANSIT TIMES & GATEWAYS:
+${data.gatewayLogistics.join('\n')}
+
+PERMIT REQUIREMENTS:
+${data.permitProtocols.join('\n')}
+
+BAGDOGRA OPERATIONS DESK (AUTHORITATIVE CONTACT ONLY):
+- Office: ${data.deskContact.address}
+- Phone / WhatsApp: ${data.deskContact.phone}
+- Email: ${data.deskContact.email}
+- Hours: ${data.deskContact.operatingHours}
+-------------------------------------------------------
+`;
+}
+
 // In-memory sliding rate limiter per IP / session
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
 const openRouterDailyTracker = { date: '', count: 0 };
@@ -69,11 +304,11 @@ function checkRateLimit(clientIp: string): boolean {
   const now = Date.now();
   const entry = requestCounts.get(clientIp);
   if (!entry || now > entry.resetAt) {
-    requestCounts.set(clientIp, { count: 1, resetAt: now + 10 * 60 * 1000 }); // 10 min window
+    requestCounts.set(clientIp, { count: 1, resetAt: now + 10 * 60 * 1000 });
     return true;
   }
-  if (entry.count >= 30) {
-    return false; // Exceeded 30 requests per 10 minutes
+  if (entry.count >= 40) {
+    return false;
   }
   entry.count++;
   return true;
@@ -157,7 +392,7 @@ async function callGroq(messages: ChatMessage[], userQuery: string): Promise<str
   for (const model of models) {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
 
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
@@ -189,7 +424,6 @@ async function callGroq(messages: ChatMessage[], userQuery: string): Promise<str
       }
     } catch (err) {
       lastError = err;
-      // Failover to next Groq model
     }
   }
 
@@ -203,7 +437,6 @@ async function callOpenRouter(messages: ChatMessage[], userQuery: string): Promi
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error('OPENROUTER_API_KEY not set');
 
-  // Enforce account's 50 requests/day free quota guard
   const today = new Date().toISOString().slice(0, 10);
   if (openRouterDailyTracker.date !== today) {
     openRouterDailyTracker.date = today;
@@ -280,13 +513,10 @@ function generateLocalContextualResponse(
   context?: ChatRequest['context']
 ): { message: string; suggestedActions: ChatResponse['suggestedActions']; tripContext: ChatResponse['tripContext'] } {
   const lastUserMsg = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
-  const fullText = messages.map((m) => m.content).join('\n').toLowerCase();
   const lower = lastUserMsg.toLowerCase();
-
   const retrieved = retrieveVerifiedKnowledge(lastUserMsg);
   const primaryDest = retrieved.matchedDestinations[0]?.name || context?.destination || 'Sikkim & Darjeeling';
 
-  // Price inquiries
   if (
     lower.includes('price') ||
     lower.includes('cost') ||
@@ -316,7 +546,6 @@ function generateLocalContextualResponse(
     };
   }
 
-  // Permits
   if (lower.includes('permit') || lower.includes('ilp') || lower.includes('nathula') || lower.includes('pass') || lower.includes('sdf')) {
     return {
       message:
@@ -340,7 +569,6 @@ function generateLocalContextualResponse(
     };
   }
 
-  // Default response with retrieved knowledge
   return {
     message:
       `Namaste! Welcome to MyTravelExpert Bagdogra Operations Desk. I am Aria, your AI Himalayan Travel Concierge.\n\n` +
@@ -368,9 +596,6 @@ function generateLocalContextualResponse(
   };
 }
 
-/**
- * Extracts action buttons from model response text.
- */
 function extractSuggestedActions(text: string, contextDest?: string): ChatResponse['suggestedActions'] {
   const actions: ChatResponse['suggestedActions'] = [];
   const destText = contextDest || 'Himalayan';
@@ -485,12 +710,12 @@ export default async function aiChatHandler(req: any, res: any): Promise<void> {
   try {
     finalMessage = await callGroq(messages, lastUserMsg);
     providerUsed = 'groq-lpu';
-  } catch (groqErr) {
+  } catch {
     // 2. Secondary: OpenRouter Verified Free Tier (:free models)
     try {
       finalMessage = await callOpenRouter(messages, lastUserMsg);
       providerUsed = 'openrouter-free';
-    } catch (openRouterErr) {
+    } catch {
       // 3. Final Fallback: Local Himalayan Knowledge Engine
       const fallback = generateLocalContextualResponse(messages, body.context);
       finalMessage = fallback.message;
