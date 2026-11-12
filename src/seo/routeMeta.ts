@@ -207,7 +207,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Himalayan Tour Packages | Darjeeling, Sikkim, Dooars & Bhutan',
       description:
-        'Compare 16 published tour packages for Darjeeling, Sikkim, Zuluk, Dooars & Bhutan (2N/3D to 6N/7D, ₹7,500–₹27,500) with IXB/NJP pickups—request a quote.',
+        'Compare 16 published tour packages for Darjeeling, Sikkim, Zuluk, Dooars & Bhutan (2N/3D to 6N/7D) with IXB/NJP pickups—request a quote.',
       ...getImageMeta('/images/himalayas/sikkim.jpg'),
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -220,7 +220,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Hotels & Mountain Stays in Sikkim and Darjeeling | MyTravelExpert',
       description:
-        'Browse 6 partner hotels and mountain resorts in Gangtok, Darjeeling, Pelling & Namchi (₹2,500–₹3,800/night) with room types and amenities—enquire on WhatsApp.',
+        'Browse 6 partner hotels and mountain resorts in Gangtok, Darjeeling, Pelling & Namchi with room types and amenities—enquire on WhatsApp.',
       ...getImageMeta('/images/himalayas/resort.jpg'),
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -233,7 +233,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Mountain Taxi & Airport Transfers | Bagdogra, NJP, Sikkim & Bhutan',
       description:
-        'Book 17 mountain taxis and bikes for Bagdogra (IXB), NJP, Darjeeling, Gangtok & Bhutan transfers with published base fares and 24h+ refund—request a quote.',
+        'Book 17 mountain taxis and bikes for Bagdogra (IXB), NJP, Darjeeling, Gangtok & Bhutan transfers with verified fleet chauffeurs and 24h+ refund—request a quote.',
       ...getImageMeta('/images/himalayas/suv_fleet.jpg'),
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -244,9 +244,9 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
   {
     match: /^\/planner\/?$/,
     meta: {
-      title: 'Himalayan Trip Planner & Budget Calculator | MyTravelExpert',
+      title: 'Himalayan Trip Planner & Itinerary Builder | MyTravelExpert',
       description:
-        'Match your travel dates and route across Darjeeling, Sikkim, Dooars & Bhutan, calculate combined INR package, hotel & cab costs, and send to our IXB desk.',
+        'Match your travel dates and route across Darjeeling, Sikkim, Dooars & Bhutan, customize day-by-day itineraries with partner hotels & cabs, and send to our IXB desk.',
       ...getImageMeta('/images/himalayas/bhutan.jpg'),
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -335,22 +335,22 @@ const DESTINATION_META_DESCRIPTIONS: Record<string, { title: string; description
   'darjeeling-queen-of-the-himalayas': {
     title: 'Darjeeling Travel Guide, Toy Train & Tour Packages | MyTravelExpert',
     description:
-      'Plan your Darjeeling hill station trip (6,700 ft) for Tiger Hill sunrise, UNESCO Toy Train & tea estates. Compare 3 tour packages from ₹10,000 and enquire.'
+      'Plan your Darjeeling hill station trip (6,700 ft) for Tiger Hill sunrise, UNESCO Toy Train & tea estates. Compare signature tour packages and enquire.'
   },
   'gangtok-nathula-lachung-lachen-pelling-zuluk': {
     title: 'Sikkim Travel Guide — Gangtok, Tsomgo, Nathula & Lachung | MyTravelExpert',
     description:
-      'Explore Sikkim across Gangtok, Tsomgo Lake, Nathula Pass, Lachung & Pelling with permit support. Compare 5 Sikkim tour packages from ₹7,500 and enquire now.'
+      'Explore Sikkim across Gangtok, Tsomgo Lake, Nathula Pass, Lachung & Pelling with permit support. Browse Sikkim expedition circuits and enquire now.'
   },
   'thimphu-paro-punakha': {
     title: 'Bhutan Travel Guide — Thimphu, Paro & Punakha Tours | MyTravelExpert',
     description:
-      "Visit Bhutan's Tiger's Nest Monastery, Paro, Thimphu & Punakha via Phuentsholing or Paro flight. Browse 3 Bhutan tour packages from ₹15,000 and enquire today."
+      "Visit Bhutan's Tiger's Nest Monastery, Paro, Thimphu & Punakha via Phuentsholing or Paro flight. Browse Bhutan overland packages and enquire today."
   },
   'darjeeling-kurseong': {
     title: 'Kurseong Travel Guide — Tea Gardens & Hill Stays | MyTravelExpert',
     description:
-      "Discover Kurseong in West Bengal's Darjeeling hills with Eagle's Crag, Dow Hill pine forests & tea estates. View our 4N/5D tour from ₹14,500 and enquire now."
+      "Discover Kurseong in West Bengal's Darjeeling hills with Eagle's Crag, Dow Hill pine forests & tea estates. View our 4N/5D tour and enquire now."
   },
   'zuluk-silk-route-advanture-amp-himalayan-views': {
     title: 'Zuluk & Old Silk Route Travel Guide — East Sikkim | MyTravelExpert',
@@ -360,17 +360,17 @@ const DESTINATION_META_DESCRIPTIONS: Record<string, { title: string; description
   'dooars-the-gateway-to-wildlife': {
     title: 'Dooars Wildlife Travel Guide — Gorumara & Jaldapara | MyTravelExpert',
     description:
-      'Explore Dooars forests, Gorumara, Jaldapara & Murti River in North Bengal from Bagdogra (IXB) or NJP. View our 3N/4D wildlife package (₹9,500) and enquire.'
+      'Explore Dooars forests, Gorumara, Jaldapara & Murti River in North Bengal from Bagdogra (IXB) or NJP. View our 3N/4D wildlife package and enquire.'
   },
   lachen: {
     title: 'Lachen & Gurudongmar Lake Travel Guide — North Sikkim | MyTravelExpert',
     description:
-      'Plan a high-altitude North Sikkim journey to Lachen, Thangu Valley & sacred Gurudongmar Lake (17,800 ft). View our 6N/7D expedition (₹22,000) and enquire.'
+      'Plan a high-altitude North Sikkim journey to Lachen, Thangu Valley & sacred Gurudongmar Lake (17,800 ft). View our 6N/7D expedition and enquire.'
   },
   'kalimpong-orchid-paradise': {
     title: 'Kalimpong Travel Guide — Deolo Hill, Monasteries & Tours | MyTravelExpert',
     description:
-      'Visit Kalimpong in West Bengal for Deolo Hill views, Durpin Monastery, orchid nurseries & Teesta lookouts. Check our 4N/5D tour (₹12,500) and enquire today.'
+      'Visit Kalimpong in West Bengal for Deolo Hill views, Durpin Monastery, orchid nurseries & Teesta lookouts. Check our 4N/5D tour and enquire today.'
   },
   'ravangla-south-sikkim-sikkim': {
     title: 'Ravangla Travel Guide — Buddha Park & South Sikkim | MyTravelExpert',
@@ -397,118 +397,118 @@ const DESTINATION_META_DESCRIPTIONS: Record<string, { title: string; description
 /** Curated 140–160 char meta descriptions for all 16 tour packages */
 const PACKAGE_META_DESCRIPTIONS: Record<string, { title: string; description: string }> = {
   'dooars-tour-package-3n-4d': {
-    title: 'Dooars 3N/4D Wildlife Tour Package (₹9,500) | MyTravelExpert',
+    title: 'Dooars 3N/4D Wildlife Tour Package | MyTravelExpert',
     description:
-      'Book our 3N/4D Dooars wildlife tour from Bagdogra (IXB) or NJP covering Lataguri, Gorumara, Jaldapara, Murti & Buxa (₹9,500/person)—enquire on WhatsApp.'
+      'Book our 3N/4D Dooars wildlife tour from Bagdogra (IXB) or NJP covering Lataguri, Gorumara, Jaldapara, Murti & Buxa—enquire on WhatsApp.'
   },
   'darjeeling-4n-5d': {
-    title: 'Darjeeling, Kalimpong & Kurseong 4N/5D Tour (₹14,500) | MyTravelExpert',
+    title: 'Darjeeling, Kalimpong & Kurseong 4N/5D Tour | MyTravelExpert',
     description:
-      'Explore Kalimpong, Darjeeling & Kurseong on a 4N/5D hill tour with Tiger Hill sunrise, Toy Train & IXB/NJP cab transfers (₹14,500/person)—request a quote.'
+      'Explore Kalimpong, Darjeeling & Kurseong on a 4N/5D hill tour with Tiger Hill sunrise, Toy Train & IXB/NJP cab transfers—request a quote.'
   },
   'zuluk-namchi-darjeeling': {
-    title: 'Sikkim & Darjeeling via Zuluk 4N/5D Tour (₹17,000) | MyTravelExpert',
+    title: 'Sikkim & Darjeeling via Zuluk 4N/5D Tour | MyTravelExpert',
     description:
-      'Travel the Old Silk Route on our 4N/5D Zuluk, Namchi & Darjeeling package with Thambi View Point, Kupup Lake & IXB/NJP transfers (₹17,000/person)—enquire.'
+      'Travel the Old Silk Route on our 4N/5D Zuluk, Namchi & Darjeeling package with Thambi View Point, Kupup Lake & IXB/NJP transfers—enquire.'
   },
   'darjeeling-pelling-zuluk': {
-    title: 'Darjeeling, Pelling & Zuluk 5N/6D Circuit (₹19,000) | MyTravelExpert',
+    title: 'Darjeeling, Pelling & Zuluk 5N/6D Circuit | MyTravelExpert',
     description:
-      'Combine Darjeeling, West Sikkim Pelling & East Sikkim Zuluk on a 5N/6D mountain tour from IXB/NJP with stays and transfers (₹19,000/person)—enquire today.'
+      'Combine Darjeeling, West Sikkim Pelling & East Sikkim Zuluk on a 5N/6D mountain tour from IXB/NJP with stays and transfers—enquire today.'
   },
   'gangtok-lachung-lachen': {
-    title: 'North Sikkim 6N/7D Tour — Gangtok, Lachung & Lachen (₹22,000) | MyTravelExpert',
+    title: 'North Sikkim 6N/7D Tour — Gangtok, Lachung & Lachen | MyTravelExpert',
     description:
-      'Journey across Gangtok, Lachen, Gurudongmar Lake, Lachung & Yumthang Valley on our 6N/7D North Sikkim package (₹22,000/person)—request permits and a quote.'
+      'Journey across Gangtok, Lachen, Gurudongmar Lake, Lachung & Yumthang Valley on our 6N/7D North Sikkim package—request permits and a quote.'
   },
   'kalimpong-darjeeling-mirik': {
-    title: 'Darjeeling via Kalimpong & Mirik 4N/5D Tour (₹12,500) | MyTravelExpert',
+    title: 'Darjeeling via Kalimpong & Mirik 4N/5D Tour | MyTravelExpert',
     description:
-      'Visit Kalimpong, Darjeeling & Mirik Lake on a 4N/5D West Bengal hills package with Tiger Hill, Deolo Hill & IXB/NJP transfers (₹12,500/person)—enquire now.'
+      'Visit Kalimpong, Darjeeling & Mirik Lake on a 4N/5D West Bengal hills package with Tiger Hill, Deolo Hill & IXB/NJP transfers—enquire now.'
   },
   'bhutan-phuentsholing-thimphu-paro-5n-6d': {
-    title: 'Bhutan Overland Tour — Phuentsholing, Thimphu & Paro (₹27,500) | MyTravelExpert',
+    title: 'Bhutan Overland Tour — Phuentsholing, Thimphu & Paro | MyTravelExpert',
     description:
-      "Explore Phuentsholing, Thimphu, Punakha & Paro Tiger's Nest on our Bhutan overland tour from IXB/NJP with permits & stays (₹27,500/person)—request a quote."
+      "Explore Phuentsholing, Thimphu, Punakha & Paro Tiger's Nest on our Bhutan overland tour from IXB/NJP with permits & stays—request a quote."
   },
   'paro-tigers-nest-trekking-tour': {
-    title: "Bhutan Paro & Thimphu 4N/5D Tour — Tiger's Nest (₹15,000) | MyTravelExpert",
+    title: "Bhutan Paro & Thimphu 4N/5D Tour — Tiger's Nest | MyTravelExpert",
     description:
-      "Discover Bhutan on a 4N/5D Paro & Thimphu tour featuring the Tiger's Nest Monastery hike, Buddha Dordenma & Punakha excursion (₹15,000/person)—enquire now."
+      "Discover Bhutan on a 4N/5D Paro & Thimphu tour featuring the Tiger's Nest Monastery hike, Buddha Dordenma & Punakha excursion—enquire now."
   },
   'thimphu-cultural-spiritual-tour': {
-    title: 'Bhutan 3N/4D Cultural Tour — Thimphu & Paro (₹20,000) | MyTravelExpert',
+    title: 'Bhutan 3N/4D Cultural Tour — Thimphu & Paro | MyTravelExpert',
     description:
-      'Experience Thimphu, Dochula Pass, Punakha Dzong & Paro Taktsang on a 3N/4D Bhutan cultural tour with meals, stays & guide (₹20,000/person)—request a quote.'
+      'Experience Thimphu, Dochula Pass, Punakha Dzong & Paro Taktsang on a 3N/4D Bhutan cultural tour with meals, stays & guide—request a quote.'
   },
   'kalimpong-orchid-monastery-tour': {
-    title: 'Kalimpong, Gangtok & Darjeeling 4N/5D Tour (₹15,000) | MyTravelExpert',
+    title: 'Kalimpong, Gangtok & Darjeeling 4N/5D Tour | MyTravelExpert',
     description:
-      'Compare our published 4N/5D Himalayan circuit covering East Sikkim, South Sikkim & Darjeeling with stays, MAP meals & IXB/NJP pickup (₹15,000/person)—enquire.'
+      'Explore our curated 4N/5D Himalayan circuit covering East Sikkim, South Sikkim & Darjeeling with stays, MAP meals & IXB/NJP pickup—enquire.'
   },
   'darjeeling-tea-toy-train-tour': {
-    title: 'Darjeeling 3N/4D Tour — Tiger Hill & Toy Train (₹10,000) | MyTravelExpert',
+    title: 'Darjeeling 3N/4D Tour — Tiger Hill & Toy Train | MyTravelExpert',
     description:
-      'Enjoy a 3N/4D Darjeeling getaway featuring Tiger Hill sunrise, Batasia Loop, Ghoom Monastery, tea gardens & Mirik excursion (₹10,000/person)—enquire today.'
+      'Enjoy a 3N/4D Darjeeling getaway featuring Tiger Hill sunrise, Batasia Loop, Ghoom Monastery, tea gardens & Mirik excursion—enquire today.'
   },
   'lachung-yumthang-valley-tour': {
-    title: 'Sikkim 5N/6D Tour — Gangtok, Lachung & Pelling (₹18,000) | MyTravelExpert',
+    title: 'Sikkim 5N/6D Tour — Gangtok, Lachung & Pelling | MyTravelExpert',
     description:
-      'Visit Gangtok, Tsomgo Lake, Lachung, Yumthang Valley & Pelling on a 5N/6D Sikkim tour with IXB/NJP transfers & MAP stays (₹18,000/person)—request a quote.'
+      'Visit Gangtok, Tsomgo Lake, Lachung, Yumthang Valley & Pelling on a 5N/6D Sikkim tour with IXB/NJP transfers & MAP stays—request a quote.'
   },
   'gangtok-tsomgo-lake-tour': {
-    title: 'Sikkim & Nathula Pass 3N/4D Tour — Gangtok & Tsomgo (₹10,500) | MyTravelExpert',
+    title: 'Sikkim & Nathula Pass 3N/4D Tour — Gangtok & Tsomgo | MyTravelExpert',
     description:
-      'Explore Gangtok, Tsomgo Lake, Baba Mandir & Nathula Pass on a 3N/4D East Sikkim tour from IXB/NJP with stays and meals (₹10,500/person)—enquire on WhatsApp.'
+      'Explore Gangtok, Tsomgo Lake, Baba Mandir & Nathula Pass on a 3N/4D East Sikkim tour from IXB/NJP with stays and meals—enquire on WhatsApp.'
   },
   'sikkim-wonders-amp-gangtok': {
-    title: 'Sikkim 2N/3D Short Escape — Gangtok & Tsomgo Lake (₹7,500) | MyTravelExpert',
+    title: 'Sikkim 2N/3D Short Escape — Gangtok & Tsomgo Lake | MyTravelExpert',
     description:
-      'Take a quick 2N/3D Gangtok and Tsomgo Lake trip from Bagdogra (IXB) or NJP with Baba Mandir, hotel stay & private cab transfers (₹7,500/person)—enquire now.'
+      'Take a quick 2N/3D Gangtok and Tsomgo Lake trip from Bagdogra (IXB) or NJP with Baba Mandir, hotel stay & private cab transfers—enquire now.'
   },
   'sikkim-darj-via-pelling-5n-6d': {
-    title: 'Sikkim & Darjeeling via Pelling 5N/6D Tour (₹16,000) | MyTravelExpert',
+    title: 'Sikkim & Darjeeling via Pelling 5N/6D Tour | MyTravelExpert',
     description:
-      'Cover Gangtok, Tsomgo Lake, Pelling Skywalk & Darjeeling Tiger Hill on a 5N/6D Himalayan tour with IXB/NJP pickup & stays (₹16,000/person)—request a quote.'
+      'Cover Gangtok, Tsomgo Lake, Pelling Skywalk & Darjeeling Tiger Hill on a 5N/6D Himalayan tour with IXB/NJP pickup & stays—request a quote.'
   },
   'darjeeling-sikkim-via-peeling': {
-    title: 'Sikkim & Darjeeling 4N/5D Circuit Tour (₹16,000) | MyTravelExpert',
+    title: 'Sikkim & Darjeeling 4N/5D Circuit Tour | MyTravelExpert',
     description:
-      'Explore Gangtok, Tsomgo Lake, Pelling & Darjeeling on our published circuit with Bagdogra (IXB) / NJP transfers & MAP hotel stays (₹16,000/person)—enquire.'
+      'Explore Gangtok, Tsomgo Lake, Pelling & Darjeeling on our curated circuit with Bagdogra (IXB) / NJP transfers & MAP hotel stays—enquire.'
   }
 };
 
 /** Curated 140–160 char meta descriptions for all 6 partner hotels */
 const HOTEL_META_DESCRIPTIONS: Record<string, { title: string; description: string }> = {
   'kingston-gangtok': {
-    title: 'Kingston Gangtok Hotel (Upper Sichey, Sikkim) — ₹3,800/Night | MyTravelExpert',
+    title: 'Kingston Gangtok Hotel (Upper Sichey, Sikkim) | MyTravelExpert',
     description:
-      'Stay at Kingston by Yagi in Upper Sichey, Gangtok near MG Marg (₹3,800/night) with Deluxe, Super Deluxe & Suite rooms and dining—enquire for availability.'
+      'Stay at Kingston by Yagi in Upper Sichey, Gangtok near MG Marg with Deluxe, Super Deluxe & Suite rooms and dining—enquire for availability.'
   },
   'ep-plan-kava-suites-gangtok-darjeeling-namchi': {
-    title: 'Hotel Kava Suites Namchi (South Sikkim) — ₹2,500/Night | MyTravelExpert',
+    title: 'Hotel Kava Suites Namchi (South Sikkim) | MyTravelExpert',
     description:
-      'Book Hotel Kava Suites in Namchi, South Sikkim (₹2,500/night) near Char Dham, Samdruptse & Temi Tea Garden with Wi-Fi and parking—request dates on WhatsApp.'
+      'Book Hotel Kava Suites in Namchi, South Sikkim near Char Dham, Samdruptse & Temi Tea Garden with Wi-Fi and parking—request dates on WhatsApp.'
   },
   'gangtok-rufina': {
-    title: 'Rufina Pinasa Residency Gangtok (Sikkim) — ₹2,800/Night | MyTravelExpert',
+    title: 'Rufina Pinasa Residency Gangtok (Sikkim) | MyTravelExpert',
     description:
-      'Stay at Rufina Pinasa Residency in central Gangtok, Sikkim (₹2,800/night) with convenient access to MG Marg, monasteries & markets—enquire with our IXB desk.'
+      'Stay at Rufina Pinasa Residency in central Gangtok, Sikkim with convenient access to MG Marg, monasteries & markets—enquire with our IXB desk.'
   },
   'divine-darjeeling-vintage-property': {
-    title: 'Divine Himalayan Resort Darjeeling — ₹3,200/Night | MyTravelExpert',
+    title: 'Divine Himalayan Resort Darjeeling | MyTravelExpert',
     description:
-      'Reserve Divine Himalayan Resort in Darjeeling, West Bengal (₹3,200/night) featuring mountain views, restaurant dining & parking—check room dates on WhatsApp.'
+      'Reserve Divine Himalayan Resort in Darjeeling, West Bengal featuring mountain views, restaurant dining & parking—check room dates on WhatsApp.'
   },
   'divine-peeling-veg-viewpoint': {
-    title: 'Divine The Celeste Pelling (West Sikkim) — ₹3,500/Night | MyTravelExpert',
+    title: 'Divine The Celeste Pelling (West Sikkim) | MyTravelExpert',
     description:
-      'Book Divine The Celeste boutique hotel in Pelling, West Sikkim (₹3,500/night) near Pemayangtse Monastery & Kanchenjunga viewpoints—enquire for room rates.'
+      'Book Divine The Celeste boutique hotel in Pelling, West Sikkim near Pemayangtse Monastery & Kanchenjunga viewpoints—enquire for room rates.'
   },
   'rufina-premiere-hotels-amp-resorts': {
-    title: 'Rufina Premiere Hotels & Resorts Gangtok — ₹3,500/Night | MyTravelExpert',
+    title: 'Rufina Premiere Hotels & Resorts Gangtok | MyTravelExpert',
     description:
-      'Stay at Rufina Premiere Hotels & Resorts in Gangtok, Sikkim (₹3,500/night) with restaurant, lounge bar, room service & valley views—request availability now.'
+      'Stay at Rufina Premiere Hotels & Resorts in Gangtok, Sikkim with restaurant, lounge bar, room service & valley views—request availability now.'
   }
 };
 
@@ -546,10 +546,10 @@ export function resolveDynamicMeta(pathname: string): RouteMeta | null {
       const nights = pkg.days.filter((d) => d.stay).length;
       const custom = PACKAGE_META_DESCRIPTIONS[pkg.slug];
       return {
-        title: custom?.title || `${pkg.name} (${nights}N/${pkg.days.length}D — ${pkg.price_current}) | ${BRAND}`,
+        title: custom?.title || `${pkg.name} (${nights}N/${pkg.days.length}D) | ${BRAND}`,
         description:
           custom?.description ||
-          `Explore ${pkg.destination} on the ${pkg.name} (${nights}N/${pkg.days.length}D, ${pkg.price_current}/person) with IXB/NJP transfers and stays—enquire today.`,
+          `Explore ${pkg.destination} on the ${pkg.name} (${nights}N/${pkg.days.length}D) with IXB/NJP transfers and stays—enquire today.`,
         ...getImageMeta(pkg.image, `${pkg.name} — ${pkg.destination} tour itinerary`),
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -591,10 +591,10 @@ export function resolveDynamicMeta(pathname: string): RouteMeta | null {
       return {
         title:
           custom?.title ||
-          `${hotel.name} (${hotel.city}, ${hotel.state}) — ₹${hotel.price_current_inr.toLocaleString('en-IN')}/Night | ${BRAND}`,
+          `${hotel.name} (${hotel.city}, ${hotel.state}) | ${BRAND}`,
         description:
           custom?.description ||
-          `Book ${hotel.name} in ${hotel.city}, ${hotel.state} (₹${hotel.price_current_inr.toLocaleString('en-IN')}/night) with listed amenities and Bagdogra desk support.`,
+          `Book ${hotel.name} in ${hotel.city}, ${hotel.state} with listed amenities and Bagdogra desk support.`,
         ...getImageMeta(hotel.exterior_image, `${hotel.name} — ${hotel.image_caption}`),
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -695,7 +695,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     description: COMPANY_INFO.footer_promise,
     telephone: COMPANY_INFO.phone,
     email: COMPANY_INFO.email,
-    priceRange: '₹7,500 - ₹27,500',
+    priceRange: 'Bespoke Private Circuits',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Bhujiapani, M.E.S. Colony, P.O. & P.S. Bagdogra',
@@ -789,8 +789,11 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
             },
             offers: {
               '@type': 'Offer',
-              price: String(pkg.price_current_num),
-              priceCurrency: 'INR',
+              priceSpecification: {
+                '@type': 'PriceSpecification',
+                priceCurrency: 'INR',
+                description: 'Custom quotation on enquiry'
+              },
               url: canonicalUrl,
               seller: { '@id': `${BASE_URL}/#organization` }
             },
@@ -856,7 +859,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
               url: ogImage,
               caption: hotel.image_caption
             },
-            priceRange: `₹${hotel.price_current_inr} / night`,
+            priceRange: 'Partner Stay',
             address: {
               '@type': 'PostalAddress',
               ...(hotel.address ? { streetAddress: hotel.address } : {}),

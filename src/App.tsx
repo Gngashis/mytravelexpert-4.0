@@ -5,6 +5,7 @@ import { MonolithFooter } from './components/layout/MonolithFooter';
 import { Seo } from './components/seo/Seo';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
+import { LiveChatWidget } from './components/LiveChatWidget';
 
 import { HomePage } from './pages/HomePage';
 
@@ -74,6 +75,7 @@ export const App: React.FC = () => {
         </main>
         <MonolithFooter />
         <QuickEnquiryModal />
+        <LiveChatWidget />
       </div>
     </BrowserRouter>
   );

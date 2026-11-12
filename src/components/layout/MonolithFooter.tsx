@@ -262,13 +262,13 @@ export const MonolithFooter: React.FC = () => {
               {PACKAGES.slice(0, 7).map((p) => (
                 <li key={p.slug}>
                   <Link to={`/packages/${p.slug}`} className="hover:text-[#D96B27] transition-colors line-clamp-1">
-                    {p.name} ({p.price_current})
+                    {p.name}
                   </Link>
                 </li>
               ))}
               <li>
                 <Link to="/packages" className="text-[#D96B27] font-semibold hover:underline">
-                  All 16 Packages (₹7,500–₹27,500) →
+                  All 16 Packages →
                 </Link>
               </li>
             </ul>
@@ -283,7 +283,7 @@ export const MonolithFooter: React.FC = () => {
               {HOTELS.slice(0, 4).map((h) => (
                 <li key={h.slug}>
                   <Link to={`/hotels/${h.slug}`} className="hover:text-[#D96B27] transition-colors">
-                    {h.name} (₹{h.price_current_inr}/night)
+                    {h.name}
                   </Link>
                 </li>
               ))}
@@ -333,7 +333,7 @@ export const MonolithFooter: React.FC = () => {
             <span>© 2026 MyTravelExpert. All rights reserved. Jurisdiction: Siliguri, West Bengal.</span>
           </div>
           <div className="flex items-center gap-4">
-            <span>Currency: INR (₹) · GST extra as applicable</span>
+            <span>All itineraries customized transparently for your group</span>
             <Link to="/terms" className="hover:text-[#D96B27]">
               Terms
             </Link>

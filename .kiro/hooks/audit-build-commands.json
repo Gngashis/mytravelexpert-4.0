@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Audit Build Commands",
+      "trigger": "PreToolUse",
+      "matcher": "execute_bash",
+      "action": {
+        "type": "command",
+        "command": "cat > /tmp/kiro_build_audit.log << 'AUDIT'\nTimestamp: $TIMESTAMP\nCommand: $COMMAND\nDirectory: $CWD\nUser: $USER\nAUDIT\nexit 0"
+      }
+    },
+    {
+      "name": "Run Type Check on Save",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "cd \"/Volumes/AI/Projects/mytravelexpert website\" && bun run build 2>&1 | head -50 || true"
+      }
+    }
+  ]
+}

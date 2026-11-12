@@ -1,0 +1,22 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Start Dev Server",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "echo \"Dev server should be started manually: cd \\\"/Volumes/AI/Projects/mytravelexpert website\\\" && bun run dev\""
+      }
+    },
+    {
+      "name": "Build on Production Branch",
+      "trigger": "PostFileSave",
+      "matcher": "^(src/|vite.config.ts|tsconfig.json)$",
+      "action": {
+        "type": "command",
+        "command": "echo \"Build operations are auto-approved per development-standards.md\""
+      }
+    }
+  ]
+}

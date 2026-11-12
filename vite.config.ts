@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import aiPhotoStudioHandler from './api/ai-photo-studio';
+import aiChatHandler from './api/ai-chat';
 
 const slugify = (v: string): string =>
   v.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -67,10 +69,32 @@ function buildValidRouteSet(): Set<string> {
 function mteGenuine404Plugin(): Plugin {
   const validRoutes = buildValidRouteSet();
 
+  const apiMiddleware = (req: any, res: any, next: () => void) => {
+    const rawUrl = (req.url || '/').split('?')[0].split('#')[0];
+    if (rawUrl === '/api/ai-photo-studio') {
+      Promise.resolve(aiPhotoStudioHandler(req, res)).catch((err) => {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
+      });
+      return;
+    }
+    if (rawUrl === '/api/ai-chat') {
+      Promise.resolve(aiChatHandler(req, res)).catch((err) => {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
+      });
+      return;
+    }
+    next();
+  };
+
   const checkMiddleware = (req: any, res: any, next: () => void) => {
     const rawUrl = (req.url || '/').split('?')[0].split('#')[0];
     if (
       req.method === 'GET' &&
+      !rawUrl.startsWith('/api/') &&
       !rawUrl.startsWith('/@') &&
       !rawUrl.startsWith('/src/') &&
       !rawUrl.startsWith('/node_modules/') &&
@@ -99,9 +123,11 @@ function mteGenuine404Plugin(): Plugin {
   return {
     name: 'mte-genuine-404-status',
     configureServer(server) {
+      server.middlewares.use(apiMiddleware);
       server.middlewares.use(checkMiddleware);
     },
     configurePreviewServer(server) {
+      server.middlewares.use(apiMiddleware);
       server.middlewares.use(checkMiddleware);
     }
   };
@@ -118,6 +144,9 @@ export default defineConfig({
           }
           if (id.includes('node_modules/lucide-react')) {
             return 'vendor-icons';
+          }
+          if (id.includes('node_modules/three')) {
+            return 'vendor-three';
           }
           if (id.includes('/src/data/')) {
             return 'business-data';

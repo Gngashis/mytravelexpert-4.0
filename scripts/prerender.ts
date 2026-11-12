@@ -45,7 +45,7 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
     <li><a href="/packages">Himalayan Tour Packages</a></li>
     <li><a href="/hotels">Hotels &amp; Mountain Stays</a></li>
     <li><a href="/taxi">Mountain Taxi &amp; Airport Transfers</a></li>
-    <li><a href="/planner">Himalayan Trip Planner &amp; Budget Calculator</a></li>
+    <li><a href="/planner">Himalayan Trip Planner &amp; Itinerary Builder</a></li>
     <li><a href="/magazine">Eastern Himalayan Travel Journal</a></li>
     <li><a href="/contact">Contact Bagdogra Travel Desk</a></li>
     <li><a href="/about">About MyTravelExpert</a></li>
@@ -61,12 +61,12 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
   }
   if (pathname === '/' || pathname === '/packages') {
     extraLinks += `<section><h2>Published Himalayan Tour Packages</h2><ul>${PACKAGES.map(
-      (p) => `<li><a href="/packages/${p.slug}">${esc(p.name)} — ${esc(p.price_current)} (${esc(p.duration)})</a></li>`
+      (p) => `<li><a href="/packages/${p.slug}">${esc(p.name)} (${esc(p.duration)})</a></li>`
     ).join('')}</ul></section>`;
   }
   if (pathname === '/' || pathname === '/hotels') {
     extraLinks += `<section><h2>Partner Hotels in Sikkim &amp; Darjeeling</h2><ul>${HOTELS.map(
-      (h) => `<li><a href="/hotels/${h.slug}">${esc(h.name)} (${esc(h.city)}, ${esc(h.state)}) — ₹${h.price_current_inr}/night</a></li>`
+      (h) => `<li><a href="/hotels/${h.slug}">${esc(h.name)} (${esc(h.city)}, ${esc(h.state)})</a></li>`
     ).join('')}</ul></section>`;
   }
   if (pathname === '/' || pathname === '/magazine') {

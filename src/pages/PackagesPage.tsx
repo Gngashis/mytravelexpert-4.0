@@ -31,10 +31,10 @@ import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { NotFoundPage } from './NotFoundPage';
 
-type SortValue = 'featured' | 'price-asc' | 'price-desc';
+type SortValue = 'featured' | 'duration-asc' | 'duration-desc';
 type DiscoveryParamKey = 'q' | 'region' | 'duration' | 'destination' | 'sort';
 
-const SORT_OPTIONS: SortValue[] = ['featured', 'price-asc', 'price-desc'];
+const SORT_OPTIONS: SortValue[] = ['featured', 'duration-asc', 'duration-desc'];
 
 const canonicalOption = (options: string[], raw: string | null, fallback = 'All'): string => {
   const needle = (raw || '').trim().toLowerCase();
@@ -180,8 +180,8 @@ export const PackagesIndexPage: React.FC = () => {
         pkg.highlights.some((h) => h.toLowerCase().includes(q));
       return matchesRegionVal && matchesDest && matchesDur && matchesQ;
     }).sort((a, b) => {
-      if (sortBy === 'price-asc') return a.price_current_num - b.price_current_num;
-      if (sortBy === 'price-desc') return b.price_current_num - a.price_current_num;
+      if (sortBy === 'duration-asc') return a.days.length - b.days.length;
+      if (sortBy === 'duration-desc') return b.days.length - a.days.length;
       return a.source_id - b.source_id;
     });
   }, [query, selectedDest, selectedDuration, selectedRegion, sortBy]);
@@ -192,7 +192,7 @@ export const PackagesIndexPage: React.FC = () => {
       kind: 'package',
       title: pkg.name,
       subtitle: `${pkg.destination} · ${pkg.duration}`,
-      priceLabel: pkg.price_current,
+      priceLabel: 'Bespoke Circuit',
       slugOrLink: `/packages/${pkg.slug}`,
       image: pkg.image
     });
@@ -214,8 +214,7 @@ export const PackagesIndexPage: React.FC = () => {
             </h1>
             <p className="text-sm sm:text-base text-[#FBF9F4]/85 leading-relaxed font-light">
               Every itinerary includes Bagdogra Airport (IXB) / NJP Railway Station pickup &amp; drop, partner stays,
-              daily breakfast &amp; dinner (MAP), and dedicated mountain vehicles. All prices are
-              published verbatim in INR per person (₹7,500 to ₹27,500) on a 6-pax vehicle-sharing basis.
+              daily breakfast &amp; dinner (MAP), and dedicated mountain vehicles. Tailored quotations and private vehicle options confirmed by our Bagdogra desk.
             </p>
           </div>
         </div>
@@ -290,8 +289,8 @@ export const PackagesIndexPage: React.FC = () => {
                 className="w-full md:w-auto min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs font-mono-tech uppercase tracking-wider text-[#14211D]"
               >
                 <option value="featured">Sort: Catalogue Order (#1–#16)</option>
-                <option value="price-asc">Price: Low to High (₹7,500 → ₹27,500)</option>
-                <option value="price-desc">Price: High to Low (₹27,500 → ₹7,500)</option>
+                <option value="duration-asc">Duration: Shortest to Longest</option>
+                <option value="duration-desc">Duration: Longest to Shortest</option>
               </select>
             </div>
           </div>
@@ -424,7 +423,6 @@ export const PackagesIndexPage: React.FC = () => {
           )}
           {filtered.map((pkg) => {
             const saved = isPlaceSaved(`pkg-${pkg.slug}`);
-            const savings = pkg.price_original_num - pkg.price_current_num;
             const nightsCount = pkg.days.filter((d) => d.stay).length;
             const imgMeta = getImageMeta(pkg.image);
             return (
@@ -487,25 +485,18 @@ export const PackagesIndexPage: React.FC = () => {
                       ))}
                     </div>
 
-                    {/* Pricing Disclosure Qualification Badge */}
+                    {/* Circuit Inclusions Badge */}
                     <div className="text-[10.5px] font-mono-tech text-[#0D7A6F] bg-[#F3EFE6] px-2.5 py-1 rounded-lg border border-[#0D7A6F]/20 leading-tight">
-                      Per-person tariff based on party of 6 · Custom rates for couples &amp; private parties
+                      Dedicated vehicle transfers · Personalized itinerary for couples &amp; private parties
                     </div>
                   </div>
 
                   <div className="pt-4 border-t border-[#0D7A6F]/15 flex items-center justify-between gap-2">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono-tech text-xs line-through text-[#14211D]/45">{pkg.price_original}</span>
-                        {savings > 0 && (
-                          <span className="font-mono-tech text-[10px] text-[#0D7A6F] font-bold">
-                            Save {formatINR(savings)}
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-baseline gap-1">
-                        <span className="font-mono-tech text-xl font-bold text-[#14211D]">{pkg.price_current}</span>
-                      </div>
+                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F] font-bold block">
+                        Bespoke Circuit
+                      </span>
+                      <span className="font-mono-tech text-sm font-bold text-[#14211D]">Custom Quote on Request</span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
@@ -516,14 +507,14 @@ export const PackagesIndexPage: React.FC = () => {
                             type: 'package',
                             title: pkg.name,
                             subtitle: `${pkg.destination} · ${pkg.duration}`,
-                            priceLabel: pkg.price_current,
+                            priceLabel: 'Bespoke Circuit',
                             defaultDestination: pkg.destination,
                             defaultDuration: pkg.duration
                           })
                         }
                         className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-[#FBF9F4] hover:brightness-110 transition text-xs font-mono-tech font-bold cursor-pointer"
                       >
-                        Book Now
+                        Enquire
                       </button>
 
                       <Link
@@ -609,8 +600,6 @@ export const PackageDetailPage: React.FC = () => {
     });
   }, [pkg]);
 
-  const estimatedTotal = pkg.price_current_num * adults;
-
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !phone.trim()) return;
@@ -631,23 +620,20 @@ export const PackageDetailPage: React.FC = () => {
       email,
       phone,
       subjectOrItem: pkg.name,
-      amountLabel: `${pkg.price_current} × ${adults} Adults = ${formatINR(estimatedTotal)} (+ GST per Terms §2)`,
+      amountLabel: `Bespoke Quote Requested (${adults} Adults${children > 0 ? `, ${children} Children` : ''})`,
       details: {
         packageSlug: pkg.slug,
         destination: pkg.destination,
         duration: pkg.duration,
-        unitPriceINR: pkg.price_current,
         travelDate: travelDate || 'Flexible / To be confirmed',
         adults,
         children,
-        estimatedSubtotalINR: formatINR(estimatedTotal),
         specialRequests: specialRequests || 'None'
       }
     });
 
-    const waText = `Hello MyTravelExpert! I would like to confirm a Tour Package Booking (Ref: ${record.id}):
+    const waText = `Hello MyTravelExpert! I would like to request a Tour Package Quotation (Ref: ${record.id}):
 • Package: ${pkg.name} (${nightsCount}N / ${pkg.days.length}D)
-• Rate: ${pkg.price_current} per person
 • Travellers: ${adults} Adults, ${children} Children
 • Preferred Travel Date: ${travelDate || 'Flexible'}
 • Name: ${fullName}
@@ -706,7 +692,7 @@ export const PackageDetailPage: React.FC = () => {
                   kind: 'package',
                   title: pkg.name,
                   subtitle: `${pkg.destination} · ${pkg.duration}`,
-                  priceLabel: pkg.price_current,
+                  priceLabel: 'Bespoke Circuit',
                   slugOrLink: `/packages/${pkg.slug}`,
                   image: pkg.image
                 });
@@ -723,7 +709,7 @@ export const PackageDetailPage: React.FC = () => {
 
           <div className="max-w-4xl space-y-4">
             <span className="inline-block px-3 py-1 rounded-full bg-[#0D7A6F]/25 border border-[#0D7A6F]/40 text-[#0D7A6F] font-mono-tech text-[11px] uppercase tracking-widest">
-              PUBLISHED MYTRAVELEXPERT TARIFF · {nightsCount} NIGHTS / {pkg.days.length} DAYS
+              CURATED HIMALAYAN EXPEDITION · {nightsCount} NIGHTS / {pkg.days.length} DAYS
             </span>
             <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#FBF9F4]">
               {pkg.name}
@@ -737,13 +723,10 @@ export const PackageDetailPage: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div className="cream-glass-hud rounded-2xl p-4">
               <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/65 block">
-                Published Tariff
+                Circuit Quotation
               </span>
-              <div className="flex items-baseline gap-1.5 mt-1">
-                <span className="font-mono-tech text-xl font-bold text-[#14211D]">{pkg.price_current}</span>
-                <span className="font-mono-tech text-xs line-through text-[#14211D]/45">{pkg.price_original}</span>
-              </div>
-              <span className="font-mono-tech text-[10px] text-[#0D7A6F] font-bold">Per Pax (Group of 6)</span>
+              <p className="font-mono-tech text-lg font-bold text-[#14211D] mt-1">Bespoke Tour</p>
+              <span className="font-mono-tech text-[10px] text-[#0D7A6F] font-bold">Quoted on Request</span>
             </div>
 
             <div className="cream-glass-hud rounded-2xl p-4">
@@ -988,15 +971,12 @@ export const PackageDetailPage: React.FC = () => {
               <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold block">
                 DIRECT EXPEDITION RESERVATION
               </span>
-              <h2 className="font-serif-display text-2xl text-[#14211D] mt-1">Book or Enquire</h2>
-              <div className="flex items-baseline justify-between mt-1">
-                <div>
-                  <span className="font-mono-tech text-3xl font-bold text-[#14211D]">{pkg.price_current}</span>
-                </div>
-                <span className="font-mono-tech text-sm line-through text-[#14211D]/45">{pkg.price_original}</span>
+              <h2 className="font-serif-display text-2xl text-[#14211D] mt-1">Request Itinerary &amp; Quote</h2>
+              <div className="mt-1">
+                <span className="font-mono-tech text-2xl font-bold text-[#14211D]">Custom Private Circuit</span>
               </div>
               <p className="font-mono-tech text-[11px] text-[#14211D]/70 mt-1">
-                Quoted in INR · Verified base tariff for Group of 6 (Dedicated vehicle).
+                Dedicated vehicle &amp; MAP stays · Tailored for your party size.
               </p>
             </div>
 
@@ -1073,18 +1053,12 @@ export const PackageDetailPage: React.FC = () => {
                         }`}
                       >
                         <span>6+ Guests</span>
-                        <span className="text-[9px] opacity-85">Base Rate</span>
+                        <span className="text-[9px] opacity-85">Group Circuit</span>
                       </button>
                     </div>
-                    {adults < 6 ? (
-                      <p className="text-[10px] text-[#0D7A6F] font-mono-tech mt-1 bg-[#E8E2D5]/50 p-2 rounded-lg leading-relaxed">
-                        ℹ️ Published rate is based on 6 passengers. For {adults} guests in a private vehicle, our Bagdogra desk will confirm exact dedicated cab tariffs.
-                      </p>
-                    ) : (
-                      <p className="text-[10px] text-[#0D7A6F] font-mono-tech mt-1 bg-[#E8E2D5]/50 p-2 rounded-lg leading-relaxed">
-                        ✓ Verified base tariff: {pkg.price_current} per person on 6-pax vehicle sharing basis.
-                      </p>
-                    )}
+                    <p className="text-[10px] text-[#0D7A6F] font-mono-tech mt-1 bg-[#E8E2D5]/50 p-2 rounded-lg leading-relaxed">
+                      ℹ️ For {adults} guests in a private vehicle, our Bagdogra desk will confirm exact customized circuit inclusions.
+                    </p>
                   </div>
                   <div>
                     <label htmlFor="pkg-form-fullname" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
@@ -1205,9 +1179,9 @@ export const PackageDetailPage: React.FC = () => {
 
                   <div className="p-3.5 rounded-xl bg-[#E6F4EF] border border-[#00A99D]/30 flex items-center justify-between">
                     <span className="font-mono-tech text-xs text-[#153D35]">
-                      Est. Base ({adults} Adults × {pkg.price_current})
+                      Party Configuration
                     </span>
-                    <span className="font-mono-tech text-base font-bold text-[#087F5B]">{formatINR(estimatedTotal)}</span>
+                    <span className="font-mono-tech text-sm font-bold text-[#087F5B]">{adults} Adults{children > 0 ? `, ${children} Children` : ''}</span>
                   </div>
 
                   {bookingError && (
@@ -1220,7 +1194,7 @@ export const PackageDetailPage: React.FC = () => {
                     type="submit"
                     className="btn-himalayan-teal w-full py-4 px-6 font-mono-tech text-xs uppercase tracking-widest cursor-pointer"
                   >
-                    <span>Prepare Booking Enquiry ({pkg.price_current})</span>
+                    <span>Request Custom Circuit Quote</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </form>
@@ -1289,12 +1263,12 @@ export const PackageDetailPage: React.FC = () => {
       {/* Safe-Area Aware Sticky Booking Bar on Mobile */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0F2922]/95 backdrop-blur-md border-t border-[#FBF9F4]/15 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-2xl">
         <div>
-          <span className="font-mono-tech text-[10px] text-[#D96B27] uppercase tracking-wider block">From (6-Pax)</span>
-          <span className="font-mono-tech text-base font-bold text-[#FBF9F4]">{pkg.price_current}</span>
+          <span className="font-mono-tech text-[10px] text-[#D96B27] uppercase tracking-wider block">Bespoke Circuit</span>
+          <span className="font-mono-tech text-sm font-bold text-[#FBF9F4]">Custom Quote</span>
         </div>
         <div className="flex items-center gap-2">
           <a
-            href={buildWhatsAppUrl(`Hello MyTravelExpert! I am interested in ${pkg.name} (${pkg.price_current}). Please send me custom pricing and availability for ${adults} guests.`)}
+            href={buildWhatsAppUrl(`Hello MyTravelExpert! I am interested in ${pkg.name}. Please send me itinerary details and quotation for ${adults} guests.`)}
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[44px] px-4 py-2 rounded-xl bg-[#25D366] text-white font-mono-tech text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow"
@@ -1313,13 +1287,13 @@ export const PackageDetailPage: React.FC = () => {
                   type: 'package',
                   title: pkg.name,
                   subtitle: `${pkg.destination} · ${pkg.duration}`,
-                  priceLabel: pkg.price_current
+                  priceLabel: 'Bespoke Circuit'
                 });
               }
             }}
             className="min-h-[44px] px-4 py-2 rounded-xl bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-xs font-bold uppercase tracking-wider shadow cursor-pointer"
           >
-            <span>Book Now</span>
+            <span>Enquire</span>
           </button>
         </div>
       </div>

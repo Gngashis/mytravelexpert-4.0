@@ -147,8 +147,8 @@ export const QuickEnquiryModal: React.FC = () => {
     const lines = [
       `Namaste MyTravelExpert Bagdogra Desk!`,
       `I would like to request a confirmed Himalayan travel quote:`,
-      payload.title ? `• Selected Item: ${payload.title} (${payload.priceLabel || 'Published Tariff'})` : null,
-      selectedPkg ? `• Tour Package: ${selectedPkg.name} (${selectedPkg.price_current})` : null,
+      payload.title ? `• Selected Item: ${payload.title}` : null,
+      selectedPkg ? `• Tour Package: ${selectedPkg.name} (${selectedPkg.duration})` : null,
       `• Region / Circuit: ${destination}`,
       `• Duration: ${duration}`,
       `• Preferred Travel Date: ${travelDate || 'Flexible / Upcoming Season'}`,
@@ -159,7 +159,7 @@ export const QuickEnquiryModal: React.FC = () => {
       travellerPhone ? `• Phone / WhatsApp: ${travellerPhone}` : null,
       travellerEmail ? `• Email: ${travellerEmail}` : null,
       specialRequests ? `• Notes / Custom Requests: ${specialRequests}` : null,
-      `Please confirm permit requirements, hotel availability, and total INR quote (+ applicable GST).`
+      `Please confirm permit requirements, hotel availability, and custom itinerary quotation.`
     ].filter(Boolean);
     return lines.join('\n');
   };
@@ -361,7 +361,7 @@ export const QuickEnquiryModal: React.FC = () => {
                     <option value="">Custom / Tailor-Made Itinerary</option>
                     {PACKAGES.map((p) => (
                       <option key={p.slug} value={p.slug}>
-                        {p.name} — {p.price_current}
+                        {p.name} ({p.duration})
                       </option>
                     ))}
                   </select>
@@ -496,16 +496,13 @@ export const QuickEnquiryModal: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-[#E6F4EF] border border-[#00A99D]/30 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="text-[11px] font-mono-tech uppercase tracking-wider text-[#087F5B]">
-                      Indicative Package Tariff ({adults} Adults)
+                      Selected Circuit ({adults} Adults{children > 0 ? `, ${children} Children` : ''})
                     </div>
-                    <div className="text-lg font-bold text-[#153D35]">
-                      {formatINR(selectedPkg.price_current_num * adults)}{' '}
-                      <span className="text-xs font-normal text-[#153D35]/75">
-                        ({selectedPkg.price_current} · + applicable GST per Terms §2)
-                      </span>
+                    <div className="text-base font-bold text-[#153D35]">
+                      {selectedPkg.name}
                     </div>
                   </div>
-                  <span className="text-xs font-mono-tech px-2.5 py-1 rounded-full bg-[#F5B82E]/30 text-[#153D35] font-semibold">
+                  <span className="text-xs font-mono-tech px-2.5 py-1 rounded-full bg-[#0D7A6F]/20 text-[#087F5B] font-semibold">
                     {selectedPkg.duration}
                   </span>
                 </div>

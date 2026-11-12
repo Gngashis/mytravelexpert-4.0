@@ -69,7 +69,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
           title: h.name,
           subtitle: `${h.city}, ${h.state} · ${h.category}`,
           badge: h.address || `${h.city} Partner Property`,
-          price: `${formatINR(h.price_current_inr)} / night`,
+          price: 'Partner Stay',
           image: h.exterior_image,
           href: `/hotels/${h.slug}`
         }))
@@ -88,7 +88,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             num: `0${i + 1}`,
             subtitle: `${pkg.destination} · ${pkg.duration}`,
             badge: `Group: ${pkg.group_size} · ${pkg.difficulty}`,
-            price: pkg.price_current,
+            price: 'Bespoke Tour',
             image: pkg.image,
             href: `/packages/${pkg.slug}`
           }));
@@ -100,7 +100,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             id: `${h.slug}-primary`,
             name: h.name,
             sub: `${h.city} · ${h.category}`,
-            price: `${formatINR(h.price_current_inr)} / night`,
+            price: 'Partner Stay',
             tag: h.room_types?.[0]?.split('(')[0]?.trim() || 'Deluxe Room',
             image: h.exterior_image,
             href: `/hotels/${h.slug}`
@@ -109,7 +109,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             id: `${h.slug}-view`,
             name: `${h.name} · ${h.city}`,
             sub: h.amenities.slice(0, 2).join(' · '),
-            price: `${formatINR(h.price_current_inr)} / night`,
+            price: 'Partner Stay',
             tag: h.room_types?.[1]?.split('(')[0]?.trim() || 'Valley View',
             image: h.suite_image,
             href: `/hotels/${h.slug}`
@@ -119,8 +119,8 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
           id: p.slug,
           name: p.name,
           sub: `${p.destination} · ${p.duration}`,
-          price: p.price_current,
-          tag: p.price_original ? `Was ${p.price_original}` : p.duration,
+          price: 'Bespoke Tour',
+          tag: p.duration,
           image: p.image,
           href: `/packages/${p.slug}`
         }));

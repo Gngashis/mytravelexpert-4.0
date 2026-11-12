@@ -378,7 +378,7 @@ export const MagazineDetailPage: React.FC = () => {
                     <p className="text-xs text-[#0B1118]/70 line-clamp-2 mt-1">{pkg.overview}</p>
                   </div>
                   <div className="pt-3 border-t border-[#0B1118]/10 flex items-center justify-between font-mono text-xs">
-                    <span className="font-bold text-[#087F5B]">{pkg.price_current} / person</span>
+                    <span className="font-bold text-[#087F5B]">Bespoke Himalayan Journey</span>
                     <span className="text-[#C87D4B] inline-flex items-center gap-1">View Package <ArrowUpRight className="w-3.5 h-3.5" /></span>
                   </div>
                 </Link>
@@ -430,7 +430,7 @@ export const MagazineDetailPage: React.FC = () => {
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl">Explore Tour Packages, Trip Planner &amp; Custom Quotes</h2>
             <p className="text-xs text-white/70">
-              All 16 circuits include Bagdogra (IXB) / NJP transfers, stays, and MAP meals (₹7,500 – ₹27,500/pax).
+              All 16 circuits include Bagdogra (IXB) / NJP transfers, partner stays, and MAP meals with tailored group quotations.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">

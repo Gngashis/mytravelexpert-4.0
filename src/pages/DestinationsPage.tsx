@@ -24,17 +24,18 @@ import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { EasternHimalayasMap } from '../components/motionsites/EasternHimalayasMap';
 import { HimalayanGatewayGlobe } from '../components/motionsites/HimalayanGatewayGlobe';
+import { FunctionalTravelGlobe } from '../components/globe/FunctionalTravelGlobe';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { NotFoundPage } from './NotFoundPage';
 
 export const DestinationsIndexPage: React.FC = () => {
-  const [regionFilter, setRegionFilter] = useState<'All' | 'Sikkim' | 'West Bengal' | 'Bhutan'>('All');
+  const [regionFilter, setRegionFilter] = useState<'All' | 'Sikkim' | 'West Bengal' | 'Bhutan' | 'Assam' | 'Meghalaya' | 'Arunachal Pradesh'>('All');
   const [, setTick] = useState(0);
 
   const filtered = DESTINATIONS.filter((d) => {
     if (regionFilter === 'All') return true;
-    if (regionFilter === 'Bhutan') return d.country === 'Bhutan';
+    if (regionFilter === 'Bhutan') return d.country === 'Bhutan' || d.state_region === 'Bhutan';
     return d.state_region === regionFilter;
   });
 
@@ -46,18 +47,18 @@ export const DestinationsIndexPage: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#14211D]/15">
           <div>
             <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
-              12 Eastern Himalayan Destinations · Sikkim, Darjeeling, Dooars &amp; Bhutan
+              15 Eastern Himalayan Destinations · Sikkim, Darjeeling, Dooars, Bhutan, Assam, Meghalaya &amp; Arunachal Pradesh
             </span>
             <h1 className="font-serif-display text-4xl sm:text-6xl text-[#14211D] mt-2">
               Eastern Himalayan Destinations
             </h1>
             <p className="text-sm sm:text-base text-[#14211D]/80 mt-2 max-w-2xl">
-              Discover all 12 published destinations—from the 8 package hubs (Sikkim, Darjeeling, Bhutan, Kurseong, Zuluk, Dooars, Lachen, Kalimpong) to the 4 tranquil retreat guides (Ravangla, Mirik, Pelling, Lachung).
+              Discover all 15 published destinations—from the 8 package hubs (Sikkim, Darjeeling, Bhutan, Kurseong, Zuluk, Dooars, Lachen, Kalimpong) to the custom guide hubs across the Eastern Himalayas and Northeast (Ravangla, Mirik, Pelling, Lachung, Assam, Meghalaya, Arunachal Pradesh).
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {(['All', 'Sikkim', 'West Bengal', 'Bhutan'] as const).map((tab) => (
+            {(['All', 'Sikkim', 'West Bengal', 'Bhutan', 'Assam', 'Meghalaya', 'Arunachal Pradesh'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -68,7 +69,7 @@ export const DestinationsIndexPage: React.FC = () => {
                     : 'bg-[#E2DBD0] text-[#14211D] hover:bg-[#0D7A6F]/20'
                 }`}
               >
-                {tab === 'All' ? 'All 12 Hubs' : tab}
+                {tab === 'All' ? 'All 15 Hubs' : tab}
               </button>
             ))}
           </div>
@@ -140,11 +141,9 @@ export const DestinationsIndexPage: React.FC = () => {
 
                   <div className="pt-6 border-t border-[#FFFDF7]/15 flex items-center justify-between gap-3">
                     <div>
-                      <span className="font-mono-tech text-xs text-[#FFFDF7]/70 block">Starting Tariff</span>
+                      <span className="font-mono-tech text-xs text-[#FFFDF7]/70 block">Plan Your Journey</span>
                       <span className="font-mono-tech text-xl font-bold text-[#F5B82E]">
-                        {filtered[0].starting_price_inr
-                          ? `${formatINR(filtered[0].starting_price_inr)} /pax`
-                          : 'Bespoke Quote'}
+                        Bespoke Himalayan Circuit
                       </span>
                     </div>
                     <Link
@@ -203,9 +202,7 @@ export const DestinationsIndexPage: React.FC = () => {
                           kind: 'destination',
                           title: dest.name,
                           subtitle: `${dest.city}, ${dest.state_region}`,
-                          priceLabel: dest.starting_price_inr
-                            ? `From ${formatINR(dest.starting_price_inr)}/pax`
-                            : 'Custom Enquiry',
+                          priceLabel: 'Bespoke Himalayan Journey',
                           slugOrLink: `/destinations/${dest.slug}`,
                           image: dest.image
                         });
@@ -235,9 +232,7 @@ export const DestinationsIndexPage: React.FC = () => {
                     </p>
                     <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#FFFDF7]/15 font-mono-tech text-xs text-[#FFFDF7]">
                       <span className="text-[#00C4B4] font-bold">
-                        {dest.starting_price_inr
-                          ? `From ${formatINR(dest.starting_price_inr)} /pax`
-                          : 'Enquire for Custom Tour'}
+                        Bespoke Himalayan Journey
                       </span>
                       <span className="text-[#F5B82E] group-hover:text-[#FF704F] flex items-center gap-1 transition-colors font-semibold">
                         <span>Field Guide</span>
@@ -262,9 +257,9 @@ export const DestinationsIndexPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-20">
+      <div className="mt-20 space-y-16">
+        <FunctionalTravelGlobe />
         <HimalayanGatewayGlobe />
-        <EasternHimalayasMap />
       </div>
     </div>
   );
@@ -286,7 +281,6 @@ export const DestinationDetailPage: React.FC = () => {
 
   const [activeHotspot, setActiveHotspot] = useState(0);
   const [audioOn, setAudioOn] = useState(false);
-  const [inrInput, setInrInput] = useState<number>(dest.starting_price_inr || 15000);
   const [sightIdx, setSightIdx] = useState<number>(0);
 
   // Web Audio API subtle mountain wind/stream synthesizer
@@ -463,10 +457,10 @@ export const DestinationDetailPage: React.FC = () => {
             </div>
             <div className="p-4 sm:p-5">
               <span className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#00C4B4]">
-                04 · STARTING TARIFF
+                04 · ITINERARY QUOTATION
               </span>
               <span className="font-mono-tech text-lg sm:text-xl font-semibold text-[#F5B82E] mt-1 block">
-                {dest.starting_price_inr ? `${formatINR(dest.starting_price_inr)} /person` : 'Bespoke Quote'}
+                Bespoke Himalayan Journey
               </span>
             </div>
           </div>
@@ -541,9 +535,7 @@ export const DestinationDetailPage: React.FC = () => {
                     type: 'destination',
                     title: dest.name,
                     subtitle: `${dest.city}, ${dest.state_region} · ${dest.coordinates.label}`,
-                    priceLabel: dest.starting_price_inr
-                      ? `From ${formatINR(dest.starting_price_inr)} /pax`
-                      : 'Bespoke Circuit',
+                    priceLabel: 'Bespoke Himalayan Circuit',
                     defaultDestination: dest.name
                   })
                 }
@@ -749,20 +741,8 @@ export const DestinationDetailPage: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#E2DBD0] border border-[#14211D]/15 flex flex-wrap items-center gap-3 font-mono-tech text-xs">
-            <span className="text-[#14211D] font-medium">Indicative Conversion:</span>
-            <input
-              type="number"
-              aria-label="INR amount to convert"
-              value={inrInput}
-              onChange={(e) => setInrInput(Math.max(0, Number(e.target.value)))}
-              className="w-24 px-2 py-1 rounded bg-[#FBF9F4] border border-[#14211D]/20 text-[#14211D] font-semibold"
-            />
-            <span className="text-[#0D7A6F] font-bold">
-              ≈ ${(inrInput / 84.5).toFixed(0)} USD / €{(inrInput / 91.2).toFixed(0)} EUR
-            </span>
-            <span className="text-[10px] text-[#14211D]/60">
-              (Static reference baseline)
-            </span>
+            <span className="text-[#14211D] font-medium">Trip Advisory:</span>
+            <span className="text-[#0D7A6F] font-bold">Custom itemized quotations provided transparently by Bagdogra operations desk</span>
           </div>
         </div>
 
@@ -800,17 +780,14 @@ export const DestinationDetailPage: React.FC = () => {
                     <h3 className="font-serif-display text-2xl text-[#14211D]">{pkg.name}</h3>
                     <p className="text-xs text-[#14211D]/75 mt-2 line-clamp-3">{pkg.overview}</p>
                     <div className="mt-3 p-2 rounded-lg bg-[#FBF9F4] border border-[#14211D]/10 text-[10.5px] font-mono-tech text-[#0D7A6F]">
-                      Per-person tariff based on party of 6 · Custom rates for couples
+                      Bespoke Himalayan journey tailored for your group
                     </div>
                   </div>
                 </div>
                 <div className="p-5 pt-3 border-t border-[#14211D]/10 flex items-center justify-between">
                   <div>
-                    <span className="block font-mono-tech text-[10px] line-through text-[#14211D]/45">
-                      {pkg.price_original}
-                    </span>
                     <span className="font-mono-tech text-base font-bold text-[#0D7A6F]">
-                      {pkg.price_current}
+                      Plan Your Circuit
                     </span>
                   </div>
                   <Link

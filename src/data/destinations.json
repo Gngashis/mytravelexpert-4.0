@@ -231,7 +231,7 @@
       "Kanchenjunga viewpoints"
     ],
     "packages": [
-      "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D"
+      "Sikkim & Darjeeling (via Pelling Skywalk) \u2013 5N/6D"
     ],
     "package_slugs": [
       "sikkim-darj-via-pelling-5n-6d",
@@ -254,7 +254,7 @@
       "Nature walks"
     ],
     "packages": [
-      "Darjeeling & Kalimpong Heritage – 4N/5D"
+      "Darjeeling & Kalimpong Heritage \u2013 4N/5D"
     ],
     "package_slugs": [
       "kalimpong-darjeeling-mirik"
@@ -279,10 +279,10 @@
       "Rabdentse Ruins"
     ],
     "packages": [
-      "Darjeeling, Pelling & Zuluk Grand Circuit – 5N/6D",
-      "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D",
-      "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D",
-      "Darjeeling & Sikkim Ridge Explorer (via Pelling) – 5N/6D"
+      "Darjeeling, Pelling & Zuluk Grand Circuit \u2013 5N/6D",
+      "Sikkim Panoramas (Gangtok, Lachung & Pelling) \u2013 5N/6D",
+      "Sikkim & Darjeeling (via Pelling Skywalk) \u2013 5N/6D",
+      "Darjeeling & Sikkim Ridge Explorer (via Pelling) \u2013 5N/6D"
     ],
     "package_slugs": [
       "Darjeeling-pelling-zuluk",
@@ -309,12 +309,73 @@
       "Lachung Village"
     ],
     "packages": [
-      "Sikkim Alpine Odyssey (Gangtok, Lachung & Lachen) – 6N/7D",
-      "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D"
+      "Sikkim Alpine Odyssey (Gangtok, Lachung & Lachen) \u2013 6N/7D",
+      "Sikkim Panoramas (Gangtok, Lachung & Pelling) \u2013 5N/6D"
     ],
     "package_slugs": [
       "gangtok-lachung-lachen",
       "lachung-yumthang-valley-tour"
     ]
+  },
+  {
+    "name": "Assam - Gateway to the Northeast",
+    "slug": "assam-guwahati-kaziranga",
+    "country": "India",
+    "state_region": "Assam",
+    "city": "Guwahati",
+    "package_count": 0,
+    "best_time": "October to April",
+    "starting_price_inr": null,
+    "altitude": null,
+    "attractions": [
+      "Kaziranga National Park (UNESCO World Heritage Site)",
+      "Kamakhya Temple",
+      "Umananda Island (Peacock Island)",
+      "Assam State Museum",
+      "Brahmaputra River cruise"
+    ],
+    "packages": [],
+    "package_slugs": []
+  },
+  {
+    "name": "Meghalaya - The Abode of Clouds",
+    "slug": "meghalaya-shillong-cherrapunji",
+    "country": "India",
+    "state_region": "Meghalaya",
+    "city": "Shillong",
+    "package_count": 0,
+    "best_time": "October to June",
+    "starting_price_inr": null,
+    "altitude": null,
+    "attractions": [
+      "Living Root Bridges (Cherrapunji / Sohra)",
+      "Nohkalikai Falls",
+      "Umiam Lake",
+      "Elephant Falls",
+      "Shillong Peak",
+      "Mawlynnong Village"
+    ],
+    "packages": [],
+    "package_slugs": []
+  },
+  {
+    "name": "Arunachal Pradesh - Land of the Rising Sun",
+    "slug": "arunachal-pradesh-tawang-ziro",
+    "country": "India",
+    "state_region": "Arunachal Pradesh",
+    "city": "Itanagar",
+    "package_count": 0,
+    "best_time": "October to April",
+    "starting_price_inr": null,
+    "altitude": null,
+    "attractions": [
+      "Tawang Monastery",
+      "Sela Pass",
+      "Namdapha National Park",
+      "Ziro Valley",
+      "Bomdila"
+    ],
+    "packages": [],
+    "package_slugs": []
   }
 ]

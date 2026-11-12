@@ -702,8 +702,7 @@ export const HimalayanGatewayGlobe: React.FC = () => {
                     {matchedPackage.name}
                   </div>
                   <div className="font-mono-tech text-xs text-[#00C4B4] mt-0.5">
-                    {matchedPackage.price_current}{' '}
-                    <span className="line-through text-[#FFFDF7]/50 ml-1">{matchedPackage.price_original}</span>
+                    Bespoke Circuit · Custom Quote
                   </div>
                 </div>
                 <Link
@@ -722,7 +721,7 @@ export const HimalayanGatewayGlobe: React.FC = () => {
                       type: 'destination',
                       title: selectedHub.name,
                       subtitle: `${selectedHub.altitude} · ${selectedHub.transferFromIXB}`,
-                      priceLabel: matchedPackage.price_current,
+                      priceLabel: 'Bespoke Circuit',
                       defaultDestination: selectedHub.name
                     })
                   }

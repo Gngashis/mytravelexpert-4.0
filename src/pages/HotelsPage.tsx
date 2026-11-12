@@ -107,16 +107,6 @@ export const HotelsPage: React.FC = () => {
     return diff > 0 ? diff : 1;
   })();
 
-  const roomsCountNum = parseInt(rooms, 10) || 1;
-  const roomTierSurplus = (() => {
-    const rt = selectedRoomType.toLowerCase();
-    if (rt.includes('suite')) return 1200;
-    if (rt.includes('deluxe') || rt.includes('view') || rt.includes('valley')) return 600;
-    return 0;
-  })();
-  const effectiveNightlyRate = activeHotel.price_current_inr + roomTierSurplus;
-  const estimatedStayTotal = effectiveNightlyRate * nightsCount * roomsCountNum;
-
   const handleHotelBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !email || !phone || !checkIn || !checkOut) return;
@@ -127,7 +117,7 @@ export const HotelsPage: React.FC = () => {
       email,
       phone,
       subjectOrItem: `${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})`,
-      amountLabel: `${formatINR(effectiveNightlyRate)}/night × ${nightsCount}N × ${rooms} = ${formatINR(estimatedStayTotal)}`,
+      amountLabel: `${rooms} (${selectedRoomType}) × ${nightsCount} Night(s) — Availability & Tariff on Request`,
       details: {
         hotelSlug: activeHotel.slug,
         city: `${activeHotel.city}, ${activeHotel.state}`,
@@ -137,18 +127,14 @@ export const HotelsPage: React.FC = () => {
         guests,
         rooms,
         roomCategory: selectedRoomType,
-        roomTierSurplusINR: formatINR(roomTierSurplus),
-        tariffPerNightINR: formatINR(effectiveNightlyRate),
-        estimatedTotalINR: formatINR(estimatedStayTotal),
         specialRequests: specialRequests || 'None'
       }
     });
 
-    const waText = `Hello MyTravelExpert! I would like to book a hotel stay (Ref: ${record.id}):
+    const waText = `Hello MyTravelExpert! I would like to check availability for a hotel stay (Ref: ${record.id}):
 • Property: ${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})
 • Check-In: ${checkIn} | Check-Out: ${checkOut} (${nightsCount} Night/s)
 • Rooms & Guests: ${rooms} (${selectedRoomType}) · ${guests}
-• Rate: ${formatINR(effectiveNightlyRate)} /night${roomTierSurplus > 0 ? ` (includes ${formatINR(roomTierSurplus)} tier upgrade)` : ''} (Est. Total: ${formatINR(estimatedStayTotal)})
 • Guest Name: ${fullName} (${phone})
 • Notes: ${specialRequests || 'None'}`;
 
@@ -173,7 +159,7 @@ export const HotelsPage: React.FC = () => {
         <p className="text-sm sm:text-base text-[#14211D]/80 mt-2 max-w-2xl">
           {normalizedSlug
             ? activeHotel.description
-            : 'Compare 6 partner properties across Gangtok, Darjeeling, Pelling, and Namchi (₹2,500–₹3,800/night) with published room categories, amenities, and Bagdogra desk booking support.'}
+            : 'Compare 6 partner properties across Gangtok, Darjeeling, Pelling, and Namchi with verified room categories, amenities, and Bagdogra desk booking support.'}
         </p>
 
         {/* Ethical Transparency Banner */}
@@ -261,8 +247,8 @@ export const HotelsPage: React.FC = () => {
                       <span className="px-2.5 py-1 rounded-full bg-[#0F2922]/80 backdrop-blur-md text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider">
                         {hotel.city}, {hotel.state}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#D96B27] text-white font-mono-tech text-[10px] font-bold">
-                        {hotel.discount_label}
+                      <span className="px-2.5 py-1 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-[10px] font-bold">
+                        Partner Stay
                       </span>
                     </div>
                     <div className="absolute bottom-4 left-4 right-4 text-[#FBF9F4]">
@@ -274,15 +260,10 @@ export const HotelsPage: React.FC = () => {
                         <p className="text-[11px] text-[#FBF9F4]/75">Also known as: {hotel.also_known_as}</p>
                       )}
                       <div className="mt-2 pt-2 border-t border-[#FBF9F4]/15 flex items-baseline justify-between">
-                        <div>
-                          <span className="font-mono-tech text-lg font-bold text-[#D96B27]">
-                            {formatINR(hotel.price_current_inr)}
-                          </span>
-                          <span className="font-mono-tech text-xs line-through text-[#FBF9F4]/50 ml-1.5">
-                            {formatINR(hotel.price_original_inr)}
-                          </span>
-                        </div>
-                        <span className="font-mono-tech text-[10px] text-[#FBF9F4]/80">/ night</span>
+                        <span className="font-mono-tech text-xs font-bold text-[#D96B27]">
+                          Partner Stay
+                        </span>
+                        <span className="font-mono-tech text-[10px] text-[#FBF9F4]/80">Rates on Enquiry</span>
                       </div>
                     </div>
                   </div>
@@ -321,8 +302,8 @@ export const HotelsPage: React.FC = () => {
                   <span className="px-2.5 py-0.5 rounded-full bg-[#E2DBD0] text-[#0F2922] font-mono-tech text-[10px] uppercase font-bold tracking-wider">
                     {activeHotel.category} · {activeHotel.city}
                   </span>
-                  <span className="font-mono-tech text-[11px] text-[#D96B27] font-bold">
-                    {activeHotel.discount_label}
+                  <span className="font-mono-tech text-[11px] text-[#0D7A6F] font-bold">
+                    Partner Property
                   </span>
                   {activeHotel.photos > 0 ? (
                     <span className="px-2 py-0.5 rounded-full bg-[#0D7A6F]/15 text-[#0D7A6F] font-mono-tech text-[10px] font-semibold flex items-center gap-1">
@@ -353,7 +334,7 @@ export const HotelsPage: React.FC = () => {
                     kind: 'hotel',
                     title: activeHotel.name,
                     subtitle: `${activeHotel.city}, ${activeHotel.state}`,
-                    priceLabel: `${formatINR(effectiveNightlyRate)} /night`,
+                    priceLabel: 'Partner Stay',
                     slugOrLink: `/hotels/${activeHotel.slug}`,
                     image: activeHotel.exterior_image
                   });
@@ -400,16 +381,10 @@ export const HotelsPage: React.FC = () => {
                   <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold">
                     SELECT ROOM TIER &amp; AMBIENCE
                   </span>
-                  {roomTierSurplus > 0 && (
-                    <span className="font-mono-tech text-[10px] text-[#D96B27] font-semibold">
-                      +{formatINR(roomTierSurplus)}/night upgrade applied
-                    </span>
-                  )}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {activeHotel.room_types.map((rt) => {
                     const isSelected = selectedRoomType === rt;
-                    const tierExtra = rt.toLowerCase().includes('suite') ? 1200 : (rt.toLowerCase().includes('deluxe') || rt.toLowerCase().includes('view') ? 600 : 0);
                     return (
                       <button
                         key={rt}
@@ -423,11 +398,6 @@ export const HotelsPage: React.FC = () => {
                       >
                         <div className="flex items-center justify-between w-full">
                           <BedDouble className={`w-3.5 h-3.5 ${isSelected ? 'text-[#D96B27]' : 'text-[#0D7A6F]'}`} />
-                          {tierExtra > 0 && (
-                            <span className={`font-mono text-[9px] ${isSelected ? 'text-[#D96B27]' : 'text-[#0D7A6F]'}`}>
-                              +{formatINR(tierExtra)}
-                            </span>
-                          )}
                         </div>
                         <span className="font-medium block mt-1 leading-snug">{rt}</span>
                       </button>
@@ -440,17 +410,11 @@ export const HotelsPage: React.FC = () => {
             <div className="pt-4 border-t border-[#14211D]/10 flex items-center justify-between gap-2">
               <div>
                 <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/60 block">
-                  EFFECTIVE TARIFF
+                  AVAILABILITY STATUS
                 </span>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-mono-tech text-2xl font-bold text-[#14211D]">
-                    {formatINR(effectiveNightlyRate)}
-                  </span>
-                  <span className="font-mono-tech text-xs line-through text-[#14211D]/40">
-                    {formatINR(activeHotel.price_original_inr + roomTierSurplus)}
-                  </span>
-                  <span className="font-mono-tech text-xs text-[#14211D]/70">/ night</span>
-                </div>
+                <span className="font-mono-tech text-lg font-bold text-[#14211D]">
+                  Partner Stay Availability
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -460,7 +424,7 @@ export const HotelsPage: React.FC = () => {
                       type: 'hotel',
                       title: activeHotel.name,
                       subtitle: `${activeHotel.city}, ${activeHotel.state} · ${selectedRoomType}`,
-                      priceLabel: `${formatINR(effectiveNightlyRate)} /night`
+                      priceLabel: 'Partner Stay'
                     })
                   }
                   className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold hover:brightness-110 transition cursor-pointer flex items-center"
@@ -533,8 +497,8 @@ export const HotelsPage: React.FC = () => {
                       <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px]">
                         {hotel.city}, {hotel.state}
                       </span>
-                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#D96B27] text-white font-mono-tech text-[10px] font-bold">
-                        {hotel.discount_label}
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-[10px] font-bold">
+                        Partner Stay
                       </span>
                       <span className="absolute bottom-2.5 left-3 right-3 font-mono-tech text-[9.5px] text-[#0D7A6F] bg-white/90 px-2 py-0.5 rounded w-fit truncate font-semibold">
                         {hotel.image_caption}
@@ -570,11 +534,8 @@ export const HotelsPage: React.FC = () => {
                   </div>
                   <div className="px-5 py-3.5 bg-[#F3EFE6] border-t border-[#14211D]/10 flex items-center justify-between">
                     <div>
-                      <span className="font-mono-tech text-lg font-bold text-[#14211D]">{formatINR(hotel.price_current_inr)}</span>
-                      <span className="font-mono-tech text-xs line-through text-[#14211D]/45 ml-1.5">
-                        {formatINR(hotel.price_original_inr)}
-                      </span>
-                      <span className="font-mono-tech text-[10px] text-[#14211D]/65"> / night</span>
+                      <span className="font-mono-tech text-xs font-bold text-[#0D7A6F] block uppercase tracking-wider">Partner Stay</span>
+                      <span className="font-mono-tech text-[11px] text-[#14211D]/75">Verified Room Inventory</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <button
@@ -585,12 +546,12 @@ export const HotelsPage: React.FC = () => {
                             type: 'hotel',
                             title: hotel.name,
                             subtitle: `${hotel.city}, ${hotel.state} · ${hotel.category}`,
-                            priceLabel: `${formatINR(hotel.price_current_inr)} /night`
+                            priceLabel: 'Partner Stay'
                           });
                         }}
                         className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-white font-mono-tech text-[11px] uppercase font-bold hover:brightness-110 transition cursor-pointer flex items-center"
                       >
-                        Book Stay
+                        Enquire Stay
                       </button>
                     </div>
                   </div>
@@ -608,9 +569,7 @@ export const HotelsPage: React.FC = () => {
             </span>
             <h2 className="font-serif-display text-2xl sm:text-3xl mt-1 text-[#14211D]">Reserve {activeHotel.name}</h2>
             <p className="text-xs text-[#14211D]/75 mt-0.5">
-              {activeHotel.city}, {activeHotel.state} · Base Rate:{' '}
-              <strong>{formatINR(effectiveNightlyRate)}/night</strong>
-              {roomTierSurplus > 0 && <span className="text-[#D96B27]"> (incl. {formatINR(roomTierSurplus)} tier upgrade)</span>}
+              {activeHotel.city}, {activeHotel.state} · Verified Partner Stay
             </p>
 
             {submittedHotelBooking ? (
@@ -659,7 +618,7 @@ export const HotelsPage: React.FC = () => {
                   >
                     {HOTELS.map((h) => (
                       <option key={h.slug} value={h.slug}>
-                        {h.name} ({h.city}) — {formatINR(h.price_current_inr)}/night
+                        {h.name} ({h.city})
                       </option>
                     ))}
                   </select>
@@ -797,16 +756,16 @@ export const HotelsPage: React.FC = () => {
 
                 <div className="p-3.5 rounded-xl bg-[#F3EFE6] border border-[#14211D]/10 flex items-center justify-between">
                   <span className="font-mono-tech text-xs text-[#14211D]">
-                    {nightsCount} Night(s) × {rooms} ({selectedRoomType})
+                    Stay Selection
                   </span>
-                  <span className="font-mono-tech text-base font-bold text-[#0D7A6F]">{formatINR(estimatedStayTotal)}</span>
+                  <span className="font-mono-tech text-xs font-bold text-[#0D7A6F]">{nightsCount} Night(s) · {rooms}</span>
                 </div>
 
                 <button
                   type="submit"
                   className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs uppercase tracking-widest font-bold hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <span>Prepare Stay Enquiry ({formatINR(effectiveNightlyRate)}/night)</span>
+                  <span>Request Stay Availability &amp; Quote</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </form>

@@ -378,7 +378,7 @@ export const AboutPage: React.FC = () => {
               <span className="font-mono text-xs uppercase tracking-wider text-[#C87D4B] font-semibold block">03 · Partner Stays</span>
               <h3 className="font-serif text-2xl text-[#0B1118]">6 Partner Properties</h3>
               <p className="text-xs text-[#0B1118]/70 leading-relaxed">
-                Partner hotels and mountain resorts across Gangtok, Darjeeling, Pelling, and Namchi with published room tariffs and EP/CP/MAP meal plans.
+                Partner hotels and mountain resorts across Gangtok, Darjeeling, Pelling, and Namchi with verified room amenities and EP/CP/MAP meal plans.
               </p>
             </div>
 

@@ -52,7 +52,7 @@ const CORRIDORS: TrailCorridor[] = [
     duration: '4N / 5D',
     trailType: 'Historic Caravan Corridor · Protected Permit Zone',
     packageSlug: 'zuluk-namchi-darjeeling',
-    packagePrice: '₹17,000 / pax',
+    packagePrice: 'Bespoke Tour',
     photoCard: '/media/lauberhorn-ridge/05_prompt_asset_8097efdf-745f-4a23-8b33-0bed6ee16bc7.jpg',
     points: [
       [10, 72],
@@ -85,7 +85,7 @@ const CORRIDORS: TrailCorridor[] = [
     duration: '6N / 7D',
     trailType: 'Glacial Plateau & Rhododendron Sanctuary Loop',
     packageSlug: 'gangtok-lachung-lachen',
-    packagePrice: '₹22,000 / pax',
+    packagePrice: 'Bespoke Tour',
     photoCard: '/images/himalayas/lachen.jpg',
     points: [
       [10, 74],
@@ -118,7 +118,7 @@ const CORRIDORS: TrailCorridor[] = [
     duration: '4N / 5D',
     trailType: 'Tea Estate Ridge & UNESCO Toy Train Corridor',
     packageSlug: 'darjeeling-4n-5d',
-    packagePrice: '₹13,500 / pax',
+    packagePrice: 'Bespoke Tour',
     photoCard: '/images/himalayas/darjeeling_train.jpg',
     points: [
       [10, 68],
@@ -151,7 +151,7 @@ const CORRIDORS: TrailCorridor[] = [
     duration: '5N / 6D',
     trailType: 'Sacred Cliff Monastery & Himalayan Fortress Trail',
     packageSlug: 'bhutan-phuentsholing-thimphu-paro-5n-6d',
-    packagePrice: '₹26,600 / pax',
+    packagePrice: 'Bespoke Tour',
     photoCard: '/images/himalayas/bhutan.jpg',
     points: [
       [10, 72],
@@ -221,7 +221,7 @@ export const LauberhornTrailDashboard: React.FC<{ defaultCorridorIdx?: number }>
             to={`/packages/${corridor.packageSlug}`}
             className="px-4 py-2 rounded-[8px] bg-[#F4F0E9]/95 text-[#1F1F1D] text-xs font-mono-tech uppercase tracking-[0.14em] hover:bg-[#C87D4B] hover:text-[#0B1118] transition-colors flex items-center gap-1.5 shadow-md"
           >
-            <span>{corridor.packagePrice}</span>
+            <span>Plan This Journey</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>

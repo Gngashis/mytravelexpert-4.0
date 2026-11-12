@@ -42,7 +42,7 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
   {
     index: '02',
     label: 'Tour Packages',
-    sublabel: '16 Fixed Itineraries · ₹7,500 to ₹27,500 / person',
+    sublabel: '16 Fixed Itineraries · Curated 2N/3D to 6N/7D Circuits',
     path: '/packages',
     previewImage: '/images/himalayas/sikkim.jpg',
     previewBadge: '2N/3D to 6N/7D Curated Tours',
@@ -54,7 +54,7 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
     sublabel: '6 Partner Properties · Gangtok, Darjeeling, Pelling & Namchi',
     path: '/hotels',
     previewImage: '/images/himalayas/pelling.jpg',
-    previewBadge: '₹2,500 – ₹3,800 / night',
+    previewBadge: 'Partner Mountain Stays',
     previewCoords: 'GANGTOK · DARJEELING · PELLING · NAMCHI'
   },
   {
@@ -101,7 +101,7 @@ const DISCOVER_ROWS = [
     sub: 'Tiger Hill · Toy Train · Kurseong · Mirik',
     badge: 'Featured · Darjeeling Hills',
     captionTitle: 'Queen of the Himalayas (6,700 ft)',
-    captionSub: '6 curated circuits · From ₹7,500 / pax',
+    captionSub: '6 curated circuits · Bespoke Quotes',
     image: '/images/himalayas/darjeeling_train.jpg',
     path: '/destinations/darjeeling-queen-of-the-himalayas'
   },
@@ -110,7 +110,7 @@ const DISCOVER_ROWS = [
     sub: 'Gangtok · Lachung · Lachen · Pelling',
     badge: 'Featured · North & West Sikkim',
     captionTitle: 'Gurudongmar & Tsomgo Corridors',
-    captionSub: '11 curated circuits · From ₹9,800 / pax',
+    captionSub: '11 curated circuits · Bespoke Quotes',
     image: '/images/himalayas/sikkim.jpg',
     path: '/destinations/gangtok-nathula-lachung-lachen-pelling-zuluk'
   },
@@ -119,7 +119,7 @@ const DISCOVER_ROWS = [
     sub: 'Paro Taktsang · Thimphu · Punakha Dzong',
     badge: 'Cross-Border · Royal Bhutan',
     captionTitle: 'Paro, Thimphu & Punakha Fortresses',
-    captionSub: '3 curated circuits · From ₹13,500 / pax',
+    captionSub: '3 curated circuits · Bespoke Quotes',
     image: '/images/himalayas/bhutan.jpg',
     path: '/destinations/thimphu-paro-punakha'
   },
@@ -128,7 +128,7 @@ const DISCOVER_ROWS = [
     sub: 'Zuluk 32 Hairpins · Jaldapara · Gorumara',
     badge: 'Expedition · Silk Route & Foothills',
     captionTitle: 'Zuluk Switchbacks & Rhino Reserves',
-    captionSub: '3N/4D to 5N/6D · From ₹9,500 / pax',
+    captionSub: '3N/4D to 5N/6D · Bespoke Quotes',
     image: '/images/himalayas/zuluk.jpg',
     path: '/destinations/zuluk-silk-route-advanture-amp-himalayan-views'
   }
@@ -644,7 +644,7 @@ export const AtlasNavbar: React.FC = () => {
                   Alpine &amp; Glacial Loops
                 </span>
                 <span className="relative z-10 text-[11.5px] text-white/60 mt-0.5">
-                  2N/3D to 6N/7D · From ₹7,500
+                  2N/3D to 6N/7D · Bespoke Circuits
                 </span>
               </Link>
 
@@ -864,9 +864,8 @@ export const AtlasNavbar: React.FC = () => {
                     <p className="font-serif-display text-lg text-[#FBF9F4] leading-snug">
                       Sikkim 6N-7D (Gangtok–Lachung–Lachen)
                     </p>
-                    <p className="font-mono-tech text-xs text-[#D96B27] mt-0.5">
-                      <span className="line-through text-[#EAE5DC]/50 mr-1.5">₹28,000</span>
-                      ₹22,000 /pax
+                    <p className="font-mono-tech text-xs text-[#00C4B4] mt-0.5">
+                      Bespoke Himalayan Circuit
                     </p>
                   </div>
                 </div>

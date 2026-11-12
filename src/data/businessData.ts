@@ -146,12 +146,15 @@ export const COMPANY_INFO = {
   regions_covered: [
     'Darjeeling, Kurseong, Kalimpong, Mirik, Siliguri & Dooars (West Bengal)',
     'Gangtok, Pelling, Lachung, Lachen, Namchi, Ravangla & Zuluk (Sikkim)',
-    'Phuentsholing, Thimphu, Paro & Punakha (Bhutan)'
+    'Phuentsholing, Thimphu, Paro & Punakha (Bhutan)',
+    'Guwahati, Kaziranga & Brahmaputra Corridor (Assam)',
+    'Shillong, Cherrapunji / Sohra & Living Root Bridges (Meghalaya)',
+    'Tawang, Sela Pass & Ziro Valley (Arunachal Pradesh)'
   ],
   published_stats: [
-    { label: 'Curated Destinations', value: '12', detail: '8 with fixed packages · 4 custom guide hubs' },
-    { label: 'Himalayan Tour Packages', value: '16', detail: '₹7,500 – ₹27,500 / person (2N/3D to 6N/7D)' },
-    { label: 'Premier Partner Stays', value: '6', detail: '₹2,500 – ₹3,800 / night in Sikkim & Darjeeling' },
+    { label: 'Curated Destinations', value: '15', detail: '8 with fixed packages · 7 custom guide hubs' },
+    { label: 'Himalayan Tour Packages', value: '16', detail: '2N/3D to 6N/7D curated itineraries across Eastern Himalayas & Bhutan' },
+    { label: 'Premier Partner Stays', value: '6', detail: 'Partner properties in Gangtok, Darjeeling, Pelling & Namchi' },
     { label: 'Mountain Fleet Vehicles', value: '17', detail: '12 India (IXB/NJP/Gangtok/Darjeeling) · 5 Bhutan (Thimphu)' }
   ]
 };
@@ -403,6 +406,63 @@ const DESTINATION_VISUALS: Record<
       { id: '02', title: 'Yumthang Valley of Flowers', metric: '3,564 m (11,693 ft)', x: 55, y: 42, description: 'Sanctuary meadow carpeted in blooming rhododendrons, primulas, and poppies from April to June.' },
       { id: '03', title: 'Zero Point (Yumesamdong)', metric: '4,663 m (15,300 ft)', x: 78, y: 24, description: 'End of the civilian motorable road near the Tibetan border where three rivers meet amid perennial snow.' }
     ]
+  },
+  'assam-guwahati-kaziranga': {
+    image: '/images/himalayas/dooars.jpg',
+    video: '',
+    overview:
+      'Assam is the gateway to India\'s Northeast, famed for its sprawling tea estates, the mighty Brahmaputra River, and Kaziranga National Park — a UNESCO World Heritage Site and stronghold of the Indian one-horned rhinoceros. The Kamakhya Temple atop Nilachal Hill and Umananda Island (the world\'s smallest inhabited river island) add spiritual and cultural depth to this lush, verdant state.',
+    why_visit: [
+      'Kaziranga National Park — UNESCO World Heritage Site, home to two-thirds of the world\'s one-horned rhinoceroses',
+      'Kamakhya Temple — one of the oldest Shakti Peethas, perched on Nilachal Hill overlooking Guwahati',
+      'Umananda Island (Peacock Island) — river island temple on the Brahmaputra',
+      'Assam tea gardens — century-old estates producing world-renowned Assam tea',
+      'Brahmaputra River cruises & riverfront sunsets'
+    ],
+    coordinates: { lat: 26.1944, lon: 91.7424, label: '26.19°N · 91.74°E · GUWAHATI, ASSAM' },
+    blueprint_hotspots: [
+      { id: '01', title: 'Kaziranga National Park', metric: 'UNESCO World Heritage Site', x: 45, y: 55, description: 'Grasslands and wetlands sheltering the Indian one-horned rhinoceros, elephants, tigers, and water buffalo.' },
+      { id: '02', title: 'Kamakhya Temple', metric: 'Ancient Shakti Peetha', x: 65, y: 40, description: 'Tantric pilgrimage temple dedicated to Goddess Kamakhya, with distinctive Nilachal-style architecture.' },
+      { id: '03', title: 'Umananda Island', metric: 'Smallest Inhabited River Island', x: 55, y: 65, description: 'Peacock Island in the Brahmaputra, reachable by ferry, housing an ancient Shiva temple.' }
+    ]
+  },
+  'meghalaya-shillong-cherrapunji': {
+    image: '/images/himalayas/sikkim.jpg',
+    video: '',
+    overview:
+      'Meghalaya, the \'Abode of Clouds,\' is a land of misty hills, cascading waterfalls, and living root bridges. Shillong, its capital, is known as the \'Scotland of the East\' for its pine-clad hills and colonial charm. Cherrapunji (Sohra), among the wettest places on Earth, features dramatic waterfalls and bio-engineered living root bridges grown by the Khasi people over centuries.',
+    why_visit: [
+      'Living Root Bridges — bio-engineered aerial bridges grown from Ficus elastica roots by the Khasi people',
+      'Nohkalikai Falls — one of India\'s tallest plunge waterfalls near Cherrapunji (Sohra)',
+      'Umiam Lake — scenic reservoir with boating and waterfront views near Shillong',
+      'Shillong Peak — panoramic city views at 1,965 m, the highest point in Meghalaya',
+      'Mawlynnong Village — internationally recognized for community-led cleanliness and eco-tourism'
+    ],
+    coordinates: { lat: 25.5788, lon: 91.8933, label: '25.58°N · 91.89°E · SHILLONG, MEGHALAYA' },
+    blueprint_hotspots: [
+      { id: '01', title: 'Living Root Bridge', metric: 'Bio-Engineered Root Span', x: 40, y: 50, description: 'Ancient living bridges grown from trained rubber fig roots across jungle streams, some over 100 years old.' },
+      { id: '02', title: 'Nohkalikai Falls', metric: '~335 m Plunge Waterfall', x: 60, y: 35, description: 'Dramatic waterfall near Cherrapunji cascading into a deep plunge pool, surrounded by misty cliffs.' },
+      { id: '03', title: 'Shillong Peak', metric: '1,965 m Summit View', x: 70, y: 60, description: 'Highest point in Meghalaya offering panoramic views of Shillong city and the Khasi hills.' }
+    ]
+  },
+  'arunachal-pradesh-tawang-ziro': {
+    image: '/images/himalayas/kanchenjunga_sunrise.jpg',
+    video: '',
+    overview:
+      'Arunachal Pradesh, the \'Land of the Rising Sun,\' is India\'s easternmost state, where the first sunlight touches the country. Home to the majestic Tawang Monastery — the largest Buddhist monastery in India — the state offers snow-capped passes, alpine valleys, and rich tribal heritage. Ziro Valley is known for its Apatani culture and rice fields, while Sela Pass provides breathtaking Himalayan vistas.',
+    why_visit: [
+      'Tawang Monastery — largest monastery in India and second-largest in the world, at ~3,000 m elevation',
+      'Sela Pass — high-altitude mountain pass at 4,170 m with alpine lake and snow views',
+      'Ziro Valley — UNESCO-recognized Apatani cultural landscape with paddy-cum-fish cultivation',
+      'Namdapha National Park — biodiversity hotspot in the Eastern Himalaya foothills',
+      'Bomdila — scenic hill town with apple orchards, monasteries, and Himalayan vistas'
+    ],
+    coordinates: { lat: 27.0844, lon: 93.6063, label: '27.08°N · 93.61°E · ITANAGAR, ARUNACHAL PRADESH' },
+    blueprint_hotspots: [
+      { id: '01', title: 'Tawang Monastery', metric: '3,000 m · 17th C. Monastery', x: 35, y: 45, description: 'Galden Namgyal Lhatse, founded in the 17th century, is the largest Buddhist monastery in India and a major center of Mahayana Buddhism.' },
+      { id: '02', title: 'Sela Pass', metric: '4,170 m Alpine Pass', x: 60, y: 30, description: 'High mountain pass connecting Tawang to the rest of Arunachal Pradesh, with the pristine Sela Lake amid snow-draped peaks.' },
+      { id: '03', title: 'Ziro Valley', metric: 'Apatani Cultural Landscape', x: 75, y: 65, description: 'UNESCO-recognized valley known for the Apatani people\'s unique sustainable rice-fish cultivation and facial tattoo traditions.' }
+    ]
   }
 };
 
@@ -434,7 +494,7 @@ const PACKAGE_AUDIT_NOTES: Record<string, string> = {
   'gangtok-lachung-lachen':
     'Source Disclosure (Flag B3): Published as 6N-7D; the source day-by-day printed Days 1–6 ending with the Gurudongmar Lake excursion, with Day 7 return transfer to IXB/NJP confirmed by our operations desk.',
   'bhutan-phuentsholing-thimphu-paro-5n-6d':
-    'Authoritative Source Contradiction & Client Decision Disclosure (Flag B4): The published package title and overview state "5N/6D" (1N Phuentsholing + 2N Thimphu + 2N Paro, Duration: 6 Days), whereas the published day-by-day body contains 7 days / 6 nights (adding Day 4 Thimphu → Punakha via Dochula Pass and Day 5 Punakha → Paro). All 7 published days are preserved verbatim without deleting a day or altering the ₹27,500/pax tariff. Client decision required at booking: confirm whether you wish to travel the 5N/6D Phuentsholing–Thimphu–Paro schedule or the 6N/7D Punakha-inclusive schedule.',
+    'Authoritative Source Contradiction & Client Decision Disclosure (Flag B4): The published package title and overview state "5N/6D" (1N Phuentsholing + 2N Thimphu + 2N Paro, Duration: 6 Days), whereas the published day-by-day body contains 7 days / 6 nights (adding Day 4 Thimphu → Punakha via Dochula Pass and Day 5 Punakha → Paro). All 7 published days are preserved verbatim without deleting a day. Client decision required at booking: confirm whether you wish to travel the 5N/6D Phuentsholing–Thimphu–Paro schedule or the 6N/7D Punakha-inclusive schedule.',
   'thimphu-cultural-spiritual-tour':
     'Source Disclosure (Flags B8 & B9): In the published archive, the exclusions block duplicated the inclusions list verbatim and is therefore omitted here; exclusions are confirmed by our desk before booking. Note that this circuit operates Paro International Airport (PBH) to Paro Airport.',
   'sikkim-darj-via-pelling-5n-6d':
@@ -595,9 +655,7 @@ export const TAXIS: TaxiVehicle[] = (taxisRaw as any[]).map((t) => {
     category_tag,
     cutout_image: NO_VEHICLE_PHOTO,
     rate_note:
-      t.hourly_rate_inr > 0
-        ? `Published Rate: ₹${t.hourly_rate_inr}/hr · Base ₹${t.base_fare_inr}`
-        : `Published Base Tariff: ₹${t.base_fare_inr.toLocaleString('en-IN')} · Per-km / multi-day charter quoted by Bagdogra Desk`
+      'Chauffeured Mountain Fleet · Personalized itinerary quotation provided by Bagdogra Desk'
   };
 });
 
@@ -632,7 +690,7 @@ export const MAGAZINE_ARTICLES: MagazineArticle[] = [
       },
       {
         heading: 'Seasonal Windows & Gateway Logistics',
-        body: 'Travellers arrive via Bagdogra Airport (IXB) or New Jalpaiguri Railway Station (NJP), followed by a 4 to 5 hour chauffeured ascent along the Teesta River corridor. Accommodation spans partner hotels in Gangtok, Pelling, and Namchi (₹2,500–₹3,800/night) to authentic mountain homestays in Lachung, Lachen, and Zuluk.'
+        body: 'Travellers arrive via Bagdogra Airport (IXB) or New Jalpaiguri Railway Station (NJP), followed by a 4 to 5 hour chauffeured ascent along the Teesta River corridor. Accommodation spans partner hotels in Gangtok, Pelling, and Namchi to authentic mountain homestays in Lachung, Lachen, and Zuluk.'
       }
     ]
   },
@@ -684,7 +742,7 @@ export const MAGAZINE_ARTICLES: MagazineArticle[] = [
     video: '',
     image: '/images/himalayas/zuluk.jpg',
     altitude_fact: '9,400 ft (Zuluk) to 14,140 ft (Nathula Corridor)',
-    gateway_fact: 'Covered in SIKKIM-DARJEELING(via Zuluk) 4N-5D (₹17,000) & DARJEELING 5N-6D (₹19,000)',
+    gateway_fact: 'Covered in SIKKIM-DARJEELING(via Zuluk) 4N-5D & DARJEELING 5N-6D circuits',
     best_time: 'April–May (Rhododendrons) · October–November (Clear photography) · December–February (Winter snow)',
     food_highlights: ['Homestay Organic Millet Brew', 'Hot Thukpa', 'Farm-to-Table Hill Greens'],
     sections: [
@@ -711,7 +769,7 @@ export const MAGAZINE_ARTICLES: MagazineArticle[] = [
     video: '/media/blog-showcase/04_prompt_asset_hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4',
     image: '/images/himalayas/dooars.jpg',
     altitude_fact: '90 m – 1,750 m Himalayan Foothills & Riverine Grasslands',
-    gateway_fact: 'Covered in Dooars Wildlife & Foothills – 3N/4D (₹9,500 / person from IXB/NJP)',
+    gateway_fact: 'Covered in Dooars Wildlife & Foothills – 3N/4D (Customized itinerary from IXB/NJP)',
     best_time: 'October–April (Prime jungle safari & birdwatching window; monsoon closures June–September)',
     food_highlights: ['Dooars Estate CTC & Orthodox Tea', 'Bengali River Fish & Foothill Cuisine'],
     sections: [
@@ -758,7 +816,7 @@ export const VERIFIED_POLICIES = {
 
 export const AUDIT_FLAGS_SUMMARY = [
   { code: 'A1–A4', category: 'Business Identity', status: 'Harmonised to MyTravelExpert', detail: 'Unified brand name across all pages (replacing legacy TheTravelon/The Tripon title inconsistencies); About Us built strictly from verified Bagdogra operational facts without inventing founding dates or unverified legal IDs.' },
-  { code: 'B1–B7', category: 'Package Itineraries', status: 'Reconciled + Transparent Advisory', detail: 'All 16 package names and prices (₹7,500–₹27,500) preserved verbatim; overnight stays reconciled with package night counts (3N/5N/6N) and Kalimpong-Gangtok-Darjeeling 4N-5D day blocks aligned with published overview.' },
+  { code: 'B1–B7', category: 'Package Itineraries', status: 'Reconciled + Transparent Advisory', detail: 'All 16 package names and curated circuits preserved verbatim; overnight stays reconciled with package night counts (3N/5N/6N) and Kalimpong-Gangtok-Darjeeling 4N-5D day blocks aligned with published overview.' },
   { code: 'C1–C9', category: 'Pricing & Tax Rules', status: 'Explicitly Disclosed', detail: 'Per-person INR pricing, Terms §2 GST addition notice, and taxi base-fare vs. per-km/hr enquiry rules surfaced clearly without invented corridor multipliers.' },
   { code: 'D2', category: 'Zero-Package Destinations', status: 'Linked to Multi-Stop Itineraries', detail: 'Ravangla, Mirik, Pelling & Lachung display their verified 0 direct-package count while linking to the multi-city packages that visit them and offering bespoke enquiry.' }
 ];

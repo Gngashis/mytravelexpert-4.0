@@ -182,7 +182,7 @@ export const HomePage: React.FC = () => {
                       <div className="min-w-0 flex-1">
                         <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F]">Featured journey</span>
                         <h2 className="font-serif-display text-xl sm:text-2xl leading-tight mt-1 group-hover:underline">{activeHeroCorridor.name}</h2>
-                        <p className="text-sm font-semibold mt-2">{formatINR(activeHeroCorridor.price_current_num)} <span className="font-normal text-[#14211D]/70">/ person</span></p>
+                        <p className="text-sm font-semibold mt-2 text-[#0D7A6F]">Bespoke Himalayan Circuit</p>
                         <p className="text-xs text-[#14211D]/70 mt-1">Published group size: {activeHeroCorridor.group_size}</p>
                       </div>
                       <ArrowUpRight className="w-5 h-5 shrink-0 mt-1 text-[#0D7A6F]" aria-hidden="true" />
@@ -193,7 +193,7 @@ export const HomePage: React.FC = () => {
                         <p>{activeHeroCorridor.audit_note}</p>
                       </details>
                     )}
-                    <button type="button" onClick={() => openQuickEnquiry({ type: 'package', title: activeHeroCorridor.name, subtitle: activeHeroCorridor.destination, priceLabel: activeHeroCorridor.price_current, defaultDestination: activeHeroCorridor.destination, defaultDuration: activeHeroCorridor.duration })} className="min-h-[44px] mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#0D7A6F] underline underline-offset-4 cursor-pointer">
+                    <button type="button" onClick={() => openQuickEnquiry({ type: 'package', title: activeHeroCorridor.name, subtitle: activeHeroCorridor.destination, priceLabel: 'Bespoke Tour Quotation', defaultDestination: activeHeroCorridor.destination, defaultDuration: activeHeroCorridor.duration })} className="min-h-[44px] mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#0D7A6F] underline underline-offset-4 cursor-pointer">
                       Enquire about this journey <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -519,7 +519,7 @@ export const HomePage: React.FC = () => {
                 6 Partner Hotels &amp; Mountain Resorts
               </h2>
               <p className="text-sm text-[#FBF9F4]/80 mt-2 max-w-xl font-light">
-                Direct booking coordination for partner properties in Gangtok, Namchi, Pelling, and Darjeeling with published room tariffs (₹2,500–₹3,800/night).
+                Direct booking coordination for partner properties in Gangtok, Namchi, Pelling, and Darjeeling with verified room inspections and Bagdogra desk booking support.
               </p>
             </div>
             <Link
@@ -535,7 +535,7 @@ export const HomePage: React.FC = () => {
             {HOTELS.map((hotel, idx) => {
               const saved = isPlaceSaved(`hotel-${hotel.slug}`);
               const hotelLoc = `${hotel.city}, ${hotel.state}`;
-              const hotelPrice = `${formatINR(hotel.price_current_inr)} /night`;
+              const hotelPrice = 'Partner Stay Availability';
               const imgMeta = getImageMeta(hotel.exterior_image);
 
               return (
@@ -741,8 +741,7 @@ export const HomePage: React.FC = () => {
 
                   <div className="mt-4 pt-3 border-t border-[#0D7A6F]/15">
                     <div className="font-mono-tech text-xs text-[#0D7A6F] font-bold">
-                      Published Base Tariff: {formatINR(taxi.base_fare_inr)}
-                      {taxi.hourly_rate_inr > 0 ? ` + ${formatINR(taxi.hourly_rate_inr)}/hr` : ''}
+                      Mountain Fleet Dispatch · Bagdogra Desk
                     </div>
                     <div className="text-[11px] text-[#14211D]/70 mt-0.5">
                       {taxi.rate_note}
@@ -755,7 +754,7 @@ export const HomePage: React.FC = () => {
                     to="/taxi"
                     className="font-mono-tech text-xs font-bold text-[#0D7A6F] hover:text-[#D96B27] transition-colors min-h-[44px] flex items-center"
                   >
-                    Taxi Route Calculator &rarr;
+                    Taxi Route Fleet &rarr;
                   </Link>
                   <button
                     type="button"
@@ -764,7 +763,7 @@ export const HomePage: React.FC = () => {
                         type: 'taxi',
                         title: `#${taxi.id} ${taxi.name} (${taxi.hub})`,
                         subtitle: `${taxi.seats} Seats · ${taxi.bags} Bags`,
-                        priceLabel: `Base ${formatINR(taxi.base_fare_inr)}`
+                        priceLabel: 'Chauffeured Mountain Cab'
                       })
                     }
                     className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#D96B27] text-[#FBF9F4] hover:brightness-110 transition-all font-mono-tech text-xs uppercase font-bold tracking-wider flex items-center gap-1.5 cursor-pointer"

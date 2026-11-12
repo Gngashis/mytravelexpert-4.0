@@ -15,7 +15,7 @@ import {
   ArrowUpRight,
   AlertTriangle
 } from 'lucide-react';
-import { TAXIS, COMPANY_INFO, formatINR, buildWhatsAppUrl } from '../data/businessData';
+import { TAXIS, COMPANY_INFO, buildWhatsAppUrl } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace, saveSubmission } from '../data/storage';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
@@ -180,7 +180,7 @@ function resolveRoutePair(pickup: string, drop: string): RoutePairInfo {
     return {
       isBhutan,
       label: 'Custom route',
-      notes: 'Custom route: no route-specific tariff is published online. Our Bagdogra desk confirms the quotation on WhatsApp.',
+      notes: 'Custom route: distance and itinerary quote confirmed directly by our Bagdogra desk on WhatsApp.',
       distanceKm: null,
       estimatedDriveHours: null
     };
@@ -193,7 +193,7 @@ function resolveRoutePair(pickup: string, drop: string): RoutePairInfo {
     return {
       isBhutan,
       label: `${label} (Local Town Sightseeing)`,
-      notes: `Intra-hub sightseeing in ${pickup.split(' (')[0]}. Published base fare covers local deployment; multi-point itineraries quoted on WhatsApp.`,
+      notes: `Intra-hub sightseeing in ${pickup.split(' (')[0]}. Multi-point itineraries and local deployment quoted on WhatsApp.`,
       distanceKm,
       estimatedDriveHours
     };
@@ -202,7 +202,7 @@ function resolveRoutePair(pickup: string, drop: string): RoutePairInfo {
   return {
     isBhutan,
     label,
-    notes: `Highway route distance is approximately ~${distanceKm} km (est. drive ~${estimatedDriveHours} hrs). Published base tariff applies; desk confirms final syndicate road quotation before deposit.`,
+    notes: `Highway route distance is approximately ~${distanceKm} km (est. drive ~${estimatedDriveHours} hrs). Our desk confirms dedicated chauffeur dispatch and quotation.`,
     distanceKm,
     estimatedDriveHours
   };
@@ -310,16 +310,9 @@ export const TaxiPage: React.FC = () => {
   const isBhutanVehicle = activeVehicle.region === 'Bhutan' || activeVehicle.hub.toLowerCase().includes('thimphu');
   const isVehicleMismatched = !isBhutanRoute && isBhutanVehicle;
 
-  const publishedBaseFare = activeVehicle.base_fare_inr;
-  const hasPublishedHourlyRate = activeVehicle.hourly_rate_inr > 0;
-  const activeHours = estDurationHours;
-  const durationCharge = hasPublishedHourlyRate ? Math.round(activeVehicle.hourly_rate_inr * activeHours) : 0;
-  const exactTotalAvailable = !isVehicleMismatched && hasPublishedHourlyRate;
   const displayedTotalLabel = isVehicleMismatched
     ? 'Select India Fleet'
-    : hasPublishedHourlyRate
-      ? `${formatINR(publishedBaseFare + durationCharge)} (published formula)`
-      : `Base ${formatINR(publishedBaseFare)} · route quote on request`;
+    : 'Route Quotation on Request';
 
   const handlePickupChange = (newPickup: string) => {
     setPickupLocation(newPickup);
@@ -350,12 +343,6 @@ export const TaxiPage: React.FC = () => {
         pickupTime,
         passengers,
         luggageBags,
-        estDurationHours: hasPublishedHourlyRate ? activeHours : 'Not applicable (no published hourly rate)',
-        publishedBaseFareINR: formatINR(publishedBaseFare),
-        durationChargeINR: hasPublishedHourlyRate
-          ? formatINR(durationCharge)
-          : 'Per-km / multi-hour tariff confirmed by dispatch desk',
-        estimatedTotalINR: displayedTotalLabel,
         routeNotes: routeNotes || 'None'
       }
     });
@@ -365,8 +352,6 @@ export const TaxiPage: React.FC = () => {
 • Pickup: ${pickupLocation} on ${pickupDate} at ${pickupTime}
 • Drop: ${dropDestination}
 • Passengers & Bags: ${passengers} Pax · ${luggageBags} Bags
-• Chartered hours (Bhutan hourly fleet only): ${hasPublishedHourlyRate ? activeHours : 'n/a'}
-• Published Base Tariff: ${formatINR(publishedBaseFare)}${hasPublishedHourlyRate ? ` + ${formatINR(activeVehicle.hourly_rate_inr)}/hr (${formatINR(publishedBaseFare + durationCharge)})` : ' (Please confirm exact route/distance fare)'}
 • Name: ${fullName} (${phone})
 • Route Notes: ${routeNotes || 'Standard mountain transfer'}`;
 
@@ -746,7 +731,7 @@ export const TaxiPage: React.FC = () => {
                               kind: 'taxi',
                               title: `${v.name} (${v.make} ${v.year})`,
                               subtitle: `${v.hub} · ${v.seats} Seats · ${v.ac ? 'AC' : 'Non-AC'}`,
-                              priceLabel: `Base ${formatINR(v.base_fare_inr)}`,
+                              priceLabel: 'Verified Fleet Dispatch',
                               slugOrLink: '/taxi',
                               image: meta.bookmarkImg
                             });
@@ -792,19 +777,13 @@ export const TaxiPage: React.FC = () => {
 
                     <div className="px-5 py-3.5 bg-[#F3EFE6] border-t border-[#0D7A6F]/20 flex items-center justify-between gap-2">
                       <div>
-                        <span className="font-mono-tech text-[10px] uppercase text-[#14211D]/65 block">Published Tariff</span>
-                        <span className="font-mono-tech text-base font-bold text-[#14211D]">
-                          Base {formatINR(v.base_fare_inr)}
+                        <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold block">Mountain Cab</span>
+                        <span className="font-mono-tech text-sm font-bold text-[#14211D]">
+                          Verified Fleet Dispatch
                         </span>
-                        {v.hourly_rate_inr > 0 ? (
-                          <span className="font-mono-tech text-xs text-[#0D7A6F] font-semibold ml-1.5">
-                            + {formatINR(v.hourly_rate_inr)}/hr
-                          </span>
-                        ) : (
-                          <span className="font-mono-tech text-[10px] text-[#14211D]/65 block">
-                            Per-km / corridor quoted on dispatch
-                          </span>
-                        )}
+                        <span className="font-mono-tech text-[10px] text-[#14211D]/65 block">
+                          Tariff quoted on request
+                        </span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <button
@@ -815,10 +794,7 @@ export const TaxiPage: React.FC = () => {
                               type: 'taxi',
                               title: `#${v.id} ${v.name} (${v.hub})`,
                               subtitle: `${v.seats} Seats · ${v.bags} Bags · ${v.ac ? 'AC' : 'Non-AC'}`,
-                              priceLabel:
-                                v.hourly_rate_inr > 0
-                                   ? `Base ${formatINR(v.base_fare_inr)} + ${formatINR(v.hourly_rate_inr)}/hr`
-                                  : `Published Base ${formatINR(v.base_fare_inr)}`
+                              priceLabel: 'Verified Fleet Dispatch'
                             });
                           }}
                           className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-xs uppercase font-bold hover:brightness-110 transition cursor-pointer"
@@ -900,8 +876,7 @@ export const TaxiPage: React.FC = () => {
                     >
                       {TAXIS.map((v) => (
                         <option key={v.id} value={v.id}>
-                          #{v.id} {v.name} ({v.hub} · {v.region}) — Published Base {formatINR(v.base_fare_inr)}
-                          {v.hourly_rate_inr > 0 ? ` + ${formatINR(v.hourly_rate_inr)}/hr` : ''}
+                          #{v.id} {v.name} ({v.hub} · {v.region}) — {v.seats} Seats · {v.ac ? 'AC' : 'Non-AC'}
                         </option>
                       ))}
                     </select>
@@ -1101,8 +1076,8 @@ export const TaxiPage: React.FC = () => {
                     </div>
                     <p className="text-[11px] text-[#153D35]/80 leading-relaxed">
                       {routeInfo.distanceKm !== null
-                        ? `Route Distance: ~${routeInfo.distanceKm} KM (Est. drive ~${routeInfo.estimatedDriveHours} hrs) · Published Base ${formatINR(publishedBaseFare)} + Syndicate Route Quotation.`
-                        : 'Custom route: distance and per-km rate quoted on WhatsApp by Bagdogra operations desk.'}
+                        ? `Route Distance: ~${routeInfo.distanceKm} KM (Est. drive ~${routeInfo.estimatedDriveHours} hrs) · Dedicated Mountain Chauffeur.`
+                        : 'Custom route: distance and itinerary quote confirmed by Bagdogra operations desk.'}
                     </p>
                   </div>
 
@@ -1110,26 +1085,8 @@ export const TaxiPage: React.FC = () => {
                     <div className="p-3 rounded-xl bg-[#FFF8E7] border border-[#F5B82E] text-[11px] text-[#153D35] flex items-start gap-2">
                       <AlertTriangle className="w-4 h-4 text-[#FF704F] shrink-0 mt-0.5" />
                       <span>
-                        <strong>Same Pickup &amp; Drop Hub Selected:</strong> Treated as a local sightseeing charter within {pickupLocation.split(' (')[0]}; the desk will quote it. Choose a different Drop Destination for point-to-point transfers.
+                        <strong>Same Pickup &amp; Drop Hub Selected:</strong> Treated as a local sightseeing charter within {pickupLocation.split(' (')[0]}; our desk will quote it. Choose a different Drop Destination for point-to-point transfers.
                       </span>
-                    </div>
-                  )}
-
-                  {hasPublishedHourlyRate && !isVehicleMismatched && (
-                    <div className="p-3 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30">
-                      <label htmlFor="taxi-charter-hours-input" className="block font-mono-tech text-[10px] uppercase text-[#14211D]/80 mb-1">
-                        Chartered hours (published hourly rate applies)
-                      </label>
-                      <input
-                        id="taxi-charter-hours-input"
-                        aria-label="Chartered hours"
-                        type="number"
-                        min={1}
-                        max={168}
-                        value={estDurationHours}
-                        onChange={(e) => setEstDurationHours(Math.max(1, Math.min(168, parseInt(e.target.value, 10) || 1)))}
-                        className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs font-mono-tech text-[#14211D]"
-                      />
                     </div>
                   )}
 
@@ -1161,45 +1118,32 @@ export const TaxiPage: React.FC = () => {
                     </div>
                   )}
 
-                  {/* Transparent Fare Breakdown Box */}
+                  {/* Fleet Specification Box */}
                   <div className="p-4 rounded-2xl bg-[#0F2922] text-[#FBF9F4] space-y-2.5 border border-[#0D7A6F]/40">
                     <div className="flex items-center justify-between text-xs font-mono-tech">
-                      <span className="text-[#FBF9F4]/75">Published Vehicle Base Tariff</span>
-                      <span className="font-bold text-[#D96B27]">{formatINR(publishedBaseFare)}</span>
+                      <span className="text-[#FBF9F4]/75">Fleet Category</span>
+                      <span className="font-bold text-[#D96B27]">{activeVehicle.make} {activeVehicle.year}</span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-mono-tech">
-                      <span className="text-[#FBF9F4]/75">Published Hourly Rate</span>
-                      <span className="text-[#0D7A6F]">
-                        {hasPublishedHourlyRate
-                          ? `${formatINR(activeVehicle.hourly_rate_inr)} / hr`
-                          : 'Not published (Point-to-point / circuit base)'}
-                      </span>
+                      <span className="text-[#FBF9F4]/75">Seating &amp; Capacity</span>
+                      <span className="text-[#0D7A6F]">{activeVehicle.seats} Seats · {activeVehicle.bags} Bags · {activeVehicle.ac ? 'AC' : 'Non-AC'}</span>
                     </div>
-
-                    {!isVehicleMismatched && hasPublishedHourlyRate && (
-                      <div className="flex items-center justify-between text-xs font-mono-tech">
-                        <span className="text-[#FBF9F4]/75">Duration Charge ({activeHours} Hrs)</span>
-                        <span className="text-[#FBF9F4]">{formatINR(durationCharge)}</span>
-                      </div>
-                    )}
-
-                    {!isVehicleMismatched && !hasPublishedHourlyRate && (
-                      <div className="p-2.5 rounded-xl bg-[#FBF9F4]/10 border border-[#D96B27]/40 text-[11px] text-[#D96B27] leading-relaxed">
-                        <strong>Route quotation required:</strong> Published base fare is {formatINR(publishedBaseFare)}{routeInfo.distanceKm ? ` for ~${routeInfo.distanceKm} km` : ''}. Final highway syndicate rate is confirmed by our desk on WhatsApp — zero fabricated multipliers.
-                      </div>
-                    )}
+                    <div className="flex items-center justify-between text-xs font-mono-tech">
+                      <span className="text-[#FBF9F4]/75">Corridor Transit</span>
+                      <span className="text-[#FBF9F4]">{routeInfo.label}</span>
+                    </div>
 
                     <div className="pt-2 border-t border-[#FBF9F4]/15 flex items-center justify-between gap-2">
                       <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F]">
-                        {exactTotalAvailable ? 'Published-rate formula' : 'Quotation on request'}
+                        Dispatch Status
                       </span>
                       <span className="font-mono-tech text-base sm:text-lg font-bold text-[#FBF9F4] text-right">
-                        {displayedTotalLabel}
+                        Route Quote on Request
                       </span>
                     </div>
                     <p className="text-[10px] text-[#FBF9F4]/70 leading-relaxed pt-1 flex items-start gap-1.5 border-t border-[#FBF9F4]/10 mt-1">
                       <Info className="w-3.5 h-3.5 text-[#D96B27] shrink-0 mt-0.5" />
-                      <span>{routeInfo.notes} Applicable GST added per Terms §2.</span>
+                      <span>{routeInfo.notes}</span>
                     </p>
                   </div>
 
@@ -1215,9 +1159,7 @@ export const TaxiPage: React.FC = () => {
                     <span>
                       {isVehicleMismatched
                         ? 'Select an India Fleet Cab for this Route'
-                        : !hasPublishedHourlyRate
-                          ? 'Request Route Quotation on WhatsApp'
-                          : 'Request Cab Dispatch'}
+                        : 'Request Mountain Cab Dispatch'}
                     </span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>

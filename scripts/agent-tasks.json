@@ -1,0 +1,11 @@
+{
+  "antigravity": { "status": "active_lead", "task": "Sole lead: take over coordination, 3D Globe integration, AI Concierge & Live Chat, Travel Studio & Itinerary Builder, complete customer pricing removal, and project-wide integration", "updated": "2026-11-12T04:50:00Z", "evidence": "dd058fc (globe), cc94380 (communication), active integration in progress" },
+  "qoder": { "status": "integrated", "task": "AI Concierge / Live Chat / Travel Studio / Itinerary Builder & homepage cleanup", "updated": "2026-11-12T04:07:20Z", "evidence": "Commit 1294f6b integrated; Antigravity completing AI Concierge, Live Chat, and Travel Studio" },
+  "qoder-pricing": { "status": "in_progress", "task": "Remove all customer-visible pricing across all pages, components, data, and metadata", "updated": "2026-11-12T04:50:00Z", "evidence": "Pricing removal being completed project-wide by Antigravity" },
+  "cline": { "status": "ready_to_integrate", "task": "DestinationsPage.tsx, destinations.json, businessData.ts, sitemap.xml: Assam, Meghalaya, Arunachal Pradesh destination expansion (12->15)", "updated": "2026-11-12T04:07:20Z", "evidence": "Commit 214c738 ready to integrate with 3D Globe" },
+  "gemini": { "status": "ready_to_integrate", "task": "AI Photo Studio integration (api/ai-photo-studio.ts, AiTravelPhotoStudio.tsx, aiPhotoStudio.ts, PlannerPage.tsx, vite.config.ts)", "updated": "2026-11-12T04:07:20Z", "evidence": "Commit 2ccd026 ready for integration and testing" },
+  "opencode": { "status": "completed", "task": "PackagesPage.tsx package search/filter functionality already integrated into development (commit e2d56df)", "updated": "2026-11-12T04:07:19Z", "evidence": "Commit 232dcde merged into development" },
+  "zcode": { "status": "idle", "task": "Redesign foundation verified", "updated": null },
+  "devin": { "status": "excluded", "task": "Excluded — only .vite/ build cache, no source contributions", "updated": null },
+  "coordination-system": { "status": "idle", "task": "Infrastructure worktree — not a coding agent", "updated": null }
+}

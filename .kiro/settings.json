@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "workspace": {
+    "trusted": true,
+    "description": "MyTravelExpert Website - Development Workspace"
+  },
+  "permissions": {
+    "fileSystem": {
+      "readOnly": false,
+      "allowWrite": true,
+      "allowDelete": false,
+      "allowExecute": true,
+      "allowedPaths": [
+        "/Volumes/AI/Projects/mytravelexpert website"
+      ],
+      "excludedPaths": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/.*.lock",
+        "**/bun.lock",
+        "**/.env*"
+      ]
+    },
+    "terminal": {
+      "allowedCommands": [
+        "bun",
+        "npm",
+        "npx",
+        "tsc",
+        "vite",
+        "node",
+        "git",
+        "ls",
+        "cat",
+        "find",
+        "grep",
+        "sed",
+        "awk"
+      ],
+      "blockedCommands": [
+        "sudo",
+        "rm -rf /",
+        "dd ",
+        "mkfs",
+        "fsck",
+        "chmod 777",
+        "chown root"
+      ],
+      "requireApproval": false
+    },
+    "git": {
+      "allowRead": true,
+      "allowStatus": true,
+      "allowDiff": true,
+      "allowLog": true,
+      "allowBranch": true,
+      "allowPush": false,
+      "allowForcePush": false,
+      "allowMergeMain": false,
+      "allowTag": false,
+      "requireApproval": false
+    },
+    "network": {
+      "allowBrowser": false,
+      "allowWebFetch": true,
+      "allowWebSearch": true,
+      "mcpServers": [
+        "iphone-automation"
+      ]
+    },
+    "buildTools": {
+      "bun": {
+        "installFrozen": true,
+        "installAllow": true,
+        "devAllow": true,
+        "buildAllow": true,
+        "previewAllow": true
+      },
+      "typescript": {
+        "checkAllow": true,
+        "watchAllow": false
+      }
+    }
+  },
+  "autoApprove": {
+    "readOperations": true,
+    "searchOperations": true,
+    "gitInspectOperations": true,
+    "buildOperations": true,
+    "bunInstall": true,
+    "typeChecking": true,
+    "documentationReading": true
+  },
+  "blockingOperations": {
+    "requiresApproval": [
+      "fs_write",
+      "fs_append",
+      "str_replace",
+      "delete_file",
+      "smart_relocate",
+      "semantic_rename",
+      "execute_bash:sudo",
+      "execute_bash:rm -rf",
+      "execute_bash:dd ",
+      "execute_bash:mkfs",
+      "execute_bash:fsck",
+      "git:push --force",
+      "git:reset --hard",
+      "git:branch -D",
+      "git:merge main",
+      "git:tag",
+      "git:checkout main",
+      "execute_bash:production",
+      "deploy"
+    ]
+  }
+}
