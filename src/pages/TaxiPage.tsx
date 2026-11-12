@@ -894,7 +894,7 @@ export const TaxiPage: React.FC = () => {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-xs text-[#153D35]"
+                        className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-xs text-[#153D35]"
                       />
                     </div>
                     <div>
@@ -908,7 +908,7 @@ export const TaxiPage: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@email.com"
-                        className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-xs text-[#153D35]"
+                        className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-xs text-[#153D35]"
                       />
                     </div>
                     <div>

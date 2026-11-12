@@ -164,7 +164,7 @@ export interface SavedAiConceptItem {
 }
 
 const AI_CONCEPTS_STORAGE_KEY = 'mte_ai_concepts_v1';
-const MAX_SAVED_CONCEPTS = 12;
+const MAX_SAVED_CONCEPTS = 15;
 
 const FORBIDDEN_CLIENT_PATTERNS = [
   /\b(real|authentic|actual|unretouched|unedited|genuine|verified)\s+(photo|photograph|picture|room|hotel|property|guest|review)\b/i,

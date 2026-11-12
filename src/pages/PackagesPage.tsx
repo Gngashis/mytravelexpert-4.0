@@ -461,7 +461,7 @@ export const PackagesIndexPage: React.FC = () => {
                   </button>
                   <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between text-[#FBF9F4]">
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#D96B27] block font-semibold">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#F5B82E] block font-bold">
                         EXPEDITION #{String(pkg.source_id).replace('pkg', '')} · {pkg.difficulty}
                       </span>
                       <h3 className="font-serif-display text-2xl leading-snug text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors">
@@ -475,9 +475,9 @@ export const PackagesIndexPage: React.FC = () => {
                   <div className="space-y-3">
                     <p className="text-xs text-[#14211D]/80 line-clamp-2 leading-relaxed">{pkg.overview}</p>
                     <div className="flex flex-wrap gap-1.5">
-                      {pkg.highlights.slice(0, 4).map((h) => (
+                      {pkg.highlights.slice(0, 4).map((h, hIdx) => (
                         <span
-                          key={h}
+                          key={`${h}-${hIdx}`}
                           className="px-2 py-0.5 rounded-md bg-[#F3EFE6] border border-[#0D7A6F]/20 text-[11px] text-[#14211D]"
                         >
                           {h}
@@ -708,7 +708,7 @@ export const PackageDetailPage: React.FC = () => {
           </div>
 
           <div className="max-w-4xl space-y-4">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#0D7A6F]/25 border border-[#0D7A6F]/40 text-[#0D7A6F] font-mono-tech text-[11px] uppercase tracking-widest">
+            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#0F2922]/90 border border-[#D96B27]/70 text-[#FBF9F4] font-mono-tech text-[11px] font-bold uppercase tracking-widest shadow-sm">
               CURATED HIMALAYAN EXPEDITION · {nightsCount} NIGHTS / {pkg.days.length} DAYS
             </span>
             <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#FBF9F4]">
@@ -773,7 +773,7 @@ export const PackageDetailPage: React.FC = () => {
           {/* Interactive Expedition Elevation Profile Scrubber */}
           <div className="liquid-glass rounded-2xl p-4 sm:p-5 border border-[#0D7A6F]/35">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#D96B27]">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#F5B82E] font-bold">
                 EXPEDITION ELEVATION PROFILE · CLICK ANY DAY NODE TO INSPECT ALTITUDE &amp; STAGE
               </span>
               <span className="font-mono-tech text-xs text-[#FBF9F4]/90">
@@ -822,9 +822,9 @@ export const PackageDetailPage: React.FC = () => {
           <div className="bg-[#F3FAF7] rounded-[24px] p-6 sm:p-8 border border-[#00A99D]/25">
             <h2 className="font-serif-display text-2xl sm:text-3xl mb-4 text-[#153D35]">Circuit Highlights</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {pkg.highlights.map((h) => (
+              {pkg.highlights.map((h, hIdx) => (
                 <div
-                  key={h}
+                  key={`${h}-${hIdx}`}
                   className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FFFDF7] border border-[#00A99D]/20"
                 >
                   <Mountain className="w-4 h-4 text-[#00A99D] shrink-0" />
@@ -927,8 +927,8 @@ export const PackageDetailPage: React.FC = () => {
               </h2>
               {pkg.inclusions.length > 0 ? (
                 <ul className="space-y-2.5">
-                  {pkg.inclusions.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#153D35]/85">
+                  {pkg.inclusions.map((inc, incIdx) => (
+                    <li key={`${inc}-${incIdx}`} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#153D35]/85">
                       <CheckCircle2 className="w-4 h-4 text-[#087F5B] shrink-0 mt-0.5" />
                       <span>{inc}</span>
                     </li>
@@ -948,8 +948,8 @@ export const PackageDetailPage: React.FC = () => {
               </h2>
               {pkg.exclusions.length > 0 ? (
                 <ul className="space-y-2.5">
-                  {pkg.exclusions.map((exc) => (
-                    <li key={exc} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#153D35]/85">
+                  {pkg.exclusions.map((exc, excIdx) => (
+                    <li key={`${exc}-${excIdx}`} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#153D35]/85">
                       <XCircle className="w-4 h-4 text-[#D96B27] shrink-0 mt-0.5" />
                       <span>{exc}</span>
                     </li>
@@ -1005,7 +1005,7 @@ export const PackageDetailPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSubmittedBooking(null)}
-                  className="w-full py-2.5 text-xs font-mono-tech text-[#153D35]/70 hover:text-[#153D35] cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 text-xs font-mono-tech text-[#153D35]/70 hover:text-[#153D35] cursor-pointer"
                 >
                   Modify Details
                 </button>
@@ -1072,7 +1072,7 @@ export const PackageDetailPage: React.FC = () => {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Enter your full name"
-                      className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
                     />
                   </div>
 
@@ -1089,7 +1089,7 @@ export const PackageDetailPage: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
                       />
                     </div>
                     <div>
@@ -1104,7 +1104,7 @@ export const PackageDetailPage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
                       />
                     </div>
                   </div>
@@ -1119,7 +1119,7 @@ export const PackageDetailPage: React.FC = () => {
                       aria-label="Travel Date"
                       value={travelDate}
                       onChange={(e) => setTravelDate(e.target.value)}
-                      className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
                     />
                   </div>
 
@@ -1133,7 +1133,7 @@ export const PackageDetailPage: React.FC = () => {
                         aria-label="Adults count"
                         value={adults}
                         onChange={(e) => setAdults(Number(e.target.value))}
-                        className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
                       >
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                           <option key={n} value={n}>
@@ -1151,7 +1151,7 @@ export const PackageDetailPage: React.FC = () => {
                         aria-label="Children count"
                         value={children}
                         onChange={(e) => setChildren(Number(e.target.value))}
-                        className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
                       >
                         {[0, 1, 2, 3, 4, 5, 6].map((n) => (
                           <option key={n} value={n}>

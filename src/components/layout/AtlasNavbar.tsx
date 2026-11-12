@@ -159,6 +159,7 @@ export const AtlasNavbar: React.FC = () => {
   const closeTimerRef = React.useRef<number | null>(null);
 
   const openAtlasPanel = (id: AtlasPanelId) => {
+    if (drawerOpen) return;
     if (closeTimerRef.current) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
@@ -202,8 +203,21 @@ export const AtlasNavbar: React.FC = () => {
     setDrawerOpen(false);
     setSavedDrawerOpen(false);
     setActivePanel(null);
+    setPrevPanel(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname]);
+
+  // Automatically close active desktop dropdowns whenever Mega-Drawer opens
+  useEffect(() => {
+    if (drawerOpen) {
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+      setActivePanel(null);
+      setPrevPanel(null);
+    }
+  }, [drawerOpen]);
 
   // Live IST Clock (Reused from atlas-nav #01 clock engine)
   useEffect(() => {
@@ -294,7 +308,16 @@ export const AtlasNavbar: React.FC = () => {
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => setDrawerOpen((prev) => !prev)}
+              onClick={() => {
+                if (closeTimerRef.current) {
+                  window.clearTimeout(closeTimerRef.current);
+                  closeTimerRef.current = null;
+                }
+                setActivePanel(null);
+                setPrevPanel(null);
+                setSavedDrawerOpen(false);
+                setDrawerOpen((prev) => !prev);
+              }}
               aria-expanded={drawerOpen}
               aria-label="Toggle Atlas Navigation Drawer"
               className={`min-h-[44px] px-2.5 sm:px-3.5 rounded-lg border flex items-center gap-2 text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em] font-medium transition-all duration-300 cursor-pointer shrink-0 ${
@@ -323,7 +346,7 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.discover = el;
                 }}
                 aria-haspopup="true"
-                aria-expanded={activePanel === 'discover'}
+                aria-expanded={activePanel === 'discover' && !drawerOpen}
                 onMouseEnter={() => openAtlasPanel('discover')}
                 onClick={() => navigate('/destinations')}
                 onKeyDown={(e) => {
@@ -333,7 +356,7 @@ export const AtlasNavbar: React.FC = () => {
                   }
                 }}
                 className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
-                  activePanel === 'discover'
+                  activePanel === 'discover' && !drawerOpen
                     ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
                     : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
                 }`}
@@ -341,7 +364,7 @@ export const AtlasNavbar: React.FC = () => {
                 <span>Discover</span>
                 <svg
                   className={`w-2.5 h-2.5 transition-transform duration-300 ${
-                    activePanel === 'discover' ? 'rotate-180 opacity-100' : 'opacity-55'
+                    activePanel === 'discover' && !drawerOpen ? 'rotate-180 opacity-100' : 'opacity-55'
                   }`}
                   viewBox="0 0 10 10"
                   fill="none"
@@ -356,7 +379,7 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.journeys = el;
                 }}
                 aria-haspopup="true"
-                aria-expanded={activePanel === 'journeys'}
+                aria-expanded={activePanel === 'journeys' && !drawerOpen}
                 onMouseEnter={() => openAtlasPanel('journeys')}
                 onClick={() => navigate('/packages')}
                 onKeyDown={(e) => {
@@ -366,7 +389,7 @@ export const AtlasNavbar: React.FC = () => {
                   }
                 }}
                 className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
-                  activePanel === 'journeys'
+                  activePanel === 'journeys' && !drawerOpen
                     ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
                     : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
                 }`}
@@ -374,7 +397,7 @@ export const AtlasNavbar: React.FC = () => {
                 <span>Journeys</span>
                 <svg
                   className={`w-2.5 h-2.5 transition-transform duration-300 ${
-                    activePanel === 'journeys' ? 'rotate-180 opacity-100' : 'opacity-55'
+                    activePanel === 'journeys' && !drawerOpen ? 'rotate-180 opacity-100' : 'opacity-55'
                   }`}
                   viewBox="0 0 10 10"
                   fill="none"
@@ -389,7 +412,7 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.regions = el;
                 }}
                 aria-haspopup="true"
-                aria-expanded={activePanel === 'regions'}
+                aria-expanded={activePanel === 'regions' && !drawerOpen}
                 onMouseEnter={() => openAtlasPanel('regions')}
                 onClick={() => navigate('/hotels')}
                 onKeyDown={(e) => {
@@ -399,7 +422,7 @@ export const AtlasNavbar: React.FC = () => {
                   }
                 }}
                 className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
-                  activePanel === 'regions'
+                  activePanel === 'regions' && !drawerOpen
                     ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
                     : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
                 }`}
@@ -407,7 +430,7 @@ export const AtlasNavbar: React.FC = () => {
                 <span>Stays &amp; Fleet</span>
                 <svg
                   className={`w-2.5 h-2.5 transition-transform duration-300 ${
-                    activePanel === 'regions' ? 'rotate-180 opacity-100' : 'opacity-55'
+                    activePanel === 'regions' && !drawerOpen ? 'rotate-180 opacity-100' : 'opacity-55'
                   }`}
                   viewBox="0 0 10 10"
                   fill="none"
@@ -463,7 +486,12 @@ export const AtlasNavbar: React.FC = () => {
             {/* Saved Shortlist Button (Place Saver #17 integration) */}
             <button
               type="button"
-              onClick={() => setSavedDrawerOpen(true)}
+              onClick={() => {
+                setActivePanel(null);
+                setPrevPanel(null);
+                setDrawerOpen(false);
+                setSavedDrawerOpen(true);
+              }}
               className="hidden sm:flex relative min-w-[44px] min-h-[44px] px-2.5 sm:px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
               title="Saved Himalayan Shortlist"
             >
@@ -493,7 +521,7 @@ export const AtlasNavbar: React.FC = () => {
 
         {/* Original atlas-nav (#01) Morphing Dropdown Container (.atlas-dd) */}
         <div
-          className={`atlas-dd hidden xl:block ${activePanel ? 'open' : ''}`}
+          className={`atlas-dd hidden xl:block ${activePanel && !drawerOpen ? 'open' : ''}`}
           style={
             {
               '--x': `${ddX}px`,
@@ -508,7 +536,7 @@ export const AtlasNavbar: React.FC = () => {
           <div
             data-state={getPanelState('discover')}
             className={`atlas-panel w-[664px] h-[358px] grid grid-cols-[236px_1fr] ${
-              activePanel === 'discover'
+              activePanel === 'discover' && !drawerOpen
                 ? 'active'
                 : prevPanel === 'discover' && activePanel
                   ? PANEL_ORDER.indexOf(activePanel) > PANEL_ORDER.indexOf('discover')
@@ -558,7 +586,7 @@ export const AtlasNavbar: React.FC = () => {
                 <Link
                   to="/destinations"
                   onClick={() => setActivePanel(null)}
-                  className="text-white/85 hover:text-[#D96B27] transition-colors"
+                  className="text-white/85 hover:text-[#D96B27] transition-colors py-1"
                 >
                   Explore all →
                 </Link>
@@ -601,7 +629,7 @@ export const AtlasNavbar: React.FC = () => {
           <div
             data-state={getPanelState('journeys')}
             className={`atlas-panel w-[460px] h-[312px] p-4 flex flex-col justify-between ${
-              activePanel === 'journeys'
+              activePanel === 'journeys' && !drawerOpen
                 ? 'active'
                 : prevPanel === 'journeys' && activePanel
                   ? PANEL_ORDER.indexOf(activePanel) > PANEL_ORDER.indexOf('journeys')
@@ -617,7 +645,7 @@ export const AtlasNavbar: React.FC = () => {
               <Link
                 to="/packages"
                 onClick={() => setActivePanel(null)}
-                className="text-xs text-white/80 hover:text-[#D96B27] transition-colors"
+                className="text-xs text-white/80 hover:text-[#D96B27] transition-colors py-1"
               >
                 All journeys →
               </Link>
@@ -673,7 +701,7 @@ export const AtlasNavbar: React.FC = () => {
           <div
             data-state={getPanelState('regions')}
             className={`atlas-panel w-[256px] h-[244px] p-3 flex flex-col justify-between ${
-              activePanel === 'regions'
+              activePanel === 'regions' && !drawerOpen
                 ? 'active'
                 : prevPanel === 'regions' && activePanel
                   ? PANEL_ORDER.indexOf(activePanel) > PANEL_ORDER.indexOf('regions')

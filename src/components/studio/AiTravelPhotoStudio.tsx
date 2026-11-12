@@ -200,7 +200,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
               Visualize Himalayan Moods, Seasons &amp; Art Styles
             </h2>
             <p className="text-xs sm:text-sm text-[#FFFDF7]/80 leading-relaxed">
-              Generate destination-specific travel concept illustrations across all 12 Eastern Himalayan &amp; Bhutan hubs.
+              Generate destination-specific travel concept illustrations across all 15 Eastern Himalayan, Bhutan &amp; Northeast hubs.
               Every generated visual carries a permanent <strong>AI-Generated Concept Art</strong> disclosure badge and is
               quarantined from our authentic partner hotel, vehicle, and destination photograph galleries.
             </p>
@@ -228,7 +228,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                 htmlFor="studio-destination-select"
                 className="block font-mono text-[11px] uppercase tracking-wider text-[#00C4B4] mb-2 font-bold"
               >
-                1. Destination Hub (12 Verified Locations)
+                1. Destination Hub (15 Verified Locations)
               </label>
               <select
                 id="studio-destination-select"
@@ -369,7 +369,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                     key={idx}
                     type="button"
                     onClick={() => setCustomPrompt(chip)}
-                    className="px-2.5 py-1 rounded-lg bg-white/8 hover:bg-white/15 text-[10px] text-white/75 cursor-pointer transition text-left"
+                    className="min-h-[44px] px-3 py-2 rounded-lg bg-white/8 hover:bg-white/15 text-[10px] text-white/75 cursor-pointer transition text-left flex items-center"
                   >
                     + {chip.slice(0, 42)}…
                   </button>
@@ -400,7 +400,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                   type="button"
                   onClick={() => setComparisonMode('concept-only')}
                   aria-pressed={comparisonMode === 'concept-only'}
-                  className={`min-h-[40px] px-3.5 py-1.5 rounded-xl font-mono text-xs flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`min-h-[44px] px-3.5 py-1.5 rounded-xl font-mono text-xs flex items-center gap-1.5 cursor-pointer transition ${
                     comparisonMode === 'concept-only'
                       ? 'bg-[#D96B27] text-white font-bold'
                       : 'bg-white/8 text-white/75 hover:bg-white/15'
@@ -413,7 +413,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                   type="button"
                   onClick={() => setComparisonMode('side-by-side')}
                   aria-pressed={comparisonMode === 'side-by-side'}
-                  className={`min-h-[40px] px-3.5 py-1.5 rounded-xl font-mono text-xs flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`min-h-[44px] px-3.5 py-1.5 rounded-xl font-mono text-xs flex items-center gap-1.5 cursor-pointer transition ${
                     comparisonMode === 'side-by-side'
                       ? 'bg-[#00A99D] text-white font-bold'
                       : 'bg-white/8 text-white/75 hover:bg-white/15'
@@ -457,13 +457,13 @@ export const AiTravelPhotoStudio: React.FC = () => {
                       setCustomPrompt(SCENE_SUGGESTION_CHIPS[0]);
                       handleGenerate(undefined, SCENE_SUGGESTION_CHIPS[0]);
                     }}
-                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[#FF704F] text-white font-mono text-xs uppercase tracking-wider font-bold cursor-pointer"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FF704F] text-white font-mono text-xs uppercase tracking-wider font-bold cursor-pointer"
                   >
                     Reset Prompt &amp; Generate Safe Concept
                   </button>
                   <Link
                     to="/hotels"
-                    className="min-h-[40px] px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
                   >
                     <span>Browse Verified Partner Hotel Photos</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -499,7 +499,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                       abortControllerRef.current?.abort();
                       setIsLoading(false);
                     }}
-                    className="min-h-[40px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-mono uppercase tracking-wider text-white cursor-pointer"
+                    className="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-mono uppercase tracking-wider text-white cursor-pointer"
                   >
                     Cancel Request
                   </button>
@@ -560,7 +560,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                         </div>
                         <Link
                           to={`/destinations/${generatedResult.destination.slug}`}
-                          className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-[10px] uppercase shrink-0"
+                          className="min-h-[44px] px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-[10px] uppercase shrink-0 inline-flex items-center"
                         >
                           Field Guide →
                         </Link>
@@ -591,7 +591,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleSaveToConceptGallery}
-                      className="min-h-[42px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition"
+                      className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition"
                     >
                       <Bookmark className="w-3.5 h-3.5 text-[#F5B82E]" />
                       <span>{justSavedToast ? 'Saved to Concept Board!' : 'Save Concept'}</span>
@@ -600,7 +600,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleDownloadImage('webp')}
-                      className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#00A99D] hover:bg-[#00C4B4] text-[#0B2621] font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition"
+                      className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#00A99D] hover:bg-[#00C4B4] text-[#0B2621] font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>
@@ -611,7 +611,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleDownloadImage('svg')}
-                      className="min-h-[42px] px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition"
+                      className="min-h-[44px] px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>SVG</span>
@@ -627,7 +627,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <ImageIcon className="w-4 h-4 text-[#D96B27]" />
                   <h3 className="font-mono text-xs uppercase tracking-wider text-white font-bold">
-                    Saved AI Concept Moodboard ({savedConcepts.length}/12)
+                    Saved AI Concept Moodboard ({savedConcepts.length}/15)
                   </h3>
                 </div>
                 <span className="font-mono text-[10px] text-[#00C4B4] uppercase">

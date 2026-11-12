@@ -14,7 +14,7 @@ export interface DestinationPreset {
   slug: string;
   name: string;
   shortName: string;
-  region: 'Sikkim' | 'West Bengal' | 'Bhutan';
+  region: 'Sikkim' | 'West Bengal' | 'Bhutan' | 'Assam' | 'Meghalaya' | 'Arunachal Pradesh';
   altitude: string;
   coordinates: string;
   bestSeason: string;
@@ -132,8 +132,8 @@ export const DESTINATION_PRESETS: Record<string, DestinationPreset> = {
     motif: 'kalimpong-orchid',
     authenticReferencePhoto: '/images/himalayas/kalimpong.jpg'
   },
-  'Ravangla-south sikkim-sikkim': {
-    slug: 'Ravangla-south sikkim-sikkim',
+  'ravangla-south-sikkim-sikkim': {
+    slug: 'ravangla-south-sikkim-sikkim',
     name: 'Ravangla — Buddha Park & Maenam Ridge',
     shortName: 'Ravangla',
     region: 'Sikkim',
@@ -144,8 +144,8 @@ export const DESTINATION_PRESETS: Record<string, DestinationPreset> = {
     motif: 'ravangla-buddha',
     authenticReferencePhoto: '/images/himalayas/ravangla.jpg'
   },
-  'Mirik-darjeeling': {
-    slug: 'Mirik-darjeeling',
+  'mirik-darjeeling': {
+    slug: 'mirik-darjeeling',
     name: 'Mirik — Sumendu Lake & Cryptomeria Pines',
     shortName: 'Mirik',
     region: 'West Bengal',
@@ -179,6 +179,42 @@ export const DESTINATION_PRESETS: Record<string, DestinationPreset> = {
     landmarks: ['Yumthang Valley of Flowers (11,800 ft)', 'Zero Point Yumesamdong (15,300 ft)', 'Lachung Chu Alpine River', 'Rhododendron Sanctuary'],
     motif: 'yumthang-valley',
     authenticReferencePhoto: '/images/himalayas/lachung.jpg'
+  },
+  'assam-guwahati-kaziranga': {
+    slug: 'assam-guwahati-kaziranga',
+    name: 'Assam — Kaziranga, Majuli & Brahmaputra Valley',
+    shortName: 'Assam & Kaziranga',
+    region: 'Assam',
+    altitude: '180 ft – 640 ft',
+    coordinates: '26.5775° N · 93.1711° E',
+    bestSeason: 'NOV–APR',
+    landmarks: ['Kaziranga One-Horned Rhino Sanctuary', 'Majuli River Island Satras', 'Mighty Brahmaputra River Sunset', 'Upper Assam Heritage Tea Bungalows'],
+    motif: 'dooars-wildlife',
+    authenticReferencePhoto: '/images/himalayas/dooars.jpg'
+  },
+  'meghalaya-shillong-cherrapunji': {
+    slug: 'meghalaya-shillong-cherrapunji',
+    name: 'Meghalaya — Shillong, Sohra (Cherrapunji) & Dawki',
+    shortName: 'Meghalaya & Sohra',
+    region: 'Meghalaya',
+    altitude: '4,908 ft (1,496 m)',
+    coordinates: '25.5788° N · 91.8933° E',
+    bestSeason: 'OCT–MAY',
+    landmarks: ['Double-Decker Living Root Bridges (Nongriat)', 'Crystal-Clear Umngot River at Dawki', 'Nohkalikai Plunge Waterfall', 'Umiam Highland Lake'],
+    motif: 'mirik-lake',
+    authenticReferencePhoto: '/images/himalayas/sikkim.jpg'
+  },
+  'arunachal-pradesh-tawang-ziro': {
+    slug: 'arunachal-pradesh-tawang-ziro',
+    name: 'Arunachal Pradesh — Tawang, Sela Pass & Ziro Valley',
+    shortName: 'Tawang & Sela Pass',
+    region: 'Arunachal Pradesh',
+    altitude: '8,000 ft – 13,700 ft',
+    coordinates: '27.5861° N · 91.8594° E',
+    bestSeason: 'MAR–JUN, SEP–NOV',
+    landmarks: ['400-Year-Old Tawang Galden Namgyal Lhatse Monastery', 'High-Altitude Sela Pass & Paradise Lake (13,700 ft)', 'Madhuri Lake (Sangetsar Tso)', 'Ziro Apatani Pine Valley'],
+    motif: 'kanchenjunga-monastery',
+    authenticReferencePhoto: '/images/himalayas/kanchenjunga_sunrise.jpg'
   }
 };
 

@@ -147,7 +147,7 @@ export const HomePage: React.FC = () => {
          ===================================================================== */}
       <section
         id="hero-stage"
-        className="aurora-hero relative min-h-screen w-full bg-[#0F2922] text-[#FBF9F4] flex flex-col justify-between pt-28 sm:pt-32 pb-12 overflow-hidden"
+        className="aurora-hero relative min-h-screen w-full bg-[#0F2922] text-[#FBF9F4] flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-hidden"
       >
         <div className="absolute inset-0 z-0">
           <FadingVideo
@@ -159,16 +159,16 @@ export const HomePage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922]/85 via-[#14211D]/55 to-[#0F2922]/95 pointer-events-none" />
         </div>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 w-full relative z-10 my-auto py-6 sm:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 w-full relative z-10 my-auto py-3 sm:py-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
             {/* Left 7 Columns: Display Headline & CTAs */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               <div className="inline-flex max-w-full items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full liquid-glass text-[10px] sm:text-xs font-mono-tech uppercase tracking-wider sm:tracking-[0.16em] text-[#D96B27] border border-[#0D7A6F]/40 flex-wrap">
                 <span className="w-2 h-2 rounded-full bg-[#0D7A6F] animate-pulse shrink-0" />
                 <span className="truncate sm:overflow-visible">Eastern Himalaya &amp; Bhutan Travel Desk · Bagdogra (IXB) &amp; NJP</span>
               </div>
 
-              <h1 className="font-serif-display text-5xl sm:text-7xl xl:text-[88px] font-normal leading-[0.92] tracking-tight text-[#FBF9F4]">
+              <h1 className="font-serif-display text-5xl sm:text-7xl xl:text-[84px] font-normal leading-[0.92] tracking-tight text-[#FBF9F4]">
                 Sacred Peaks <br />
                 <span className="italic font-light text-[#D96B27]">&amp; Emerald Trails.</span>
               </h1>
@@ -178,7 +178,7 @@ export const HomePage: React.FC = () => {
               </p>
 
               {/* Interactive Corridor Dispatch Pills */}
-              <div className="flex flex-wrap items-center gap-2 pt-1 max-w-full">
+              <div className="flex flex-wrap items-center gap-2 pt-0.5 max-w-full">
                 <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#D96B27] mr-1">
                   Featured Routes:
                 </span>
@@ -198,7 +198,7 @@ export const HomePage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <button
                   type="button"
                   onClick={() =>
@@ -262,12 +262,12 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Right 5 Columns: Dynamic Spatial Card Connected to Interactive Corridor */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
+            <div className="lg:col-span-5 flex flex-col gap-3.5">
               <div
                 onClick={() => navigate(`/packages/${activeHeroCorridor.slug}`)}
-                className="group p-4 rounded-2xl liquid-glass hover:border-[#D96B27] transition-all cursor-pointer border border-[#0D7A6F]/35"
+                className="group p-3.5 rounded-2xl liquid-glass hover:border-[#D96B27] transition-all cursor-pointer border border-[#0D7A6F]/35"
               >
-                <div className="relative h-48 rounded-xl overflow-hidden mb-2">
+                <div className="relative h-44 sm:h-48 rounded-xl overflow-hidden mb-1">
                   <img
                     src={activeHeroCorridor.image}
                     alt={`${activeHeroCorridor.title} — ${heroImgMeta.imageAlt}`}
@@ -300,7 +300,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Bottom Spatial Card: Regional Commitments */}
-              <div className="p-5 rounded-2xl liquid-glass-strong space-y-3">
+              <div className="p-4 sm:p-5 rounded-2xl liquid-glass-strong space-y-2.5">
                 <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[#0D7A6F]">
                   <span>Local Ground Desk</span>
                   <span className="text-[#D96B27]">BAGDOGRA 734014</span>
@@ -330,17 +330,17 @@ export const HomePage: React.FC = () => {
           <form
             id="trip-search"
             onSubmit={handleQuickSearch}
-            className="mt-10 p-3 sm:p-4 rounded-2xl liquid-glass-strong border border-[#0D7A6F]/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center shadow-2xl"
+            className="mt-6 lg:mt-7 p-3 sm:p-4 rounded-2xl liquid-glass-strong border border-[#0D7A6F]/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center shadow-2xl"
           >
-            <div className="px-3 py-2 border-b sm:border-b-0 sm:border-r border-[#FBF9F4]/15">
-              <label htmlFor="quick-region-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#D96B27]">
+            <div className="min-w-0 px-3 py-1.5 border-b sm:border-b-0 sm:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-region-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#D96B27] truncate">
                 01 Destination Corridor
               </label>
               <select
                 id="quick-region-select"
                 value={quickRegion}
                 onChange={(e) => setQuickRegion(e.target.value)}
-                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
+                className="w-full min-w-0 truncate bg-transparent text-xs xl:text-sm text-[#FBF9F4] font-medium focus:outline-none mt-0.5 cursor-pointer min-h-[44px]"
               >
                 <option value="All" className="bg-[#0F2922]">All 15 Himalayan Destinations</option>
                 <option value="Sikkim" className="bg-[#0F2922]">Sikkim (Gangtok, Lachung, Lachen, Pelling)</option>
@@ -351,15 +351,15 @@ export const HomePage: React.FC = () => {
               </select>
             </div>
 
-            <div className="px-3 py-2 border-b sm:border-b-0 lg:border-r border-[#FBF9F4]/15">
-              <label htmlFor="quick-duration-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F]">
+            <div className="min-w-0 px-3 py-1.5 border-b sm:border-b-0 lg:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-duration-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F] truncate">
                 02 Duration Window
               </label>
               <select
                 id="quick-duration-select"
                 value={quickDuration}
                 onChange={(e) => setQuickDuration(e.target.value)}
-                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
+                className="w-full min-w-0 truncate bg-transparent text-xs xl:text-sm text-[#FBF9F4] font-medium focus:outline-none mt-0.5 cursor-pointer min-h-[44px]"
               >
                 <option value="All" className="bg-[#0F2922]">Any Duration (2N/3D to 6N/7D)</option>
                 <option value="2N/3D" className="bg-[#0F2922]">Short Escape (2N/3D – 3 Days)</option>
@@ -370,15 +370,15 @@ export const HomePage: React.FC = () => {
               </select>
             </div>
 
-            <div className="px-3 py-2 border-b sm:border-b-0 sm:border-r border-[#FBF9F4]/15">
-              <label htmlFor="quick-guests-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#D96B27]">
+            <div className="min-w-0 px-3 py-1.5 border-b sm:border-b-0 sm:border-r border-[#FBF9F4]/15">
+              <label htmlFor="quick-guests-select" className="block font-mono-tech text-[10px] uppercase tracking-wider text-[#D96B27] truncate">
                 03 Travellers &amp; Group
               </label>
               <select
                 id="quick-guests-select"
                 value={quickGuests}
                 onChange={(e) => setQuickGuests(e.target.value)}
-                className="w-full bg-transparent text-sm text-[#FBF9F4] font-medium focus:outline-none mt-1 cursor-pointer min-h-[44px]"
+                className="w-full min-w-0 truncate bg-transparent text-xs xl:text-sm text-[#FBF9F4] font-medium focus:outline-none mt-0.5 cursor-pointer min-h-[44px]"
               >
                 <option value="2 Adults" className="bg-[#0F2922]">2 Adults · Private Cab</option>
                 <option value="4 Adults" className="bg-[#0F2922]">4 Adults · SUV (Innova/Crysta)</option>
@@ -387,21 +387,21 @@ export const HomePage: React.FC = () => {
               </select>
             </div>
 
-            <div className="px-3 py-2">
-              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F]">
+            <div className="min-w-0 px-3 py-1.5">
+              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F] truncate">
                 04 Pickup Gateway
               </div>
-              <div className="text-sm font-medium text-[#FBF9F4] mt-1">
+              <div className="text-xs xl:text-sm font-medium text-[#FBF9F4] mt-0.5 min-h-[44px] flex items-center truncate">
                 IXB Airport / NJP Rail / Paro
               </div>
             </div>
 
             <button
               type="submit"
-              className="btn-himalayan-coral min-h-[48px] rounded-xl text-xs uppercase tracking-[0.16em] cursor-pointer"
+              className="btn-himalayan-coral min-h-[48px] px-4 rounded-xl text-xs uppercase tracking-[0.14em] cursor-pointer whitespace-nowrap w-full"
             >
               <span>Search Packages</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
             </button>
           </form>
         </div>

@@ -397,7 +397,7 @@ export const DestinationDetailPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Link
               to="/destinations"
-              className="min-h-[42px] px-4 py-2 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider flex items-center gap-2 hover:border-[#F5B82E]"
+              className="min-h-[44px] px-4 py-2 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider flex items-center gap-2 hover:border-[#F5B82E]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All 15 Destinations</span>
@@ -407,7 +407,7 @@ export const DestinationDetailPage: React.FC = () => {
               type="button"
               onClick={toggleAmbientSound}
               aria-pressed={audioOn}
-              className="min-h-[42px] px-4 py-2 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider flex items-center gap-2 cursor-pointer hover:border-[#F5B82E]"
+              className="min-h-[44px] px-4 py-2 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider flex items-center gap-2 cursor-pointer hover:border-[#F5B82E]"
             >
               {audioOn ? <Volume2 className="w-4 h-4 text-[#00C4B4]" /> : <VolumeX className="w-4 h-4 text-[#F5B82E]" />}
               <span>{audioOn ? 'Alpine Breeze Active' : 'Enable Alpine Breeze'}</span>

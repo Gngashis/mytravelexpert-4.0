@@ -83,6 +83,16 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
   const slerpProgressRef = useRef<number>(1);
   const touchStartDistRef = useRef<number>(0);
   const reducedMotionRef = useRef<boolean>(false);
+  const activeSlugRef = useRef<string>(activeSlug);
+  const isRotatingRef = useRef<boolean>(isRotating);
+
+  useEffect(() => {
+    activeSlugRef.current = activeSlug;
+  }, [activeSlug]);
+
+  useEffect(() => {
+    isRotatingRef.current = isRotating;
+  }, [isRotating]);
 
   // Synchronize state changes to parent if provided
   const handleSelectDestination = useCallback(
@@ -164,18 +174,41 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     camera.position.set(0, 0, 240);
     cameraRef.current = camera;
 
-    let renderer: THREE.WebGLRenderer;
+    // Probe WebGL availability cleanly on an offscreen canvas first so headless environments never emit noisy WebGLRenderer console errors
     try {
+      const probeCanvas = document.createElement('canvas');
+      const gl =
+        probeCanvas.getContext('webgl2') ||
+        probeCanvas.getContext('webgl') ||
+        probeCanvas.getContext('experimental-webgl');
+      if (!gl) {
+        setWebglSupported(false);
+        return;
+      }
+    } catch {
+      setWebglSupported(false);
+      return;
+    }
+
+    let renderer: THREE.WebGLRenderer;
+    const origConsoleError = console.error;
+    try {
+      console.error = (...args: unknown[]) => {
+        const msg = String(args[0] ?? '');
+        if (msg.includes('THREE.WebGLRenderer')) return;
+        origConsoleError.apply(console, args);
+      };
       renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
         alpha: true,
         powerPreference: 'high-performance'
       });
-    } catch (e) {
-      console.warn('WebGL initialization failed, falling back to 2D view:', e);
+    } catch {
       setWebglSupported(false);
       return;
+    } finally {
+      console.error = origConsoleError;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
@@ -434,7 +467,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
         if (slerpProgressRef.current >= 0.99) {
           targetQuaternionRef.current = null;
         }
-      } else if (isRotating && !isPointerDownRef.current && globeGroupRef.current) {
+      } else if (isRotatingRef.current && !isPointerDownRef.current && globeGroupRef.current) {
         // Gentle horizontal auto-rotation
         globeGroupRef.current.rotation.y += 0.0012;
       } else if (globeGroupRef.current) {
@@ -457,7 +490,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
 
       // Animated Pulsing Beacon Reticle for Active Destination
       pulseRingsRef.current.forEach((ring) => {
-        const isCurrentActive = ring.userData.slug === activeSlug;
+        const isCurrentActive = ring.userData.slug === activeSlugRef.current;
         if (isCurrentActive) {
           const wave = (Math.sin(elapsed * 3.5) + 1) / 2; // 0 to 1
           const scale = 1.0 + wave * 0.9;
@@ -481,7 +514,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       earthTexture.dispose();
       cloudTexture.dispose();
     };
-  }, [activeSlug, isRotating]);
+  }, []);
 
   // Pointer Interaction Handlers (Mouse & Touch Drag-to-Rotate)
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -642,7 +675,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                 key={tab}
                 type="button"
                 onClick={() => setRegionFilter(tab)}
-                className={`min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer ${
                   regionFilter === tab
                     ? 'bg-[#00C4B4] text-[#071922] font-bold shadow-lg'
                     : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#00C4B4]/20 border border-[#00C4B4]/30'
@@ -656,7 +689,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               type="button"
               onClick={() => setIsRotating((r) => !r)}
               aria-label={isRotating ? 'Pause globe auto-rotation' : 'Resume globe auto-rotation'}
-              className="min-h-[42px] px-3.5 py-2 rounded-full bg-[#FBF9F4]/10 hover:bg-[#00C4B4]/30 text-[#FBF9F4] border border-[#00C4B4]/30 font-mono-tech text-xs uppercase flex items-center gap-1.5 transition cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FBF9F4]/10 hover:bg-[#00C4B4]/30 text-[#FBF9F4] border border-[#00C4B4]/30 font-mono-tech text-xs uppercase flex items-center gap-1.5 transition cursor-pointer"
             >
               {isRotating ? <Pause className="w-3.5 h-3.5 text-[#F5B82E]" /> : <Play className="w-3.5 h-3.5 text-[#00C4B4]" />}
               <span className="hidden sm:inline">{isRotating ? 'Pause Orbit' : 'Resume Orbit'}</span>
@@ -666,7 +699,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               type="button"
               onClick={handleResetView}
               aria-label="Reset globe to Eastern Himalayas view"
-              className="min-h-[42px] px-3.5 py-2 rounded-full bg-[#FBF9F4]/10 hover:bg-[#D96B27] text-[#FBF9F4] border border-[#D96B27]/40 font-mono-tech text-xs uppercase flex items-center gap-1.5 transition cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FBF9F4]/10 hover:bg-[#D96B27] text-[#FBF9F4] border border-[#D96B27]/40 font-mono-tech text-xs uppercase flex items-center gap-1.5 transition cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -693,7 +726,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                   type="button"
                   onClick={handleZoomIn}
                   aria-label="Zoom In 3D Globe"
-                  className="min-h-[38px] min-w-[38px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#00C4B4] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#00C4B4] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
                   title="Zoom In"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -702,7 +735,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                   type="button"
                   onClick={handleZoomOut}
                   aria-label="Zoom Out 3D Globe"
-                  className="min-h-[38px] min-w-[38px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#00C4B4] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#00C4B4] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
                   title="Zoom Out"
                 >
                   <ZoomOut className="w-4 h-4" />
@@ -875,7 +908,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                     </span>
                     <Link
                       to="/packages"
-                      className="font-mono-tech text-[10px] text-[#D96B27] font-bold hover:underline min-h-[30px] flex items-center"
+                      className="font-mono-tech text-[10px] text-[#D96B27] font-bold hover:underline min-h-[44px] px-2 flex items-center"
                     >
                       View All 16 →
                     </Link>
@@ -916,7 +949,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                                 })
                               }
                               aria-label={`Enquire about package ${pkg.name}`}
-                              className="min-h-[34px] px-3 py-1 rounded-lg bg-[#D96B27] text-[#FBF9F4] hover:bg-[#bf5a1c] font-mono-tech text-[10px] font-bold uppercase transition flex items-center gap-1 cursor-pointer"
+                              className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#D96B27] text-[#FBF9F4] hover:bg-[#bf5a1c] font-mono-tech text-[10px] font-bold uppercase transition flex items-center gap-1 cursor-pointer"
                             >
                               <Sparkles className="w-3 h-3" /> Enquire
                             </button>
@@ -928,7 +961,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`WhatsApp enquiry for ${pkg.name}`}
-                              className="min-h-[34px] min-w-[34px] rounded-lg bg-[#25D366] text-white hover:brightness-110 flex items-center justify-center transition cursor-pointer"
+                              className="min-h-[44px] min-w-[44px] rounded-lg bg-[#25D366] text-white hover:brightness-110 flex items-center justify-center transition cursor-pointer"
                               title="Chat on WhatsApp"
                             >
                               <MessageSquare className="w-3.5 h-3.5" />
@@ -937,7 +970,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                             <Link
                               to={`/packages/${pkg.slug}`}
                               aria-label={`View full details of ${pkg.name}`}
-                              className="min-h-[34px] min-w-[34px] rounded-lg bg-[#14211D] text-[#FBF9F4] hover:bg-[#0D7A6F] flex items-center justify-center transition"
+                              className="min-h-[44px] min-w-[44px] rounded-lg bg-[#14211D] text-[#FBF9F4] hover:bg-[#0D7A6F] flex items-center justify-center transition"
                               title="View Package Itinerary"
                             >
                               <ArrowUpRight className="w-3.5 h-3.5" />

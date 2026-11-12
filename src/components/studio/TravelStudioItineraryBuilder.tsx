@@ -232,7 +232,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   </div>
                 </div>
                 <div className="mt-3 grid gap-2 text-sm">
-                  <label className="space-y-1"><span className="font-medium">Destination</span><input value={day.destination} onChange={(e) => updateDay(idx, { destination: e.target.value })} className="w-full min-h-[42px] rounded-lg border border-[#0F2922]/15 px-3" /></label>
+                  <label className="space-y-1"><span className="font-medium">Destination</span><input value={day.destination} onChange={(e) => updateDay(idx, { destination: e.target.value })} className="w-full min-h-[44px] rounded-lg border border-[#0F2922]/15 px-3" /></label>
                   <label className="space-y-1"><span className="font-medium">Verified notes</span><textarea value={day.verifiedNotes} onChange={(e) => updateDay(idx, { verifiedNotes: e.target.value })} className="w-full min-h-[82px] rounded-lg border border-[#0F2922]/15 px-3 py-2" /></label>
                   <div className="rounded-xl bg-white p-3 border border-[#0F2922]/10">
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6F] mb-2">AI suggestions</p>
@@ -244,7 +244,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                     <div className="flex items-center justify-between gap-2 mb-2"><span className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6F]">Activities</span><button type="button" onClick={() => addActivity(idx)} className="text-xs inline-flex items-center gap-1"><Plus className="w-3.5 h-3.5" /> Add activity</button></div>
                     <div className="grid gap-2">
                       {day.activities.map((activity, actIdx) => (
-                        <div key={`${day.dayNumber}-${actIdx}`} className="flex items-center gap-2"><input value={activity} onChange={(e) => updateDay(idx, { activities: day.activities.map((a, i) => (i === actIdx ? e.target.value : a)) })} className="flex-1 min-h-[42px] rounded-lg border border-[#0F2922]/15 px-3" /><button type="button" onClick={() => removeActivity(idx, actIdx)} className="w-9 h-9 rounded-full border border-[#0F2922]/15 inline-flex items-center justify-center"><Minus className="w-4 h-4" /></button></div>
+                        <div key={`${day.dayNumber}-${actIdx}`} className="flex items-center gap-2"><input value={activity} onChange={(e) => updateDay(idx, { activities: day.activities.map((a, i) => (i === actIdx ? e.target.value : a)) })} className="flex-1 min-h-[44px] rounded-lg border border-[#0F2922]/15 px-3" /><button type="button" onClick={() => removeActivity(idx, actIdx)} className="w-9 h-9 rounded-full border border-[#0F2922]/15 inline-flex items-center justify-center"><Minus className="w-4 h-4" /></button></div>
                       ))}
                     </div>
                   </div>

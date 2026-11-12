@@ -67,9 +67,9 @@ export const PlannerPage: React.FC = () => {
           <FadingVideo
             src="/media/ai-trip-planner/03_prompt_asset_769c564298c132f7919405cd9f17c1b1231f341d.769c5642.mp4"
             poster="/media/ai-trip-planner/01_preview_image_hf_20260724_023100_bb1ae266-812b-4801-9b5a-dbdff483018c.webp"
-            className="w-full h-full object-cover opacity-30 mix-blend-luminosity"
+            className="w-full h-full object-cover object-bottom opacity-25 mix-blend-luminosity"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922]/95 via-[#0F2922]/85 to-[#0F2922]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922] from-32% via-[#0F2922]/92 via-64% to-[#0F2922]/96" />
         </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full">
@@ -175,7 +175,7 @@ export const PlannerPage: React.FC = () => {
                     key={r}
                     type="button"
                     onClick={() => setRegionFilter(r)}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-full font-mono text-xs transition cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-mono text-xs transition cursor-pointer ${
                       regionFilter === r ? 'bg-[#0D7A6F] text-white font-bold' : 'bg-white/10 text-white/70 hover:bg-white/20'
                     }`}
                   >
@@ -187,7 +187,7 @@ export const PlannerPage: React.FC = () => {
                     key={d}
                     type="button"
                     onClick={() => setDurationFilter(d)}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-full font-mono text-xs transition cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-mono text-xs transition cursor-pointer ${
                       durationFilter === d ? 'bg-[#D96B27] text-white font-bold' : 'bg-white/10 text-white/70 hover:bg-white/20'
                     }`}
                   >
@@ -227,7 +227,7 @@ export const PlannerPage: React.FC = () => {
                       </span>
                       <Link
                         to={`/packages/${pkg.slug}`}
-                        className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#0D7A6F] text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 hover:brightness-110 transition"
+                        className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#0D7A6F] text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 hover:brightness-110 transition"
                       >
                         <span>View Circuit</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -375,7 +375,7 @@ export const PlannerPage: React.FC = () => {
               </div>
 
               <video
-                src="/media/place-saver/04_prompt_asset_hf_20260710_114757_4b4923e3-aee3-40e8-971c-38eb52c3fe63.mp4"
+                src="/media/place-saver/07_prompt_asset_hf_20260710_115050_a1ba47d0-aedf-413c-9dea-14509599d3dd.mp4"
                 poster="/images/himalayas/darjeeling_train.jpg"
                 autoPlay
                 muted

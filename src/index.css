@@ -598,8 +598,8 @@ body {
 .aurora-hero {
   isolation: isolate;
   background: #07131d !important;
-  height: min(980px, 100svh);
-  min-height: 760px !important;
+  height: auto;
+  min-height: min(900px, 100svh) !important;
 }
 
 .aurora-hero::before,
@@ -680,17 +680,6 @@ body {
   background:
     linear-gradient(180deg, #f5f7f4 0%, #eaf5f3 100%) !important;
   position: relative;
-}
-
-.aurora-destinations::before {
-  content: '01 / DESTINATION INDEX';
-  display: block;
-  max-width: 1440px;
-  margin: 0 auto -1rem;
-  padding: 0 2rem;
-  color: #087f78;
-  font: 700 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.22em;
 }
 
 .aurora-destinations .group {

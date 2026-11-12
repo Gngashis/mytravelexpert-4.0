@@ -27,6 +27,7 @@ export const FadingVideo: React.FC<FadingVideoProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [opacity, setOpacity] = useState(1);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -117,11 +118,12 @@ export const FadingVideo: React.FC<FadingVideoProps> = ({
 
   return (
     <div className="relative w-full h-full overflow-hidden">
-      {/* High-resolution fallback image always underneath so there is zero black flash */}
+      {/* High-resolution fallback image underneath only until the video stream is ready, preventing poster bleed-through on semi-transparent videos */}
       <img
         src={poster}
         alt=""
         aria-hidden="true"
+        style={{ opacity: videoReady ? 0 : undefined, transition: 'opacity 300ms ease-out' }}
         className={`absolute inset-0 w-full h-full object-cover ${className}`}
       />
       <video
@@ -132,6 +134,8 @@ export const FadingVideo: React.FC<FadingVideoProps> = ({
         loop
         playsInline
         preload="metadata"
+        onLoadedData={() => setVideoReady(true)}
+        onPlaying={() => setVideoReady(true)}
         onError={() => setVideoFailed(true)}
         style={{ opacity, transition: 'opacity 140ms linear' }}
         className={`relative z-1 w-full h-full object-cover ${className}`}
@@ -145,7 +149,7 @@ export const FadingVideo: React.FC<FadingVideoProps> = ({
           type="button"
           onClick={togglePlay}
           aria-label={isPaused ? 'Play background motion video' : 'Pause background motion video'}
-          className="absolute bottom-4 right-4 z-20 px-3 py-1.5 rounded-full bg-[#0B2621]/75 hover:bg-[#00A99D] text-[#FFFDF7] border border-[#FFFDF7]/25 backdrop-blur-md text-[10px] font-mono-tech uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
+          className="absolute bottom-4 left-4 z-20 min-h-[44px] px-3.5 py-2 rounded-full bg-[#0B2621]/80 hover:bg-[#00A99D] text-[#FFFDF7] border border-[#FFFDF7]/25 backdrop-blur-md text-[10px] font-mono-tech uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
         >
           {isPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
           <span>{isPaused ? 'Play Video' : 'Pause Motion'}</span>

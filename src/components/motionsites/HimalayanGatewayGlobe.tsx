@@ -555,14 +555,14 @@ export const HimalayanGatewayGlobe: React.FC = () => {
             <button
               type="button"
               onClick={() => setZoomScale((z) => (z > 1.2 ? 1.0 : 1.38))}
-              className="min-h-[42px] px-4 py-2 rounded-full bg-[#FFFDF7]/10 hover:bg-[#00A99D] text-[#FFFDF7] border border-[#00A99D]/40 font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFDF7]/10 hover:bg-[#00A99D] text-[#FFFDF7] border border-[#00A99D]/40 font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer"
             >
               {zoomScale > 1.2 ? 'Global View (1.0x)' : 'Zoom Himalayas (1.4x)'}
             </button>
             <button
               type="button"
               onClick={() => setIsRotating((r) => !r)}
-              className="min-h-[42px] px-4 py-2 rounded-full bg-[#FFFDF7]/10 hover:bg-[#00A99D] text-[#FFFDF7] border border-[#00A99D]/40 font-mono-tech text-xs uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFDF7]/10 hover:bg-[#00A99D] text-[#FFFDF7] border border-[#00A99D]/40 font-mono-tech text-xs uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
             >
               {isRotating ? <Pause className="w-3.5 h-3.5 text-[#F5B82E]" /> : <Play className="w-3.5 h-3.5 text-[#00C4B4]" />}
               <span>{isRotating ? 'Pause Orbit' : 'Resume Orbit'}</span>
@@ -579,7 +579,7 @@ export const HimalayanGatewayGlobe: React.FC = () => {
                 key={hub.id}
                 type="button"
                 onClick={() => focusOnHub(hub)}
-                className={`min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
+                className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
                   active
                     ? 'bg-[#FF704F] text-[#FFFDF7] font-bold shadow-lg scale-102'
                     : 'bg-[#FFFDF7]/10 text-[#FFFDF7]/85 border border-[#00A99D]/30 hover:bg-[#00A99D]/30'
