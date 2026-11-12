@@ -580,10 +580,10 @@ const HOTEL_DESCRIPTIONS: Record<
   },
   'divine-himalayan-resort': {
     description:
-      'Divine Himalayan Resort in Darjeeling offers a peaceful and refreshing stay surrounded by breathtaking mountain views and tranquil tea-country ambience—ideal for families, couples, and leisure travellers.',
-    exterior_image: '/images/himalayas/darjeeling.jpg',
-    suite_image: '/images/himalayas/kurseong.jpg',
-    image_caption: 'Representative Regional Illustration · Darjeeling Tea Ridge (0 property photos in source archive)'
+      'A serene resort nestled near the iconic Darjeeling tea gardens with spectacular views of the Kanchenjunga mountain.',
+    exterior_image: '/images/himalayas/darjeeling_kanchenjunga_view.jpg',
+    suite_image: '/images/himalayas/darjeeling_tea_garden_view.jpg',
+    image_caption: 'Kanchenjunga view from Divine Himalayan Resort'
   },
   'divine-the-celeste': {
     description:
@@ -620,10 +620,10 @@ export const HOTELS: HotelProperty[] = (hotelsRaw as any[]).map((h) => {
     canonical_slug: canonicalKey,
     slug: slugify(h.slug),
     room_types: h.room_types ?? null,
-    description: details?.description ?? '',
-    exterior_image: details?.exterior_image ?? '/images/himalayas/sikkim.jpg',
-    suite_image: details?.suite_image ?? '/images/himalayas/sikkim.jpg',
-    image_caption: details?.image_caption ?? `Representative Regional Illustration · ${h.city}, ${h.state}`
+    description: h.description || details?.description || '',
+    exterior_image: h.exterior_image || details?.exterior_image || '/images/himalayas/sikkim.jpg',
+    suite_image: h.suite_image || details?.suite_image || '/images/himalayas/sikkim.jpg',
+    image_caption: h.image_caption || details?.image_caption || `Representative Regional Illustration · ${h.city}, ${h.state}`
   };
 });
 

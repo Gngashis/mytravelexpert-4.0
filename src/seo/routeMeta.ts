@@ -57,6 +57,16 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number; a
     height: 1651,
     alt: 'Terraced green tea estates and hills in Darjeeling, West Bengal'
   },
+  '/images/himalayas/darjeeling_kanchenjunga_view.jpg': {
+    width: 1376,
+    height: 768,
+    alt: 'Kanchenjunga view from Divine Himalayan Resort in Darjeeling'
+  },
+  '/images/himalayas/darjeeling_tea_garden_view.jpg': {
+    width: 1800,
+    height: 1350,
+    alt: 'Lush Darjeeling tea garden slopes near Divine Himalayan Resort'
+  },
   '/images/himalayas/darjeeling_train.jpg': {
     width: 1800,
     height: 1095,

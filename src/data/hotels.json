@@ -83,7 +83,11 @@
       "Fine Dining Restaurant",
       "Complimentary Parking",
       "24-Hour Front Desk"
-    ]
+    ],
+    "exterior_image": "/images/himalayas/darjeeling_kanchenjunga_view.jpg",
+    "suite_image": "/images/himalayas/darjeeling_tea_garden_view.jpg",
+    "description": "A serene resort nestled near the iconic Darjeeling tea gardens with spectacular views of the Kanchenjunga mountain.",
+    "image_caption": "Kanchenjunga view from Divine Himalayan Resort"
   },
   {
     "name": "DIVINE THE CELESTE",
