@@ -12,7 +12,8 @@ import {
   Bot,
   User,
   Sparkles,
-  CheckCircle2
+  CheckCircle2,
+  Compass
 } from 'lucide-react';
 import {
   VERIFIED_BUSINESS_CONTACT,
@@ -21,17 +22,29 @@ import {
   formatGeneralContact
 } from '../../services/businessCommunication';
 import { sanitizeChatbotResponse } from '../../api/communicationContracts';
+import {
+  sendConciergeMessage,
+  encodeItineraryContext,
+  ConciergeTripContext
+} from '../../services/aiConciergeService';
 
 interface ChatMessage {
   id: string;
   sender: 'user' | 'assistant';
   text: string;
   timestamp: string;
+  providerUsed?: string;
   suggestedAction?: {
     label: string;
     actionType: 'whatsapp' | 'email';
     message: string;
   };
+  suggestedActions?: Array<{
+    label: string;
+    actionType: 'whatsapp' | 'email' | 'planner';
+    message?: string;
+    targetUrl?: string;
+  }>;
 }
 
 export const BusinessCommunicationWidget: React.FC = () => {
@@ -59,6 +72,9 @@ export const BusinessCommunicationWidget: React.FC = () => {
   const [emailAddress, setEmailAddress] = useState('');
   const [emailSubject, setEmailSubject] = useState('Himalayan Tour Enquiry');
   const [emailBody, setEmailBody] = useState('');
+
+  // Trip context for continuity and Travel Studio handoff
+  const [tripContext, setTripContext] = useState<ConciergeTripContext>({});
 
   const chatEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -184,7 +200,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
     };
   };
 
-  const handleSendMessage = (e: React.FormEvent) => {
+  const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     const text = inputMessage.trim();
     if (!text) return;
@@ -196,11 +212,34 @@ export const BusinessCommunicationWidget: React.FC = () => {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    setMessages((prev) => [...prev, userMsg]);
+    const updatedMessages = [...messages, userMsg];
+    setMessages(updatedMessages);
     setInputMessage('');
     setIsTyping(true);
 
-    setTimeout(() => {
+    try {
+      const history = updatedMessages.map((m) => ({
+        id: m.id,
+        sender: m.sender,
+        text: m.text,
+        timestamp: m.timestamp
+      }));
+
+      const res = await sendConciergeMessage(history, text, tripContext);
+      if (res.tripContext) {
+        setTripContext((prev) => ({ ...prev, ...res.tripContext }));
+      }
+
+      const assistantMsg: ChatMessage = {
+        id: `assistant-${Date.now()}`,
+        sender: 'assistant',
+        text: res.text,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        providerUsed: res.providerUsed,
+        suggestedActions: res.actions
+      };
+      setMessages((prev) => [...prev, assistantMsg]);
+    } catch {
       const { reply, action } = generateAssistantReply(text);
       const assistantMsg: ChatMessage = {
         id: `assistant-${Date.now()}`,
@@ -210,8 +249,9 @@ export const BusinessCommunicationWidget: React.FC = () => {
         suggestedAction: action
       };
       setMessages((prev) => [...prev, assistantMsg]);
+    } finally {
       setIsTyping(false);
-    }, 600);
+    }
   };
 
   // Quick WhatsApp Dispatch
@@ -394,8 +434,51 @@ export const BusinessCommunicationWidget: React.FC = () => {
                       </div>
                       <p className="whitespace-pre-line">{msg.text}</p>
 
-                      {/* Escalate button */}
-                      {msg.suggestedAction && (
+                      {/* Suggested actions / Handoff buttons */}
+                      {msg.suggestedActions && msg.suggestedActions.length > 0 ? (
+                        <div className="mt-2.5 pt-2 border-t border-[#14211D]/10 flex flex-wrap gap-1.5">
+                          {msg.suggestedActions.map((act, idx) => {
+                            if (act.actionType === 'planner') {
+                              const plannerUrl = tripContext && Object.keys(tripContext).length > 0
+                                ? `/planner?ctx=${encodeItineraryContext(tripContext)}`
+                                : '/planner';
+                              return (
+                                <a
+                                  key={`action-${idx}`}
+                                  href={plannerUrl}
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#D96B27] text-[#FBF9F4] text-[10px] font-mono-tech hover:bg-[#b85419] transition shadow-xs"
+                                >
+                                  <Compass className="w-3 h-3" />
+                                  <span>{act.label}</span>
+                                </a>
+                              );
+                            }
+                            const href = act.actionType === 'whatsapp'
+                              ? buildDirectWhatsAppUrl(act.message || 'Hello MyTravelExpert! I would like to plan a Himalayan tour.')
+                              : buildBusinessEmailMailto({
+                                  subject: 'Himalayan Travel Enquiry',
+                                  body: act.message || 'Hello MyTravelExpert! Please send details.'
+                                });
+                            return (
+                              <a
+                                key={`action-${idx}`}
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#0F2922] text-[#FBF9F4] text-[10px] font-mono-tech hover:bg-[#153D35] transition shadow-xs"
+                              >
+                                {act.actionType === 'whatsapp' ? (
+                                  <MessageSquare className="w-3 h-3 text-[#25D366]" />
+                                ) : (
+                                  <Mail className="w-3 h-3 text-[#D96B27]" />
+                                )}
+                                <span>{act.label}</span>
+                                <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                              </a>
+                            );
+                          })}
+                        </div>
+                      ) : msg.suggestedAction ? (
                         <div className="mt-2.5 pt-2 border-t border-[#14211D]/10">
                           <a
                             href={
@@ -415,7 +498,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
                             <ExternalLink className="w-2.5 h-2.5 opacity-70" />
                           </a>
                         </div>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 ))}
