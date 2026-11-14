@@ -9,7 +9,9 @@ import { LiveChatWidget } from './components/LiveChatWidget';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 import { HomePage } from './pages/HomePage';
-import { UnderDevelopmentPage } from './pages/UnderDevelopmentPage';
+const UnderDevelopmentPage = lazy(() =>
+  import('./pages/UnderDevelopmentPage').then((m) => ({ default: m.UnderDevelopmentPage }))
+);
 
 /**
  * UNDER DEVELOPMENT SWITCH:

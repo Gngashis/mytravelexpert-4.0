@@ -108,21 +108,21 @@ export const MonolithFooter: React.FC = () => {
           {[
             {
               num: '01',
-              tilt: 'md:-rotate-2',
+              tilt: 'md:rotate-0',
               title: 'Published Cancellation Terms',
               metric: '90% Package Refund (15+ Days)',
               desc: 'Tour packages: 90% refund 15+ days prior, 50% refund 7–14 days prior. Taxi bookings: 100% full refund 24+ hours before pickup. Processed within 7–10 business days.'
             },
             {
               num: '02',
-              tilt: 'md:rotate-0 md:-translate-y-2',
+              tilt: 'md:rotate-0',
               title: 'Bagdogra Gateway Operations',
               metric: 'IXB Airport & NJP Station Pickups',
               desc: 'Corporate Office at Bagdogra Bhujiapani, M.E.S. Colony, Darjeeling - 734014. Direct chauffeured pickups for Darjeeling, Gangtok, Kalimpong, Dooars & Phuentsholing.'
             },
             {
               num: '03',
-              tilt: 'md:rotate-2',
+              tilt: 'md:rotate-0',
               title: 'Transparent Bespoke Quotations',
               metric: 'Direct Desk Confirmation',
               desc: 'Every itinerary is tailored to your travel dates, group size, and preferred stay tier, with written inclusions confirmed directly by our Bagdogra operations desk.'
