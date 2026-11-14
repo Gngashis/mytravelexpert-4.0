@@ -1,18 +1,255 @@
 /**
  * AI Concierge Client Service
- * Coordinates multi-turn AI interactions, WhatsApp / email dispatch, and context tracking.
+ * Coordinates multi-turn AI interactions, WhatsApp / email dispatch, context tracking,
+ * and intelligent visual media generation / authentic archive retrieval.
  */
+
+export interface ConciergeMediaItem {
+  id: string;
+  type: 'neural-concept' | 'procedural-illustration' | 'archive-photo';
+  isNeural: boolean;
+  provider: string;
+  url: string;
+  caption: string;
+  badge: string;
+  badgeColor: 'amber' | 'slate' | 'emerald';
+  disclaimer: string;
+  destinationName: string;
+  destinationSlug?: string;
+  aspectRatio?: string;
+  generationMs?: number;
+  downloadFilename?: string;
+  cached?: boolean;
+}
 
 export interface ConciergeMessage {
   id: string;
   sender: 'user' | 'assistant';
   text: string;
   timestamp: string;
+  media?: ConciergeMediaItem;
+  mediaGenerating?: {
+    destinationName: string;
+    prompt: string;
+    startTime: number;
+  };
   suggestedActions?: Array<{
     label: string;
     actionType: 'whatsapp' | 'email' | 'planner';
     message?: string;
   }>;
+}
+
+export interface MediaIntentResult {
+  hasIntent: boolean;
+  type: 'generate-image' | 'archive-photo' | 'none';
+  destinationSlug: string;
+  destinationName: string;
+  cleanPrompt: string;
+  styleId?: string;
+}
+
+const DESTINATION_DIRECTORY = [
+  {
+    slug: 'thimphu-paro-punakha',
+    name: 'Bhutan (Tiger\'s Nest, Paro & Punakha)',
+    aliases: ['bhutan', "tiger's nest", 'tigers nest', 'taktsang', 'paro', 'thimphu', 'punakha', 'dochula'],
+    archivePhoto: '/images/himalayas/bhutan.jpg'
+  },
+  {
+    slug: 'darjeeling-queen-of-the-himalayas',
+    name: 'Darjeeling (Queen of the Hills)',
+    aliases: ['darjeeling', 'tiger hill', 'batasia loop', 'ghoom', 'toy train', 'himalayan railway', 'kanchenjunga sunrise'],
+    archivePhoto: '/images/himalayas/darjeeling.jpg'
+  },
+  {
+    slug: 'gangtok-nathula-lachung-lachen-pelling-zuluk',
+    name: 'Sikkim & Gangtok Ridge',
+    aliases: ['sikkim', 'gangtok', 'tsomgo', 'changu', 'mg marg', 'east sikkim', 'nathula'],
+    archivePhoto: '/images/himalayas/sikkim.jpg'
+  },
+  {
+    slug: 'lachen',
+    name: 'Lachen & Sacred Gurudongmar Lake',
+    aliases: ['lachen', 'gurudongmar', 'chopta valley', 'thangu', 'sacred lake'],
+    archivePhoto: '/images/himalayas/lachen.jpg'
+  },
+  {
+    slug: 'lachung-valley-of-flowers',
+    name: 'Lachung & Yumthang Valley of Flowers',
+    aliases: ['lachung', 'yumthang', 'zero point', 'yumesamdong', 'valley of flowers'],
+    archivePhoto: '/images/himalayas/lachung.jpg'
+  },
+  {
+    slug: 'zuluk-silk-route-advanture-amp-himalayan-views',
+    name: 'Zuluk & Old Silk Route (32 Hairpins)',
+    aliases: ['zuluk', 'silk route', 'thambi', 'nathang', 'kupup', 'elephant lake', 'hairpin', 'hairpins'],
+    archivePhoto: '/images/himalayas/zuluk.jpg'
+  },
+  {
+    slug: 'pelling-kanchenjunga-viewpoint',
+    name: 'Pelling & Chenrezig Skywalk',
+    aliases: ['pelling', 'pemayangtse', 'skywalk', 'rabdentse', 'khecheopalri', 'west sikkim'],
+    archivePhoto: '/images/himalayas/pelling.jpg'
+  },
+  {
+    slug: 'darjeeling-kurseong',
+    name: 'Kurseong & Makaibari Tea Slopes',
+    aliases: ['kurseong', "eagle's crag", 'dow hill', 'makaibari', 'white orchid'],
+    archivePhoto: '/images/himalayas/kurseong.jpg'
+  },
+  {
+    slug: 'kalimpong-orchid-paradise',
+    name: 'Kalimpong & Deolo Ridge',
+    aliases: ['kalimpong', 'deolo', 'durpin', 'teesta'],
+    archivePhoto: '/images/himalayas/kalimpong.jpg'
+  },
+  {
+    slug: 'dooars-the-gateway-to-wildlife',
+    name: 'Dooars & Jaldapara Wildlife Corridor',
+    aliases: ['dooars', 'jaldapara', 'gorumara', 'lataguri', 'murti', 'buxa', 'rhino'],
+    archivePhoto: '/images/himalayas/dooars.jpg'
+  },
+  {
+    slug: 'ravangla-south-sikkim-sikkim',
+    name: 'Ravangla & Buddha Park',
+    aliases: ['ravangla', 'buddha park', 'tathagata tsal', 'ralong', 'south sikkim'],
+    archivePhoto: '/images/himalayas/ravangla.jpg'
+  },
+  {
+    slug: 'mirik-darjeeling',
+    name: 'Mirik Sumendu Lake & Pines',
+    aliases: ['mirik', 'sumendu', 'gopaldhara', 'orange orchard'],
+    archivePhoto: '/images/himalayas/mirik.jpg'
+  }
+];
+
+/**
+ * Accurately detects whether a user's prompt is requesting:
+ * 1. An authentic archive photograph (e.g. "Show me Tiger's Nest", "Photos of Darjeeling")
+ * 2. An AI-generated concept image (e.g. "Generate a Bhutan photo", "Create a Sikkim travel image")
+ * 3. Standard conversational query
+ */
+export function detectConciergeMediaIntent(message: string): MediaIntentResult {
+  const text = message.trim();
+  const lower = text.toLowerCase();
+
+  // Guard against very short queries
+  if (lower.length < 3) {
+    return { hasIntent: false, type: 'none', destinationSlug: '', destinationName: '', cleanPrompt: text };
+  }
+
+  // 1. Detect AI concept generation triggers
+  const isGenerationTrigger =
+    /\b(generate|create|render|paint|illustrate|design|make|draw)\b.*\b(image|photo|photograph|picture|art|artwork|concept|visual|wallpaper|poster)\b/i.test(lower) ||
+    /\b(ai|neural|concept)\s+(image|photo|photograph|picture|art|artwork|rendering|illustration)\b/i.test(lower) ||
+    /^(generate|create|render|make)\s+(a|an)?\s*[a-z\s]+(photo|image|art|concept)/i.test(lower) ||
+    lower.startsWith('generate ') ||
+    lower.startsWith('create image') ||
+    lower.startsWith('ai photo') ||
+    lower.includes('concept art of') ||
+    lower.includes('illustrate ');
+
+  // 2. Detect authentic archive photo retrieval triggers
+  const isArchiveTrigger =
+    /\b(show|see|view|display|look at)\b.*\b(photo|photos|photograph|photographs|picture|pictures|pic|pics|image|images)\b/i.test(lower) ||
+    /\b(authentic|real|actual|genuine|original|archived|reference)\s+(photo|photos|picture|pictures)\b/i.test(lower) ||
+    /^show\s+me\s+[\w\s'-]+$/i.test(lower) ||
+    /^(?:show|view|see)\s+(?:me\s+)?(bhutan|tiger's nest|tigers nest|darjeeling|sikkim|gangtok|pelling|zuluk|lachen|lachung|kalimpong|dooars|ravangla|mirik)/i.test(lower) ||
+    /^photos?\s+of\s+[\w\s'-]+$/i.test(lower) ||
+    /^pictures?\s+of\s+[\w\s'-]+$/i.test(lower);
+
+  if (!isGenerationTrigger && !isArchiveTrigger) {
+    return { hasIntent: false, type: 'none', destinationSlug: '', destinationName: '', cleanPrompt: text };
+  }
+
+  // Find destination match across aliases
+  let matchedDest = DESTINATION_DIRECTORY.find((d) =>
+    d.aliases.some((alias) => lower.includes(alias))
+  );
+
+  // If no exact alias, try broader regional fallback
+  if (!matchedDest) {
+    if (lower.includes('kanchenjunga') || lower.includes('himalaya')) {
+      matchedDest = DESTINATION_DIRECTORY[1]; // Darjeeling
+    } else {
+      matchedDest = DESTINATION_DIRECTORY[2]; // Sikkim
+    }
+  }
+
+  // Clean prompt string for generation
+  const clean = text
+    .replace(/\b(generate|create|render|show me|show|photos of|photo of|pictures of|picture of|a|an|the|ai|neural|concept|artwork|image|photograph)\b/gi, '')
+    .trim();
+
+  return {
+    hasIntent: true,
+    type: isGenerationTrigger ? 'generate-image' : 'archive-photo',
+    destinationSlug: matchedDest.slug,
+    destinationName: matchedDest.name,
+    cleanPrompt: clean || matchedDest.name,
+    styleId: lower.includes('vintage') || lower.includes('poster')
+      ? 'vintage-poster'
+      : lower.includes('watercolor')
+      ? 'watercolor-journal'
+      : lower.includes('night') || lower.includes('star')
+      ? 'astro-night'
+      : lower.includes('mist') || lower.includes('monsoon')
+      ? 'misty-cinematic'
+      : 'golden-dawn'
+  };
+}
+
+/**
+ * Asynchronously requests concept artwork or authentic archive photos from the secure server endpoint.
+ */
+export async function requestConciergeMedia(params: {
+  destinationSlug: string;
+  customPrompt?: string;
+  styleId?: string;
+  aspectRatio?: '16:9' | '4:5' | '1:1' | '9:16';
+  isArchiveRequest?: boolean;
+}): Promise<ConciergeMediaItem> {
+  const reqStart = Date.now();
+  const res = await fetch('/api/ai-photo-studio', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      destinationSlug: params.destinationSlug,
+      styleId: params.styleId || 'golden-dawn',
+      aspectRatio: params.aspectRatio || '16:9',
+      composition: 'wide-panorama',
+      customPrompt: params.customPrompt || '',
+      action: params.isArchiveRequest ? 'archive-photo' : 'generate-concept'
+    })
+  });
+
+  const data = await res.json();
+  if (!res.ok || !data?.ok) {
+    throw new Error(data?.error || `Media request failed with HTTP ${res.status}`);
+  }
+
+  const elapsed = Date.now() - reqStart;
+  const isArchive = data.imageType === 'archive-photo';
+  const isNeural = Boolean(data.isNeural);
+
+  return {
+    id: data.id || `MEDIA-${Date.now()}`,
+    type: data.imageType || (isArchive ? 'archive-photo' : isNeural ? 'neural-concept' : 'procedural-illustration'),
+    isNeural,
+    provider: data.provider || (isArchive ? 'destination-archive' : isNeural ? 'neural-flux' : 'procedural-himalayan-svg'),
+    url: data.imageDataUrl || data.photoUrl || data.svgDataUrl || data.destination?.authenticReferencePhoto,
+    caption: `${data.destination?.name || 'Himalayan Destination'} ${isArchive ? 'Reference Photo' : 'Concept Art'}`,
+    badge: data.authenticityLabel || (isArchive ? 'DESTINATION ARCHIVE PHOTO' : isNeural ? 'AI-GENERATED CONCEPT (NEURAL)' : 'PROCEDURAL ILLUSTRATION'),
+    badgeColor: data.badgeColor || (isArchive ? 'emerald' : isNeural ? 'amber' : 'slate'),
+    disclaimer: data.disclaimer || 'MyTravelExpert regional travel visual.',
+    destinationName: data.destination?.name || 'Eastern Himalayas',
+    destinationSlug: data.destination?.slug,
+    aspectRatio: data.aspectRatio || '16:9',
+    generationMs: data.generationMs || elapsed,
+    downloadFilename: `mte-${data.destination?.slug || 'himalayas'}-${data.id || Date.now()}`,
+    cached: Boolean(data.cached)
+  };
 }
 
 export interface ConciergeTripContext {

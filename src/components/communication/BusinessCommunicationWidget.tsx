@@ -12,7 +12,11 @@ import {
   Sparkles,
   CheckCircle2,
   Trash2,
-  Compass
+  Compass,
+  Download,
+  Eye,
+  Maximize2,
+  ImageIcon
 } from 'lucide-react';
 import {
   VERIFIED_BUSINESS_CONTACT,
@@ -26,7 +30,10 @@ import {
   buildConciergeWhatsAppUrl,
   buildConciergeEmailUrl,
   encodeItineraryContext,
-  ConciergeTripContext
+  ConciergeTripContext,
+  ConciergeMediaItem,
+  detectConciergeMediaIntent,
+  requestConciergeMedia
 } from '../../services/aiConciergeService';
 
 interface ChatMessage {
@@ -34,6 +41,12 @@ interface ChatMessage {
   sender: 'user' | 'assistant';
   text: string;
   timestamp: string;
+  media?: ConciergeMediaItem;
+  mediaGenerating?: {
+    destinationName: string;
+    prompt: string;
+    startTime: number;
+  };
   suggestedActions?: Array<{
     label: string;
     actionType: 'whatsapp' | 'email' | 'planner';
@@ -61,6 +74,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
   const [isTyping, setIsTyping] = useState(false);
   const [currentTripContext, setCurrentTripContext] = useState<ConciergeTripContext>({});
   const [isOfflineEngine, setIsOfflineEngine] = useState(false);
+  const [selectedModalMedia, setSelectedModalMedia] = useState<ConciergeMediaItem | null>(null);
 
   // Quick WhatsApp enquiry form state
   const [waName, setWaName] = useState('');
@@ -90,13 +104,17 @@ export const BusinessCommunicationWidget: React.FC = () => {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        setIsOpen(false);
+      if (e.key === 'Escape') {
+        if (selectedModalMedia) {
+          setSelectedModalMedia(null);
+        } else if (isOpen) {
+          setIsOpen(false);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, selectedModalMedia]);
 
   const toggleWidget = () => setIsOpen((prev) => !prev);
 
@@ -133,6 +151,26 @@ export const BusinessCommunicationWidget: React.FC = () => {
     }
   };
 
+  const handleDownloadMedia = (media: ConciergeMediaItem) => {
+    try {
+      const a = document.createElement('a');
+      a.href = media.url;
+      const ext = media.url.startsWith('data:image/svg')
+        ? 'svg'
+        : media.url.startsWith('data:image/png')
+        ? 'png'
+        : media.url.includes('.jpg') || media.url.startsWith('data:image/jpeg')
+        ? 'jpg'
+        : 'png';
+      a.download = `${media.downloadFilename || 'mte-travel-visual'}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (err) {
+      console.warn('Download error:', err);
+    }
+  };
+
   const handleSendMessage = async (e?: React.FormEvent, directText?: string) => {
     if (e && e.preventDefault) e.preventDefault();
     const text = (directText || inputMessage).trim();
@@ -152,6 +190,40 @@ export const BusinessCommunicationWidget: React.FC = () => {
     const assistantId = `assistant-${Date.now() + 1}`;
     let hasInsertedStreamMsg = false;
 
+    // Detect if user is requesting an authentic archive photo or AI concept generation
+    const mediaIntent = detectConciergeMediaIntent(text);
+    let initialMediaGenerating: ChatMessage['mediaGenerating'] | undefined;
+    let pendingMediaPromise: Promise<ConciergeMediaItem | null> | null = null;
+
+    if (mediaIntent.hasIntent) {
+      if (mediaIntent.type === 'generate-image') {
+        initialMediaGenerating = {
+          destinationName: mediaIntent.destinationName,
+          prompt: mediaIntent.cleanPrompt,
+          startTime: Date.now()
+        };
+        // Launch asynchronous neural generation in parallel (never blocks text streaming)
+        pendingMediaPromise = requestConciergeMedia({
+          destinationSlug: mediaIntent.destinationSlug,
+          customPrompt: mediaIntent.cleanPrompt,
+          styleId: mediaIntent.styleId,
+          isArchiveRequest: false
+        }).catch((err) => {
+          console.warn('Asynchronous concept generation error:', err);
+          return null;
+        });
+      } else if (mediaIntent.type === 'archive-photo') {
+        // Retrieve authentic archive photo in parallel
+        pendingMediaPromise = requestConciergeMedia({
+          destinationSlug: mediaIntent.destinationSlug,
+          isArchiveRequest: true
+        }).catch((err) => {
+          console.warn('Archive photo retrieval error:', err);
+          return null;
+        });
+      }
+    }
+
     try {
       const res = await sendConciergeMessageStream(
         messages.map((m) => ({ id: m.id, sender: m.sender, text: m.text, timestamp: m.timestamp })),
@@ -168,7 +240,8 @@ export const BusinessCommunicationWidget: React.FC = () => {
                 id: assistantId,
                 sender: 'assistant',
                 text: partialText,
-                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                mediaGenerating: initialMediaGenerating
               }
             ]);
           } else {
@@ -189,12 +262,13 @@ export const BusinessCommunicationWidget: React.FC = () => {
         sender: 'assistant',
         text: res.text,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        suggestedActions: res.actions
+        suggestedActions: res.actions,
+        mediaGenerating: initialMediaGenerating
       };
 
       setMessages((prev) =>
         hasInsertedStreamMsg
-          ? prev.map((m) => (m.id === assistantId ? finalMsg : m))
+          ? prev.map((m) => (m.id === assistantId ? { ...finalMsg, media: m.media, mediaGenerating: m.media ? undefined : m.mediaGenerating } : m))
           : [...prev, finalMsg]
       );
     } catch {
@@ -211,15 +285,40 @@ export const BusinessCommunicationWidget: React.FC = () => {
             actionType: 'whatsapp',
             message: 'Hello MyTravelExpert! Please connect me with your Bagdogra operations desk.'
           }
-        ]
+        ],
+        mediaGenerating: initialMediaGenerating
       };
       setMessages((prev) =>
         hasInsertedStreamMsg
-          ? prev.map((m) => (m.id === assistantId ? fallbackMsg : m))
+          ? prev.map((m) => (m.id === assistantId ? { ...fallbackMsg, media: m.media, mediaGenerating: m.media ? undefined : m.mediaGenerating } : m))
           : [...prev, fallbackMsg]
       );
     } finally {
       setIsTyping(false);
+    }
+
+    // Attach resolved media asynchronously as soon as ready
+    if (pendingMediaPromise) {
+      pendingMediaPromise.then((resolvedMedia) => {
+        if (!resolvedMedia) {
+          setMessages((prev) =>
+            prev.map((m) => (m.id === assistantId ? { ...m, mediaGenerating: undefined } : m))
+          );
+          return;
+        }
+
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId
+              ? {
+                  ...m,
+                  media: resolvedMedia,
+                  mediaGenerating: undefined
+                }
+              : m
+          )
+        );
+      });
     }
   };
 
@@ -396,6 +495,108 @@ export const BusinessCommunicationWidget: React.FC = () => {
                       }`}
                     >
                       <p className="whitespace-pre-line">{m.text}</p>
+
+                      {/* Active Asynchronous Visual Generation Shimmer */}
+                      {m.mediaGenerating && (
+                        <div className="mt-2.5 rounded-xl border border-[#0D7A6F]/25 bg-[#0D7A6F]/5 p-2.5 space-y-2 animate-pulse">
+                          <div className="flex items-center justify-between text-[11px] font-semibold text-[#0D7A6F]">
+                            <span className="inline-flex items-center gap-1.5">
+                              <Sparkles className="w-3.5 h-3.5 animate-spin text-[#D96B27]" />
+                              Synthesizing Visual Concept…
+                            </span>
+                            <span className="text-[9px] font-mono-tech bg-[#0D7A6F]/15 px-1.5 py-0.5 rounded text-[#0D7A6F]">
+                              {m.mediaGenerating.destinationName}
+                            </span>
+                          </div>
+                          <div className="relative h-20 w-full rounded-lg overflow-hidden bg-gradient-to-r from-[#0D7A6F]/10 via-[#0D7A6F]/20 to-[#0D7A6F]/10 flex flex-col items-center justify-center text-center p-2">
+                            <span className="text-[10px] font-medium text-[#0F2922]/80">
+                              Synthesizing mountain horizons & regional alpenglow…
+                            </span>
+                            <span className="text-[9px] text-[#0F2922]/50 font-mono-tech mt-0.5">
+                              Asynchronous neural generation · Live chat responsive
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Completed In-Chat Visual Media Card */}
+                      {m.media && (
+                        <div className="mt-2.5 rounded-xl border border-[#0F2922]/15 bg-[#FFFDF7] shadow-sm overflow-hidden group">
+                          {/* Badge Header Strip */}
+                          <div className="px-2.5 py-1.5 bg-[#0F2922]/5 border-b border-[#0F2922]/10 flex items-center justify-between text-[9.5px] font-mono-tech">
+                            <span
+                              className={`inline-flex items-center gap-1 font-bold ${
+                                m.media.type === 'neural-concept'
+                                  ? 'text-amber-800'
+                                  : m.media.type === 'archive-photo'
+                                  ? 'text-emerald-800'
+                                  : 'text-teal-800'
+                              }`}
+                            >
+                              {m.media.type === 'neural-concept' && <Sparkles className="w-3 h-3 text-amber-600" />}
+                              {m.media.type === 'archive-photo' && <CheckCircle2 className="w-3 h-3 text-emerald-600" />}
+                              {m.media.type === 'procedural-illustration' && <Compass className="w-3 h-3 text-teal-600" />}
+                              {m.media.badge}
+                            </span>
+                            <span className="text-[#0F2922]/60 font-medium">
+                              {m.media.cached
+                                ? '⚡ Cached'
+                                : m.media.generationMs !== undefined
+                                ? `⚡ ${(m.media.generationMs / 1000).toFixed(2)}s`
+                                : 'Instant'}
+                            </span>
+                          </div>
+
+                          {/* Image Display */}
+                          <div
+                            className="relative overflow-hidden cursor-pointer bg-slate-900 group"
+                            onClick={() => setSelectedModalMedia(m.media || null)}
+                          >
+                            <img
+                              src={m.media.url}
+                              alt={m.media.caption}
+                              loading="lazy"
+                              className="w-full h-auto max-h-48 object-cover transition-transform duration-300 group-hover:scale-102"
+                            />
+                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold">
+                              <Maximize2 className="w-3.5 h-3.5" /> Fullscreen
+                            </div>
+                            <div className="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-xs text-white text-[9px] px-1.5 py-0.5 rounded font-mono-tech">
+                              {m.media.destinationName}
+                            </div>
+                          </div>
+
+                          {/* Truthful Attribution & Disclaimer Banner */}
+                          <div className="px-2.5 py-1.5 bg-amber-50/70 border-t border-amber-200/50 text-[9.5px] text-[#0F2922]/80 leading-tight">
+                            <p>{m.media.disclaimer}</p>
+                          </div>
+
+                          {/* Actions Toolbar */}
+                          <div className="px-2 py-1.5 bg-[#FBF9F4] border-t border-[#0F2922]/10 flex items-center justify-between text-[10.5px]">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedModalMedia(m.media || null)}
+                              className="px-2 py-1 rounded hover:bg-[#0D7A6F]/10 text-[#0D7A6F] font-semibold flex items-center gap-1 transition cursor-pointer"
+                            >
+                              <Eye className="w-3 h-3" /> View
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDownloadMedia(m.media!)}
+                              className="px-2 py-1 rounded hover:bg-[#0D7A6F]/10 text-[#0D7A6F] font-semibold flex items-center gap-1 transition cursor-pointer"
+                            >
+                              <Download className="w-3 h-3" /> Download
+                            </button>
+                            <a
+                              href={`/planner?dest=${encodeURIComponent(m.media.destinationName)}`}
+                              className="px-2 py-1 rounded hover:bg-[#0D7A6F]/10 text-[#0D7A6F] font-semibold flex items-center gap-1 transition"
+                            >
+                              <ExternalLink className="w-3 h-3" /> Studio
+                            </a>
+                          </div>
+                        </div>
+                      )}
+
                       <span className={`block text-xs mt-1.5 ${m.sender === 'user' ? 'text-white/75' : 'text-[#0F2922]/60'} font-mono-tech`}>
                         {m.timestamp}
                       </span>
@@ -577,6 +778,89 @@ export const BusinessCommunicationWidget: React.FC = () => {
               </form>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Fullscreen Media Modal Viewer */}
+      {selectedModalMedia && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
+          onClick={() => setSelectedModalMedia(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full bg-[#0F2922] text-[#FBF9F4] rounded-2xl overflow-hidden shadow-2xl border border-white/15 flex flex-col max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="px-4 py-3 bg-[#153D35] flex items-center justify-between border-b border-white/10 shrink-0">
+              <div className="flex items-center gap-2">
+                <span
+                  className={`text-[10px] font-mono-tech px-2 py-0.5 rounded font-bold uppercase tracking-wider ${
+                    selectedModalMedia.type === 'neural-concept'
+                      ? 'bg-amber-500/25 text-amber-300 border border-amber-500/30'
+                      : selectedModalMedia.type === 'archive-photo'
+                      ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/30'
+                      : 'bg-teal-500/25 text-teal-300 border border-teal-500/30'
+                  }`}
+                >
+                  {selectedModalMedia.badge}
+                </span>
+                <span className="text-xs font-semibold text-white/90 truncate">
+                  {selectedModalMedia.destinationName}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedModalMedia(null)}
+                aria-label="Close image viewer"
+                className="p-1.5 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Visual Canvas Container */}
+            <div className="flex-1 min-h-0 flex items-center justify-center bg-black/60 p-3 overflow-hidden">
+              <img
+                src={selectedModalMedia.url}
+                alt={selectedModalMedia.caption}
+                className="max-h-[60vh] w-auto max-w-full object-contain rounded-lg shadow-lg"
+              />
+            </div>
+
+            {/* Modal Footer with Attribution & Controls */}
+            <div className="p-4 bg-[#0F2922] border-t border-white/10 space-y-2.5 shrink-0">
+              <p className="text-xs text-white/85 leading-relaxed">
+                {selectedModalMedia.disclaimer}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs">
+                <span className="text-[11px] font-mono-tech text-white/60">
+                  {selectedModalMedia.type === 'archive-photo'
+                    ? 'MyTravelExpert Regional Himalayan Archives'
+                    : `Provider: ${selectedModalMedia.provider} · Render: ${
+                        selectedModalMedia.generationMs ? (selectedModalMedia.generationMs / 1000).toFixed(2) : 0
+                      }s`}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadMedia(selectedModalMedia)}
+                    className="px-3 py-1.5 rounded-lg bg-[#0D7A6F] hover:bg-[#129185] text-white font-semibold flex items-center gap-1.5 transition text-xs cursor-pointer shadow"
+                  >
+                    <Download className="w-3.5 h-3.5" /> Download Visual
+                  </button>
+                  <a
+                    href={`/planner?dest=${encodeURIComponent(selectedModalMedia.destinationName)}`}
+                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold flex items-center gap-1.5 transition text-xs"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" /> Open in Studio
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </>
