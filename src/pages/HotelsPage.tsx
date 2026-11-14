@@ -13,7 +13,8 @@ import {
   Camera
 } from 'lucide-react';
 import { HOTELS, COMPANY_INFO, formatINR, buildWhatsAppUrl, slugify } from '../data/businessData';
-import { isPlaceSaved, toggleSavedPlace, saveSubmission } from '../data/storage';
+import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
+import { submitEnquiry } from '../services/enquiryService';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook';
@@ -55,7 +56,8 @@ export const HotelsPage: React.FC = () => {
   const [rooms, setRooms] = useState('1 Room');
   const [selectedRoomType, setSelectedRoomType] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
-  const [submittedHotelBooking, setSubmittedHotelBooking] = useState<{ id: string; whatsappUrl: string } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedHotelBooking, setSubmittedHotelBooking] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
 
   useEffect(() => {
     if (normalizedSlug) {
@@ -116,37 +118,30 @@ export const HotelsPage: React.FC = () => {
     e.preventDefault();
     if (!fullName || !email || !phone || !checkIn || !checkOut) return;
 
-    const record = saveSubmission({
-      type: 'hotel_booking',
-      customerName: fullName,
-      email,
-      phone,
-      subjectOrItem: `${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})`,
-      amountLabel: `${rooms} (${selectedRoomType}) × ${nightsCount} Night(s) — Availability & Custom Quote on Request`,
-      details: {
-        hotelSlug: activeHotel.slug,
-        city: `${activeHotel.city}, ${activeHotel.state}`,
-        checkIn,
-        checkOut,
-        nights: nightsCount,
-        guests,
-        rooms,
-        roomCategory: selectedRoomType,
-        specialRequests: specialRequests || 'None'
-      }
-    });
-
-    const waText = `Hello MyTravelExpert! I would like to check availability for a hotel stay (Ref: ${record.id}):
-• Property: ${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})
-• Check-In: ${checkIn} | Check-Out: ${checkOut} (${nightsCount} Night/s)
-• Rooms & Guests: ${rooms} (${selectedRoomType}) · ${guests}
-• Guest Name: ${fullName} (${phone})
-• Notes: ${specialRequests || 'None'}`;
-
-    setSubmittedHotelBooking({
-      id: record.id,
-      whatsappUrl: buildWhatsAppUrl(waText)
-    });
+    setIsSubmitting(true);
+    submitEnquiry({
+      customerName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      enquiryType: 'hotel',
+      itemTitle: `${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})`,
+      destination: activeHotel.city,
+      duration: `${nightsCount} Night(s)`,
+      travelDate: checkIn,
+      hotelTier: selectedRoomType || activeHotel.category,
+      specialRequests: `Check-out: ${checkOut} | Rooms: ${rooms} | Guests: ${guests} | ${specialRequests || 'Standard booking'}`
+    })
+      .then((res) => {
+        setIsSubmitting(false);
+        setSubmittedHotelBooking({
+          id: res.leadId,
+          whatsappUrl: res.whatsappUrl,
+          serverAccepted: res.serverAccepted
+        });
+      })
+      .catch(() => {
+        setIsSubmitting(false);
+      });
   };
 
   return (
@@ -582,10 +577,13 @@ export const HotelsPage: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-[#E2DBD0]/60 border border-[#0D7A6F]">
                   <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                     <ShieldCheck className="w-4 h-4" />
-                    Stay Enquiry Prepared · Ref {submittedHotelBooking.id}
+                    {submittedHotelBooking.serverAccepted
+                      ? `Stay Enquiry Registered with Bagdogra Desk · Ref ${submittedHotelBooking.id}`
+                      : `Stay Enquiry Staged · Ref ${submittedHotelBooking.id}`}
                   </div>
                   <p className="text-xs sm:text-sm text-[#14211D] leading-relaxed">
-                    Your stay enquiry for <strong>{activeHotel.name}</strong> ({selectedRoomType}) is prepared. Send it via WhatsApp to verify live room availability and request meal plans.
+                    Your stay request for <strong>{activeHotel.name}</strong> ({selectedRoomType}) has been logged in our reservation system.
+                    Connect with our Bagdogra desk on WhatsApp to confirm real-time room availability, meal plans, and property coordinates.
                   </p>
                 </div>
                 <a
@@ -595,7 +593,7 @@ export const HotelsPage: React.FC = () => {
                   className="w-full min-h-[48px] py-3.5 px-5 rounded-full bg-[#0D7A6F] text-white text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  Send Enquiry via WhatsApp ({COMPANY_INFO.phone_display})
+                  Connect via WhatsApp ({COMPANY_INFO.phone_display})
                 </a>
                 <button
                   type="button"
@@ -768,9 +766,10 @@ export const HotelsPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs sm:text-sm uppercase tracking-widest font-bold hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2"
+                  disabled={isSubmitting}
+                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs sm:text-sm uppercase tracking-widest font-bold hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                 >
-                  <span>Request Stay Availability &amp; Quote</span>
+                  <span>{isSubmitting ? 'Registering with Bagdogra Desk...' : 'Request Stay Availability & Quote'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </form>

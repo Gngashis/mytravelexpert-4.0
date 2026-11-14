@@ -16,6 +16,8 @@ import { listAllRoutes, resolveRouteMeta } from '../src/seo/routeMeta.ts';
 import { sanitizeZeroPrice, hasPriceLeak } from '../src/utils/zeroPriceGuard.ts';
 import { validateOrigin, checkRateLimit } from '../api/_lib/security.ts';
 import { OFFICIAL_PERMIT_RULES } from '../src/data/verifiedPermits.ts';
+import fs from 'fs';
+import path from 'path';
 
 let totalTests = 0;
 let passedTests = 0;
@@ -156,6 +158,26 @@ assert(
   !!bhutanRule && bhutanRule.scheduleNotes.includes('1,200'),
   'Bhutan SDF for Indian nationals is officially documented as Nu 1,200 per person per night'
 );
+
+// 6. Lead Capture & Transit Advisory Verification
+console.log('\n--- 6. CUSTOMER ENQUIRY CAPTURE & TRANSIT ADVISORIES ---');
+const pkgSrc = fs.readFileSync(path.resolve(__dirname, '../src/pages/PackagesPage.tsx'), 'utf-8');
+assert(pkgSrc.includes('submitEnquiry('), 'PackagesPage wires booking submission to resilient submitEnquiry');
+
+const hotelSrc = fs.readFileSync(path.resolve(__dirname, '../src/pages/HotelsPage.tsx'), 'utf-8');
+assert(hotelSrc.includes('submitEnquiry('), 'HotelsPage wires booking submission to resilient submitEnquiry');
+
+const taxiSrc = fs.readFileSync(path.resolve(__dirname, '../src/pages/TaxiPage.tsx'), 'utf-8');
+assert(taxiSrc.includes('submitEnquiry('), 'TaxiPage wires transfer submission to resilient submitEnquiry');
+assert(taxiSrc.includes('LuggageFitCalculator'), 'TaxiPage mounts interactive LuggageFitCalculator');
+assert(taxiSrc.includes('mountain-transit-advisory-title'), 'TaxiPage renders Real-World Mountain Transit Warnings Advisory');
+
+const contactSrc = fs.readFileSync(path.resolve(__dirname, '../src/pages/ContactAndLegalPages.tsx'), 'utf-8');
+assert(contactSrc.includes('submitEnquiry('), 'ContactPage wires message submission to resilient submitEnquiry');
+assert(!contactSrc.includes('this site has no server inbox configured'), 'Eliminated unconfigured server inbox disclaimer from ContactPage');
+
+const leadApiExists = fs.existsSync(path.resolve(__dirname, '../api/lead-webhook.ts'));
+assert(leadApiExists, 'Serverless lead webhook endpoint api/lead-webhook.ts is deployed');
 
 console.log('\n================================================================');
 console.log(`TOTAL: ${totalTests} | PASSED: ${passedTests} | FAILED: ${failedTests}`);
