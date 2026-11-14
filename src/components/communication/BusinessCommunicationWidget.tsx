@@ -22,6 +22,7 @@ import {
 import { sanitizeChatbotResponse } from '../../api/communicationContracts';
 import {
   sendConciergeMessage,
+  sendConciergeMessageStream,
   buildConciergeWhatsAppUrl,
   buildConciergeEmailUrl,
   encodeItineraryContext,
@@ -144,16 +145,38 @@ export const BusinessCommunicationWidget: React.FC = () => {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    const nextMessages = [...messages, userMsg];
-    setMessages(nextMessages);
+    setMessages((prev) => [...prev, userMsg]);
     setInputMessage('');
     setIsTyping(true);
 
+    const assistantId = `assistant-${Date.now() + 1}`;
+    let hasInsertedStreamMsg = false;
+
     try {
-      const res = await sendConciergeMessage(
+      const res = await sendConciergeMessageStream(
         messages.map((m) => ({ id: m.id, sender: m.sender, text: m.text, timestamp: m.timestamp })),
         text,
-        currentTripContext
+        currentTripContext,
+        (partialText) => {
+          if (!partialText) return;
+          if (!hasInsertedStreamMsg) {
+            hasInsertedStreamMsg = true;
+            setIsTyping(false);
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: assistantId,
+                sender: 'assistant',
+                text: partialText,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+              }
+            ]);
+          } else {
+            setMessages((prev) =>
+              prev.map((m) => (m.id === assistantId ? { ...m, text: partialText } : m))
+            );
+          }
+        }
       );
 
       if (res.tripContext) {
@@ -161,18 +184,23 @@ export const BusinessCommunicationWidget: React.FC = () => {
       }
       setIsOfflineEngine(res.providerUsed === 'client-fallback' || res.providerUsed === 'local-fallback');
 
-      const assistantMsg: ChatMessage = {
-        id: `assistant-${Date.now()}`,
+      const finalMsg: ChatMessage = {
+        id: assistantId,
         sender: 'assistant',
         text: res.text,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         suggestedActions: res.actions
       };
-      setMessages((prev) => [...prev, assistantMsg]);
+
+      setMessages((prev) =>
+        hasInsertedStreamMsg
+          ? prev.map((m) => (m.id === assistantId ? finalMsg : m))
+          : [...prev, finalMsg]
+      );
     } catch {
       setIsOfflineEngine(true);
-      const assistantMsg: ChatMessage = {
-        id: `assistant-${Date.now()}`,
+      const fallbackMsg: ChatMessage = {
+        id: assistantId,
         sender: 'assistant',
         text:
           'Our operations desk specializes in verified circuits across Sikkim, Darjeeling, Bhutan, and the Northeast. Connect directly with our Bagdogra desk on WhatsApp for instant assistance.',
@@ -185,7 +213,11 @@ export const BusinessCommunicationWidget: React.FC = () => {
           }
         ]
       };
-      setMessages((prev) => [...prev, assistantMsg]);
+      setMessages((prev) =>
+        hasInsertedStreamMsg
+          ? prev.map((m) => (m.id === assistantId ? fallbackMsg : m))
+          : [...prev, fallbackMsg]
+      );
     } finally {
       setIsTyping(false);
     }

@@ -60,7 +60,125 @@ export function sanitizeZeroPrice(text: string): string {
 }
 
 /**
- * Sends chat history and context to /api/ai-chat, with graceful local fallback.
+ * Builds deduplicated API message history capped to the last 10 turns.
+ */
+function buildPayloadMessages(history: ConciergeMessage[], newMessage: string) {
+  const trimmedNew = newMessage.trim();
+  const mapped = history.slice(-10).map((m) => ({
+    role: m.sender === 'user' ? ('user' as const) : ('assistant' as const),
+    content: m.text
+  }));
+  const last = mapped[mapped.length - 1];
+  if (!last || last.role !== 'user' || last.content.trim() !== trimmedNew) {
+    mapped.push({ role: 'user' as const, content: newMessage });
+  }
+  return mapped;
+}
+
+/**
+ * Streams chat response from /api/ai-chat via SSE for near-instant first-token rendering.
+ * Falls back transparently to JSON or local knowledge engine if streaming is unavailable.
+ */
+export async function sendConciergeMessageStream(
+  history: ConciergeMessage[],
+  newMessage: string,
+  context: ConciergeTripContext | undefined,
+  onChunk: (partialText: string) => void
+): Promise<{
+  text: string;
+  actions?: ConciergeMessage['suggestedActions'];
+  tripContext?: ConciergeTripContext;
+  providerUsed?: string;
+}> {
+  const payloadMessages = buildPayloadMessages(history, newMessage);
+
+  try {
+    const res = await fetch('/api/ai-chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'text/event-stream'
+      },
+      body: JSON.stringify({
+        messages: payloadMessages,
+        context,
+        stream: true
+      })
+    });
+
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('text/event-stream') && res.body) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let accumulated = '';
+      let finalResult: {
+        text: string;
+        actions?: ConciergeMessage['suggestedActions'];
+        tripContext?: ConciergeTripContext;
+        providerUsed?: string;
+      } | null = null;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        let idx: number;
+        while ((idx = buffer.indexOf('\n\n')) !== -1) {
+          const rawEvent = buffer.slice(0, idx).trim();
+          buffer = buffer.slice(idx + 2);
+          if (!rawEvent.startsWith('data:')) continue;
+          const jsonStr = rawEvent.slice(5).trim();
+          if (!jsonStr) continue;
+          try {
+            const evt = JSON.parse(jsonStr);
+            if (evt.type === 'delta' && typeof evt.text === 'string') {
+              accumulated += evt.text;
+              onChunk(sanitizeZeroPrice(accumulated));
+            } else if (evt.type === 'done') {
+              const cleanFinal = sanitizeZeroPrice(evt.message || accumulated);
+              finalResult = {
+                text: cleanFinal,
+                actions: evt.suggestedActions,
+                tripContext: evt.tripContext,
+                providerUsed: evt.providerUsed
+              };
+            }
+          } catch {
+            // ignore malformed chunk
+          }
+        }
+      }
+
+      if (finalResult && finalResult.text) {
+        return finalResult;
+      }
+      if (accumulated.trim()) {
+        return { text: sanitizeZeroPrice(accumulated.trim()), tripContext: context };
+      }
+    } else if (res.ok) {
+      const data = await res.json();
+      if (data.ok && data.message) {
+        const clean = sanitizeZeroPrice(data.message);
+        onChunk(clean);
+        return {
+          text: clean,
+          actions: data.suggestedActions,
+          tripContext: data.tripContext,
+          providerUsed: data.providerUsed
+        };
+      }
+    }
+  } catch {
+    // fall through to local fallback
+  }
+
+  return sendConciergeMessageFallback(newMessage, context);
+}
+
+/**
+ * Sends chat history and context to /api/ai-chat in standard JSON mode.
  */
 export async function sendConciergeMessage(
   history: ConciergeMessage[],
@@ -72,13 +190,7 @@ export async function sendConciergeMessage(
   tripContext?: ConciergeTripContext;
   providerUsed?: string;
 }> {
-  const payloadMessages = [
-    ...history.map((m) => ({
-      role: m.sender === 'user' ? ('user' as const) : ('assistant' as const),
-      content: m.text
-    })),
-    { role: 'user' as const, content: newMessage }
-  ];
+  const payloadMessages = buildPayloadMessages(history, newMessage);
 
   try {
     const res = await fetch('/api/ai-chat', {
@@ -86,7 +198,8 @@ export async function sendConciergeMessage(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         messages: payloadMessages,
-        context
+        context,
+        stream: false
       })
     });
 
@@ -105,7 +218,18 @@ export async function sendConciergeMessage(
     // network or api fallback continues below
   }
 
-  // Graceful client-side fallback knowledge engine
+  return sendConciergeMessageFallback(newMessage, context);
+}
+
+function sendConciergeMessageFallback(
+  newMessage: string,
+  context?: ConciergeTripContext
+): {
+  text: string;
+  actions: ConciergeMessage['suggestedActions'];
+  tripContext: ConciergeTripContext | undefined;
+  providerUsed: string;
+} {
   const lower = newMessage.toLowerCase();
   let reply = '';
   let actions: ConciergeMessage['suggestedActions'] = [];

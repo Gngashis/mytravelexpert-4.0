@@ -7,7 +7,8 @@ import {
   Smartphone,
   Trash2,
   Compass,
-  Camera
+  Camera,
+  Headphones
 } from 'lucide-react';
 import {
   PACKAGES,
@@ -20,6 +21,7 @@ import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { TravelStudioItineraryBuilder } from '../components/studio/TravelStudioItineraryBuilder';
 import { AiTravelPhotoStudio } from '../components/studio/AiTravelPhotoStudio';
+import { HimalayanAudioTour } from '../components/studio/HimalayanAudioTour';
 
 const INSPIRATION_PROMPTS = [
   '5-day Sikkim & Darjeeling family trip with Tsomgo Lake, Nathula & Tiger Hill',
@@ -30,7 +32,7 @@ const INSPIRATION_PROMPTS = [
 ];
 
 export const PlannerPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'studio' | 'photo-studio' | 'matcher'>('studio');
+  const [activeTab, setActiveTab] = useState<'studio' | 'photo-studio' | 'audio-tour' | 'matcher'>('studio');
   const [promptText, setPromptText] = useState(INSPIRATION_PROMPTS[0]);
   const [regionFilter, setRegionFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars'>('All');
   const [durationFilter, setDurationFilter] = useState<string>('Any');
@@ -119,6 +121,18 @@ export const PlannerPage: React.FC = () => {
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab('audio-tour')}
+              className={`min-h-[44px] px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+                activeTab === 'audio-tour'
+                  ? 'bg-[#0D7A6F] text-white font-bold shadow-lg scale-105'
+                  : 'bg-white/10 text-white/80 hover:bg-white/20'
+              }`}
+            >
+              <Headphones className="w-4 h-4 text-emerald-400" />
+              <span>AI Audio Storyteller</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab('matcher')}
               className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'matcher'
@@ -147,7 +161,14 @@ export const PlannerPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: Natural-Language Package Matcher */}
+      {/* TAB 3: Himalayan AI Audio Storyteller (Powered by Gemini 3.8 Flash TTS) */}
+      {activeTab === 'audio-tour' && (
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 animate-fade-in">
+          <HimalayanAudioTour />
+        </div>
+      )}
+
+      {/* TAB 4: Natural-Language Package Matcher */}
       {activeTab === 'matcher' && (
         <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 animate-fade-in">
           <div className="bg-[#0F2922] rounded-[32px] p-6 sm:p-10 border border-white/15 text-[#FBF9F4] space-y-6">
