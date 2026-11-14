@@ -29,7 +29,11 @@ import {
   buildWhatsAppUrl
 } from '../../data/businessData';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
-import { createRealisticEarthTexture, createAtmosphericCloudTexture } from './earthTexture';
+import {
+  createRealisticEarthTexture,
+  createAtmosphericCloudTexture,
+  loadGoogleEarthSatelliteTextures
+} from './earthTexture';
 import {
   GLOBE_DESTINATIONS,
   BAGDOGRA_GATEWAY,
@@ -227,17 +231,39 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     renderer.setSize(width, height);
     rendererRef.current = renderer;
 
-    // 2. Lighting (Atmospheric Himalayan Sunrise Lighting)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
+    // 2. Lighting (Natural Solar Illumination for Google Earth look)
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 1.15);
     scene.add(ambientLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff7e6, 2.4);
-    sunLight.position.set(160, 110, 180);
+    const sunLight = new THREE.DirectionalLight(0xffffff, 2.35);
+    sunLight.position.set(180, 100, 200);
     scene.add(sunLight);
 
-    const tealRimLight = new THREE.PointLight(0x00c4b4, 1.8, 400);
-    tealRimLight.position.set(-100, -80, 150);
-    scene.add(tealRimLight);
+    const rimFillLight = new THREE.PointLight(0x4da6ff, 1.2, 420);
+    rimFillLight.position.set(-120, -60, 140);
+    scene.add(rimFillLight);
+
+    // Subtle 3D Space Starfield (Google Earth backdrop)
+    const starCount = 900;
+    const starPositions = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const r = 360 + Math.random() * 240;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      starPositions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const starGeom = new THREE.BufferGeometry();
+    starGeom.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    const starMat = new THREE.PointsMaterial({
+      color: 0xe2e8f0,
+      size: 1.1,
+      transparent: true,
+      opacity: 0.65
+    });
+    const starField = new THREE.Points(starGeom, starMat);
+    scene.add(starField);
 
     // 3. Globe Parent Group
     const globeGroup = new THREE.Group();
@@ -252,16 +278,26 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     );
     globeGroup.quaternion.copy(initQuat);
 
-    // 4. Realistic Earth Sphere with Custom Canvas Texture
+    // 4. Google Earth Satellite Sphere
     const earthTexture = createRealisticEarthTexture();
     const earthGeometry = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
-    const earthMaterial = new THREE.MeshStandardMaterial({
+    const earthMaterial = new THREE.MeshPhongMaterial({
       map: earthTexture,
-      roughness: 0.65,
-      metalness: 0.12
+      specular: new THREE.Color('#224466'),
+      shininess: 14
     });
     const earthMesh = new THREE.Mesh(earthGeometry, earthMaterial);
     globeGroup.add(earthMesh);
+
+    // Upgrade asynchronously to NASA Blue Marble satellite imagery + 3D terrain bump map
+    loadGoogleEarthSatelliteTextures((satMap, bumpMap) => {
+      earthMaterial.map = satMap;
+      if (bumpMap) {
+        earthMaterial.bumpMap = bumpMap;
+        earthMaterial.bumpScale = 1.8;
+      }
+      earthMaterial.needsUpdate = true;
+    });
 
     // 5. Cloud Layer Sphere
     const cloudTexture = createAtmosphericCloudTexture();
@@ -269,7 +305,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     const cloudMaterial = new THREE.MeshStandardMaterial({
       map: cloudTexture,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.38,
       depthWrite: false,
       blending: THREE.NormalBlending
     });
@@ -277,8 +313,8 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     globeGroup.add(cloudsMesh);
     cloudsMeshRef.current = cloudsMesh;
 
-    // 6. Atmospheric Fresnel Rim Glow (Glacial Teal & Solar Gold)
-    const atmosphereGeometry = new THREE.SphereGeometry(GLOBE_RADIUS * 1.14, 48, 48);
+    // 6. Google Earth Sky-Blue Atmospheric Fresnel Rim Glow
+    const atmosphereGeometry = new THREE.SphereGeometry(GLOBE_RADIUS * 1.13, 48, 48);
     const atmosphereMaterial = new THREE.ShaderMaterial({
       vertexShader: `
         varying vec3 vNormal;
@@ -296,11 +332,9 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
         void main() {
           vec3 normal = normalize(vNormal);
           vec3 viewDir = normalize(vViewPosition);
-          float intensity = pow(0.68 - dot(normal, viewDir), 2.2);
-          vec3 tealGlow = vec3(0.0, 0.77, 0.71);
-          vec3 amberGlow = vec3(0.96, 0.72, 0.18);
-          vec3 glow = mix(tealGlow, amberGlow, intensity * 0.45);
-          gl_FragColor = vec4(glow, intensity * 0.82);
+          float intensity = pow(0.66 - dot(normal, viewDir), 2.6);
+          vec3 skyBlue = vec3(0.30, 0.65, 1.0);
+          gl_FragColor = vec4(skyBlue, intensity * 0.85);
         }
       `,
       blending: THREE.AdditiveBlending,
@@ -778,7 +812,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
             {/* 3D WebGL Canvas Viewport */}
             <div
               ref={mountRef}
-              className="relative aspect-[760/520] w-full rounded-2xl bg-[#061720] border border-[#00C4B4]/30 overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center"
+              className="relative aspect-[760/520] w-full rounded-2xl bg-[#02060d] border border-[#4da6ff]/25 overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center"
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
