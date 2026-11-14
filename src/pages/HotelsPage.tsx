@@ -156,7 +156,7 @@ export const HotelsPage: React.FC = () => {
         <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#0D7A6F] font-bold block mb-2">
           PARTNER HOSPITALITY CATALOGUE · 6 PROPERTIES IN SIKKIM &amp; DARJEELING
         </span>
-        <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#14211D]">
+        <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#14211D]">
           {normalizedSlug
             ? `${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})`
             : 'Hotels & Mountain Stays in Sikkim and Darjeeling'}

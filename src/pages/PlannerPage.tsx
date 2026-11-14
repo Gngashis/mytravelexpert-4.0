@@ -65,13 +65,15 @@ export const PlannerPage: React.FC = () => {
     <div className="min-h-screen bg-[#FBF9F4] text-[#14211D] pb-24">
       {/* SECTION 1: MotionSites AI-Trip-Planner (#05) Liquid-Glass Hero */}
       <section className="relative min-h-[62vh] pt-28 pb-16 px-4 sm:px-8 bg-[#0F2922] text-[#FBF9F4] overflow-hidden flex items-center">
-        <div className="absolute inset-0 z-0">
-          <FadingVideo
-            src="/media/ai-trip-planner/03_prompt_asset_769c564298c132f7919405cd9f17c1b1231f341d.769c5642.mp4"
-            poster="/media/ai-trip-planner/01_preview_image_hf_20260724_023100_bb1ae266-812b-4801-9b5a-dbdff483018c.webp"
-            className="w-full h-full object-cover object-bottom opacity-25 mix-blend-luminosity"
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <img
+            src="/images/himalayas/darjeeling_kanchenjunga_view.jpg"
+            alt="Kanchenjunga mountain range over Darjeeling and Sikkim valleys"
+            className="w-full h-full object-cover object-center opacity-30 mix-blend-luminosity scale-105"
+            loading="eager"
+            fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922] from-32% via-[#0F2922]/92 via-64% to-[#0F2922]/96" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922] from-32% via-[#0F2922]/92 via-64% to-[#0F2922]/96 pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full">
@@ -81,7 +83,7 @@ export const PlannerPage: React.FC = () => {
               EASTERN HIMALAYAN EXPEDITION &amp; ITINERARY DESIGN
             </span>
             <h1
-              className="text-4xl sm:text-6xl text-[#FBF9F4] leading-[0.95]"
+              className="text-3xl sm:text-5xl lg:text-[52px] text-[#FBF9F4] leading-[1.06]"
               style={{ fontFamily: "'Instrument Serif', 'Cormorant Garamond', serif" }}
             >
               Every Mountain Has a Story. <br />

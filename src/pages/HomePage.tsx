@@ -149,14 +149,16 @@ export const HomePage: React.FC = () => {
         id="hero-stage"
         className="aurora-hero relative min-h-screen w-full bg-[#0F2922] text-[#FBF9F4] flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-hidden"
       >
-        <div className="absolute inset-0 z-0">
-          <FadingVideo
-            src="/media/aetheris-voyage-hero/05_prompt_asset_hf_20260418_094631_d30ab262-45ee-4b7d-99f3-5d5848c8ef13.mp4"
-            secondarySrc="/media/wanderful-hero/03_prompt_asset_hf_20260510_060007_60275ce7-030c-4668-a160-8f364ec537d3.mp4"
-            poster="/images/himalayas/kanchenjunga_sunrise.jpg"
-            showControl={true}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <img
+            src="/images/himalayas/kanchenjunga_sunrise.jpg"
+            alt="Sunrise over Mount Kanchenjunga in the Eastern Himalayas"
+            className="w-full h-full object-cover object-center scale-105"
+            loading="eager"
+            fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922]/85 via-[#14211D]/55 to-[#0F2922]/95 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922]/90 via-[#0F2922]/70 to-[#0F2922]/95 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(217,107,39,0.20),transparent_65%)] pointer-events-none" />
         </div>
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 w-full relative z-10 my-auto py-3 sm:py-5">
@@ -168,7 +170,7 @@ export const HomePage: React.FC = () => {
                 <span className="truncate sm:overflow-visible">Eastern Himalaya &amp; Bhutan Travel Desk · Bagdogra (IXB) &amp; NJP</span>
               </div>
 
-              <h1 className="font-serif-display text-5xl sm:text-7xl xl:text-[84px] font-normal leading-[0.92] tracking-tight text-[#FBF9F4]">
+              <h1 className="font-serif-display text-4xl sm:text-6xl xl:text-[68px] font-normal leading-[1.04] tracking-tight text-[#FBF9F4]">
                 Sacred Peaks <br />
                 <span className="italic font-light text-[#D96B27]">&amp; Emerald Trails.</span>
               </h1>
@@ -445,7 +447,7 @@ export const HomePage: React.FC = () => {
               <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.2em] text-[#0D7A6F] font-bold">
                 Territory Index · Eastern Himalayas &amp; Northeast
               </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#14211D] mt-1">
+              <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] text-[#14211D] mt-1 leading-[1.15]">
                 {DESTINATIONS.length} Eastern Himalayan Destinations
               </h2>
               <p className="text-base sm:text-lg text-[#14211D]/85 mt-2 max-w-xl font-normal leading-relaxed">
@@ -613,7 +615,7 @@ export const HomePage: React.FC = () => {
                 <Compass className="w-4 h-4" />
                 <span>Geographic Navigation · All 15 Himalayan Territories</span>
               </div>
-              <h2 className="font-serif-display text-3xl sm:text-5xl text-[#FBF9F4] mt-2">
+              <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] text-[#FBF9F4] mt-2 leading-[1.15]">
                 Himalayan Circuit Atlas &amp; 3D Gateway Corridors
               </h2>
               <p className="text-base sm:text-lg text-[#FBF9F4]/90 mt-2 max-w-2xl font-light leading-relaxed">
@@ -668,7 +670,7 @@ export const HomePage: React.FC = () => {
             <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#087F5B] font-bold">
               Curated Himalayan Tour Packages · 2N/3D to 6N/7D
             </span>
-            <h2 className="font-serif-display text-4xl sm:text-5xl text-[#153D35] mt-1">
+            <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] text-[#153D35] mt-1 leading-[1.15]">
               Featured Tour Circuits Across Sikkim, Darjeeling &amp; Bhutan
             </h2>
           </div>
@@ -695,7 +697,7 @@ export const HomePage: React.FC = () => {
               <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D96B27] font-semibold">
                 Hospitality Partners · Sikkim &amp; Darjeeling
               </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#FBF9F4] mt-1">
+              <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] text-[#FBF9F4] mt-1 leading-[1.15]">
                 6 Partner Hotels &amp; Mountain Resorts
               </h2>
               <p className="text-sm sm:text-base text-[#FBF9F4]/85 mt-2 max-w-xl font-light leading-relaxed">
@@ -861,7 +863,7 @@ export const HomePage: React.FC = () => {
               <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
                 Dedicated Mountain Fleet · 12 India &amp; 5 Bhutan Vehicles
               </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#14211D] mt-1">
+              <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] text-[#14211D] mt-1 leading-[1.15]">
                 17 Mountain Taxis &amp; Airport Transfers
               </h2>
               <p className="text-sm sm:text-base text-[#14211D]/85 mt-2 max-w-xl font-light leading-relaxed">
@@ -989,7 +991,7 @@ export const HomePage: React.FC = () => {
               <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D96B27] font-semibold">
                 Truthful Himalayan Travel · Direct Desk
               </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl text-[#FBF9F4] leading-tight">
+              <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] text-[#FBF9F4] leading-[1.15]">
                 Authentic Mountain Journeys With Transparent Local Coordination
               </h2>
               <p className="text-base sm:text-lg text-[#FBF9F4]/90 leading-relaxed font-light">

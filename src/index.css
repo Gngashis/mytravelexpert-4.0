@@ -47,6 +47,7 @@
   --text-micro: 0.75rem;          /* 12px: Minimum legible badge/timestamp */
   --text-meta: 0.8125rem;         /* 13px: Subtitle, tag, secondary metadata */
   --text-sub: 0.875rem;           /* 14px: Navigation, compact labels, breadcrumbs */
+  --text-nav: 0.875rem;           /* 14px: Atlas navigation items */
   --text-interactive: 0.9375rem;   /* 15px: Buttons, form controls, tabs, chat */
   --text-body: 1rem;              /* 16px: Standard paragraph text */
   --text-body-lg: 1.0625rem;      /* 17px: Premium editorial paragraph text */
@@ -610,27 +611,27 @@ body {
    Price Calculator conversion dock, reinterpreted for MyTravelExpert.
    ============================================================================ */
 .aurora-shell {
-  --mte-ink: #07131d;
-  --mte-night: #081722;
-  --mte-cyan: #7de8e0;
-  --mte-blue: #4d8dff;
-  --mte-coral: #ff7658;
+  --mte-ink: #0F2922;
+  --mte-night: #0A1D18;
+  --mte-cyan: #0D7A6F;
+  --mte-blue: #149D8E;
+  --mte-coral: #D96B27;
   background:
-    radial-gradient(circle at 8% 18%, rgba(125, 232, 224, 0.1), transparent 28rem),
-    #f5f7f4;
+    radial-gradient(circle at 8% 18%, rgba(13, 122, 111, 0.08), transparent 28rem),
+    #FBF9F4;
 }
 
 .aurora-shell .font-serif-display,
 .aurora-shell .font-ogg,
 .aurora-shell .font-garamond-narrow {
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
 }
 
 .aurora-hero {
   isolation: isolate;
-  background: #07131d !important;
+  background: #0F2922 !important;
   height: auto;
-  min-height: min(900px, 100svh) !important;
+  min-height: min(840px, 94svh) !important;
 }
 
 .aurora-hero::before,
@@ -640,53 +641,54 @@ body {
   pointer-events: none;
   z-index: 1;
   border-radius: 999px;
-  filter: blur(8px);
-  opacity: 0.78;
+  filter: blur(24px);
+  opacity: 0.45;
   mix-blend-mode: screen;
 }
 
 .aurora-hero::before {
-  width: 42vw;
-  height: 18vw;
-  top: 18%;
-  left: -10%;
-  background: linear-gradient(110deg, transparent 0%, rgba(65, 206, 196, 0.3) 45%, rgba(77, 141, 255, 0.08) 100%);
-  transform: rotate(-12deg);
-  animation: mte-aurora-drift 12s ease-in-out infinite alternate;
+  width: 38vw;
+  height: 16vw;
+  top: 15%;
+  left: -5%;
+  background: linear-gradient(110deg, transparent 0%, rgba(13, 122, 111, 0.22) 50%, rgba(217, 107, 39, 0.12) 100%);
+  transform: rotate(-10deg);
+  animation: mte-aurora-drift 18s ease-in-out infinite alternate;
 }
 
 .aurora-hero::after {
-  width: 36vw;
-  height: 16vw;
-  right: -8%;
-  bottom: 17%;
-  background: linear-gradient(90deg, transparent, rgba(255, 118, 88, 0.22), rgba(255, 200, 95, 0.1));
-  transform: rotate(18deg);
-  animation: mte-aurora-drift 14s ease-in-out -4s infinite alternate-reverse;
+  width: 32vw;
+  height: 14vw;
+  right: -5%;
+  bottom: 15%;
+  background: linear-gradient(90deg, transparent, rgba(217, 107, 39, 0.18), rgba(245, 184, 46, 0.08));
+  transform: rotate(14deg);
+  animation: mte-aurora-drift 20s ease-in-out -4s infinite alternate-reverse;
 }
 
 .aurora-hero > .max-w-\[1440px\] { position: relative; z-index: 2; }
 
 .aurora-hero h1 {
-  max-width: 8.5ch;
-  font-size: clamp(3.75rem, 8vw, 7.8rem) !important;
-  line-height: 0.86 !important;
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 5vw, 4.25rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.02em;
   text-wrap: balance;
-  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.34);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
 .aurora-hero h1 span {
-  color: #7de8e0 !important;
-  background: linear-gradient(110deg, #7de8e0, #8ab4ff 55%, #ff9b79);
+  color: #D96B27 !important;
+  background: linear-gradient(110deg, #D96B27 0%, #E8833E 50%, #0D7A6F 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .aurora-hero .liquid-glass {
-  background: rgba(10, 28, 39, 0.62);
-  border: 1px solid rgba(125, 232, 224, 0.22);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+  background: rgba(15, 41, 34, 0.65);
+  border: 1px solid rgba(13, 122, 111, 0.32);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255,255,255,0.12);
 }
 
 .aurora-hero .btn-himalayan-coral {
@@ -696,8 +698,8 @@ body {
 }
 
 .aurora-hero .btn-himalayan-teal {
-  background: rgba(13, 122, 111, 0.18);
-  border: 1px solid rgba(13, 122, 111, 0.48);
+  background: rgba(13, 122, 111, 0.22);
+  border: 1px solid rgba(13, 122, 111, 0.55);
   border-radius: 0.75rem;
   box-shadow: none;
 }
@@ -709,22 +711,22 @@ body {
 
 .aurora-destinations {
   background:
-    linear-gradient(180deg, #f5f7f4 0%, #eaf5f3 100%) !important;
+    linear-gradient(180deg, #FBF9F4 0%, #F3EFE6 100%) !important;
   position: relative;
 }
 
 .aurora-destinations .group {
   border-radius: 1.25rem;
-  border: 1px solid rgba(8, 127, 120, 0.18);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 18px 55px rgba(7, 41, 50, 0.08);
+  border: 1px solid rgba(13, 122, 111, 0.18);
+  background: rgba(251, 249, 244, 0.90);
+  box-shadow: 0 12px 35px rgba(15, 41, 34, 0.06);
   transition: transform 260ms var(--atlas-ease), box-shadow 260ms ease, border-color 260ms ease;
 }
 
 .aurora-destinations .group:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 118, 88, 0.5);
-  box-shadow: 0 28px 70px rgba(7, 41, 50, 0.16);
+  transform: translateY(-6px);
+  border-color: rgba(217, 107, 39, 0.5);
+  box-shadow: 0 20px 48px rgba(15, 41, 34, 0.12);
 }
 
 .aurora-destinations .group > .relative {
@@ -732,7 +734,8 @@ body {
 }
 
 .aurora-destinations .group h3 {
-  font-size: 2rem;
+  font-size: 1.625rem;
+  line-height: 1.2;
 }
 
 .aurora-shell .btn-himalayan-coral,
@@ -748,13 +751,13 @@ body {
 }
 
 @keyframes mte-aurora-drift {
-  0% { transform: translate3d(-2%, 0, 0) rotate(-12deg) scale(0.96); }
-  100% { transform: translate3d(9%, 12%, 0) rotate(-4deg) scale(1.08); }
+  0% { transform: translate3d(-1%, 0, 0) rotate(-10deg) scale(0.98); }
+  100% { transform: translate3d(5%, 6%, 0) rotate(-4deg) scale(1.04); }
 }
 
 @media (max-width: 640px) {
-  .aurora-hero { height: auto; min-height: 860px !important; }
-  .aurora-hero h1 { max-width: 7ch; }
+  .aurora-hero { height: auto; min-height: 780px !important; }
+  .aurora-hero h1 { max-width: 12ch; }
   .aurora-destinations::before { padding: 0 1rem; }
   .aurora-destinations .group:hover { transform: none; }
 }
@@ -767,25 +770,25 @@ body {
 /* Shared page chrome: the same free-prompt editorial language carries through
    packages, stays, fleet, planner and magazine instead of stopping at home. */
 .mte-app #main > div {
-  background-color: #f5f7f4 !important;
-  background-image: radial-gradient(circle at 90% 0%, rgba(125, 232, 224, 0.12), transparent 30rem);
+  background-color: #FBF9F4 !important;
+  background-image: radial-gradient(circle at 90% 0%, rgba(13, 122, 111, 0.08), transparent 30rem);
 }
 
 .mte-app #main > div h1,
 .mte-app #main > div h2 {
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .mte-app #main > div h1 {
-  font-size: clamp(2.8rem, 6vw, 6.4rem);
-  line-height: 0.92;
+  font-size: clamp(2.125rem, 3.8vw, 3.25rem);
+  line-height: 1.08;
 }
 
 .mte-app #main > div [class*="rounded-[24px]"],
 .mte-app #main > div [class*="rounded-[28px]"],
 .mte-app #main > div [class*="rounded-[32px]"] {
   border-radius: 1.25rem;
-  box-shadow: 0 18px 52px rgba(7, 41, 50, 0.08);
+  box-shadow: 0 14px 40px rgba(15, 41, 34, 0.06);
 }
 
 .mte-app #main > div .btn-himalayan-coral,
@@ -795,8 +798,8 @@ body {
 
 .mte-app #main > div section[class*="bg-[#0B2621]"],
 .mte-app #main > div section[class*="bg-[#0B1118]"] {
-  background-color: #07131d !important;
-  background-image: radial-gradient(circle at 76% 18%, rgba(77, 141, 255, 0.16), transparent 30rem);
+  background-color: #0F2922 !important;
+  background-image: radial-gradient(circle at 76% 18%, rgba(13, 122, 111, 0.15), transparent 30rem);
 }
 
 /* All homepage interactive MotionSites & 3D modules (#himalayan-globe, #map,
@@ -814,19 +817,24 @@ p {
 }
 
 /* Ensure strong contrast across light parchment surfaces */
+.text-\[\#14211D\]\/60,
+.text-\[\#14211D\]\/70,
 .text-\[\#14211D\]\/75,
 .text-\[\#14211D\]\/80,
-.text-\[\#14211D\]\/70,
+.text-\[\#0F2922\]\/60,
 .text-\[\#0F2922\]\/70 {
   color: rgba(20, 33, 29, 0.88) !important;
 }
 
 /* Ensure strong contrast across dark monastery pine surfaces */
+.text-\[\#FBF9F4\]\/60,
+.text-\[\#FBF9F4\]\/70,
 .text-\[\#FBF9F4\]\/75,
 .text-\[\#FBF9F4\]\/80,
-.text-\[\#FBF9F4\]\/70,
 .text-\[\#EAE5DC\]\/65,
 .text-\[\#EAE5DC\]\/75,
+.text-white\/60,
+.text-white\/70,
 .text-white\/75,
 .text-white\/80 {
   color: rgba(251, 249, 244, 0.90) !important;
