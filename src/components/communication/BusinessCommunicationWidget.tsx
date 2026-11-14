@@ -33,14 +33,17 @@ import {
   ConciergeTripContext,
   ConciergeMediaItem,
   detectConciergeMediaIntent,
-  requestConciergeMedia
+  requestConciergeMedia,
+  getItineraryArchiveThumbnails
 } from '../../services/aiConciergeService';
+import { ConciergeRichText } from './ConciergeRichText';
 
 interface ChatMessage {
   id: string;
   sender: 'user' | 'assistant';
   text: string;
   timestamp: string;
+  itineraryThumbnails?: Array<{ slug: string; name: string; url: string }>;
   media?: ConciergeMediaItem;
   mediaGenerating?: {
     destinationName: string;
@@ -88,10 +91,18 @@ export const BusinessCommunicationWidget: React.FC = () => {
   const [emailBody, setEmailBody] = useState('');
 
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
+  const shouldAutoScrollRef = useRef<boolean>(true);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const handleChatScroll = () => {
+    const el = chatScrollRef.current;
+    if (!el) return;
+    shouldAutoScrollRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
+  };
+
   useEffect(() => {
-    if (activeTab === 'chat' && isOpen) {
+    if (activeTab === 'chat' && isOpen && shouldAutoScrollRef.current) {
       chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isTyping, activeTab, isOpen]);
@@ -257,12 +268,17 @@ export const BusinessCommunicationWidget: React.FC = () => {
       }
       setIsOfflineEngine(res.providerUsed === 'client-fallback' || res.providerUsed === 'local-fallback');
 
+      const isItineraryResponse = /\bDay\s*1\b/i.test(res.text) && /\bDay\s*2\b/i.test(res.text);
+      const itineraryThumbnails =
+        isItineraryResponse && !mediaIntent.hasIntent ? getItineraryArchiveThumbnails(res.text) : undefined;
+
       const finalMsg: ChatMessage = {
         id: assistantId,
         sender: 'assistant',
         text: res.text,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         suggestedActions: res.actions,
+        itineraryThumbnails: itineraryThumbnails && itineraryThumbnails.length > 0 ? itineraryThumbnails : undefined,
         mediaGenerating: initialMediaGenerating
       };
 
@@ -481,7 +497,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
           {activeTab === 'chat' && (
             <div className="flex-1 flex flex-col justify-between overflow-hidden bg-[#FBF9F4]">
               {/* Message History */}
-              <div className="flex-1 p-4 overflow-y-auto space-y-3.5">
+              <div ref={chatScrollRef} onScroll={handleChatScroll} className="flex-1 p-4 overflow-y-auto space-y-3.5">
                 {messages.map((m) => (
                   <div
                     key={m.id}
@@ -494,7 +510,60 @@ export const BusinessCommunicationWidget: React.FC = () => {
                           : 'bg-white text-[#0F2922] border border-[#0F2922]/10 rounded-bl-none shadow-sm'
                       }`}
                     >
-                      <p className="whitespace-pre-line">{m.text}</p>
+                      <ConciergeRichText text={m.text} isUser={m.sender === 'user'} />
+
+                      {/* Visual Itinerary Destination Strip (Instant Archive Photos) */}
+                      {m.itineraryThumbnails && m.itineraryThumbnails.length > 0 && !m.media && (
+                        <div className="mt-2.5 rounded-xl border border-[#0F2922]/15 bg-[#FBF9F4] overflow-hidden">
+                          <div className="px-2.5 py-1 bg-[#0F2922]/5 border-b border-[#0F2922]/10 flex items-center justify-between text-[9.5px] font-mono-tech">
+                            <span className="inline-flex items-center gap-1 font-bold text-emerald-800">
+                              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                              DESTINATION ARCHIVE PHOTOS
+                            </span>
+                            <span className="text-[#0F2922]/60">Verified Regional Library</span>
+                          </div>
+                          <div className={`grid gap-1.5 p-2 ${m.itineraryThumbnails.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                            {m.itineraryThumbnails.map((thumb) => (
+                              <div key={thumb.slug} className="relative rounded-lg overflow-hidden aspect-[16/10] bg-slate-900">
+                                <img
+                                  src={thumb.url}
+                                  alt={thumb.name}
+                                  loading="lazy"
+                                  className="w-full h-full object-cover"
+                                />
+                                <div className="absolute bottom-1 left-1 right-1 bg-black/60 backdrop-blur-xs text-white text-[9px] px-1.5 py-0.5 rounded font-mono-tech truncate">
+                                  {thumb.name}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="px-2 py-1.5 bg-white border-t border-[#0F2922]/10 flex flex-wrap items-center justify-between gap-1.5 text-[10.5px]">
+                            <button
+                              type="button"
+                              onClick={() => handleSendMessage(undefined, 'Show me the full detailed itinerary')}
+                              className="px-2 py-1 rounded bg-[#0D7A6F]/10 hover:bg-[#0D7A6F]/20 text-[#0D7A6F] font-semibold transition cursor-pointer"
+                            >
+                              View Full Itinerary
+                            </button>
+                            <div className="flex items-center gap-1.5">
+                              <a
+                                href={`/planner?ctx=${encodeItineraryContext(currentTripContext)}`}
+                                className="px-2 py-1 rounded hover:bg-[#0D7A6F]/10 text-[#0D7A6F] font-semibold inline-flex items-center gap-1 transition"
+                              >
+                                <ExternalLink className="w-3 h-3" /> Studio
+                              </a>
+                              <a
+                                href={buildConciergeWhatsAppUrl('Hello MyTravelExpert! Please share details for this Himalayan itinerary.')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2 py-1 rounded bg-[#0F2922] text-white hover:bg-[#153D35] font-semibold transition"
+                              >
+                                WhatsApp
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      )}
 
                       {/* Active Asynchronous Visual Generation Shimmer */}
                       {m.mediaGenerating && (

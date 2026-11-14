@@ -209,6 +209,36 @@ export function detectConciergeMediaIntent(message: string): MediaIntentResult {
 }
 
 /**
+ * Returns up to 2 verified regional archive photo thumbnails for an itinerary response
+ * without invoking neural image generation.
+ */
+export function getItineraryArchiveThumbnails(text: string): Array<{
+  slug: string;
+  name: string;
+  url: string;
+}> {
+  const lower = (text || '').toLowerCase();
+  const matched: Array<{ slug: string; name: string; url: string }> = [];
+  const seen = new Set<string>();
+
+  for (const dest of DESTINATION_DIRECTORY) {
+    if (dest.aliases.some((alias) => lower.includes(alias))) {
+      if (!seen.has(dest.slug)) {
+        seen.add(dest.slug);
+        matched.push({
+          slug: dest.slug,
+          name: dest.name,
+          url: dest.archivePhoto
+        });
+      }
+      if (matched.length >= 2) break;
+    }
+  }
+
+  return matched;
+}
+
+/**
  * Asynchronously requests concept artwork or authentic archive photos from the secure server endpoint.
  */
 export async function requestConciergeMedia(params: {
