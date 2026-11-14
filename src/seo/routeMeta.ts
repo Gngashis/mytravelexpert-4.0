@@ -53,9 +53,19 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number; a
     alt: 'Cliffside monastery and mountain valley in Bhutan'
   },
   '/images/himalayas/darjeeling.jpg': {
-    width: 1800,
-    height: 1651,
-    alt: 'Terraced green tea estates and hills in Darjeeling, West Bengal'
+    width: 896,
+    height: 1200,
+    alt: 'Terraced emerald green tea gardens with blooming rhododendrons and Mount Kanchenjunga in Darjeeling, Eastern Himalayas'
+  },
+  '/images/himalayas/darjeeling_ai_square.jpg': {
+    width: 1024,
+    height: 1024,
+    alt: 'Emerald tea terraces and golden sunrise over Mount Kanchenjunga in Darjeeling, Eastern Himalayas'
+  },
+  '/images/himalayas/darjeeling_ai_landscape.jpg': {
+    width: 1376,
+    height: 768,
+    alt: 'Panoramic vista of Darjeeling tea estates and Mount Kanchenjunga under morning skies'
   },
   '/images/himalayas/darjeeling_kanchenjunga_view.jpg': {
     width: 1376,
