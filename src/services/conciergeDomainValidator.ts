@@ -10,6 +10,39 @@
  * 6. Prominent medical disclaimer: AI itineraries do NOT constitute medical clearance
  */
 
+export interface TripDurationProfile {
+  requestedDays: number;
+  requestedNights: number;
+  isNightsExplicit: boolean;
+  isDaysExplicit: boolean;
+}
+
+/**
+ * Reconciles user query duration tokens (days vs nights) to prevent duration conflation.
+ * Formula:
+ * - "X days" without explicit nights -> X calendar days, X-1 hotel nights.
+ * - "X nights" without explicit days -> X hotel nights, X+1 calendar days.
+ * - Both explicit -> use provided numbers.
+ */
+export function reconcileTripDuration(query: string): TripDurationProfile {
+  const lower = (query || '').toLowerCase();
+  const nightsMatch = lower.match(/(\d+)\s*[-\s]?\s*(?:nights?|n)\b/i);
+  const daysMatch = lower.match(/(\d+)\s*[-\s]?\s*(?:days?|d)\b/i);
+
+  if (nightsMatch && !daysMatch) {
+    const nights = parseInt(nightsMatch[1], 10);
+    return { requestedDays: nights + 1, requestedNights: nights, isNightsExplicit: true, isDaysExplicit: false };
+  }
+  if (daysMatch && !nightsMatch) {
+    const days = parseInt(daysMatch[1], 10);
+    return { requestedDays: days, requestedNights: Math.max(1, days - 1), isNightsExplicit: false, isDaysExplicit: true };
+  }
+  if (nightsMatch && daysMatch) {
+    return { requestedDays: parseInt(daysMatch[1], 10), requestedNights: parseInt(nightsMatch[1], 10), isNightsExplicit: true, isDaysExplicit: true };
+  }
+  return { requestedDays: 6, requestedNights: 5, isNightsExplicit: false, isDaysExplicit: false };
+}
+
 export interface TravelerProfile {
   hasSeniors: boolean;
   hasChildren: boolean;
@@ -369,7 +402,14 @@ export function sanitizeAndValidateConciergeResponse(
     const lacksGangtokBuffer = !sanitized.toLowerCase().includes('buffer') && !/gangtok/i.test(sanitized);
 
     if (schedulesExtremeAltitude || lacksGangtokBuffer) {
-      const itinerary = SENIOR_SAFE_NORTH_SIKKIM_ITINERARY;
+      const durationProfile = reconcileTripDuration(userQuery);
+      const itinerary =
+        durationProfile.requestedDays <= 4
+          ? SENIOR_SAFE_NORTH_SIKKIM_4D
+          : durationProfile.requestedDays === 5
+          ? SENIOR_SAFE_NORTH_SIKKIM_5D
+          : SENIOR_SAFE_NORTH_SIKKIM_6D;
+
       const daysList = itinerary.days.map((d) => `• **Day ${d.day}:** ${d.title} — ${d.summary}`).join('\n');
       sanitized =
         `**${itinerary.title}**\n\n` +
@@ -379,7 +419,9 @@ export function sanitizeAndValidateConciergeResponse(
         `> **Senior High-Altitude Safety Advisory:**\n` +
         `> ${itinerary.advisory}\n` +
         `>\n` +
-        `> *Medical Notice: AI itineraries are for general planning only and do not constitute clinical medical advice. Please consult your family physician before visiting high-altitude Himalayan sectors.*`;
+        `> *Safety & Oxygen Note: Portable supplemental vehicle oxygen is carried strictly as emergency first-aid support during immediate descent, not as a prophylactic guarantee of altitude tolerance. Driving directly from North Sikkim to Bagdogra Airport on departure day is hazardous (8–10 hrs over landslide corridors); an essential overnight buffer in Gangtok is strictly enforced.*\n` +
+        `>\n` +
+        `> *Medical Notice: AI itineraries are for general planning only and do not constitute clinical medical advice. Travelers—especially those with preexisting cardiovascular or respiratory conditions—should consult their physician prior to high-altitude Himalayan travel.*`;
       wasModified = true;
     } else {
       const hasAdequateSeniorWarning =
@@ -389,7 +431,7 @@ export function sanitizeAndValidateConciergeResponse(
         sanitized.toLowerCase().includes('medical clearance');
 
       if (!hasAdequateSeniorWarning) {
-        const advisoryBlock = `\n\n> [!IMPORTANT]\n> **Senior High-Altitude Safety Advisory:**\n> Gurudongmar Lake (5,430 m / 17,800 ft) and Zero Point (4,724 m) involve severe hypobaric hypoxia (~50% sea-level oxygen) and sub-zero cold. For senior parents, our operations desk strongly advises gentle pacing around **Yumthang Valley (3,564 m)** with vehicle-equipped oxygen, skipping Gurudongmar. Driving directly from Lachen/Lachung to Bagdogra Airport on the departure day is unsafe (8–10 hrs); an overnight stay in Gangtok is essential.\n>\n> *Medical Notice: AI itineraries are for general planning only and do not constitute clinical medical advice. Please consult your family physician before visiting high-altitude Himalayan sectors.*`;
+        const advisoryBlock = `\n\n> [!IMPORTANT]\n> **Senior High-Altitude Safety Advisory:**\n> Gurudongmar Lake (5,430 m / 17,800 ft) and Zero Point (4,724 m) involve severe hypobaric hypoxia (~50% sea-level oxygen) and sub-zero cold. For senior parents, our operations desk strongly advises gentle pacing around **Yumthang Valley (3,564 m)** with vehicle-equipped oxygen, skipping Gurudongmar. Driving directly from Lachen/Lachung to Bagdogra Airport on the departure day is unsafe (8–10 hrs); an overnight stay in Gangtok is essential.\n>\n> *Safety & Oxygen Note: Portable supplemental vehicle oxygen is carried strictly as emergency first-aid support during immediate descent, not as a prophylactic guarantee of altitude tolerance.*\n>\n> *Medical Notice: AI itineraries are for general planning only and do not constitute clinical medical advice. Please consult your family physician before visiting high-altitude Himalayan sectors.*`;
         sanitized = sanitized + advisoryBlock;
         wasModified = true;
       }
@@ -421,9 +463,81 @@ export function sanitizeAndValidateConciergeResponse(
 }
 
 /**
- * Deterministic Senior-Safe North Sikkim Blueprint
+ * Deterministic Senior-Safe North Sikkim Blueprints (Calibrated for exact duration)
  */
-export const SENIOR_SAFE_NORTH_SIKKIM_ITINERARY = {
+export const SENIOR_SAFE_NORTH_SIKKIM_4D = {
+  title: '3N/4D North Sikkim Gentle Highlights (Senior-Friendly)',
+  routeSummary: 'Bagdogra (IXB) → Gangtok (1N) → Lachung (1N) → Gangtok (1N) → Bagdogra',
+  nightsDistribution: '1 Night Gangtok + 1 Night Lachung + 1 Night Gangtok Buffer',
+  advisory: 'Calibrated for 4 calendar days: completely skips extreme Gurudongmar Lake (5,430 m) and Zero Point (4,724 m) to prevent hypobaric hypoxia, focuses on scenic Yumthang Valley (3,564 m) with vehicle oxygen on standby, and stages an essential buffer night in Gangtok on Day 3 to prevent dangerous same-day mountain drives to the airport.',
+  days: [
+    {
+      day: 1,
+      title: 'Bagdogra (IXB) / NJP → Gangtok Arrival & Gentle Rest',
+      summary: 'Chauffeur pickup at Bagdogra; scenic ascent via Teesta Valley (4.5–5 hrs); rest and gentle stroll on pedestrian MG Marg. (Stay: Kingston Gangtok / Rufina Pinasa)',
+      altitude: '1,650 m (Safe Acclimatization)'
+    },
+    {
+      day: 2,
+      title: 'Gangtok → Lachung Scenic Mountain Drive',
+      summary: 'Comfortable transfer in executive high-clearance SUV via Seven Sisters Waterfall (6–7 hrs with frequent tea & comfort breaks); check into warm Lachung lodge with room heating arranged. (Stay: Lachung Mountain Lodge)',
+      altitude: '2,624 m'
+    },
+    {
+      day: 3,
+      title: 'Yumthang Valley Nature Excursion → Gangtok Buffer Overnight',
+      summary: 'Morning drive to picturesque Yumthang Valley (3,564 m, ~1.5 hrs); enjoy flat meadow walks and rhododendron sanctuary with vehicle-equipped oxygen cylinder on standby. Skip extreme Zero Point (4,724 m) for senior comfort. Afternoon scenic return drive to Gangtok (5.5–6 hrs) for essential overnight buffer. (Stay: Kingston Gangtok)',
+      altitude: '3,564 m peak / 1,650 m stay'
+    },
+    {
+      day: 4,
+      title: 'Gangtok → Bagdogra Airport (IXB) / NJP Departure',
+      summary: 'Smooth morning descent via Sevoke corridor (4.5 hrs) to Bagdogra Airport for your scheduled afternoon departure flight.',
+      altitude: 'Plain Level'
+    }
+  ]
+};
+
+export const SENIOR_SAFE_NORTH_SIKKIM_5D = {
+  title: '4N/5D North Sikkim Gentle Pacing Circuit (Senior-Friendly)',
+  routeSummary: 'Bagdogra (IXB) → Gangtok (1N) → Lachung (2N) → Gangtok (1N) → Bagdogra',
+  nightsDistribution: '1 Night Gangtok + 2 Nights Lachung + 1 Night Gangtok Buffer',
+  advisory: 'Calibrated for 5 calendar days: completely skips extreme Gurudongmar Lake (5,430 m), offers two relaxing nights in Lachung with full-day exploration of gentle Yumthang Valley (3,564 m) with vehicle oxygen support, and eliminates dangerous same-day mountain drives to the airport with a Day 4 Gangtok overnight buffer.',
+  days: [
+    {
+      day: 1,
+      title: 'Bagdogra (IXB) / NJP → Gangtok Arrival & Gentle Rest',
+      summary: 'Chauffeur pickup at Bagdogra; scenic ascent via Teesta Valley (4.5–5 hrs); rest and gentle stroll on pedestrian MG Marg. (Stay: Kingston Gangtok / Rufina Pinasa)',
+      altitude: '1,650 m (Safe Acclimatization)'
+    },
+    {
+      day: 2,
+      title: 'Gangtok → Lachung Scenic Mountain Drive',
+      summary: 'Comfortable transfer in executive high-clearance SUV via Seven Sisters Waterfall and Singhik viewpoint (6–7 hrs with frequent tea & comfort breaks); check into warm Lachung lodge with room heating arranged. (Stay: Lachung Mountain Lodge)',
+      altitude: '2,624 m'
+    },
+    {
+      day: 3,
+      title: 'Yumthang Valley of Flowers Nature Excursion',
+      summary: 'Morning drive to picturesque Yumthang Valley (3,564 m, ~1.5 hrs); enjoy flat meadow walks and rhododendron sanctuary with vehicle-equipped oxygen cylinder on standby. Skip extreme Zero Point (4,724 m) for senior comfort. Afternoon rest in Lachung. (Stay: Lachung)',
+      altitude: '3,564 m'
+    },
+    {
+      day: 4,
+      title: 'Lachung → Gangtok Safe Descent (Essential Buffer Night)',
+      summary: 'Scenic daylight return drive down to Gangtok (5.5–6 hrs); evening rest at partner hotel. Staging this night in Gangtok is essential to prevent missed flights and road fatigue. (Stay: Gangtok)',
+      altitude: '1,650 m'
+    },
+    {
+      day: 5,
+      title: 'Gangtok → Bagdogra Airport (IXB) / NJP Departure',
+      summary: 'Smooth morning descent via Sevoke corridor (4.5 hrs) to Bagdogra Airport for your scheduled afternoon departure flight.',
+      altitude: 'Plain Level'
+    }
+  ]
+};
+
+export const SENIOR_SAFE_NORTH_SIKKIM_6D = {
   title: '5N/6D North Sikkim Gentle Pacing Circuit (Senior-Friendly)',
   routeSummary: 'Bagdogra (IXB) → Gangtok (2N) → Lachung (2N) → Gangtok (1N) → Bagdogra',
   nightsDistribution: '2 Nights Gangtok + 2 Nights Lachung + 1 Night Gangtok',
@@ -467,3 +581,6 @@ export const SENIOR_SAFE_NORTH_SIKKIM_ITINERARY = {
     }
   ]
 };
+
+// Backwards compatibility alias
+export const SENIOR_SAFE_NORTH_SIKKIM_ITINERARY = SENIOR_SAFE_NORTH_SIKKIM_6D;
