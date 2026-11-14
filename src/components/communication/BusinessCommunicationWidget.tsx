@@ -256,23 +256,23 @@ export const BusinessCommunicationWidget: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="MyTravelExpert Business Communication Desk"
-          className="fixed inset-0 sm:inset-auto sm:bottom-20 sm:right-5 z-50 w-full sm:w-[440px] max-w-full sm:max-w-[450px] h-full sm:h-[600px] sm:max-h-[82vh] bg-[#FBF9F4] sm:rounded-2xl shadow-2xl border border-[#0D7A6F]/30 flex flex-col overflow-hidden animate-slideUp font-sans"
+          className="fixed inset-0 sm:inset-auto sm:bottom-20 sm:right-5 z-50 w-full sm:w-[460px] max-w-full sm:max-w-[480px] h-full sm:h-[620px] sm:max-h-[84vh] bg-[#FBF9F4] sm:rounded-2xl shadow-2xl border border-[#0D7A6F]/30 flex flex-col overflow-hidden animate-slideUp font-sans"
         >
           {/* Header */}
           <header className="p-4 bg-[#0F2922] text-[#FBF9F4] border-b border-[#0D7A6F]/40 shrink-0">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-serif-display font-bold text-base tracking-wide text-[#FBF9F4]">
+                  <span className="font-serif-display font-bold text-base sm:text-lg tracking-wide text-[#FBF9F4]">
                     MyTravelExpert Desk
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono-tech bg-[#0D7A6F]/40 text-[#FBF9F4] border border-[#0D7A6F]/50">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono-tech bg-[#0D7A6F]/40 text-[#FBF9F4] border border-[#0D7A6F]/50">
                     <Sparkles className="w-3 h-3 text-[#D96B27]" />
                     AI Concierge
                   </span>
                 </div>
-                <p className="text-xs text-[#FBF9F4]/75 flex items-center gap-1.5 font-mono-tech">
-                  <MapPin className="w-3 h-3 text-[#D96B27]" />
+                <p className="text-xs sm:text-[13px] text-[#FBF9F4]/80 flex items-center gap-1.5 font-mono-tech">
+                  <MapPin className="w-3.5 h-3.5 text-[#D96B27]" />
                   Bagdogra Airport (IXB) Operations Desk
                 </p>
               </div>
@@ -301,22 +301,22 @@ export const BusinessCommunicationWidget: React.FC = () => {
 
             {/* Context Chip */}
             {currentTripContext.destination && (
-              <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] bg-white/10 text-white font-mono-tech">
-                <Compass className="w-3 h-3 text-[#D96B27]" />
+              <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-white/10 text-white font-mono-tech">
+                <Compass className="w-3.5 h-3.5 text-[#D96B27]" />
                 Planning: <strong>{currentTripContext.destination}</strong>
                 {currentTripContext.durationDays ? ` · ${currentTripContext.durationDays} Days` : ''}
               </div>
             )}
 
             {/* Tab Navigation */}
-            <div className="flex items-center gap-1 mt-3 pt-2 border-t border-[#0D7A6F]/30 text-xs font-mono-tech">
+            <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-[#0D7A6F]/30 text-xs sm:text-sm font-mono-tech">
               <button
                 type="button"
                 onClick={() => setActiveTab('chat')}
-                className={`flex-1 py-1.5 px-2 rounded-lg text-center transition cursor-pointer ${
+                className={`flex-1 py-2 px-2.5 rounded-lg text-center transition cursor-pointer font-medium ${
                   activeTab === 'chat'
-                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-semibold'
-                    : 'text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/5'
+                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-bold'
+                    : 'text-[#FBF9F4]/75 hover:text-[#FBF9F4] hover:bg-white/5'
                 }`}
               >
                 AI Assistant
@@ -324,10 +324,10 @@ export const BusinessCommunicationWidget: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('whatsapp')}
-                className={`flex-1 py-1.5 px-2 rounded-lg text-center transition cursor-pointer ${
+                className={`flex-1 py-2 px-2.5 rounded-lg text-center transition cursor-pointer font-medium ${
                   activeTab === 'whatsapp'
-                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-semibold'
-                    : 'text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/5'
+                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-bold'
+                    : 'text-[#FBF9F4]/75 hover:text-[#FBF9F4] hover:bg-white/5'
                 }`}
               >
                 WhatsApp Desk
@@ -335,10 +335,10 @@ export const BusinessCommunicationWidget: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('email')}
-                className={`flex-1 py-1.5 px-2 rounded-lg text-center transition cursor-pointer ${
+                className={`flex-1 py-2 px-2.5 rounded-lg text-center transition cursor-pointer font-medium ${
                   activeTab === 'email'
-                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-semibold'
-                    : 'text-[#FBF9F4]/70 hover:text-[#FBF9F4] hover:bg-white/5'
+                    ? 'bg-[#0D7A6F] text-[#FBF9F4] font-bold'
+                    : 'text-[#FBF9F4]/75 hover:text-[#FBF9F4] hover:bg-white/5'
                 }`}
               >
                 Email Desk
@@ -357,31 +357,31 @@ export const BusinessCommunicationWidget: React.FC = () => {
                     className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-2xl p-3.5 text-xs leading-relaxed ${
+                      className={`max-w-[88%] rounded-2xl p-4 text-[15px] sm:text-base leading-relaxed ${
                         m.sender === 'user'
                           ? 'bg-[#0D7A6F] text-white rounded-br-none shadow-sm'
                           : 'bg-white text-[#0F2922] border border-[#0F2922]/10 rounded-bl-none shadow-sm'
                       }`}
                     >
                       <p className="whitespace-pre-line">{m.text}</p>
-                      <span className={`block text-[10px] mt-1 ${m.sender === 'user' ? 'text-white/70' : 'text-[#0F2922]/50'} font-mono-tech`}>
+                      <span className={`block text-xs mt-1.5 ${m.sender === 'user' ? 'text-white/75' : 'text-[#0F2922]/60'} font-mono-tech`}>
                         {m.timestamp}
                       </span>
                     </div>
 
                     {/* Action Pills */}
                     {m.suggestedActions && m.suggestedActions.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-2 max-w-[88%]">
+                      <div className="flex flex-wrap gap-1.5 mt-2 max-w-[90%]">
                         {m.suggestedActions.map((act, aIdx) => (
                           <button
                             key={`act-${aIdx}`}
                             type="button"
                             onClick={() => handleActionClick(act)}
-                            className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-[#0D7A6F]/30 text-[#0D7A6F] hover:bg-[#0D7A6F] hover:text-white transition shadow-sm inline-flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold bg-white border border-[#0D7A6F]/30 text-[#0D7A6F] hover:bg-[#0D7A6F] hover:text-white transition shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
                           >
-                            {act.actionType === 'planner' && <Compass className="w-3 h-3 text-[#D96B27]" />}
-                            {act.actionType === 'whatsapp' && <MessageSquare className="w-3 h-3 text-emerald-600" />}
-                            {act.actionType === 'email' && <Mail className="w-3 h-3 text-blue-600" />}
+                            {act.actionType === 'planner' && <Compass className="w-3.5 h-3.5 text-[#D96B27]" />}
+                            {act.actionType === 'whatsapp' && <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />}
+                            {act.actionType === 'email' && <Mail className="w-3.5 h-3.5 text-blue-600" />}
                             {act.label}
                           </button>
                         ))}
@@ -409,25 +409,25 @@ export const BusinessCommunicationWidget: React.FC = () => {
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
                     placeholder="Ask about Sikkim, Darjeeling, permits, routes..."
-                    className="flex-1 min-h-[44px] rounded-xl border border-[#0F2922]/15 px-3.5 text-xs text-[#0F2922] bg-[#FBF9F4] focus:outline-none focus:ring-2 focus:ring-[#0D7A6F]"
+                    className="flex-1 min-h-[46px] rounded-xl border border-[#0F2922]/20 px-4 text-sm sm:text-base text-[#0F2922] bg-[#FBF9F4] placeholder:text-sm sm:placeholder:text-base placeholder:text-[#0F2922]/55 focus:outline-none focus:ring-2 focus:ring-[#0D7A6F]"
                   />
                   <button
                     type="submit"
                     aria-label="Send message"
                     disabled={!inputMessage.trim() || isTyping}
-                    className="min-h-[44px] min-w-[44px] rounded-xl bg-[#0F2922] text-[#FBF9F4] hover:bg-[#153D35] disabled:opacity-40 transition flex items-center justify-center cursor-pointer"
+                    className="min-h-[46px] min-w-[46px] rounded-xl bg-[#0F2922] text-[#FBF9F4] hover:bg-[#153D35] disabled:opacity-40 transition flex items-center justify-center cursor-pointer"
                   >
                     <Send className="w-4 h-4 text-[#D96B27]" />
                   </button>
                 </form>
 
-                <div className="flex items-center justify-between text-[10px] text-[#0F2922]/60 font-mono-tech px-1">
+                <div className="flex items-center justify-between text-xs text-[#0F2922]/70 font-mono-tech px-1">
                   <span>Zero-price policy enforced</span>
                   <a
                     href={`/planner?ctx=${encodeItineraryContext(currentTripContext)}`}
                     className="text-[#0D7A6F] hover:underline inline-flex items-center gap-1 font-semibold"
                   >
-                    Open in Studio <ExternalLink className="w-3 h-3" />
+                    Open in Studio <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
@@ -437,28 +437,28 @@ export const BusinessCommunicationWidget: React.FC = () => {
           {/* TAB 2: WhatsApp Desk */}
           {activeTab === 'whatsapp' && (
             <div className="flex-1 p-5 overflow-y-auto space-y-4 bg-[#FBF9F4]">
-              <div className="p-3.5 rounded-xl bg-[#0D7A6F]/10 border border-[#0D7A6F]/20 text-xs text-[#0F2922]">
-                <strong className="block text-[#0D7A6F] mb-1">Direct Operational WhatsApp Desk</strong>
+              <div className="p-3.5 rounded-xl bg-[#0D7A6F]/10 border border-[#0D7A6F]/20 text-sm text-[#0F2922]">
+                <strong className="block text-[#0D7A6F] mb-1 font-semibold">Direct Operational WhatsApp Desk</strong>
                 Chat directly with our senior mountain coordinators at Bagdogra Airport: <strong>+91 8001247778</strong>.
               </div>
 
-              <form onSubmit={handleDispatchQuickWhatsApp} className="space-y-3 text-xs">
+              <form onSubmit={handleDispatchQuickWhatsApp} className="space-y-3.5 text-sm">
                 <div>
-                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Your Name</label>
+                  <label className="font-semibold text-[#0F2922] block mb-1.5 text-sm">Your Name</label>
                   <input
                     type="text"
                     value={waName}
                     onChange={(e) => setWaName(e.target.value)}
                     placeholder="Enter full name"
-                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
+                    className="w-full min-h-[44px] rounded-lg border border-[#0F2922]/20 px-3.5 bg-white text-sm sm:text-base text-[#0F2922]"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Destination / Circuit</label>
+                  <label className="font-semibold text-[#0F2922] block mb-1.5 text-sm">Destination / Circuit</label>
                   <select
                     value={waDestination}
                     onChange={(e) => setWaDestination(e.target.value)}
-                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
+                    className="w-full min-h-[44px] rounded-lg border border-[#0F2922]/20 px-3.5 bg-white text-sm sm:text-base text-[#0F2922]"
                   >
                     <option value="Sikkim & Darjeeling">Sikkim &amp; Darjeeling</option>
                     <option value="North Sikkim (Lachung/Gurudongmar)">North Sikkim</option>
@@ -469,18 +469,18 @@ export const BusinessCommunicationWidget: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Enquiry Notes / Travel Dates</label>
+                  <label className="font-semibold text-[#0F2922] block mb-1.5 text-sm">Enquiry Notes / Travel Dates</label>
                   <textarea
                     rows={3}
                     value={waNote}
                     onChange={(e) => setWaNote(e.target.value)}
                     placeholder="e.g. Travel dates, number of guests, cab requirements"
-                    className="w-full rounded-lg border border-[#0F2922]/15 p-2.5 bg-white resize-none"
+                    className="w-full rounded-lg border border-[#0F2922]/20 p-3 bg-white resize-none text-sm sm:text-base text-[#0F2922]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full min-h-[44px] rounded-xl bg-[#D96B27] text-white font-bold uppercase tracking-wider text-xs hover:bg-[#b85619] transition flex items-center justify-center gap-2 cursor-pointer shadow"
+                  className="w-full min-h-[46px] rounded-xl bg-[#D96B27] text-white font-bold uppercase tracking-wider text-sm hover:bg-[#b85619] transition flex items-center justify-center gap-2 cursor-pointer shadow"
                 >
                   <MessageSquare className="w-4 h-4" /> Start WhatsApp Chat
                 </button>
@@ -491,54 +491,54 @@ export const BusinessCommunicationWidget: React.FC = () => {
           {/* TAB 3: Email Desk */}
           {activeTab === 'email' && (
             <div className="flex-1 p-5 overflow-y-auto space-y-4 bg-[#FBF9F4]">
-              <div className="p-3.5 rounded-xl bg-[#0F2922]/10 border border-[#0F2922]/20 text-xs text-[#0F2922]">
-                <strong className="block text-[#0F2922] mb-1">Official Written Quotation Request</strong>
+              <div className="p-3.5 rounded-xl bg-[#0F2922]/10 border border-[#0F2922]/20 text-sm text-[#0F2922]">
+                <strong className="block text-[#0F2922] mb-1 font-semibold">Official Written Quotation Request</strong>
                 Sent directly to: <strong>infomytravelexpert4306@gmail.com</strong>.
               </div>
 
-              <form onSubmit={handleDispatchEmail} className="space-y-3 text-xs">
+              <form onSubmit={handleDispatchEmail} className="space-y-3.5 text-sm">
                 <div>
-                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Your Name</label>
+                  <label className="font-semibold text-[#0F2922] block mb-1.5 text-sm">Your Name</label>
                   <input
                     type="text"
                     value={emailName}
                     onChange={(e) => setEmailName(e.target.value)}
                     placeholder="Enter full name"
-                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
+                    className="w-full min-h-[44px] rounded-lg border border-[#0F2922]/20 px-3.5 bg-white text-sm sm:text-base text-[#0F2922]"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Your Email</label>
+                  <label className="font-semibold text-[#0F2922] block mb-1.5 text-sm">Your Email</label>
                   <input
                     type="email"
                     value={emailAddress}
                     onChange={(e) => setEmailAddress(e.target.value)}
                     placeholder="e.g. yourname@example.com"
-                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
+                    className="w-full min-h-[44px] rounded-lg border border-[#0F2922]/20 px-3.5 bg-white text-sm sm:text-base text-[#0F2922]"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Subject</label>
+                  <label className="font-semibold text-[#0F2922] block mb-1.5 text-sm">Subject</label>
                   <input
                     type="text"
                     value={emailSubject}
                     onChange={(e) => setEmailSubject(e.target.value)}
-                    className="w-full min-h-[40px] rounded-lg border border-[#0F2922]/15 px-3 bg-white"
+                    className="w-full min-h-[44px] rounded-lg border border-[#0F2922]/20 px-3.5 bg-white text-sm sm:text-base text-[#0F2922]"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-[#0F2922]/80 block mb-1">Message</label>
+                  <label className="font-semibold text-[#0F2922] block mb-1.5 text-sm">Message</label>
                   <textarea
                     rows={3}
                     value={emailBody}
                     onChange={(e) => setEmailBody(e.target.value)}
                     placeholder="Specify dates, party size, and requirements..."
-                    className="w-full rounded-lg border border-[#0F2922]/15 p-2.5 bg-white resize-none"
+                    className="w-full rounded-lg border border-[#0F2922]/20 p-3 bg-white resize-none text-sm sm:text-base text-[#0F2922]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full min-h-[44px] rounded-xl bg-[#0F2922] text-white font-bold uppercase tracking-wider text-xs hover:bg-[#153D35] transition flex items-center justify-center gap-2 cursor-pointer shadow"
+                  className="w-full min-h-[46px] rounded-xl bg-[#0F2922] text-white font-bold uppercase tracking-wider text-sm hover:bg-[#153D35] transition flex items-center justify-center gap-2 cursor-pointer shadow"
                 >
                   <Mail className="w-4 h-4 text-[#D96B27]" /> Launch Email Client
                 </button>

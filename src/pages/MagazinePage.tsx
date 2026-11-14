@@ -35,7 +35,7 @@ export const MagazineIndexPage: React.FC = () => {
         {/* Editorial Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#0B1118]/15 pb-8">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C87D4B] block mb-2">
+            <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#C87D4B] block mb-2 font-bold">
               MYTRAVELEXPERT EDITORIAL JOURNAL · EASTERN HIMALAYAN TRAVEL GUIDES
             </span>
             <h1 className="font-serif text-4xl sm:text-6xl leading-[0.95] tracking-tight">
@@ -47,7 +47,7 @@ export const MagazineIndexPage: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 rounded-full font-mono text-xs transition ${
+                className={`min-h-[44px] px-4 py-2 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-[#0B1118] text-[#F7F5F0]'
                     : 'bg-white border border-[#0B1118]/10 text-[#0B1118]/70 hover:bg-[#EAE5DC]'
@@ -68,17 +68,17 @@ export const MagazineIndexPage: React.FC = () => {
               className="w-full h-full object-cover"
             />
             <div className="absolute top-4 left-4 flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[#C87D4B] text-white font-mono text-[10px] uppercase tracking-widest">
+              <span className="px-3 py-1 rounded-full bg-[#C87D4B] text-white font-mono text-xs uppercase tracking-wider font-semibold">
                 FEATURED FIELD GUIDE
               </span>
-              <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-white font-mono text-[10px]">
+              <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-white font-mono text-xs">
                 {featuredArticle.category}
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-5 space-y-5">
-            <div className="flex items-center gap-3 font-mono text-xs text-white/60">
+            <div className="flex items-center gap-3 font-mono text-xs sm:text-sm text-white/75">
               <span>{featuredArticle.published}</span>
               <span>·</span>
               <span>{featuredArticle.read_time}</span>
@@ -87,16 +87,16 @@ export const MagazineIndexPage: React.FC = () => {
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl leading-tight text-white">{featuredArticle.title}</h2>
-            <p className="text-sm text-white/75 leading-relaxed">{featuredArticle.subtitle}</p>
+            <p className="text-base sm:text-lg text-white/85 leading-relaxed">{featuredArticle.subtitle}</p>
 
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 text-xs font-mono">
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 text-xs sm:text-sm font-mono">
               <div className="text-[#C87D4B]">ALTITUDE: {featuredArticle.altitude_fact}</div>
               <div className="text-white/80">GATEWAY: {featuredArticle.gateway_fact}</div>
             </div>
 
             <Link
               to={`/magazine/${featuredArticle.slug}`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C87D4B] text-white font-mono text-xs uppercase tracking-wider hover:opacity-95 transition"
+              className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C87D4B] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold hover:opacity-95 transition"
             >
               Read Complete Sikkim Guide
               <ArrowUpRight className="w-4 h-4" />
@@ -147,27 +147,27 @@ export const MagazineIndexPage: React.FC = () => {
 
                     <span
                       style={{ backgroundColor: badgeBg }}
-                      className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-white font-mono text-[10px] font-semibold uppercase tracking-wider shadow"
+                      className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-white font-mono text-xs font-semibold uppercase tracking-wider shadow"
                     >
                       {art.category}
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#0B1118]/55">
+                    <div className="flex items-center gap-2 font-mono text-xs text-[#0B1118]/65">
                       <span>{art.published}</span>
                       <span>·</span>
                       <span>{art.read_time}</span>
                     </div>
-                    <h3 className="font-serif-display text-xl leading-snug text-[#0B1118] group-hover:text-[#C87D4B] transition-colors">
+                    <h3 className="font-serif-display text-xl sm:text-2xl leading-snug text-[#0B1118] group-hover:text-[#C87D4B] transition-colors">
                       {art.title}
                     </h3>
-                    <p className="text-xs text-[#0B1118]/70 line-clamp-3 leading-relaxed">{art.subtitle}</p>
+                    <p className="text-sm text-[#0B1118]/80 line-clamp-3 leading-relaxed">{art.subtitle}</p>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#0B1118]/10 flex items-center justify-between font-mono text-xs">
-                  <span className="text-[#0B1118]/60">{art.author}</span>
+                <div className="pt-3 border-t border-[#0B1118]/10 flex items-center justify-between font-mono text-xs sm:text-sm">
+                  <span className="text-[#0B1118]/70 font-medium">{art.author}</span>
                   <span className="text-[#C87D4B] inline-flex items-center gap-1 font-semibold">
                     Read Dispatch <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
@@ -237,9 +237,9 @@ export const MagazineDetailPage: React.FC = () => {
           <Breadcrumbs variant="dark" />
 
           <h1 className="font-serif text-4xl sm:text-6xl leading-[0.96]">{article.title}</h1>
-          <p className="text-base text-white/80 leading-relaxed">{article.subtitle}</p>
+          <p className="text-base sm:text-lg text-white/90 leading-relaxed">{article.subtitle}</p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs text-white/65">
+          <div className="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs sm:text-sm text-white/75">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-[#C87D4B]" />
               Published {article.published}
@@ -261,22 +261,22 @@ export const MagazineDetailPage: React.FC = () => {
         {/* Telemetry Fact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-white rounded-2xl p-5 border border-[#0B1118]/10">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#C87D4B] flex items-center gap-1.5">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#C87D4B] flex items-center gap-1.5 font-bold">
               <Mountain className="w-3.5 h-3.5" /> Elevation &amp; Geography
             </span>
-            <p className="text-xs font-medium text-[#0B1118] mt-1.5 leading-relaxed">{article.altitude_fact}</p>
+            <p className="text-sm sm:text-base font-medium text-[#0B1118] mt-1.5 leading-relaxed">{article.altitude_fact}</p>
           </div>
           <div className="bg-white rounded-2xl p-5 border border-[#0B1118]/10">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#C87D4B] flex items-center gap-1.5">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#C87D4B] flex items-center gap-1.5 font-bold">
               <MapPin className="w-3.5 h-3.5" /> Primary Access Gateways
             </span>
-            <p className="text-xs font-medium text-[#0B1118] mt-1.5 leading-relaxed">{article.gateway_fact}</p>
+            <p className="text-sm sm:text-base font-medium text-[#0B1118] mt-1.5 leading-relaxed">{article.gateway_fact}</p>
           </div>
           <div className="bg-white rounded-2xl p-5 border border-[#0B1118]/10">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#C87D4B] flex items-center gap-1.5">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#C87D4B] flex items-center gap-1.5 font-bold">
               <Utensils className="w-3.5 h-3.5" /> Regional Culinary Highlights
             </span>
-            <p className="text-xs font-medium text-[#0B1118] mt-1.5 leading-relaxed">
+            <p className="text-sm sm:text-base font-medium text-[#0B1118] mt-1.5 leading-relaxed">
               {article.food_highlights.join(' · ')}
             </p>
           </div>
@@ -287,7 +287,7 @@ export const MagazineDetailPage: React.FC = () => {
           {article.sections.map((sec, idx) => (
             <div key={idx} className="bg-white rounded-[28px] p-6 sm:p-9 border border-[#0B1118]/10 space-y-5 shadow-sm">
               <h2 className="font-serif-display text-2xl sm:text-4xl text-[#0B1118]">{sec.heading}</h2>
-              <p className="text-sm sm:text-base text-[#0B1118]/85 leading-relaxed font-light first-letter:font-serif-display first-letter:text-5xl first-letter:float-left first-letter:mr-3.5 first-letter:leading-none first-letter:text-[#C87D4B]">
+              <p className="text-base sm:text-lg text-[#0B1118]/90 leading-relaxed font-light first-letter:font-serif-display first-letter:text-5xl first-letter:float-left first-letter:mr-3.5 first-letter:leading-none first-letter:text-[#C87D4B]">
                 {sec.body}
               </p>
 
@@ -296,7 +296,7 @@ export const MagazineDetailPage: React.FC = () => {
                   {sec.facts.map((f, fi) => (
                     <div key={fi} className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#0B1118]/10">
                       <h3 className="font-serif-display text-xl font-semibold text-[#0B1118]">{f.place}</h3>
-                      <p className="text-xs text-[#0B1118]/75 mt-1 leading-relaxed">{f.fact}</p>
+                      <p className="text-sm text-[#0B1118]/80 mt-1.5 leading-relaxed">{f.fact}</p>
                     </div>
                   ))}
                 </div>
@@ -310,7 +310,7 @@ export const MagazineDetailPage: React.FC = () => {
           <div className="space-y-4 pt-4 border-t border-[#0B1118]/15">
             <div className="flex items-center justify-between">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#C87D4B] block">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#C87D4B] block font-bold">
                   GEOGRAPHIC FIELD CONTEXT
                 </span>
                 <h2 className="font-serif text-2xl text-[#0B1118]">Destinations in This Dispatch</h2>
@@ -337,7 +337,7 @@ export const MagazineDetailPage: React.FC = () => {
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-white font-mono text-[9px]">
+                      <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-mono text-xs font-semibold">
                         {dest.altitude}
                       </span>
                     </div>
@@ -345,9 +345,9 @@ export const MagazineDetailPage: React.FC = () => {
                       <h3 className="font-serif text-lg text-[#0B1118] group-hover:text-[#C87D4B] transition-colors">
                         {dest.name}
                       </h3>
-                      <p className="text-xs text-[#0B1118]/65 line-clamp-2 mt-1">{dest.overview}</p>
+                      <p className="text-sm text-[#0B1118]/75 line-clamp-2 mt-1 leading-relaxed">{dest.overview}</p>
                     </div>
-                    <div className="pt-3 mt-3 border-t border-[#0B1118]/10 flex items-center justify-between font-mono text-[11px] text-[#C87D4B]">
+                    <div className="pt-3 mt-3 border-t border-[#0B1118]/10 flex items-center justify-between font-mono text-xs font-semibold text-[#C87D4B]">
                       <span>Explore Destination Guide</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
@@ -361,7 +361,7 @@ export const MagazineDetailPage: React.FC = () => {
         {/* Related Tour Packages for This Article */}
         {relatedPackages.length > 0 && (
           <div className="space-y-4 pt-4 border-t border-[#0B1118]/15">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#C87D4B] block">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#C87D4B] block font-bold">
               PUBLISHED ITINERARIES FOR THIS REGION
             </span>
             <h2 className="font-serif text-2xl text-[#0B1118]">Related Tour Packages</h2>
@@ -373,13 +373,13 @@ export const MagazineDetailPage: React.FC = () => {
                   className="p-5 rounded-2xl bg-white border border-[#0B1118]/10 hover:border-[#C87D4B] transition flex flex-col justify-between gap-3"
                 >
                   <div>
-                    <span className="font-mono text-[10px] uppercase text-[#C87D4B]">{pkg.duration} · {pkg.destination}</span>
-                    <h3 className="font-serif text-xl text-[#0B1118] mt-1">{pkg.name}</h3>
-                    <p className="text-xs text-[#0B1118]/70 line-clamp-2 mt-1">{pkg.overview}</p>
+                    <span className="font-mono text-xs uppercase text-[#C87D4B] font-semibold">{pkg.duration} · {pkg.destination}</span>
+                    <h3 className="font-serif text-xl sm:text-2xl text-[#0B1118] mt-1">{pkg.name}</h3>
+                    <p className="text-sm text-[#0B1118]/80 line-clamp-2 mt-1 leading-relaxed">{pkg.overview}</p>
                   </div>
-                  <div className="pt-3 border-t border-[#0B1118]/10 flex items-center justify-between font-mono text-xs">
+                  <div className="pt-3 border-t border-[#0B1118]/10 flex items-center justify-between font-mono text-xs sm:text-sm">
                     <span className="font-bold text-[#087F5B]">Bespoke Himalayan Journey</span>
-                    <span className="text-[#C87D4B] inline-flex items-center gap-1">View Package <ArrowUpRight className="w-3.5 h-3.5" /></span>
+                    <span className="text-[#C87D4B] inline-flex items-center gap-1 font-semibold">View Package <ArrowUpRight className="w-3.5 h-3.5" /></span>
                   </div>
                 </Link>
               ))}
@@ -395,13 +395,13 @@ export const MagazineDetailPage: React.FC = () => {
                 to={`/magazine/${prevArticle.slug}`}
                 className="group p-5 rounded-2xl bg-white border border-[#0B1118]/10 hover:border-[#C87D4B]/40 transition space-y-1"
               >
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#0B1118]/50 flex items-center gap-1">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#0B1118]/60 flex items-center gap-1 font-medium">
                   <ChevronLeft className="w-3.5 h-3.5" /> Previous Dispatch
                 </span>
-                <h3 className="font-serif text-lg text-[#0B1118] group-hover:text-[#C87D4B] transition-colors line-clamp-1">
+                <h3 className="font-serif text-xl text-[#0B1118] group-hover:text-[#C87D4B] transition-colors line-clamp-1">
                   {prevArticle.title}
                 </h3>
-                <p className="font-mono text-[10px] text-[#0B1118]/60">{prevArticle.read_time}</p>
+                <p className="font-mono text-xs text-[#0B1118]/70">{prevArticle.read_time}</p>
               </Link>
             ) : <div />}
 
@@ -410,13 +410,13 @@ export const MagazineDetailPage: React.FC = () => {
                 to={`/magazine/${nextArticle.slug}`}
                 className="group p-5 rounded-2xl bg-white border border-[#0B1118]/10 hover:border-[#C87D4B]/40 transition space-y-1 sm:text-right"
               >
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#0B1118]/50 flex items-center justify-end gap-1">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#0B1118]/60 flex items-center justify-end gap-1 font-medium">
                   Next Dispatch <ChevronRight className="w-3.5 h-3.5" />
                 </span>
-                <h3 className="font-serif text-lg text-[#0B1118] group-hover:text-[#C87D4B] transition-colors line-clamp-1">
+                <h3 className="font-serif text-xl text-[#0B1118] group-hover:text-[#C87D4B] transition-colors line-clamp-1">
                   {nextArticle.title}
                 </h3>
-                <p className="font-mono text-[10px] text-[#0B1118]/60">{nextArticle.read_time}</p>
+                <p className="font-mono text-xs text-[#0B1118]/70">{nextArticle.read_time}</p>
               </Link>
             )}
           </div>
@@ -425,30 +425,30 @@ export const MagazineDetailPage: React.FC = () => {
         {/* CTA with Links to Packages, Planner & Contact */}
         <div className="rounded-[28px] bg-[#0B1118] text-[#F7F5F0] p-8 border border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-1.5">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#C87D4B]">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#C87D4B] font-bold">
               PLAN WITH MYTRAVELEXPERT BAGDOGRA DESK
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl">Explore Tour Packages, Trip Planner &amp; Custom Quotes</h2>
-            <p className="text-xs text-white/70">
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
               All 16 circuits include Bagdogra (IXB) / NJP transfers, partner stays, and MAP meals with tailored group quotations.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/packages"
-              className="px-5 py-3 rounded-full bg-[#C87D4B] text-white font-mono text-xs uppercase tracking-wider hover:opacity-95 transition"
+              className="min-h-[46px] px-5 py-3 rounded-full bg-[#C87D4B] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold hover:opacity-95 transition inline-flex items-center"
             >
               Browse {PACKAGES.length} Packages →
             </Link>
             <Link
               to="/planner"
-              className="px-5 py-3 rounded-full bg-white/10 text-white border border-white/20 font-mono text-xs uppercase tracking-wider hover:bg-white/20 transition"
+              className="min-h-[46px] px-5 py-3 rounded-full bg-white/10 text-white border border-white/20 font-mono text-xs sm:text-sm uppercase tracking-wider hover:bg-white/20 transition inline-flex items-center font-medium"
             >
               Trip Planner
             </Link>
             <Link
               to="/contact"
-              className="px-5 py-3 rounded-full bg-white/10 text-white border border-white/20 font-mono text-xs uppercase tracking-wider hover:bg-white/20 transition"
+              className="min-h-[46px] px-5 py-3 rounded-full bg-white/10 text-white border border-white/20 font-mono text-xs sm:text-sm uppercase tracking-wider hover:bg-white/20 transition inline-flex items-center font-medium"
             >
               Contact Desk
             </Link>
