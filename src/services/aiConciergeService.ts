@@ -59,13 +59,13 @@ const DESTINATION_DIRECTORY = [
   {
     slug: 'darjeeling-queen-of-the-himalayas',
     name: 'Darjeeling (Queen of the Hills)',
-    aliases: ['darjeeling', 'tiger hill', 'batasia loop', 'ghoom', 'toy train', 'himalayan railway', 'kanchenjunga sunrise'],
+    aliases: ['darjeeling', 'tiger hill', 'batasia loop', 'ghoom', 'toy train', 'himalayan railway', 'kanchenjunga sunrise', 'kanchenjunga'],
     archivePhoto: '/images/himalayas/darjeeling.jpg'
   },
   {
     slug: 'gangtok-nathula-lachung-lachen-pelling-zuluk',
     name: 'Sikkim & Gangtok Ridge',
-    aliases: ['sikkim', 'gangtok', 'tsomgo', 'changu', 'mg marg', 'east sikkim', 'nathula'],
+    aliases: ['sikkim', 'gangtok', 'tsomgo', 'changu', 'mg marg', 'east sikkim', 'nathula', 'himalaya', 'himalayan', 'himalayas'],
     archivePhoto: '/images/himalayas/sikkim.jpg'
   },
   {
@@ -77,7 +77,7 @@ const DESTINATION_DIRECTORY = [
   {
     slug: 'lachung-valley-of-flowers',
     name: 'Lachung & Yumthang Valley of Flowers',
-    aliases: ['lachung', 'yumthang', 'zero point', 'yumesamdong', 'valley of flowers'],
+    aliases: ['north sikkim', 'lachung', 'yumthang', 'zero point', 'yumesamdong', 'valley of flowers'],
     archivePhoto: '/images/himalayas/lachung.jpg'
   },
   {
@@ -141,9 +141,9 @@ export function detectConciergeMediaIntent(message: string): MediaIntentResult {
 
   // 1. Detect AI concept generation triggers
   const isGenerationTrigger =
-    /\b(generate|create|render|paint|illustrate|design|make|draw)\b.*\b(image|photo|photograph|picture|art|artwork|concept|visual|wallpaper|poster)\b/i.test(lower) ||
-    /\b(ai|neural|concept)\s+(image|photo|photograph|picture|art|artwork|rendering|illustration)\b/i.test(lower) ||
-    /^(generate|create|render|make)\s+(a|an)?\s*[a-z\s]+(photo|image|art|concept)/i.test(lower) ||
+    /\b(generate|create|render|paint|illustrate|design|make|draw)\b.*\b(image|images|photo|photos|photograph|photographs|picture|pictures|pic|pics|art|artwork|concept|visual|wallpaper|poster|landscape|landscapes|scene|scenes|scenery|view|views|sketch)\b/i.test(lower) ||
+    /\b(ai|neural|synthetic|concept)\s+(image|images|photo|photos|photograph|photographs|picture|pictures|art|artwork|rendering|illustration|landscape|landscapes|scene|scenes|scenery)\b/i.test(lower) ||
+    /^(generate|create|render|make)\s+(a|an)?\s*[a-z\s]+(photo|image|art|concept|landscape|scene|poster|scenery)/i.test(lower) ||
     lower.startsWith('generate ') ||
     lower.startsWith('create image') ||
     lower.startsWith('ai photo') ||
@@ -152,10 +152,10 @@ export function detectConciergeMediaIntent(message: string): MediaIntentResult {
 
   // 2. Detect authentic archive photo retrieval triggers
   const isArchiveTrigger =
-    /\b(show|see|view|display|look at)\b.*\b(photo|photos|photograph|photographs|picture|pictures|pic|pics|image|images)\b/i.test(lower) ||
-    /\b(authentic|real|actual|genuine|original|archived|reference)\s+(photo|photos|picture|pictures)\b/i.test(lower) ||
-    /^show\s+me\s+[\w\s'-]+$/i.test(lower) ||
-    /^(?:show|view|see)\s+(?:me\s+)?(bhutan|tiger's nest|tigers nest|darjeeling|sikkim|gangtok|pelling|zuluk|lachen|lachung|kalimpong|dooars|ravangla|mirik)/i.test(lower) ||
+    /\b(show|see|view|display|look at|can i see|could i see|let me see|want to see)\b.*\b(photo|photos|photograph|photographs|picture|pictures|pic|pics|image|images)\b/i.test(lower) ||
+    /\b(authentic|real|actual|genuine|original|archived|reference)\s+(photo|photos|photograph|photographs|picture|pictures|image|images)\b/i.test(lower) ||
+    /^(?:can i see|could i see|let me see|show me|view|see)\s+[\w\s'-]+(?:monastery|temple|lake|pass|ridge|peak|sunrise|falls|national park|wildlife|fort|dzong|stupa)?\??$/i.test(lower) ||
+    /^(?:show|view|see)\s+(?:me\s+)?(bhutan|tiger's nest|tigers nest|darjeeling|sikkim|gangtok|pelling|zuluk|lachen|lachung|north sikkim|kalimpong|dooars|ravangla|mirik)/i.test(lower) ||
     /^photos?\s+of\s+[\w\s'-]+$/i.test(lower) ||
     /^pictures?\s+of\s+[\w\s'-]+$/i.test(lower);
 
@@ -163,10 +163,18 @@ export function detectConciergeMediaIntent(message: string): MediaIntentResult {
     return { hasIntent: false, type: 'none', destinationSlug: '', destinationName: '', cleanPrompt: text };
   }
 
-  // Find destination match across aliases
-  let matchedDest = DESTINATION_DIRECTORY.find((d) =>
-    d.aliases.some((alias) => lower.includes(alias))
-  );
+  // Find destination match across aliases (longest alias match first for precision)
+  let matchedDest: (typeof DESTINATION_DIRECTORY)[number] | undefined;
+  let longestMatchLen = 0;
+
+  for (const d of DESTINATION_DIRECTORY) {
+    for (const alias of d.aliases) {
+      if (lower.includes(alias) && alias.length > longestMatchLen) {
+        longestMatchLen = alias.length;
+        matchedDest = d;
+      }
+    }
+  }
 
   // If no exact alias, try broader regional fallback
   if (!matchedDest) {

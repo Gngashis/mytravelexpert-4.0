@@ -342,6 +342,7 @@ export interface GenerationResponsePayload {
     | 'gemini-3.1-flash-lite'
     | 'gemini-2.5-flash'
     | 'fast-neural-flux'
+    | 'pollinations-sana'
     | 'destination-archive'
     | 'procedural-himalayan-svg-v1';
   isAiGenerated: boolean;
@@ -882,23 +883,24 @@ async function tryGeminiImageGeneration(
 }
 
 /**
- * Priority 3: Fast Neural Web Gateway (Pollinations FLUX/SD) with strict timeout & rate-limit handling
+ * Priority 3: Fast Neural Web Gateway (Pollinations Sana model) with strict timeout & rate-limit handling
  */
 async function tryFastNeuralGateway(
   prompt: string,
   seed: number
 ): Promise<{ dataUrl?: string; error?: string }> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 6000);
+  const timeoutId = setTimeout(() => controller.abort(), 8500);
 
   try {
     const encodedPrompt = encodeURIComponent(prompt.slice(0, 300));
-    // 512x384 is lightweight and reliable on the open neural gateway
-    const url = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=384&nologo=true&seed=${seed % 100000}`;
+    // 512x384 with model=sana (verified active free open neural model)
+    const url = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=384&nologo=true&seed=${seed % 100000}&model=sana`;
     const res = await fetch(url, { signal: controller.signal });
 
     if (!res.ok) {
-      return { error: `Neural gateway HTTP ${res.status}` };
+      const errText = await res.text().catch(() => '');
+      return { error: `Neural gateway HTTP ${res.status}: ${errText.slice(0, 100)}` };
     }
 
     const contentType = res.headers.get('content-type') || '';
@@ -1046,7 +1048,7 @@ export async function generateTravelConceptArt(
           const webResult = await tryFastNeuralGateway(synthesizedPrompt, seed);
           if (webResult.dataUrl) {
             remoteImageDataUrl = webResult.dataUrl;
-            providerType = 'fast-neural-flux';
+            providerType = 'pollinations-sana';
             isNeural = true;
           } else {
             neuralReason = webResult.error || neuralReason;
