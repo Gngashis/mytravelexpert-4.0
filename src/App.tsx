@@ -7,6 +7,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { VisualComponentInspector } from './components/dev/VisualComponentInspector';
 
 import { HomePage } from './pages/HomePage';
 import { UnderDevelopmentPage } from './pages/UnderDevelopmentPage';
@@ -118,6 +119,7 @@ export const App: React.FC = () => {
         <MonolithFooter />
         <QuickEnquiryModal />
         <LiveChatWidget />
+        <VisualComponentInspector />
       </div>
     </BrowserRouter>
   );
