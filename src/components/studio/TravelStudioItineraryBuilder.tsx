@@ -19,11 +19,13 @@ import {
   Users,
   MapPin,
   CheckCircle2,
-  Trash2
+  Trash2,
+  Headphones
 } from 'lucide-react';
 import { PACKAGES, HOTELS, TAXIS, COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
 import { getSavedPlaces } from '../../data/storage';
 import { decodeItineraryContext, sanitizeZeroPrice } from '../../services/aiConciergeService';
+import { HimalayanAudioTour } from './HimalayanAudioTour';
 
 export type ItineraryDay = {
   dayNumber: number;
@@ -113,6 +115,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
   const [generatingDayIdx, setGeneratingDayIdx] = useState<number | null>(null);
   const [aiStatusMessage, setAiStatusMessage] = useState<string | null>(null);
   const [saveSuccessMsg, setSaveSuccessMsg] = useState(false);
+  const [showAudioTour, setShowAudioTour] = useState(false);
 
   // Prepopulate from Concierge URL context if provided (?ctx=...)
   useEffect(() => {
@@ -411,6 +414,19 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={() => setShowAudioTour(!showAudioTour)}
+              className={`min-h-[44px] px-4 rounded-xl border text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition cursor-pointer ${
+                showAudioTour
+                  ? 'bg-emerald-950 border-emerald-500 text-emerald-300 ring-1 ring-emerald-500/30'
+                  : 'bg-[#FBF9F4] border-[#0F2922]/20 hover:bg-[#0D7A6F]/10 text-[#0F2922]'
+              }`}
+              title="Listen to Gemini AI spoken audio tour for this destination"
+            >
+              <Headphones className="w-4 h-4 text-emerald-600" />
+              <span>{showAudioTour ? 'Close Audio Tour' : 'Listen to Audio Tour'}</span>
+            </button>
+            <button
+              type="button"
               onClick={handlePrintPdf}
               className="min-h-[44px] px-4 rounded-xl border border-[#0F2922]/20 hover:bg-[#FBF9F4] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 text-[#0F2922] transition cursor-pointer"
               title="Print itinerary or save as PDF via high-resolution print stylesheet"
@@ -426,6 +442,13 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {/* Collapsible Himalayan AI Audio Storyteller (Gemini TTS) */}
+        {showAudioTour && (
+          <div className="mt-6 animate-fade-in">
+            <HimalayanAudioTour initialDestination={destinationChoice} />
+          </div>
+        )}
 
         {/* AI Prompt & Parameters Bar */}
         <div className="mt-6 grid gap-4 lg:grid-cols-12 items-end">
