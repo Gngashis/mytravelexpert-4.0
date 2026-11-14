@@ -34,7 +34,7 @@ const rateLimitStore = new Map<string, RateLimitBucket>();
 
 // Cleanup stale buckets periodically (every 5 minutes)
 if (typeof setInterval !== 'undefined') {
-  setInterval(() => {
+  const cleanupTimer = setInterval(() => {
     const now = Date.now();
     for (const [key, bucket] of rateLimitStore.entries()) {
       if (bucket.resetAt <= now) {
@@ -42,6 +42,9 @@ if (typeof setInterval !== 'undefined') {
       }
     }
   }, 300_000);
+  if (typeof (cleanupTimer as any)?.unref === 'function') {
+    (cleanupTimer as any).unref();
+  }
 }
 
 /**
