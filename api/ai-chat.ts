@@ -255,8 +255,9 @@ export function retrieveVerifiedKnowledge(userQuery: string) {
   };
 }
 
-export function buildPromptContext(query: string): string {
-  const data = retrieveVerifiedKnowledge(query);
+export function buildPromptContext(query: string, fullContextQuery?: string): string {
+  const combined = fullContextQuery ? `${fullContextQuery} ${query}` : query;
+  const data = retrieveVerifiedKnowledge(combined);
 
   const destText = data.matchedDestinations
     .map((d) => `• ${d.name} (${d.region}) — Best time: ${d.bestTime}. Highlights: ${d.highlights.join(', ')}`)
@@ -350,8 +351,8 @@ export function sanitizeZeroPricing(text: string): string {
 /**
  * Generates the dynamic grounded system prompt.
  */
-function createSystemPrompt(userQuery: string): string {
-  const dynamicKnowledge = buildPromptContext(userQuery);
+function createSystemPrompt(userQuery: string, fullContextQuery?: string): string {
+  const dynamicKnowledge = buildPromptContext(userQuery, fullContextQuery);
 
   return `You are "Aria", MyTravelExpert's Senior AI Himalayan Travel Concierge stationed at the Bagdogra Airport (IXB) Operations Desk.
 MyTravelExpert is the boutique Himalayan tour and transport operator specializing exclusively in:
@@ -373,12 +374,37 @@ STRICT OPERATING INVARIANTS:
 3. MULTILINGUAL CAPABILITY:
    - Fluently understand and respond in English, Hindi (हिन्दी), Nepali (नेपाली), or Bengali (বাংলা).
    - If the user addresses you in Hindi or Nepali, reply gracefully in that same language.
-4. TONE & EXPERTISE:
-   - Be genuinely warm, knowledgeable, and geographically accurate.
-   - Keep replies concise, scannable, and direct (aim for 120-220 words with clear bullet points; only write longer if a full multi-day itinerary is explicitly requested).
-   - Avoid generic filler. Provide concrete route pacing (e.g. Bagdogra to Gangtok is 4.5-5 hrs / 125 km).
-   - Proactively suggest customizing the circuit in the "Travel Studio" or connecting with the desk on WhatsApp for verified permits.
-   - Never invent non-existent flights or imaginary hotel availability.`;
+4. RESPONSE STYLE & BREVITY (CRITICAL):
+   - ORDINARY QUESTIONS (e.g., greetings, destination info, hotels, permits, weather):
+     * Answer directly in 2-4 short sentences (40-80 words).
+     * Do NOT include lengthy introductions, repeated company bios, airport logistics, or booking policy disclaimers unless explicitly asked.
+     * Offer a brief follow-up suggestion only when genuinely useful.
+   - ITINERARY REQUESTS (e.g., "Plan 5 nights 6 days Sikkim and Darjeeling"):
+     * Start with an attractive trip title (e.g., **5N/6D Sikkim & Darjeeling Classic**).
+     * Provide a 1-line route summary + nights distribution: *Bagdogra (IXB) → Gangtok (3N) → Darjeeling (2N) → Bagdogra*.
+     * Present compact day-by-day summaries: strictly 1 short line per day (e.g., • **Day 1:** Bagdogra (IXB) → Gangtok (125 km, 4.5-5 hrs). Evening stroll on MG Marg.).
+     * Total nights MUST strictly equal the nights requested (e.g., 5 nights = exactly 5 hotel nights, 6 calendar days).
+     * Ensure 100% logical route consistency: Day 1 arrives at IXB/NJP and transfers to the first hub; never label a day "Darjeeling → Gangtok" while describing Bagdogra → Gangtok.
+     * Only provide a full, expanded hour-by-hour itinerary when the user explicitly asks for the "full detailed itinerary" or "more details".
+   - FOLLOW-UP MODIFICATIONS:
+     * When modifying an existing circuit (e.g., "Make it 7 days instead", "Remove Darjeeling", "We are traveling with two senior citizens", "Can we add Pelling?"):
+     * Retain previously established context (gateway, travellers, style) and modify ONLY the requested aspect.
+     * Explain the updated route clearly in 2-4 concise sentences or updated day cards.
+   - SENIOR CITIZENS & FAMILY TRAVEL:
+     * For seniors: avoid high altitudes (>12,000 ft like Gurudongmar / Zero Point); recommend relaxed pacing, ground-floor/elevator rooms, heated partner stays (The Elgin Nor-Khill Gangtok, The Elgin Darjeeling, MAYFAIR).
+     * For children: highlight Gangtok Ropeway, Himalayan Zoo (Red Pandas), Darjeeling Toy Train.
+   - GEOGRAPHIC REALISM & IMPOSSIBLE ROUTES:
+     * High altitude safety: North Sikkim (Lachen, Lachung, Gurudongmar Lake 5,430m) is NEVER a day trip from Bagdogra or Gangtok. It strictly requires overnight stay in Lachen/Lachung for safe acclimatization and mountain road transit (6-7 hrs).
+     * If asked for an impossible day trip (e.g., Gurudongmar from Bagdogra in 1 day), politely explain the 9-10 hour mountain drive and high altitude risk, and recommend the standard safe 2N/3D North Sikkim circuit.
+   - PERMIT INVARIANTS:
+     * Nathula Pass: Strictly Indian citizens with valid Voter ID/Passport + 2 photos, applied 24-48h prior, closed Mondays & Tuesdays.
+     * Foreign nationals: Permitted in Gangtok, Pelling, Darjeeling, and Yumthang Valley (with guided permit); legally barred from Gurudongmar Lake and Nathula Pass.
+   - FORMATTING:
+     * Use clean **bold** for key highlights and simple bullet points (• or -).
+     * Do NOT use horizontal rules (---) or giant ### headings.
+   - VERACITY:
+     * Never invent confirmed bookings, imaginary hotel partnerships, road conditions, or permit approvals.
+     * Note: When the user asks to see destination photos or generate an image, the chat UI automatically displays the photo/image card below your reply—never say "I cannot display images".`;
 }
 
 interface ProviderResult {
@@ -457,7 +483,7 @@ async function consumeSSEStream(
 }
 
 /**
- * 1. Primary Engine: Groq LPU (openai/gpt-oss-120b with low reasoning -> failover qwen/qwen3.8-27b)
+ * 1. Primary Engine: Groq LPU (adaptive: ultra-fast qwen3.8-27b for conversational queries, gpt-oss-120b for multi-stop circuits)
  */
 async function callGroq(
   messages: ChatMessage[],
@@ -467,11 +493,22 @@ async function callGroq(
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error('GROQ_API_KEY not set');
 
-  const models: Array<{ id: string; extra?: Record<string, any> }> = [
-    { id: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } },
-    { id: 'qwen/qwen3.8-27b' }
-  ];
-  const systemPrompt = createSystemPrompt(userQuery);
+  const isItinerary = /\b(?:plan|itinerary|days?|nights?|circuit|route)\b/i.test(userQuery);
+  const models: Array<{ id: string; extra?: Record<string, any> }> = isItinerary
+    ? [
+        { id: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } },
+        { id: 'qwen/qwen3.8-27b' }
+      ]
+    : [
+        { id: 'qwen/qwen3.8-27b' },
+        { id: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } }
+      ];
+
+  const fullContextQuery = messages
+    .filter((m) => m.role === 'user')
+    .map((m) => m.content)
+    .join('; ');
+  const systemPrompt = createSystemPrompt(userQuery, fullContextQuery);
 
   const formattedMessages = [
     { role: 'system', content: systemPrompt },
@@ -555,10 +592,14 @@ async function callOpenRouter(
   const freeModels = [
     'nvidia/nemotron-3.5-lightning:free',
     'baidu/ernie-5.5-flash-preview:free',
-    'google/gemma-4-26b-a4b-it:free'
+    'inclusionai/ling-3.2-flash:free'
   ];
 
-  const systemPrompt = createSystemPrompt(userQuery);
+  const fullContextQuery = messages
+    .filter((m) => m.role === 'user')
+    .map((m) => m.content)
+    .join('; ');
+  const systemPrompt = createSystemPrompt(userQuery, fullContextQuery);
   const formattedMessages = [
     { role: 'system', content: systemPrompt },
     ...messages.map((m) => ({ role: m.role, content: maskCustomerPII(m.content) }))
@@ -632,10 +673,13 @@ async function callGeminiFree(
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
   if (!apiKey) throw new Error('GEMINI_API_KEY not configured');
 
-  const model = 'gemini-3.5-flash-lite';
-  const systemPrompt = createSystemPrompt(userQuery);
+  const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview'];
+  const fullContextQuery = messages
+    .filter((m) => m.role === 'user')
+    .map((m) => m.content)
+    .join('; ');
+  const systemPrompt = createSystemPrompt(userQuery, fullContextQuery);
   const wantStream = Boolean(onDelta);
-  const t0 = Date.now();
 
   const contents = [
     { role: 'user', parts: [{ text: systemPrompt }] },
@@ -646,102 +690,115 @@ async function callGeminiFree(
     }))
   ];
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  let lastError: any = null;
 
-  try {
-    if (wantStream && onDelta) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents }),
-        signal: controller.signal
-      });
+  for (const model of candidateModels) {
+    const t0 = Date.now();
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        throw new Error(`Gemini stream HTTP ${res.status}: ${errText.slice(0, 150)}`);
-      }
+    try {
+      if (wantStream && onDelta) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents }),
+          signal: controller.signal
+        });
 
-      if (!res.body) throw new Error('No Gemini response stream body');
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`Gemini stream (${model}) HTTP ${res.status}: ${errText.slice(0, 150)}`);
+        }
 
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let sseBuf = '';
-      let fullRaw = '';
-      let pendingText = '';
-      let ttftMs: number | undefined;
+        if (!res.body) throw new Error(`No Gemini response stream body for ${model}`);
 
-      const flushSafe = (forceAll: boolean) => {
-        if (!pendingText) return;
-        if (forceAll) {
-          const cleaned = sanitizeZeroPricing(pendingText);
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let sseBuf = '';
+        let fullRaw = '';
+        let pendingText = '';
+        let ttftMs: number | undefined;
+
+        const flushSafe = (forceAll: boolean) => {
+          if (!pendingText) return;
+          if (forceAll) {
+            const cleaned = sanitizeZeroPricing(pendingText);
+            if (cleaned) onDelta(cleaned);
+            pendingText = '';
+            return;
+          }
+          const lastSpaceIdx = pendingText.search(/\s[^\s]*$/);
+          if (lastSpaceIdx <= 0) return;
+          const candidate = pendingText.slice(0, lastSpaceIdx + 1);
+          const tail = pendingText.slice(lastSpaceIdx + 1);
+          if (/(?:₹|INR|Rs\.?|Rupees|USD|\$|BTN|Nu\.?|at|from)\s*$/i.test(candidate)) {
+            return;
+          }
+          const cleaned = sanitizeZeroPricing(candidate);
           if (cleaned) onDelta(cleaned);
-          pendingText = '';
-          return;
-        }
-        const lastSpaceIdx = pendingText.search(/\s[^\s]*$/);
-        if (lastSpaceIdx <= 0) return;
-        const candidate = pendingText.slice(0, lastSpaceIdx + 1);
-        const tail = pendingText.slice(lastSpaceIdx + 1);
-        if (/(?:₹|INR|Rs\.?|Rupees|USD|\$|BTN|Nu\.?|at|from)\s*$/i.test(candidate)) {
-          return;
-        }
-        const cleaned = sanitizeZeroPricing(candidate);
-        if (cleaned) onDelta(cleaned);
-        pendingText = tail;
-      };
+          pendingText = tail;
+        };
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        sseBuf += decoder.decode(value, { stream: true });
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          sseBuf += decoder.decode(value, { stream: true });
 
-        let newlineIdx: number;
-        while ((newlineIdx = sseBuf.indexOf('\n')) !== -1) {
-          const line = sseBuf.slice(0, newlineIdx).trim();
-          sseBuf = sseBuf.slice(newlineIdx + 1);
-          if (!line.startsWith('data:')) continue;
-          const dataStr = line.slice(5).trim();
-          if (!dataStr) continue;
-          try {
-            const parsed = JSON.parse(dataStr);
-            const delta = parsed?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (typeof delta === 'string' && delta.length > 0) {
-              if (ttftMs === undefined) ttftMs = Date.now() - t0;
-              fullRaw += delta;
-              pendingText += delta;
-              flushSafe(false);
+          let newlineIdx: number;
+          while ((newlineIdx = sseBuf.indexOf('\n')) !== -1) {
+            const line = sseBuf.slice(0, newlineIdx).trim();
+            sseBuf = sseBuf.slice(newlineIdx + 1);
+            if (!line.startsWith('data:')) continue;
+            const dataStr = line.slice(5).trim();
+            if (!dataStr) continue;
+            try {
+              const parsed = JSON.parse(dataStr);
+              const delta = parsed?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (typeof delta === 'string' && delta.length > 0) {
+                if (ttftMs === undefined) ttftMs = Date.now() - t0;
+                fullRaw += delta;
+                pendingText += delta;
+                flushSafe(false);
+              }
+            } catch {
+              // ignore partial JSON
             }
-          } catch {
-            // ignore partial JSON
           }
         }
-      }
-      flushSafe(true);
-      return { text: sanitizeZeroPricing(fullRaw.trim()), model, ttftMs };
-    } else {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents }),
-        signal: controller.signal
-      });
+        flushSafe(true);
+        if (fullRaw.trim().length > 0) {
+          return { text: sanitizeZeroPricing(fullRaw.trim()), model, ttftMs };
+        }
+      } else {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents }),
+          signal: controller.signal
+        });
 
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        throw new Error(`Gemini generateContent HTTP ${res.status}: ${errText.slice(0, 150)}`);
-      }
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`Gemini generateContent (${model}) HTTP ${res.status}: ${errText.slice(0, 150)}`);
+        }
 
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      return { text: sanitizeZeroPricing(text.trim()), model, ttftMs: Date.now() - t0 };
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (text.trim().length > 0) {
+          return { text: sanitizeZeroPricing(text.trim()), model, ttftMs: Date.now() - t0 };
+        }
+      }
+    } catch (err) {
+      lastError = err;
+    } finally {
+      clearTimeout(timeoutId);
     }
-  } finally {
-    clearTimeout(timeoutId);
   }
+
+  throw lastError || new Error('All Gemini candidate models failed');
 }
 
 /**

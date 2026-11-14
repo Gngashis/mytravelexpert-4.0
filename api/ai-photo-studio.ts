@@ -321,44 +321,67 @@ export type CompositionOption = 'wide-panorama' | 'landmark-silhouette' | 'windi
 
 export interface GenerationRequestPayload {
   destinationSlug: string;
-  styleId: string;
-  aspectRatio: AspectRatioOption;
-  composition: CompositionOption;
+  styleId?: string;
+  aspectRatio?: AspectRatioOption;
+  composition?: CompositionOption;
   customPrompt?: string;
   timeOfDay?: string;
   seed?: number;
+  action?: 'generate-concept' | 'archive-photo';
+  getArchivePhoto?: boolean;
 }
 
 export interface GenerationResponsePayload {
   ok: boolean;
   id: string;
   createdAt: string;
-  provider: 'procedural-himalayan-svg-v1' | 'cloudflare-flux-schnell' | 'gemini-nano-banana-2.1' | 'gemini-imagen-3';
-  isAiGenerated: true;
+  imageType: 'neural-concept' | 'procedural-illustration' | 'archive-photo';
+  isNeural: boolean;
+  provider:
+    | 'cloudflare-flux-schnell'
+    | 'gemini-3.1-flash-lite'
+    | 'gemini-2.5-flash'
+    | 'fast-neural-flux'
+    | 'pollinations-sana'
+    | 'destination-archive'
+    | 'procedural-himalayan-svg-v1';
+  isAiGenerated: boolean;
   authenticityLabel: string;
+  badgeColor?: 'amber' | 'slate' | 'emerald';
   disclaimer: string;
+  neuralStatus?: {
+    available: boolean;
+    provider?: string;
+    reason?: string;
+    generationMs?: number;
+  };
   destination: {
     slug: string;
     name: string;
     shortName: string;
     region: string;
     altitude: string;
-    coordinates: string;
-    bestSeason: string;
+    coordinates?: string;
+    bestSeason?: string;
     authenticReferencePhoto: string;
+    rightsNotice?: string;
   };
-  style: {
+  style?: {
     id: string;
     label: string;
     tagline: string;
   };
-  composition: CompositionOption;
-  aspectRatio: AspectRatioOption;
-  dimensions: { width: number; height: number };
-  synthesizedPrompt: string;
-  svgDataUrl: string;
+  composition?: CompositionOption;
+  aspectRatio?: AspectRatioOption;
+  dimensions?: { width: number; height: number };
+  synthesizedPrompt?: string;
+  imageDataUrl?: string;
+  svgDataUrl?: string;
   remoteImageDataUrl?: string;
-  seed: number;
+  photoUrl?: string;
+  seed?: number;
+  generationMs?: number;
+  cached?: boolean;
 }
 
 const ASPECT_DIMENSIONS: Record<AspectRatioOption, { width: number; height: number }> = {
@@ -707,14 +730,68 @@ export function synthesizeHimalayanConceptSvg(
   </svg>`;
 }
 
+// ---------------------------------------------------------------------------
+// In-Memory Session Cache & Abuse Prevention Guards
+// ---------------------------------------------------------------------------
+interface CachedConceptResult {
+  id: string;
+  createdAt: string;
+  imageType: 'neural-concept' | 'procedural-illustration';
+  isNeural: boolean;
+  provider: GenerationResponsePayload['provider'];
+  authenticityLabel: string;
+  badgeColor: 'amber' | 'slate' | 'emerald';
+  disclaimer: string;
+  neuralStatus?: GenerationResponsePayload['neuralStatus'];
+  destination: GenerationResponsePayload['destination'];
+  style?: GenerationResponsePayload['style'];
+  composition?: CompositionOption;
+  aspectRatio: AspectRatioOption;
+  dimensions: { width: number; height: number };
+  synthesizedPrompt: string;
+  imageDataUrl: string;
+  svgDataUrl: string;
+  remoteImageDataUrl?: string;
+  seed: number;
+  generationMs: number;
+}
+
+const studioConceptCache = new Map<string, { data: CachedConceptResult; expiresAt: number }>();
+const MAX_CACHE_ENTRIES = 60;
+const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+
+const ipRateLimits = new Map<string, { count: number; resetAt: number }>();
+function checkStudioRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = ipRateLimits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipRateLimits.set(ip, { count: 1, resetAt: now + 60000 });
+    return true;
+  }
+  if (entry.count >= 20) return false; // 20 requests/min per IP
+  entry.count++;
+  return true;
+}
+
+let activeNeuralRequests = 0;
+const MAX_CONCURRENT_NEURAL = 3;
+
 /**
- * Optional zero-cost Cloudflare Workers AI Flux-1-Schnell integration when server env vars are present.
- * Never exposes tokens to client and never activates paid billing.
+ * Priority 1: Cloudflare Workers AI FLUX.1 Schnell
+ * Generates neural artwork in ~1.5 - 2.5s with zero local server load when configured.
  */
-async function tryCloudflareWorkersAiFlux(prompt: string, seed: number): Promise<string | undefined> {
+async function tryCloudflareWorkersAiFlux(
+  prompt: string,
+  seed: number
+): Promise<{ dataUrl?: string; error?: string }> {
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-  if (!accountId || !apiToken) return undefined;
+  if (!accountId || !apiToken) {
+    return { error: 'Cloudflare Workers AI credentials unconfigured' };
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 4500);
 
   try {
     const endpoint = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`;
@@ -728,66 +805,167 @@ async function tryCloudflareWorkersAiFlux(prompt: string, seed: number): Promise
         prompt,
         num_steps: 4,
         seed: seed % 100000
-      })
+      }),
+      signal: controller.signal
     });
-    if (!res.ok) return undefined;
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      return { error: `Cloudflare HTTP ${res.status}: ${errText.slice(0, 100)}` };
+    }
+
     const json = (await res.json()) as { result?: { image?: string } };
     if (json?.result?.image) {
-      return `data:image/jpeg;base64,${json.result.image}`;
+      return { dataUrl: `data:image/jpeg;base64,${json.result.image}` };
     }
-    return undefined;
-  } catch {
-    return undefined;
+    return { error: 'No image data returned from Cloudflare' };
+  } catch (err: any) {
+    return { error: err?.message || 'Cloudflare request failed or timed out' };
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
 /**
- * Optional Gemini Nano Banana 2.1 Image Generation (`gemini-nano-banana-2.1`)
- * Generates high-fidelity Himalayan travel concept artwork when GOOGLE_AI_API_KEY / GEMINI_API_KEY is present.
+ * Priority 2: Gemini 3.1 Flash-Lite Image & 2.5 Flash Image via @google/genai SDK
+ * Evaluates gemini-3.1-flash-lite-image first, then gemini-2.5-flash-image.
  */
-async function tryGeminiNanoBanana(
+async function tryGeminiImageGeneration(
   prompt: string,
   aspectRatio: AspectRatioOption
-): Promise<string | undefined> {
-  const apiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
-  if (!apiKey) return undefined;
+): Promise<{ dataUrl?: string; modelUsed?: string; error?: string }> {
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
+  if (!apiKey) return { error: 'Gemini API key unconfigured' };
 
-  try {
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: 'gemini-nano-banana-2.1',
-      contents: prompt,
-      config: {
-        imageConfig: {
-          aspectRatio: aspectRatio,
-          imageSize: '1K'
+  const candidateModels = ['gemini-3.1-flash-lite-image', 'gemini-2.5-flash-image'];
+
+  for (const model of candidateModels) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+    try {
+      const ai = new GoogleGenAI({ apiKey });
+      const response = await ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          imageConfig: {
+            aspectRatio: aspectRatio,
+            imageSize: '1K'
+          }
+        } as any
+      });
+
+      const candidates = response.candidates;
+      if (candidates && candidates[0]?.content?.parts) {
+        for (const part of candidates[0].content.parts) {
+          if (part.inlineData?.data) {
+            const mime = part.inlineData.mimeType || 'image/png';
+            clearTimeout(timeoutId);
+            return {
+              dataUrl: `data:${mime};base64,${part.inlineData.data}`,
+              modelUsed: model === 'gemini-3.1-flash-lite-image' ? 'gemini-3.1-flash-lite' : 'gemini-2.5-flash'
+            };
+          }
         }
       }
-    });
-
-    const candidates = response.candidates;
-    if (candidates && candidates[0]?.content?.parts) {
-      for (const part of candidates[0].content.parts) {
-        if (part.inlineData?.data) {
-          const mime = part.inlineData.mimeType || 'image/png';
-          return `data:${mime};base64,${part.inlineData.data}`;
-        }
+    } catch (err: any) {
+      clearTimeout(timeoutId);
+      const msg = err?.message || String(err);
+      if (msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('limit: 0')) {
+        // Free tier quota limit 0 or exhausted
+        return { error: `Gemini image free tier quota exhausted (requires pay-as-you-go billing): ${msg.slice(0, 100)}` };
       }
     }
-    return undefined;
-  } catch {
-    return undefined;
+  }
+
+  return { error: 'All Gemini image models failed or unreached' };
+}
+
+/**
+ * Priority 3: Fast Neural Web Gateway (Pollinations Sana model) with strict timeout & rate-limit handling
+ */
+async function tryFastNeuralGateway(
+  prompt: string,
+  seed: number
+): Promise<{ dataUrl?: string; error?: string }> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8500);
+
+  try {
+    const encodedPrompt = encodeURIComponent(prompt.slice(0, 300));
+    // 512x384 with model=sana (verified active free open neural model)
+    const url = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=384&nologo=true&seed=${seed % 100000}&model=sana`;
+    const res = await fetch(url, { signal: controller.signal });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      return { error: `Neural gateway HTTP ${res.status}: ${errText.slice(0, 100)}` };
+    }
+
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('image')) {
+      return { error: `Invalid content type: ${contentType}` };
+    }
+
+    const arrayBuffer = await res.arrayBuffer();
+    if (arrayBuffer.byteLength < 5000) {
+      return { error: 'Returned image buffer too small' };
+    }
+
+    const base64 = Buffer.from(arrayBuffer).toString('base64');
+    const mime = contentType.includes('png') ? 'image/png' : 'image/jpeg';
+    return { dataUrl: `data:${mime};base64,${base64}` };
+  } catch (err: any) {
+    return { error: err?.message || 'Neural gateway timed out' };
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
 export async function generateTravelConceptArt(
   payload: GenerationRequestPayload
 ): Promise<{ status: number; body: GenerationResponsePayload | { ok: false; error: string; code: string } }> {
+  const reqStart = Date.now();
   const dest =
     DESTINATION_PRESETS[payload.destinationSlug] ||
     DESTINATION_PRESETS['darjeeling-queen-of-the-himalayas'];
-  const style = STYLE_PRESETS[payload.styleId] || STYLE_PRESETS['golden-dawn'];
-  const aspectRatio: AspectRatioOption = ASPECT_DIMENSIONS[payload.aspectRatio] ? payload.aspectRatio : '16:9';
+
+  // Handle authentic destination photo requests directly
+  if (payload.action === 'archive-photo' || payload.getArchivePhoto) {
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        id: `ARCHIVE-PHOTO-${dest.slug}`,
+        createdAt: new Date().toISOString(),
+        imageType: 'archive-photo',
+        isNeural: false,
+        isAiGenerated: false,
+        provider: 'destination-archive',
+        authenticityLabel: 'DESTINATION ARCHIVE PHOTO',
+        badgeColor: 'emerald',
+        disclaimer:
+          'Archived destination reference photograph from MyTravelExpert regional collection. Rights & source: MyTravelExpert regional archive.',
+        destination: {
+          slug: dest.slug,
+          name: dest.name,
+          shortName: dest.shortName,
+          region: dest.region,
+          altitude: dest.altitude,
+          bestSeason: dest.bestSeason,
+          authenticReferencePhoto: dest.authenticReferencePhoto,
+          rightsNotice: 'MyTravelExpert Regional Himalayan Archives'
+        },
+        photoUrl: dest.authenticReferencePhoto,
+        imageDataUrl: dest.authenticReferencePhoto,
+        generationMs: Date.now() - reqStart
+      }
+    };
+  }
+
+  const style = STYLE_PRESETS[payload.styleId || 'golden-dawn'] || STYLE_PRESETS['golden-dawn'];
+  const aspectRatio: AspectRatioOption = ASPECT_DIMENSIONS[payload.aspectRatio || '16:9'] ? (payload.aspectRatio as AspectRatioOption) : '16:9';
   const composition: CompositionOption = payload.composition || 'wide-panorama';
   const customPrompt = (payload.customPrompt || '').trim();
 
@@ -804,74 +982,153 @@ export async function generateTravelConceptArt(
     };
   }
 
+  // 2. Check Session Cache for zero-latency repeats
+  const cacheKey = `${dest.slug}:${style.id}:${aspectRatio}:${customPrompt}`;
+  const cached = studioConceptCache.get(cacheKey);
+  if (cached && Date.now() < cached.expiresAt) {
+    return {
+      status: 200,
+      body: {
+        ...cached.data,
+        cached: true,
+        generationMs: Date.now() - reqStart
+      }
+    };
+  }
+
   const seed =
     typeof payload.seed === 'number' && Number.isFinite(payload.seed)
       ? Math.abs(Math.floor(payload.seed))
       : Math.floor(100000 + Math.random() * 899999);
 
   const synthesizedPrompt = [
-    `Illustrative travel concept artwork inspired by ${dest.name} (${dest.region}, ${dest.altitude})`,
+    `Breathtaking travel concept artwork inspired by ${dest.name} (${dest.region}, ${dest.altitude})`,
     `Style: ${style.label} (${style.tagline})`,
     `Composition: ${composition.replace('-', ' ')} (${aspectRatio})`,
     `Key regional motifs: ${dest.landmarks.slice(0, 3).join(', ')}`,
-    customPrompt ? `Traveller scene note: ${customPrompt}` : '',
-    'Labeled AI concept illustration — never presented as a real hotel or attraction photograph.'
+    customPrompt ? `Scene note: ${customPrompt}` : '',
+    'AI travel concept illustration — not an authentic photograph.'
   ]
     .filter(Boolean)
     .join('. ');
 
-  // 2. Always synthesize the deterministic high-resolution SVG artwork
+  // 3. Synthesize deterministic high-resolution procedural SVG fallback
   const svgMarkup = synthesizeHimalayanConceptSvg(dest, style, aspectRatio, composition, customPrompt, seed);
   const base64Svg = Buffer.from(svgMarkup, 'utf-8').toString('base64');
   const svgDataUrl = `data:image/svg+xml;base64,${base64Svg}`;
 
-  // 3. Check for neural image generation: Gemini Nano Banana 2.1 or Cloudflare Workers AI Flux
-  let remoteImageDataUrl: string | undefined = await tryGeminiNanoBanana(synthesizedPrompt, aspectRatio);
-  let providerType: GenerationResponsePayload['provider'] = 'gemini-nano-banana-2.1';
+  // 4. Multi-Tier Neural Provider Race
+  let remoteImageDataUrl: string | undefined;
+  let providerType: GenerationResponsePayload['provider'] = 'procedural-himalayan-svg-v1';
+  let isNeural = false;
+  let neuralReason: string | undefined;
 
-  if (!remoteImageDataUrl) {
-    remoteImageDataUrl = await tryCloudflareWorkersAiFlux(synthesizedPrompt, seed);
-    if (remoteImageDataUrl) {
-      providerType = 'cloudflare-flux-schnell';
-    } else {
-      providerType = 'procedural-himalayan-svg-v1';
+  if (activeNeuralRequests < MAX_CONCURRENT_NEURAL) {
+    activeNeuralRequests++;
+    try {
+      // Priority 1: Cloudflare Workers AI FLUX.1 Schnell
+      const cfResult = await tryCloudflareWorkersAiFlux(synthesizedPrompt, seed);
+      if (cfResult.dataUrl) {
+        remoteImageDataUrl = cfResult.dataUrl;
+        providerType = 'cloudflare-flux-schnell';
+        isNeural = true;
+      } else {
+        neuralReason = cfResult.error;
+
+        // Priority 2: Gemini 3.1 Flash-Lite / 2.5 Flash Image
+        const gemResult = await tryGeminiImageGeneration(synthesizedPrompt, aspectRatio);
+        if (gemResult.dataUrl) {
+          remoteImageDataUrl = gemResult.dataUrl;
+          providerType = (gemResult.modelUsed as any) || 'gemini-3.1-flash-lite';
+          isNeural = true;
+        } else {
+          neuralReason = gemResult.error || neuralReason;
+
+          // Priority 3: Fast Neural Web Gateway
+          const webResult = await tryFastNeuralGateway(synthesizedPrompt, seed);
+          if (webResult.dataUrl) {
+            remoteImageDataUrl = webResult.dataUrl;
+            providerType = 'pollinations-sana';
+            isNeural = true;
+          } else {
+            neuralReason = webResult.error || neuralReason;
+          }
+        }
+      }
+    } finally {
+      activeNeuralRequests--;
     }
+  } else {
+    neuralReason = 'High server concurrency: prioritized instant procedural illustration fallback.';
   }
+
+  // 5. Build Response with Truthful, Distinct Disclaimers
+  const imageType: 'neural-concept' | 'procedural-illustration' = isNeural ? 'neural-concept' : 'procedural-illustration';
+  const authenticityLabel = isNeural
+    ? 'AI-GENERATED CONCEPT IMAGE (NEURAL) · ILLUSTRATIVE ONLY'
+    : 'HIMALAYAN CONCEPT ILLUSTRATION (PROCEDURAL) · FALLBACK';
+  const badgeColor: 'amber' | 'slate' = isNeural ? 'amber' : 'slate';
+  const disclaimer = isNeural
+    ? 'This visual is an AI-generated concept image created for mood and itinerary inspiration. It is not an authentic photograph of any MyTravelExpert partner hotel, vehicle, or destination landmark.'
+    : 'AI neural photo generation is temporarily unavailable or busy. Displaying a procedural concept illustration fallback. Not an authentic photograph.';
+
+  const generationMs = Date.now() - reqStart;
+  const primaryImageDataUrl = remoteImageDataUrl || svgDataUrl;
+
+  const responseBody: GenerationResponsePayload = {
+    ok: true,
+    id: `AI-CONCEPT-${seed}`,
+    createdAt: new Date().toISOString(),
+    imageType,
+    isNeural,
+    provider: providerType,
+    isAiGenerated: true,
+    authenticityLabel,
+    badgeColor,
+    disclaimer,
+    neuralStatus: {
+      available: isNeural,
+      provider: isNeural ? providerType : undefined,
+      reason: isNeural ? undefined : neuralReason,
+      generationMs
+    },
+    destination: {
+      slug: dest.slug,
+      name: dest.name,
+      shortName: dest.shortName,
+      region: dest.region,
+      altitude: dest.altitude,
+      coordinates: dest.coordinates,
+      bestSeason: dest.bestSeason,
+      authenticReferencePhoto: dest.authenticReferencePhoto,
+      rightsNotice: 'MyTravelExpert Regional Himalayan Archives'
+    },
+    style: {
+      id: style.id,
+      label: style.label,
+      tagline: style.tagline
+    },
+    composition,
+    aspectRatio,
+    dimensions: ASPECT_DIMENSIONS[aspectRatio],
+    synthesizedPrompt,
+    imageDataUrl: primaryImageDataUrl,
+    svgDataUrl,
+    ...(remoteImageDataUrl ? { remoteImageDataUrl } : {}),
+    seed,
+    generationMs
+  };
+
+  // Cache concept result in memory
+  if (studioConceptCache.size >= MAX_CACHE_ENTRIES) {
+    const firstKey = studioConceptCache.keys().next().value;
+    if (firstKey) studioConceptCache.delete(firstKey);
+  }
+  studioConceptCache.set(cacheKey, { data: responseBody as CachedConceptResult, expiresAt: Date.now() + CACHE_TTL_MS });
 
   return {
     status: 200,
-    body: {
-      ok: true,
-      id: `AI-CONCEPT-${seed}`,
-      createdAt: new Date().toISOString(),
-      provider: providerType,
-      isAiGenerated: true,
-      authenticityLabel: 'AI-GENERATED CONCEPT ART · ILLUSTRATIVE ONLY',
-      disclaimer:
-        'This visual is AI-generated concept art created for mood and itinerary inspiration. It is not an authentic photograph of any MyTravelExpert partner hotel, vehicle, or destination landmark.',
-      destination: {
-        slug: dest.slug,
-        name: dest.name,
-        shortName: dest.shortName,
-        region: dest.region,
-        altitude: dest.altitude,
-        coordinates: dest.coordinates,
-        bestSeason: dest.bestSeason,
-        authenticReferencePhoto: dest.authenticReferencePhoto
-      },
-      style: {
-        id: style.id,
-        label: style.label,
-        tagline: style.tagline
-      },
-      composition,
-      aspectRatio,
-      dimensions: ASPECT_DIMENSIONS[aspectRatio],
-      synthesizedPrompt,
-      svgDataUrl,
-      ...(remoteImageDataUrl ? { remoteImageDataUrl } : {}),
-      seed
-    }
+    body: responseBody
   };
 }
 
@@ -888,13 +1145,15 @@ export default async function handler(req: any, res: any) {
     res.end(
       JSON.stringify({
         ok: true,
-        service: 'MyTravelExpert AI Travel Photo Studio API',
-        mode: process.env.CLOUDFLARE_API_TOKEN ? 'cloudflare-flux + procedural-fallback' : 'procedural-himalayan-svg-v1',
+        service: 'MyTravelExpert AI Travel Photo Studio & Concierge Image Engine',
+        mode: process.env.CLOUDFLARE_API_TOKEN
+          ? 'cloudflare-flux + gemini + procedural-fallback'
+          : 'gemini + procedural-himalayan-svg-v1',
         paidServicesActive: false,
         destinationsSupported: Object.keys(DESTINATION_PRESETS).length,
         stylesSupported: Object.keys(STYLE_PRESETS).length,
         authenticityPolicy:
-          'All generated visuals are strictly labeled as AI-Generated Concept Art and kept separate from verified photographs.'
+          'All generated visuals are strictly labeled as AI-Generated Concept Art or Procedural Illustrations and kept distinct from archived reference photographs.'
       })
     );
     return;
@@ -903,6 +1162,13 @@ export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
     res.statusCode = 405;
     res.end(JSON.stringify({ ok: false, error: 'Method Not Allowed. Use POST or GET.' }));
+    return;
+  }
+
+  const clientIp = req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
+  if (!checkStudioRateLimit(clientIp)) {
+    res.statusCode = 429;
+    res.end(JSON.stringify({ ok: false, error: 'Too many image requests. Please wait a moment before trying again.' }));
     return;
   }
 
