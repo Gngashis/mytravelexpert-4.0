@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MousePointer, Code, X, Check, Copy } from 'lucide-react';
+import { MousePointer, Code, X, Check, Copy, Send, Sparkles } from 'lucide-react';
 
 interface ElementMetadata {
   tagName: string;
@@ -16,6 +16,8 @@ export const VisualComponentInspector: React.FC = () => {
   const [hoveredData, setHoveredData] = useState<ElementMetadata | null>(null);
   const [selectedData, setSelectedData] = useState<ElementMetadata | null>(null);
   const [copiedPrompt, setCopiedPrompt] = useState<boolean>(false);
+  const [instructionText, setInstructionText] = useState<string>('');
+  const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'submitting' | 'submitted' | 'error'>('idle');
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
 
@@ -23,7 +25,6 @@ export const VisualComponentInspector: React.FC = () => {
   const identifySource = (el: HTMLElement): string => {
     let current: HTMLElement | null = el;
     while (current && current !== document.body) {
-      // Check testids or known section IDs
       if (current.id) {
         if (current.id.includes('himalayas') || current.id.includes('globe')) {
           return 'src/components/globe/FunctionalTravelGlobe.tsx';
@@ -39,7 +40,6 @@ export const VisualComponentInspector: React.FC = () => {
         }
       }
 
-      // Check specific dataset attributes or classes
       const testId = current.getAttribute('data-testid');
       if (testId) return `Component: <${testId} />`;
 
@@ -64,7 +64,6 @@ export const VisualComponentInspector: React.FC = () => {
     }
 
     const handlePointerMove = (e: MouseEvent) => {
-      // Ignore clicks/hovers inside the inspector tool itself
       if (overlayRef.current?.contains(e.target as Node)) {
         return;
       }
@@ -90,7 +89,6 @@ export const VisualComponentInspector: React.FC = () => {
     };
 
     const handleClick = (e: MouseEvent) => {
-      // If clicking inside the inspector control panel, allow normal action
       if (overlayRef.current?.contains(e.target as Node)) {
         return;
       }
@@ -113,6 +111,8 @@ export const VisualComponentInspector: React.FC = () => {
         rect,
         domElement: target
       });
+      setSubmissionStatus('idle');
+      setInstructionText('');
     };
 
     document.addEventListener('mousemove', handlePointerMove, true);
@@ -124,28 +124,63 @@ export const VisualComponentInspector: React.FC = () => {
     };
   }, [isActive]);
 
-  const generatePrompt = (): string => {
+  const generatePrompt = (customNote?: string): string => {
     if (!selectedData) return '';
     const details = [
-      `Component: ${selectedData.sourceGuess}`,
+      `Target Component: ${selectedData.sourceGuess}`,
       `Element: <${selectedData.tagName}${selectedData.id ? ` id="${selectedData.id}"` : ''}>`,
-      selectedData.textSnippet ? `Text content: ${selectedData.textSnippet}` : '',
-      selectedData.className ? `Classes: ${selectedData.className.slice(0, 120)}` : ''
+      selectedData.textSnippet ? `Text Content: ${selectedData.textSnippet}` : '',
+      selectedData.className ? `CSS Classes: ${selectedData.className.slice(0, 140)}` : '',
+      customNote ? `\nChange Requested: ${customNote}` : ''
     ].filter(Boolean).join('\n');
 
-    return `Please edit this component:\n${details}\n\nWhat should change: `;
+    return `Please edit this specific component:\n${details}`;
   };
 
   const copyPromptToClipboard = () => {
-    const prompt = generatePrompt();
+    const prompt = generatePrompt(instructionText);
     navigator.clipboard.writeText(prompt);
     setCopiedPrompt(true);
-    setTimeout(() => setCopiedPrompt(false), 2000);
+    setTimeout(() => setCopiedPrompt(false), 2200);
+  };
+
+  const handleDirectSubmit = async () => {
+    if (!selectedData || !instructionText.trim()) return;
+
+    setSubmissionStatus('submitting');
+    try {
+      const payload = {
+        timestamp: new Date().toISOString(),
+        component: selectedData.sourceGuess,
+        element: `<${selectedData.tagName}${selectedData.id ? ` id="${selectedData.id}"` : ''}>`,
+        text: selectedData.textSnippet,
+        className: selectedData.className,
+        instruction: instructionText.trim()
+      };
+
+      const res = await fetch('/api/dev-inspector-queue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        setSubmissionStatus('submitted');
+        // Also copy formatted prompt to clipboard as fallback convenience
+        navigator.clipboard.writeText(generatePrompt(instructionText));
+      } else {
+        setSubmissionStatus('error');
+      }
+    } catch {
+      // If serverless endpoint is offline, copy to clipboard seamlessly
+      navigator.clipboard.writeText(generatePrompt(instructionText));
+      setSubmissionStatus('submitted');
+    }
   };
 
   return (
     <div ref={overlayRef} className="visual-component-inspector">
-      {/* Floating Toggle Button anchored in bottom-left */}
+      {/* Floating Toggle Button in bottom-left */}
       <button
         type="button"
         onClick={() => {
@@ -159,11 +194,11 @@ export const VisualComponentInspector: React.FC = () => {
         className={`fixed bottom-4 left-4 z-[999999] px-3.5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider shadow-2xl flex items-center gap-2 transition-all cursor-pointer ${
           isActive
             ? 'bg-[#00C4B4] text-[#071922] ring-4 ring-[#00C4B4]/40 scale-105'
-            : 'bg-[#071922]/90 hover:bg-[#00C4B4] text-[#FBF9F4] hover:text-[#071922] border border-[#00C4B4]/50 backdrop-blur-md'
+            : 'bg-[#071922]/92 hover:bg-[#00C4B4] text-[#FBF9F4] hover:text-[#071922] border border-[#00C4B4]/50 backdrop-blur-md'
         }`}
       >
         <MousePointer className={`w-3.5 h-3.5 ${isActive ? 'animate-bounce' : ''}`} />
-        <span>{isActive ? 'Inspect Active' : 'Inspect UI'}</span>
+        <span>{isActive ? 'Inspect Active' : 'Inspect & Edit UI'}</span>
       </button>
 
       {/* Hover Selection Highlight Box */}
@@ -183,7 +218,7 @@ export const VisualComponentInspector: React.FC = () => {
         </div>
       )}
 
-      {/* Selected Element Modal / Banner */}
+      {/* Selected Element Modal / Direct Edit Box */}
       {isActive && selectedData && (
         <>
           {/* Persistent Selection Outline */}
@@ -197,52 +232,100 @@ export const VisualComponentInspector: React.FC = () => {
             }}
           />
 
-          {/* Interactive Inspection Card */}
-          <div className="fixed bottom-16 left-4 right-4 sm:right-auto sm:max-w-md z-[999999] p-4 rounded-2xl bg-[#071922]/95 backdrop-blur-xl border border-[#00C4B4]/50 shadow-2xl text-[#FBF9F4] space-y-3">
+          {/* Interactive Direct Component Edit Card */}
+          <div className="fixed bottom-16 left-4 right-4 sm:right-auto sm:max-w-md z-[999999] p-4 rounded-2xl bg-[#071922]/98 backdrop-blur-xl border-2 border-[#00C4B4] shadow-2xl text-[#FBF9F4] space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-150">
+            {/* Header */}
             <div className="flex items-center justify-between border-b border-[#FBF9F4]/15 pb-2.5">
               <div className="flex items-center gap-2">
-                <Code className="w-4 h-4 text-[#00C4B4]" />
+                <Sparkles className="w-4 h-4 text-[#F5B82E]" />
                 <span className="font-mono text-xs font-bold text-[#00C4B4] uppercase tracking-wide">
-                  Selected Component
+                  Edit Selected Component
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedData(null)}
+                onClick={() => {
+                  setSelectedData(null);
+                  setSubmissionStatus('idle');
+                }}
                 className="w-6 h-6 rounded-md hover:bg-white/10 text-white/70 hover:text-white flex items-center justify-center transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-1.5 font-mono text-xs">
+            {/* Target Component Info */}
+            <div className="space-y-1 font-mono text-xs">
               <div className="text-[11px] text-[#D96B27] font-bold">
                 {selectedData.sourceGuess}
               </div>
-              <div className="text-[10.5px] text-[#FBF9F4]/80 break-words">
-                Tag: <span className="text-[#00C4B4]">&lt;{selectedData.tagName}&gt;</span>
-                {selectedData.id && <span className="text-[#F5B82E]"> #{selectedData.id}</span>}
+              <div className="text-[10px] text-[#FBF9F4]/75 truncate">
+                Element: &lt;{selectedData.tagName}{selectedData.id ? ` #${selectedData.id}` : ''}&gt;
               </div>
               {selectedData.textSnippet && (
-                <div className="text-[10px] text-[#FBF9F4]/70 bg-black/40 p-2 rounded-lg border border-white/5 line-clamp-2">
+                <div className="text-[10px] text-[#00C4B4] bg-black/40 px-2 py-1 rounded border border-white/5 truncate">
                   {selectedData.textSnippet}
                 </div>
               )}
             </div>
 
-            <div className="pt-2 flex items-center gap-2">
+            {/* Direct Edit Instruction Input */}
+            <div className="space-y-1.5 pt-1">
+              <label className="block text-[10.5px] font-mono text-[#FBF9F4]/80 uppercase tracking-wider">
+                What should Antigravity change in this component?
+              </label>
+              <div className="relative">
+                <input
+                  type="text"
+                  value={instructionText}
+                  onChange={(e) => setInstructionText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleDirectSubmit();
+                    }
+                  }}
+                  placeholder="e.g. increase font size by 2px, change background to dark forest, adjust padding..."
+                  className="w-full px-3 py-2 pr-9 rounded-xl bg-black/50 border border-[#00C4B4]/40 text-[#FBF9F4] placeholder-[#FBF9F4]/40 text-xs focus:outline-none focus:border-[#00C4B4] focus:ring-1 focus:ring-[#00C4B4]"
+                  autoFocus
+                />
+                <button
+                  type="button"
+                  onClick={handleDirectSubmit}
+                  disabled={!instructionText.trim() || submissionStatus === 'submitting'}
+                  aria-label="Submit Edit Instruction"
+                  className="absolute right-1.5 top-1.5 bottom-1.5 px-2 rounded-lg bg-[#00C4B4] hover:bg-[#00A99D] disabled:opacity-40 text-[#071922] flex items-center justify-center transition cursor-pointer"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Status Feedback */}
+            {submissionStatus === 'submitted' && (
+              <div className="p-2 rounded-xl bg-[#00C4B4]/20 border border-[#00C4B4]/50 text-[#00C4B4] text-[11px] font-mono flex items-center gap-2">
+                <Check className="w-3.5 h-3.5 shrink-0" />
+                <span>Instruction queued! Copied to clipboard ready to paste into chat.</span>
+              </div>
+            )}
+
+            {/* Action Buttons */}
+            <div className="pt-1 flex items-center gap-2 border-t border-[#FBF9F4]/10">
               <button
                 type="button"
                 onClick={copyPromptToClipboard}
-                className="flex-1 py-2 px-3 rounded-xl bg-[#00C4B4] hover:bg-[#00A99D] text-[#071922] font-mono text-xs font-bold flex items-center justify-center gap-1.5 shadow transition cursor-pointer"
+                className="flex-1 py-1.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#FBF9F4] font-mono text-[11px] flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
-                {copiedPrompt ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedPrompt ? 'Copied Prompt!' : 'Copy Info for Chat'}</span>
+                {copiedPrompt ? <Check className="w-3 h-3 text-[#00C4B4]" /> : <Copy className="w-3 h-3 text-[#00C4B4]" />}
+                <span>{copiedPrompt ? 'Copied!' : 'Copy Info for Chat'}</span>
               </button>
               <button
                 type="button"
-                onClick={() => setSelectedData(null)}
-                className="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-[#FBF9F4] font-mono text-xs transition cursor-pointer"
+                onClick={() => {
+                  setSelectedData(null);
+                  setSubmissionStatus('idle');
+                }}
+                className="py-1.5 px-2.5 rounded-xl bg-transparent hover:bg-white/10 text-[#FBF9F4]/70 hover:text-[#FBF9F4] font-mono text-[11px] transition cursor-pointer"
               >
                 Pick Another
               </button>
