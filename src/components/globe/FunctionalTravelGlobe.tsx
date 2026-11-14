@@ -775,11 +775,11 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
         {/* Main 12-Column Layout: Left 7 Cols 3D Globe / Right 5 Cols Critical Destination Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-8">
           {/* Left 7 Columns: 3D Earth Globe Stage & Quick-Select Chips */}
-          <div className="lg:col-span-7 bg-[#0B2129] rounded-3xl p-4 sm:p-6 border-2 border-[#00C4B4]/35 shadow-2xl relative">
+          <div className="lg:col-span-7 bg-[#0B2129] rounded-3xl p-4 sm:p-6 shadow-2xl relative">
             {/* Top Toolbar Telemetry */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#FBF9F4]/15">
               <div className="flex items-center gap-2 font-mono-tech text-xs">
-                <span className="px-3 py-1 rounded-md bg-[#00C4B4]/25 border border-[#00C4B4]/50 text-[#00C4B4] font-bold">
+                <span className="px-3 py-1 rounded-md bg-[#00C4B4]/25 text-[#00C4B4] font-bold">
                   ACTIVE: {activeDest.name.split('–')[0].split('-')[0].trim()}
                 </span>
                 <span className="hidden sm:inline text-[#D96B27]">{activeDest.coordinates.label}</span>
@@ -812,7 +812,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
             {/* 3D WebGL Canvas Viewport */}
             <div
               ref={mountRef}
-              className="relative aspect-[760/520] w-full rounded-2xl bg-[#02060d] border border-[#4da6ff]/25 overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center"
+              className="relative aspect-[760/520] w-full rounded-2xl bg-[#02060d] overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center"
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
