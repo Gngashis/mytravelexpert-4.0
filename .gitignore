@@ -28,6 +28,8 @@ bun.log
 # Temporary QA & Scratch
 qa-screenshots/
 scripts/data-backups/
+.data/
+.data/
 
 # System and editor files
 .DS_Store

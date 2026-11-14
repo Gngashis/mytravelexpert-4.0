@@ -8,6 +8,9 @@ import aiPhotoStudioHandler from './api/ai-photo-studio';
 import aiChatHandler from './api/ai-chat';
 import aiGatewayHandler from './api/ai-gateway';
 import aiAudioTourHandler from './api/ai-audio-tour';
+import enquiryHandler from './api/enquiry';
+import leadWebhookHandler from './api/lead-webhook';
+import outboxProcessorHandler from './api/enquiry-process-outbox';
 
 const slugify = (v: string): string =>
   v.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -103,6 +106,36 @@ function mteGenuine404Plugin(): Plugin {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
       });
+      return;
+    }
+    if (rawUrl === '/api/enquiry') {
+      Promise.resolve(enquiryHandler(req, res)).catch((err) => {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
+      });
+      return;
+    }
+    if (rawUrl === '/api/lead-webhook') {
+      Promise.resolve(leadWebhookHandler(req, res)).catch((err) => {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
+      });
+      return;
+    }
+    if (rawUrl === '/api/enquiry-process-outbox') {
+      Promise.resolve(outboxProcessorHandler(req, res)).catch((err) => {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
+      });
+      return;
+    }
+    if (rawUrl.startsWith('/api/')) {
+      res.statusCode = 404;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(JSON.stringify({ ok: false, error: `API route ${rawUrl} not found` }));
       return;
     }
     next();

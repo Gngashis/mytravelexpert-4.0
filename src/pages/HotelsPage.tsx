@@ -57,6 +57,7 @@ export const HotelsPage: React.FC = () => {
   const [selectedRoomType, setSelectedRoomType] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hotelBookingError, setHotelBookingError] = useState('');
   const [submittedHotelBooking, setSubmittedHotelBooking] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
 
   useEffect(() => {
@@ -119,6 +120,7 @@ export const HotelsPage: React.FC = () => {
     if (!fullName || !email || !phone || !checkIn || !checkOut) return;
 
     setIsSubmitting(true);
+    setHotelBookingError('');
     submitEnquiry({
       customerName: fullName.trim(),
       email: email.trim(),
@@ -133,14 +135,19 @@ export const HotelsPage: React.FC = () => {
     })
       .then((res) => {
         setIsSubmitting(false);
-        setSubmittedHotelBooking({
-          id: res.leadId,
-          whatsappUrl: res.whatsappUrl,
-          serverAccepted: res.serverAccepted
-        });
+        if (res.ok && res.serverAccepted) {
+          setSubmittedHotelBooking({
+            id: res.leadId,
+            whatsappUrl: res.whatsappUrl,
+            serverAccepted: true
+          });
+        } else {
+          setHotelBookingError(res.error || 'Server registration could not be confirmed. Please retry or contact our desk directly.');
+        }
       })
       .catch(() => {
         setIsSubmitting(false);
+        setHotelBookingError('Network error connecting to booking server. Please retry or WhatsApp our desk directly.');
       });
   };
 
@@ -577,9 +584,7 @@ export const HotelsPage: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-[#E2DBD0]/60 border border-[#0D7A6F]">
                   <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                     <ShieldCheck className="w-4 h-4" />
-                    {submittedHotelBooking.serverAccepted
-                      ? `Stay Enquiry Registered with Bagdogra Desk · Ref ${submittedHotelBooking.id}`
-                      : `Stay Enquiry Staged · Ref ${submittedHotelBooking.id}`}
+                    Enquiry received — Reference #{submittedHotelBooking.id}
                   </div>
                   <p className="text-xs sm:text-sm text-[#14211D] leading-relaxed">
                     Your stay request for <strong>{activeHotel.name}</strong> ({selectedRoomType}) has been logged in our reservation system.
@@ -593,7 +598,7 @@ export const HotelsPage: React.FC = () => {
                   className="w-full min-h-[48px] py-3.5 px-5 rounded-full bg-[#0D7A6F] text-white text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  Connect via WhatsApp ({COMPANY_INFO.phone_display})
+                  Continue on WhatsApp ({COMPANY_INFO.phone_display})
                 </a>
                 <button
                   type="button"
@@ -763,6 +768,13 @@ export const HotelsPage: React.FC = () => {
                   </span>
                   <span className="font-mono-tech text-xs sm:text-sm font-bold text-[#0D7A6F]">{nightsCount} Night(s) · {rooms}</span>
                 </div>
+
+                {hotelBookingError && (
+                  <div role="alert" className="p-3.5 rounded-xl bg-[#FFF1F0] border border-[#D9383A] text-xs sm:text-sm font-medium text-[#14211D]">
+                    <div className="font-bold text-[#D9383A] mb-1">Registration Incomplete</div>
+                    <p>{hotelBookingError}</p>
+                  </div>
+                )}
 
                 <button
                   type="submit"

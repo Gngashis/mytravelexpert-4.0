@@ -633,15 +633,19 @@ export const PackageDetailPage: React.FC = () => {
     })
       .then((res) => {
         setIsSubmitting(false);
-        setSubmittedBooking({
-          id: res.leadId,
-          whatsappUrl: res.whatsappUrl,
-          serverAccepted: res.serverAccepted
-        });
+        if (res.ok && res.serverAccepted) {
+          setSubmittedBooking({
+            id: res.leadId,
+            whatsappUrl: res.whatsappUrl,
+            serverAccepted: true
+          });
+        } else {
+          setBookingError(res.error || 'Server registration could not be confirmed. Please retry or contact our desk directly.');
+        }
       })
       .catch(() => {
         setIsSubmitting(false);
-        setBookingError('Unable to stage request. Please try again or WhatsApp our desk directly.');
+        setBookingError('Network error connecting to booking server. Please retry or WhatsApp our desk directly.');
       });
   };
 
@@ -984,9 +988,7 @@ export const PackageDetailPage: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F] text-[#14211D]">
                   <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                     <ShieldCheck className="w-4 h-4" />
-                    {submittedBooking.serverAccepted
-                      ? `Enquiry Registered with Bagdogra Desk · Ref ${submittedBooking.id}`
-                      : `Enquiry Staged · Ref ${submittedBooking.id}`}
+                    Enquiry received — Reference #{submittedBooking.id}
                   </div>
                   <p className="text-sm text-[#14211D] leading-relaxed">
                     Your enquiry for <strong>{pkg.name}</strong> is safely logged in our Bagdogra dispatch records.
@@ -1001,7 +1003,7 @@ export const PackageDetailPage: React.FC = () => {
                   className="btn-himalayan-teal w-full min-h-[44px] py-3.5 px-5 text-xs sm:text-sm uppercase tracking-wider font-bold"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  Connect via WhatsApp ({COMPANY_INFO.phone_display})
+                  Continue on WhatsApp ({COMPANY_INFO.phone_display})
                 </a>
 
                 <button

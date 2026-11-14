@@ -179,6 +179,18 @@ assert(!contactSrc.includes('this site has no server inbox configured'), 'Elimin
 const leadApiExists = fs.existsSync(path.resolve(__dirname, '../api/lead-webhook.ts'));
 assert(leadApiExists, 'Serverless lead webhook endpoint api/lead-webhook.ts is deployed');
 
+const centralEnquiryApiExists = fs.existsSync(path.resolve(__dirname, '../api/enquiry.ts'));
+assert(centralEnquiryApiExists, 'Centralized serverless enquiry endpoint api/enquiry.ts is deployed');
+
+const outboxProcessorExists = fs.existsSync(path.resolve(__dirname, '../api/enquiry-process-outbox.ts'));
+assert(outboxProcessorExists, 'Notification outbox batch processor api/enquiry-process-outbox.ts is deployed');
+
+const schemaSqlExists = fs.existsSync(path.resolve(__dirname, '../sql/schema.sql'));
+assert(schemaSqlExists, 'PostgreSQL production schema sql/schema.sql is provisioned');
+
+const emailTemplateExists = fs.existsSync(path.resolve(__dirname, '../api/_lib/emailTemplate.ts'));
+assert(emailTemplateExists, 'Resend email HTML/Text notification template api/_lib/emailTemplate.ts is provisioned');
+
 console.log('\n================================================================');
 console.log(`TOTAL: ${totalTests} | PASSED: ${passedTests} | FAILED: ${failedTests}`);
 console.log('================================================================\n');

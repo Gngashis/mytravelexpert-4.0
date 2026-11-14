@@ -283,6 +283,7 @@ export const TaxiPage: React.FC = () => {
   const [estDurationHours, setEstDurationHours] = useState(8);
   const [routeNotes, setRouteNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [taxiBookingError, setTaxiBookingError] = useState('');
   const [submittedTaxiBooking, setSubmittedTaxiBooking] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
 
   const categories = ['All Taxis', '4 Seater Cabs', '6 Seater Cabs', '8+ Seater Cabs', '2-Wheeler'];
@@ -332,6 +333,7 @@ export const TaxiPage: React.FC = () => {
     if (!fullName || !email || !phone || !pickupDate || !pickupTime) return;
 
     setIsSubmitting(true);
+    setTaxiBookingError('');
     submitEnquiry({
       customerName: fullName.trim(),
       email: email.trim(),
@@ -346,14 +348,19 @@ export const TaxiPage: React.FC = () => {
     })
       .then((res) => {
         setIsSubmitting(false);
-        setSubmittedTaxiBooking({
-          id: res.leadId,
-          whatsappUrl: res.whatsappUrl,
-          serverAccepted: res.serverAccepted
-        });
+        if (res.ok && res.serverAccepted) {
+          setSubmittedTaxiBooking({
+            id: res.leadId,
+            whatsappUrl: res.whatsappUrl,
+            serverAccepted: true
+          });
+        } else {
+          setTaxiBookingError(res.error || 'Server registration could not be confirmed. Please retry or contact our desk directly.');
+        }
       })
       .catch(() => {
         setIsSubmitting(false);
+        setTaxiBookingError('Network error connecting to booking server. Please retry or contact our desk via WhatsApp.');
       });
   };
 
@@ -835,9 +842,7 @@ export const TaxiPage: React.FC = () => {
                   <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F]">
                     <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                       <ShieldCheck className="w-4 h-4" />
-                      {submittedTaxiBooking.serverAccepted
-                        ? `Ride Enquiry Registered with Bagdogra Desk · Ref ${submittedTaxiBooking.id}`
-                        : `Ride Enquiry Staged · Ref ${submittedTaxiBooking.id}`}
+                      Enquiry received — Reference #{submittedTaxiBooking.id}
                     </div>
                     <p className="text-sm text-[#14211D] leading-relaxed">
                       Your transfer request for <strong>{activeVehicle.name}</strong> from <strong>{pickupLocation}</strong>{' '}
@@ -853,7 +858,7 @@ export const TaxiPage: React.FC = () => {
                     className="btn-himalayan-teal w-full min-h-[44px] py-3.5 px-5 text-xs sm:text-sm uppercase tracking-wider font-bold"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    Connect via WhatsApp ({COMPANY_INFO.phone_display})
+                    Continue on WhatsApp ({COMPANY_INFO.phone_display})
                   </a>
 
                   <button
@@ -1148,6 +1153,13 @@ export const TaxiPage: React.FC = () => {
                       <span>{routeInfo.notes}</span>
                     </p>
                   </div>
+
+                  {taxiBookingError && (
+                    <div role="alert" className="p-3.5 rounded-xl bg-[#FFF1F0] border border-[#D9383A] text-xs sm:text-sm font-medium text-[#14211D]">
+                      <div className="font-bold text-[#D9383A] mb-1">Transfer Request Incomplete</div>
+                      <p>{taxiBookingError}</p>
+                    </div>
+                  )}
 
                   <button
                     type="submit"
