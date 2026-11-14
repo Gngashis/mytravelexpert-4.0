@@ -102,7 +102,7 @@ export const VisualComponentInspector: React.FC = () => {
       const rect = target.getBoundingClientRect();
       const text = target.innerText?.trim().slice(0, 100);
 
-      setSelectedData({
+      const selectedItem = {
         tagName: target.tagName.toLowerCase(),
         id: target.id || undefined,
         className: target.className && typeof target.className === 'string' ? target.className : undefined,
@@ -110,9 +110,25 @@ export const VisualComponentInspector: React.FC = () => {
         sourceGuess: identifySource(target),
         rect,
         domElement: target
-      });
+      };
+
+      setSelectedData(selectedItem);
       setSubmissionStatus('idle');
       setInstructionText('');
+
+      // Automatically sync selected element to server bridge
+      fetch('/api/dev-inspector-queue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(),
+          component: selectedItem.sourceGuess,
+          element: `<${selectedItem.tagName}${selectedItem.id ? ` id="${selectedItem.id}"` : ''}>`,
+          text: selectedItem.textSnippet,
+          className: selectedItem.className,
+          status: 'selected'
+        })
+      }).catch(() => {});
     };
 
     document.addEventListener('mousemove', handlePointerMove, true);
