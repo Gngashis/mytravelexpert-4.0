@@ -73,4 +73,24 @@
 
 ---
 
+## 9. Permanent Multi-App Live Development & Unified Preview Rules
+
+- **Unified Local Preview URL:** `http://localhost:4300` is the single, permanent development preview URL for MyTravelExpert.
+- **Dedicated Preview Worktree:** The preview server runs exclusively from `/Volumes/AI/Projects/mytravelexpert-worktrees/mytravelexpert-local-preview` on the local branch `local-preview`.
+- **Multi-App Worktree Isolation:** Multiple AI coding agents (Antigravity, Coder, OpenCode, Cline, Devin, etc.) can operate concurrently, but each editing session **must** work in its own dedicated Git worktree and branch (e.g. `feature/<task-name>` or `agent/<app-name>`). Never make direct edits in `local-preview` or another agent's active worktree.
+- **No Overwriting In-Progress Changes:** In-progress or uncommitted edits are strictly isolated to the authoring agent's worktree and will never be automatically imported into the preview.
+- **Fast Preview Integration Workflow:**
+  1. Once an agent finishes an improvement, verify type checks (`bun run tsc -b`) and build (`bun run build`).
+  2. Commit changes cleanly on the agent's feature branch.
+  3. Run dry-run conflict check: `bun run preview:check <branch>`.
+  4. Integrate approved changes into preview: `bun run preview:integrate <branch> --approved`.
+  5. Vite HMR automatically propagates the updates to `http://localhost:4300` without restarting the server or browser.
+- **Strict Production Separation:**
+  - `local-preview` is local only. Never push `local-preview` to GitHub and never deploy it to Vercel.
+  - Production deployments remain exclusively gated by the `deploy-mte` skill and human approval targeting the `development` branch.
+- **Zero Pricing & Verification Invariants:**
+  - All integrated features must strictly adhere to the zero customer-visible pricing policy and verified Bagdogra desk contact details (`+91 8001247778`, `infomytravelexpert4306@gmail.com`).
+
+---
+
 This document is the root of all AI agent instructions for consistent, secure, and isolated development on MyTravelExpert.
