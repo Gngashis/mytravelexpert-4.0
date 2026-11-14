@@ -592,7 +592,7 @@ async function callOpenRouter(
   const freeModels = [
     'nvidia/nemotron-3.5-lightning:free',
     'baidu/ernie-5.5-flash-preview:free',
-    'google/gemma-4-26b-a4b-it:free'
+    'inclusionai/ling-3.2-flash:free'
   ];
 
   const fullContextQuery = messages
@@ -673,14 +673,13 @@ async function callGeminiFree(
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
   if (!apiKey) throw new Error('GEMINI_API_KEY not configured');
 
-  const model = 'gemini-3.5-flash-lite';
+  const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview'];
   const fullContextQuery = messages
     .filter((m) => m.role === 'user')
     .map((m) => m.content)
     .join('; ');
   const systemPrompt = createSystemPrompt(userQuery, fullContextQuery);
   const wantStream = Boolean(onDelta);
-  const t0 = Date.now();
 
   const contents = [
     { role: 'user', parts: [{ text: systemPrompt }] },
@@ -691,102 +690,115 @@ async function callGeminiFree(
     }))
   ];
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  let lastError: any = null;
 
-  try {
-    if (wantStream && onDelta) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents }),
-        signal: controller.signal
-      });
+  for (const model of candidateModels) {
+    const t0 = Date.now();
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        throw new Error(`Gemini stream HTTP ${res.status}: ${errText.slice(0, 150)}`);
-      }
+    try {
+      if (wantStream && onDelta) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents }),
+          signal: controller.signal
+        });
 
-      if (!res.body) throw new Error('No Gemini response stream body');
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`Gemini stream (${model}) HTTP ${res.status}: ${errText.slice(0, 150)}`);
+        }
 
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let sseBuf = '';
-      let fullRaw = '';
-      let pendingText = '';
-      let ttftMs: number | undefined;
+        if (!res.body) throw new Error(`No Gemini response stream body for ${model}`);
 
-      const flushSafe = (forceAll: boolean) => {
-        if (!pendingText) return;
-        if (forceAll) {
-          const cleaned = sanitizeZeroPricing(pendingText);
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let sseBuf = '';
+        let fullRaw = '';
+        let pendingText = '';
+        let ttftMs: number | undefined;
+
+        const flushSafe = (forceAll: boolean) => {
+          if (!pendingText) return;
+          if (forceAll) {
+            const cleaned = sanitizeZeroPricing(pendingText);
+            if (cleaned) onDelta(cleaned);
+            pendingText = '';
+            return;
+          }
+          const lastSpaceIdx = pendingText.search(/\s[^\s]*$/);
+          if (lastSpaceIdx <= 0) return;
+          const candidate = pendingText.slice(0, lastSpaceIdx + 1);
+          const tail = pendingText.slice(lastSpaceIdx + 1);
+          if (/(?:₹|INR|Rs\.?|Rupees|USD|\$|BTN|Nu\.?|at|from)\s*$/i.test(candidate)) {
+            return;
+          }
+          const cleaned = sanitizeZeroPricing(candidate);
           if (cleaned) onDelta(cleaned);
-          pendingText = '';
-          return;
-        }
-        const lastSpaceIdx = pendingText.search(/\s[^\s]*$/);
-        if (lastSpaceIdx <= 0) return;
-        const candidate = pendingText.slice(0, lastSpaceIdx + 1);
-        const tail = pendingText.slice(lastSpaceIdx + 1);
-        if (/(?:₹|INR|Rs\.?|Rupees|USD|\$|BTN|Nu\.?|at|from)\s*$/i.test(candidate)) {
-          return;
-        }
-        const cleaned = sanitizeZeroPricing(candidate);
-        if (cleaned) onDelta(cleaned);
-        pendingText = tail;
-      };
+          pendingText = tail;
+        };
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        sseBuf += decoder.decode(value, { stream: true });
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          sseBuf += decoder.decode(value, { stream: true });
 
-        let newlineIdx: number;
-        while ((newlineIdx = sseBuf.indexOf('\n')) !== -1) {
-          const line = sseBuf.slice(0, newlineIdx).trim();
-          sseBuf = sseBuf.slice(newlineIdx + 1);
-          if (!line.startsWith('data:')) continue;
-          const dataStr = line.slice(5).trim();
-          if (!dataStr) continue;
-          try {
-            const parsed = JSON.parse(dataStr);
-            const delta = parsed?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (typeof delta === 'string' && delta.length > 0) {
-              if (ttftMs === undefined) ttftMs = Date.now() - t0;
-              fullRaw += delta;
-              pendingText += delta;
-              flushSafe(false);
+          let newlineIdx: number;
+          while ((newlineIdx = sseBuf.indexOf('\n')) !== -1) {
+            const line = sseBuf.slice(0, newlineIdx).trim();
+            sseBuf = sseBuf.slice(newlineIdx + 1);
+            if (!line.startsWith('data:')) continue;
+            const dataStr = line.slice(5).trim();
+            if (!dataStr) continue;
+            try {
+              const parsed = JSON.parse(dataStr);
+              const delta = parsed?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (typeof delta === 'string' && delta.length > 0) {
+                if (ttftMs === undefined) ttftMs = Date.now() - t0;
+                fullRaw += delta;
+                pendingText += delta;
+                flushSafe(false);
+              }
+            } catch {
+              // ignore partial JSON
             }
-          } catch {
-            // ignore partial JSON
           }
         }
-      }
-      flushSafe(true);
-      return { text: sanitizeZeroPricing(fullRaw.trim()), model, ttftMs };
-    } else {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents }),
-        signal: controller.signal
-      });
+        flushSafe(true);
+        if (fullRaw.trim().length > 0) {
+          return { text: sanitizeZeroPricing(fullRaw.trim()), model, ttftMs };
+        }
+      } else {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents }),
+          signal: controller.signal
+        });
 
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        throw new Error(`Gemini generateContent HTTP ${res.status}: ${errText.slice(0, 150)}`);
-      }
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`Gemini generateContent (${model}) HTTP ${res.status}: ${errText.slice(0, 150)}`);
+        }
 
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      return { text: sanitizeZeroPricing(text.trim()), model, ttftMs: Date.now() - t0 };
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (text.trim().length > 0) {
+          return { text: sanitizeZeroPricing(text.trim()), model, ttftMs: Date.now() - t0 };
+        }
+      }
+    } catch (err) {
+      lastError = err;
+    } finally {
+      clearTimeout(timeoutId);
     }
-  } finally {
-    clearTimeout(timeoutId);
   }
+
+  throw lastError || new Error('All Gemini candidate models failed');
 }
 
 /**
