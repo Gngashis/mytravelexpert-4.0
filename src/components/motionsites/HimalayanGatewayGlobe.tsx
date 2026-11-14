@@ -298,9 +298,34 @@ export const HimalayanGatewayGlobe: React.FC = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    let rafId: number;
+    let rafId: number = 0;
+    let isVisible = true;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          const visible = entry ? entry.isIntersecting : true;
+          if (visible && !isVisible) {
+            isVisible = true;
+            if (!rafId) {
+              rafId = requestAnimationFrame(renderGlobe);
+            }
+          } else {
+            isVisible = visible;
+          }
+        },
+        { rootMargin: '100px' }
+      );
+      observer.observe(canvas);
+    }
 
     const renderGlobe = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
@@ -524,7 +549,10 @@ export const HimalayanGatewayGlobe: React.FC = () => {
     };
 
     rafId = requestAnimationFrame(renderGlobe);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
+    };
   }, [selectedHubId, isRotating, zoomScale]);
 
   return (

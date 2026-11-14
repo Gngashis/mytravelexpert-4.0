@@ -22,7 +22,8 @@ import {
   formatINR,
   buildWhatsAppUrl
 } from '../data/businessData';
-import { isPlaceSaved, toggleSavedPlace, saveSubmission } from '../data/storage';
+import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
+import { submitEnquiry } from '../services/enquiryService';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
@@ -561,7 +562,8 @@ export const PackageDetailPage: React.FC = () => {
   const [children, setChildren] = useState(0);
   const [specialRequests, setSpecialRequests] = useState('');
   const [bookingError, setBookingError] = useState('');
-  const [submittedBooking, setSubmittedBooking] = useState<{ id: string; whatsappUrl: string } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedBooking, setSubmittedBooking] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
   const [, setTick] = useState(0);
 
   const saved = isPlaceSaved(`pkg-${pkg.slug}`);
@@ -614,37 +616,37 @@ export const PackageDetailPage: React.FC = () => {
       return;
     }
     setBookingError('');
+    setIsSubmitting(true);
 
-    const record = saveSubmission({
-      type: 'package_booking',
-      customerName: fullName,
-      email,
-      phone,
-      subjectOrItem: pkg.name,
-      amountLabel: `Bespoke Quote Requested (${adults} Adults${children > 0 ? `, ${children} Children` : ''})`,
-      details: {
-        packageSlug: pkg.slug,
-        destination: pkg.destination,
-        duration: pkg.duration,
-        travelDate: travelDate || 'Flexible / To be confirmed',
-        adults,
-        children,
-        specialRequests: specialRequests || 'None'
-      }
-    });
-
-    const waText = `Hello MyTravelExpert! I would like to request a Tour Package Quotation (Ref: ${record.id}):
-• Package: ${pkg.name} (${nightsCount}N / ${pkg.days.length}D)
-• Travellers: ${adults} Adults, ${children} Children
-• Preferred Travel Date: ${travelDate || 'Flexible'}
-• Name: ${fullName}
-• Phone: ${phone}
-• Special Requests: ${specialRequests || 'Standard MAP plan'}`;
-
-    setSubmittedBooking({
-      id: record.id,
-      whatsappUrl: buildWhatsAppUrl(waText)
-    });
+    submitEnquiry({
+      customerName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      enquiryType: 'package',
+      itemTitle: pkg.name,
+      destination: pkg.destination,
+      duration: pkg.duration,
+      travelDate: travelDate || 'Flexible / To be confirmed',
+      adults,
+      children,
+      specialRequests: specialRequests || 'Standard MAP plan'
+    })
+      .then((res) => {
+        setIsSubmitting(false);
+        if (res.ok && res.serverAccepted) {
+          setSubmittedBooking({
+            id: res.leadId,
+            whatsappUrl: res.whatsappUrl,
+            serverAccepted: true
+          });
+        } else {
+          setBookingError(res.error || 'Server registration could not be confirmed. Please retry or contact our desk directly.');
+        }
+      })
+      .catch(() => {
+        setIsSubmitting(false);
+        setBookingError('Network error connecting to booking server. Please retry or WhatsApp our desk directly.');
+      });
   };
 
   return (
@@ -986,10 +988,11 @@ export const PackageDetailPage: React.FC = () => {
                 <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F] text-[#14211D]">
                   <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                     <ShieldCheck className="w-4 h-4" />
-                    Enquiry Prepared · Ref {submittedBooking.id}
+                    Enquiry received — Reference #{submittedBooking.id}
                   </div>
                   <p className="text-sm text-[#14211D] leading-relaxed">
-                    Your enquiry for <strong>{pkg.name}</strong> is ready. Send it to our Bagdogra operations desk on WhatsApp to confirm room availability, permits, and deposit.
+                    Your enquiry for <strong>{pkg.name}</strong> is safely logged in our Bagdogra dispatch records.
+                    Connect with our trip coordinator on WhatsApp to confirm room allocations, permit processing, and deposit terms.
                   </p>
                 </div>
 
@@ -1000,7 +1003,7 @@ export const PackageDetailPage: React.FC = () => {
                   className="btn-himalayan-teal w-full min-h-[44px] py-3.5 px-5 text-xs sm:text-sm uppercase tracking-wider font-bold"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  Send Enquiry via WhatsApp ({COMPANY_INFO.phone_display})
+                  Continue on WhatsApp ({COMPANY_INFO.phone_display})
                 </a>
 
                 <button
@@ -1193,9 +1196,10 @@ export const PackageDetailPage: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="btn-himalayan-teal w-full py-4 px-6 font-mono-tech text-xs sm:text-sm uppercase tracking-widest font-bold cursor-pointer"
+                    disabled={isSubmitting}
+                    className="btn-himalayan-teal w-full py-4 px-6 font-mono-tech text-xs sm:text-sm uppercase tracking-widest font-bold cursor-pointer disabled:opacity-50"
                   >
-                    <span>Request Custom Circuit Quote</span>
+                    <span>{isSubmitting ? 'Registering with Bagdogra Desk...' : 'Request Custom Circuit Quote'}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </form>

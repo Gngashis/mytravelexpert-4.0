@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -26,9 +26,14 @@ import { toggleSavedPlace, isPlaceSaved } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook';
-import { EasternHimalayasMap } from '../components/motionsites/EasternHimalayasMap';
-import { HimalayanGatewayGlobe } from '../components/motionsites/HimalayanGatewayGlobe';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
+
+const EasternHimalayasMap = React.lazy(() =>
+  import('../components/motionsites/EasternHimalayasMap').then((m) => ({ default: m.EasternHimalayasMap }))
+);
+const HimalayanGatewayGlobe = React.lazy(() =>
+  import('../components/motionsites/HimalayanGatewayGlobe').then((m) => ({ default: m.HimalayanGatewayGlobe }))
+);
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -651,12 +656,21 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-[28px] overflow-hidden border border-[#FBF9F4]/15 bg-[#14211D]/80 shadow-2xl p-4 sm:p-6">
-            {interactiveMapTab === 'atlas' ? (
-              <EasternHimalayasMap />
-            ) : (
-              <HimalayanGatewayGlobe />
-            )}
+          <div className="rounded-[28px] overflow-hidden border border-[#FBF9F4]/15 bg-[#14211D]/80 shadow-2xl p-4 sm:p-6 min-h-[480px]">
+            <Suspense
+              fallback={
+                <div className="h-[480px] flex flex-col items-center justify-center text-[#FBF9F4]/70 font-mono-tech text-xs gap-3">
+                  <div className="w-8 h-8 rounded-full border-2 border-[#D96B27] border-t-transparent animate-spin" />
+                  <span>Loading Eastern Himalayas Interactive Telemetry...</span>
+                </div>
+              }
+            >
+              {interactiveMapTab === 'atlas' ? (
+                <EasternHimalayasMap />
+              ) : (
+                <HimalayanGatewayGlobe />
+              )}
+            </Suspense>
           </div>
         </div>
       </section>

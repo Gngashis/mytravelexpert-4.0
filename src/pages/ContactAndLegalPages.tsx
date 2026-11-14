@@ -13,7 +13,7 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { COMPANY_INFO, VERIFIED_POLICIES, buildWhatsAppUrl } from '../data/businessData';
-import { saveSubmission } from '../data/storage';
+import { submitEnquiry } from '../services/enquiryService';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 
 const SERVICE_CHIPS = [
@@ -32,7 +32,8 @@ export const ContactPage: React.FC = () => {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [submittedRecord, setSubmittedRecord] = useState<{ id: string; whatsappUrl: string } | null>(null);
+  const [contactError, setContactError] = useState('');
+  const [submittedRecord, setSubmittedRecord] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
 
   const toggleChip = (chip: string) => {
     setSelectedChips((prev) => (prev.includes(chip) ? prev.filter((c) => c !== chip) : [...prev, chip]));
@@ -42,34 +43,34 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     if (!fullName || !email || !message) return;
     setSubmitting(true);
+    setContactError('');
 
-    setTimeout(() => {
-      const combinedSubject = subject || selectedChips.join(', ') || 'General Travel Enquiry';
-      const record = saveSubmission({
-        type: 'general_contact',
-        customerName: fullName,
-        email,
-        phone: phone || 'Not provided',
-        subjectOrItem: combinedSubject,
-        details: {
-          servicesInterested: selectedChips.join(' | '),
-          subject: combinedSubject,
-          message
+    const combinedSubject = subject || selectedChips.join(', ') || 'General Travel Enquiry';
+
+    submitEnquiry({
+      customerName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim() || 'Not provided',
+      enquiryType: 'general',
+      itemTitle: combinedSubject,
+      specialRequests: `Services: ${selectedChips.join(' | ')} | Message: ${message.trim()}`
+    })
+      .then((res) => {
+        setSubmitting(false);
+        if (res.ok && res.serverAccepted) {
+          setSubmittedRecord({
+            id: res.leadId,
+            whatsappUrl: res.whatsappUrl,
+            serverAccepted: true
+          });
+        } else {
+          setContactError(res.error || 'Server registration could not be confirmed. Please retry or contact our desk directly.');
         }
+      })
+      .catch(() => {
+        setSubmitting(false);
+        setContactError('Network error connecting to booking server. Please retry or connect via WhatsApp.');
       });
-
-      const waText = `Hello MyTravelExpert! I submitted a travel enquiry (Ref: ${record.id}):
-• Name: ${fullName} (${phone || email})
-• Services: ${selectedChips.join(', ')}
-• Subject: ${combinedSubject}
-• Message: ${message}`;
-
-      setSubmitting(false);
-      setSubmittedRecord({
-        id: record.id,
-        whatsappUrl: buildWhatsAppUrl(waText)
-      });
-    }, 650);
   };
 
   return (
@@ -144,10 +145,10 @@ export const ContactPage: React.FC = () => {
                 <div className="p-5 rounded-2xl bg-[#1E6F5C]/20 border border-[#1E6F5C]/40 space-y-2">
                   <div className="flex items-center gap-2 text-[#A7F3D0] font-mono text-xs sm:text-sm uppercase font-bold">
                     <ShieldCheck className="w-4 h-4" />
-                    Enquiry Prepared · Not Yet Sent ({submittedRecord.id})
+                    Enquiry received — Reference #{submittedRecord.id}
                   </div>
                   <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-                    Thank you, <strong>{fullName}</strong>. Your enquiry is ready but has <strong>not</strong> been sent yet — this site has no server inbox configured. Tap the WhatsApp button below to send it to our desk (or email {COMPANY_INFO.email}).
+                    Thank you, <strong>{fullName}</strong>. Your enquiry has been registered in our Bagdogra trip coordination log. Our operations team will review your requirements and respond promptly. You can also connect directly via WhatsApp for instant communication.
                   </p>
                 </div>
 
@@ -158,7 +159,7 @@ export const ContactPage: React.FC = () => {
                   className="w-full min-h-[48px] py-4 px-6 rounded-full bg-[#1E6F5C] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:opacity-95 transition"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  Send This Enquiry on WhatsApp ({COMPANY_INFO.phone})
+                  Continue on WhatsApp ({COMPANY_INFO.phone})
                 </a>
 
                 <button
@@ -276,12 +277,19 @@ export const ContactPage: React.FC = () => {
                   />
                 </div>
 
+                {contactError && (
+                  <div role="alert" className="p-4 rounded-xl bg-red-900/30 border border-red-500/50 text-white text-xs sm:text-sm">
+                    <div className="font-bold text-red-400 mb-1">Enquiry Registration Incomplete</div>
+                    <p>{contactError}</p>
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full min-h-[48px] py-4 px-6 rounded-full bg-[#C87D4B] text-white hover:bg-[#d88c59] transition-all font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[48px] py-4 px-6 rounded-full bg-[#C87D4B] text-white hover:bg-[#d88c59] transition-all font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  <span>{submitting ? 'Preparing Enquiry...' : 'Record & Prepare Enquiry Now'}</span>
+                  <span>{submitting ? 'Registering with Bagdogra Desk...' : 'Send Enquiry to Bagdogra Desk'}</span>
                   <CheckCircle2 className="w-4 h-4" />
                 </button>
               </form>
