@@ -37,6 +37,8 @@ import {
   getItineraryArchiveThumbnails
 } from '../../services/aiConciergeService';
 import { ConciergeRichText } from './ConciergeRichText';
+import { parseStructuredItinerary } from '../../services/conciergeItineraryExtractor';
+import { ItineraryCardView } from './concierge/ItineraryCardView';
 
 interface ChatMessage {
   id: string;
@@ -510,10 +512,28 @@ export const BusinessCommunicationWidget: React.FC = () => {
                           : 'bg-white text-[#0F2922] border border-[#0F2922]/10 rounded-bl-none shadow-sm'
                       }`}
                     >
+                      {/* 1. Concise Rich-Text Narrative */}
                       <ConciergeRichText text={m.text} isUser={m.sender === 'user'} />
 
-                      {/* Visual Itinerary Destination Strip (Instant Archive Photos) */}
-                      {m.itineraryThumbnails && m.itineraryThumbnails.length > 0 && !m.media && (
+                      {/* 2. Structured ChatGPT-Quality Visual Itinerary Presentation */}
+                      {m.sender === 'assistant' && (() => {
+                        const parsedItinerary = parseStructuredItinerary(m.text);
+                        if (!parsedItinerary) return null;
+                        return (
+                          <ItineraryCardView
+                            data={parsedItinerary}
+                            onOpenStudio={() => {
+                              window.location.href = `/planner?ctx=${encodeItineraryContext(currentTripContext)}`;
+                            }}
+                            onWhatsAppQuote={(customMsg) => {
+                              window.open(buildConciergeWhatsAppUrl(customMsg), '_blank', 'noopener,noreferrer');
+                            }}
+                          />
+                        );
+                      })()}
+
+                      {/* 3. Fallback Visual Destination Strip (When no structured days parsed) */}
+                      {m.itineraryThumbnails && m.itineraryThumbnails.length > 0 && !m.media && !parseStructuredItinerary(m.text) && (
                         <div className="mt-2.5 rounded-xl border border-[#0F2922]/15 bg-[#FBF9F4] overflow-hidden">
                           <div className="px-2.5 py-1 bg-[#0F2922]/5 border-b border-[#0F2922]/10 flex items-center justify-between text-[9.5px] font-mono-tech">
                             <span className="inline-flex items-center gap-1 font-bold text-emerald-800">

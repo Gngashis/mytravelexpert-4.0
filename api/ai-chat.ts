@@ -17,6 +17,13 @@
  * 7. Completely Self-Contained: Zero external local import dependencies for robust Vercel serverless execution.
  */
 
+import {
+  sanitizeAndValidateConciergeResponse,
+  SENIOR_SAFE_NORTH_SIKKIM_ITINERARY,
+  detectTravelerProfile,
+  AUTHORITATIVE_PARTNER_HOTELS
+} from '../src/services/conciergeDomainValidator';
+
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
   content: string;
@@ -163,28 +170,46 @@ const VERIFIED_PACKAGES = [
 
 const VERIFIED_HOTELS = [
   {
-    name: 'The Elgin Nor-Khill / Mount Pandim Heritage',
-    location: 'Gangtok & Pelling, Sikkim',
-    category: 'Heritage Luxury Partner Stay',
-    features: ['Kanchenjunga views', 'Heated rooms & oak timber floors', 'Authentic Sikkimese & Tibetan cuisine']
+    name: 'Kingston Gangtok',
+    location: 'Gangtok, East Sikkim',
+    category: 'Confirmed Partner Hotel',
+    slug: 'kingston-gangtok',
+    features: ['Mountain valley views', 'Prime town location', 'Room walk-through inspection videos shared on WhatsApp']
   },
   {
-    name: 'Mayfair Himalayan Spa Resort',
-    location: 'Gangtok & Kalimpong',
-    category: '5-Star Mountain Resort',
-    features: ['Casino Mahjong & spa treatments', 'Lush landscaped valley gardens', 'Temperature-controlled indoor dining']
+    name: 'Kava Suites',
+    location: 'Gangtok & Darjeeling Circuit',
+    category: 'Confirmed Partner Suite Stay',
+    slug: 'kava-suites',
+    features: ['Spacious family suites', 'Modern mountain amenities', 'Dedicated guest assistance']
   },
   {
-    name: 'Windamere Hotel & Elgin Darjeeling',
-    location: 'Darjeeling Colonial Promenade',
-    category: 'Historic British Heritage Residence',
-    features: ['Original fireplace coal fires', 'Afternoon tea on the Daisy Terrace', 'Direct views of Mount Kanchenjunga']
+    name: 'Rufina Pinasa Residency',
+    location: 'Gangtok, Sikkim',
+    category: 'Confirmed Partner Hotel',
+    slug: 'rufina-pinasa-residency',
+    features: ['Warm Himalayan hospitality', 'Convenient town access', 'Reliable hot water & room service']
   },
   {
-    name: 'Yarlam Resort & Apple Orchard',
-    location: 'Lachung, North Sikkim',
-    category: 'High-Altitude Luxury Sanctuary',
-    features: ['Individual room central heating', 'Enclosed glass viewing lounge', 'Fresh mountain spring water amenities']
+    name: 'Divine Himalayan Resort',
+    location: 'Darjeeling, West Bengal',
+    category: 'Confirmed Partner Resort',
+    slug: 'divine-himalayan-resort',
+    features: ['Panoramic Kanchenjunga & tea valley vistas', 'Vintage hillside property', 'Quiet retreat atmosphere']
+  },
+  {
+    name: 'Divine The Celeste',
+    location: 'Pelling, West Sikkim',
+    category: 'Confirmed Partner Viewpoint Hotel',
+    slug: 'divine-the-celeste',
+    features: ['Pure vegetarian dining', 'Unobstructed Kanchenjunga range viewpoints', 'Close to Skywalk & Pemayangtse']
+  },
+  {
+    name: 'Rufina Premiere Hotels & Resorts',
+    location: 'Gangtok, Sikkim',
+    category: 'Confirmed Partner Resort',
+    slug: 'rufina-premiere-hotels-amp-resorts',
+    features: ['Lounge bar & fine dining', 'Complimentary parking', 'Dedicated desk coordination']
   }
 ];
 
@@ -379,19 +404,28 @@ STRICT OPERATING INVARIANTS:
      * Answer directly in 2-4 short sentences (40-80 words).
      * Do NOT include lengthy introductions, repeated company bios, airport logistics, or booking policy disclaimers unless explicitly asked.
      * Offer a brief follow-up suggestion only when genuinely useful.
-   - ITINERARY REQUESTS (e.g., "Plan 5 nights 6 days Sikkim and Darjeeling"):
-     * Start with an attractive trip title (e.g., **5N/6D Sikkim & Darjeeling Classic**).
+   - ITINERARY REQUESTS & DURATION CALIBRATION (CRITICAL INVARIANT):
+     * DURATION RULES (STRICT):
+       - "X days" request (e.g., "4 days trip", "4-day itinerary"): MUST produce EXACTLY X calendar days (Day 1 through Day X) and X-1 hotel nights (e.g., 4 days = 3 nights / 4 days; Days 1, 2, 3, 4). NEVER return 5 calendar days when 4 days is requested.
+       - "X nights" request (e.g., "5 nights", "5N"): MUST produce EXACTLY X hotel nights and X+1 calendar days (e.g., 5 nights = 5N/6D; Days 1 through 6).
+     * Start with an attractive trip title (e.g., **3N/4D Sikkim & Darjeeling Highlights** or **5N/6D Sikkim & Darjeeling Classic**).
      * Provide a 1-line route summary + nights distribution: *Bagdogra (IXB) → Gangtok (3N) → Darjeeling (2N) → Bagdogra*.
      * Present compact day-by-day summaries: strictly 1 short line per day (e.g., • **Day 1:** Bagdogra (IXB) → Gangtok (125 km, 4.5-5 hrs). Evening stroll on MG Marg.).
-     * Total nights MUST strictly equal the nights requested (e.g., 5 nights = exactly 5 hotel nights, 6 calendar days).
-     * Ensure 100% logical route consistency: Day 1 arrives at IXB/NJP and transfers to the first hub; never label a day "Darjeeling → Gangtok" while describing Bagdogra → Gangtok.
+     * Ensure 100% logical route consistency: Day 1 arrives at IXB/NJP and transfers to the first hub; final day transfers to IXB/NJP for departure.
      * Only provide a full, expanded hour-by-hour itinerary when the user explicitly asks for the "full detailed itinerary" or "more details".
    - FOLLOW-UP MODIFICATIONS:
      * When modifying an existing circuit (e.g., "Make it 7 days instead", "Remove Darjeeling", "We are traveling with two senior citizens", "Can we add Pelling?"):
      * Retain previously established context (gateway, travellers, style) and modify ONLY the requested aspect.
      * Explain the updated route clearly in 2-4 concise sentences or updated day cards.
-   - SENIOR CITIZENS & FAMILY TRAVEL:
-     * For seniors: avoid high altitudes (>12,000 ft like Gurudongmar / Zero Point); recommend relaxed pacing, ground-floor/elevator rooms, heated partner stays (The Elgin Nor-Khill Gangtok, The Elgin Darjeeling, MAYFAIR).
+   - SENIOR CITIZENS, HIGH ALTITUDE SAFETY & HEALTH (CRITICAL CLINICAL INVARIANT):
+     * Extreme Altitude Hazard: Gurudongmar Lake (5,430 m / 17,800 ft) and Zero Point (4,724 m / 15,500 ft) feature severe hypobaric hypoxia (~50% sea-level oxygen) and sub-zero temperatures.
+     * Rapid ascent carries acute altitude illness risks, particularly for travelers with cardiac conditions, hypertension, or respiratory sensitivities, as well as young children (<5) and seniors (>60). For these traveler profiles, strictly avoid Gurudongmar Lake and Zero Point.
+     * SAFE NORTH SIKKIM SENIOR ALTERNATIVE: For senior queries visiting North Sikkim, mandate gentle acclimatization paced around **Yumthang Valley (3,564 m)** with leisurely meadow strolls. Skip Gurudongmar Lake and Zero Point.
+     * PORTABLE OXYGEN SAFETY NUANCE: Clarify that portable supplemental vehicle oxygen is carried strictly as emergency first-aid support during immediate descent, not as a prophylactic guarantee of altitude tolerance.
+     * MANDATORY TRANSIT PACING & DEPARTURE BUFFER: NEVER schedule a same-day transfer from Lachen or Lachung directly to Bagdogra Airport (IXB) on departure day without an overnight stay in Gangtok on the preceding day. The mountain drive takes 8-10 exhausting hours over landslide-prone sectors (Mangan/Sevoke) and creates high risk of missed flights. An overnight buffer in Gangtok is strictly required.
+     * MEDICAL DISCLAIMER: Always remind travelers that AI itineraries are for general planning only and do not constitute clinical medical advice; senior parents and travelers with health conditions must consult their family physician before visiting high-altitude Himalayan sectors.
+     * ZERO FABRICATED STOPS: Never invent geographic features such as "Lachen Lake" or "Brahmaputra source in Lachen" (does not exist; the Teesta river corridor flows here).
+     * CONFIRMED PARTNER STAYS & ACCESSIBILITY: Only recommend verified partner hotels (Kingston Gangtok, Kava Suites, Rufina Pinasa Residency, Divine Himalayan Resort Darjeeling, Divine The Celeste Pelling, Rufina Premiere Gangtok). Recommend ground-floor or lower-level rooms arranged on advance request. NEVER invent elevators or central heating in remote mountain lodges. (Independent luxury properties like The Elgin Nor-Khill, The Elgin Darjeeling, Windamere, or MAYFAIR can be facilitated on request, but are NOT contracted partner inventory).
      * For children: highlight Gangtok Ropeway, Himalayan Zoo (Red Pandas), Darjeeling Toy Train.
    - GEOGRAPHIC REALISM & IMPOSSIBLE ROUTES:
      * High altitude safety: North Sikkim (Lachen, Lachung, Gurudongmar Lake 5,430m) is NEVER a day trip from Bagdogra or Gangtok. It strictly requires overnight stay in Lachen/Lachung for safe acclimatization and mountain road transit (6-7 hrs).
@@ -865,6 +899,94 @@ function generateLocalContextualResponse(
     };
   }
 
+  const profile = detectTravelerProfile(lastUserMsg);
+  if (profile.hasSeniors && (lower.includes('north sikkim') || lower.includes('gurudongmar') || lower.includes('lachen') || lower.includes('lachung'))) {
+    const itinerary = SENIOR_SAFE_NORTH_SIKKIM_ITINERARY;
+    const daysList = itinerary.days.map((d) => `• **Day ${d.day}:** ${d.title} — ${d.summary}`).join('\n');
+    return {
+      message:
+        `**${itinerary.title}**\n\n` +
+        `*${itinerary.routeSummary}* (${itinerary.nightsDistribution})\n\n` +
+        `${daysList}\n\n` +
+        `> [!IMPORTANT]\n` +
+        `> **Senior High-Altitude Safety Advisory:**\n` +
+        `> ${itinerary.advisory}\n` +
+        `>\n` +
+        `> *Medical Notice: AI itineraries are for general planning only and do not constitute clinical medical advice. Please consult your family physician before visiting high-altitude Himalayan sectors.*`,
+      suggestedActions: [
+        {
+          label: 'Customize Senior Circuit in Studio',
+          actionType: 'planner'
+        },
+        {
+          label: 'Chat with Bagdogra Desk on WhatsApp',
+          actionType: 'whatsapp',
+          message: 'Hello MyTravelExpert! Please help customize a senior-friendly North Sikkim tour with vehicle oxygen.'
+        }
+      ],
+      tripContext: { destination: 'North Sikkim', durationDays: 6, travellers: 2 }
+    };
+  }
+
+  if (
+    lower.includes('hotel') ||
+    lower.includes('stay') ||
+    lower.includes('resort') ||
+    lower.includes('accommodation')
+  ) {
+    const hotelList = VERIFIED_HOTELS.map(
+      (h) => `• **${h.name}** (${h.location}) — ${h.category}. Features: ${h.features.join(', ')}.`
+    ).join('\n');
+
+    return {
+      message:
+        `Verified MyTravelExpert Partner Hotels & Resorts (Room walk-through inspection videos provided via WhatsApp):\n\n` +
+        `${hotelList}\n\n` +
+        `*Note: For independent luxury landmark properties like The Elgin Nor-Khill, The Elgin Darjeeling, Windamere Hotel, or MAYFAIR Himalayan Spa Resort, our Bagdogra desk can facilitate independent bookings upon request. All our partner hotels offer dedicated desk coordination and ground-floor room priority for seniors upon advance request.*`,
+      suggestedActions: [
+        {
+          label: 'Request Room Videos on WhatsApp',
+          actionType: 'whatsapp',
+          message: 'Hello MyTravelExpert! Please share hotel room inspection videos and options for Gangtok and Darjeeling.'
+        },
+        {
+          label: 'Browse Stays in Studio',
+          actionType: 'planner'
+        }
+      ],
+      tripContext: { destination: primaryDest }
+    };
+  }
+
+  if (
+    (lower.includes('plan') && (lower.includes('night') || lower.includes('day') || lower.includes('trip') || lower.includes('itinerary'))) ||
+    lower.includes('itinerary')
+  ) {
+    return {
+      message:
+        `**5N/6D Sikkim & Darjeeling Classic**\n\n` +
+        `*Bagdogra (IXB) → Gangtok (3N) → Darjeeling (2N) → Bagdogra*\n\n` +
+        `• **Day 1:** Bagdogra (IXB) / NJP → Gangtok (125 km, 4.5–5 hrs via Teesta Valley corridor). Evening stroll on pedestrian MG Marg. (Stay: Kingston Gangtok / Rufina Pinasa)\n` +
+        `• **Day 2:** Excursion to Tsomgo Lake (3,753 m) & Baba Mandir; optional Nathula Pass permit clearance. (Stay: Gangtok)\n` +
+        `• **Day 3:** Gangtok local cultural highlights: Rumtek Monastery, Do Drul Chorten & Ropeway ride. (Stay: Gangtok)\n` +
+        `• **Day 4:** Gangtok → Darjeeling via Peshok Tea Gardens (98 km, 3.5–4 hrs). Evening promenade along Chowrasta. (Stay: Divine Himalayan Resort)\n` +
+        `• **Day 5:** Early dawn Kanchenjunga sunrise at Tiger Hill (2,590 m); Batasia Loop, Ghoom Monastery & Himalayan Zoo. (Stay: Darjeeling)\n` +
+        `• **Day 6:** Darjeeling → Bagdogra Airport (IXB) / NJP descent (70 km, 2.5–3 hrs) for departure.`,
+      suggestedActions: [
+        {
+          label: 'Open in Travel Studio',
+          actionType: 'planner'
+        },
+        {
+          label: 'Enquire on WhatsApp',
+          actionType: 'whatsapp',
+          message: 'Hello MyTravelExpert! Please share a customized quote for the 5N/6D Sikkim & Darjeeling Classic.'
+        }
+      ],
+      tripContext: { destination: 'Sikkim & Darjeeling', durationDays: 6 }
+    };
+  }
+
   return {
     message:
       `Namaste! Welcome to MyTravelExpert Bagdogra Operations Desk. I am Aria, your AI Himalayan Travel Concierge.\n\n` +
@@ -1069,7 +1191,8 @@ export default async function aiChatHandler(req: any, res: any): Promise<void> {
       }
     }
 
-    finalMessage = sanitizeZeroPricing(finalMessage);
+    const validation = sanitizeAndValidateConciergeResponse(lastUserMsg, finalMessage);
+    finalMessage = sanitizeZeroPricing(validation.sanitizedMessage);
     if (!suggestedActions || suggestedActions.length === 0) {
       suggestedActions = extractSuggestedActions(finalMessage, tripContext?.destination);
     }
@@ -1127,7 +1250,8 @@ export default async function aiChatHandler(req: any, res: any): Promise<void> {
     }
   }
 
-  finalMessage = sanitizeZeroPricing(finalMessage);
+  const validation = sanitizeAndValidateConciergeResponse(lastUserMsg, finalMessage);
+  finalMessage = sanitizeZeroPricing(validation.sanitizedMessage);
 
   if (!suggestedActions || suggestedActions.length === 0) {
     suggestedActions = extractSuggestedActions(finalMessage, tripContext?.destination);

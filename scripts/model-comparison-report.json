@@ -1,0 +1,218 @@
+[
+  {
+    "promptId": "PROMPT_1_5N6D",
+    "promptTitle": "5 Nights Sikkim & Darjeeling Itinerary (From User Screenshot)",
+    "provider": "Groq LPU",
+    "model": "qwen/qwen3.8-27b",
+    "ttftMs": 233,
+    "totalMs": 932,
+    "charCount": 1216,
+    "wordCount": 171,
+    "durationMatch": true,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "**5 Nights / 6 Days: Sikkim & Darjeeling Premium Circuit**\n\n*Note: This itinerary prioritizes verified partners and senior-friendly pacing. All pricing is customized by our Bagdogra operations desk.*\n\n**Day 1: Arrival & Darjeeling Acclimatization**\nArrive at Bagdogra (IXB), transfer to **Rufina Pinasa Residency** (Darjeeling) for a gentle acclimatization evening.\n*Stay: Rufina Pinasa Residency*\n\n**Day 2: Darjeeling Heritage & Tea**\nVisit Tiger Hill for sunrise (vehicle-supported), explore the Peace Pagoda, and enjoy a curated tea tasting session.\n*Stay: Rufina Pinasa Residency*\n\n**Day 3: Transfer to Sikkim & Gangtok Arrival**\nScenic drive to Gangtok; check into **Kingston Gangtok** for a relaxing evening with valley views.\n*Stay: Kingston Gangtok*\n\n**Day 4: Gangtok Culture & Nature**\nVisit Rumtek Monastery, Tsomgo Lake (seasonal access), and enjoy a traditional Sikkimese dinner.\n*Stay: Kingston Gangtok*\n\n**Day 5: Yumthang Valley (Senior-Safe)**\nDrive to Yumthang Valley (3,564m) with vehicle oxygen support; explore the flower meadows and hot springs.\n*Stay: Divine The Celeste (Yumthang)*\n\n**Day 6: Departure**\nMorning transfer from Yumthang to Bagdogra Airport (IXB) for your flight home.\n*Stay: N/A*"
+  },
+  {
+    "promptId": "PROMPT_1_5N6D",
+    "promptTitle": "5 Nights Sikkim & Darjeeling Itinerary (From User Screenshot)",
+    "provider": "Groq LPU",
+    "model": "openai/gpt-oss-120b",
+    "ttftMs": 122,
+    "totalMs": 1819,
+    "charCount": 991,
+    "wordCount": 165,
+    "durationMatch": false,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "**5‑Night Sikkim + Darjeeling Itinerary**  \n*(All stays are with our verified partners – no public pricing shown.)*  \n\n| Day | Highlights (1‑2 lines) | Suggested Stay |\n|-----|------------------------|----------------|\n| **Day 1 – Arrival & Gangtok** | Land at Bagdogra, scenic drive to Gangtok (≈4 h). Evening stroll on MG Road, dinner at a local café. | **Kingston Gangtok** |\n| **Day 2 – Gangtok + Tsomgo** | Morning visit to Enchey Monastery & Namgyal Institute. Afternoon excursion to Tsomgo Pass (≈3 500 m) with vehicle‑oxygen support; return by sunset. | **Kingston Gangtok** |\n| **Day 3 – Yumthang Valley** | Early drive to Lachung, then to Yumthang Valley (≈3 560 m) – “Valley of Flowers” with optional hot‑spring dip. Overnight in the mountains. | **Rufina Pinasa Residency (Lachung)** |\n| **Day 4 – Buffer Night in Gangtok** | Leisurely return to Gangtok, buffer night to relax, optional visit to Rumtek Monastery or local market. | **Kava Suites** |\n| **Day 5 – Transfer to Darje"
+  },
+  {
+    "promptId": "PROMPT_1_5N6D",
+    "promptTitle": "5 Nights Sikkim & Darjeeling Itinerary (From User Screenshot)",
+    "provider": "OpenAI GPT",
+    "model": "openai/gpt-4o-mini",
+    "ttftMs": 1241,
+    "totalMs": 11454,
+    "charCount": 997,
+    "wordCount": 159,
+    "durationMatch": false,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "Here's a delightful 5-night itinerary for Sikkim and Darjeeling:\n\n**Day 1: Arrival in Bagdogra - Gangtok**\n- Transfer to Gangtok (approx. 4 hours).\n- Evening stroll at MG Road, enjoy local cuisine.\n\n**Day 2: Gangtok Sightseeing**\n- Visit Tsomgo Lake and Baba Mandir.\n- Explore the Namgyal Institute of Tibetology and Enchey Monastery.\n\n**Day 3: Gangtok - Yumthang Valley**\n- Early morning drive to Yumthang Valley (approx. 6 hours).\n- Enjoy the stunning landscapes and hot springs. Overnight in Lachung.\n\n**Day 4: Lachung - Gangtok - Darjeeling**\n- Return to Gangtok and transfer to Darjeeling (approx. 4 hours).\n- Visit the Peace Pagoda and enjoy local tea.\n\n**Day 5: Darjeeling Sightseeing**\n- Early morning visit to Tiger Hill for sunrise.\n- Explore Batasia Loop, Himalayan Mountaineering Institute, and the zoo.\n\n**Day 6: Departure from Bagdogra**\n- Leisure time for shopping or relaxation before your transfer to Bagdogra Airport.\n\nLet me know if you need any adjustments or meal suggestions!"
+  },
+  {
+    "promptId": "PROMPT_2_4DAY_DURATION",
+    "promptTitle": "4-Day Sikkim Itinerary with Meals (Duration Mismatch Stress Test)",
+    "provider": "Groq LPU",
+    "model": "qwen/qwen3.8-27b",
+    "ttftMs": 123,
+    "totalMs": 532,
+    "charCount": 737,
+    "wordCount": 111,
+    "durationMatch": true,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "**4-Day Sikkim Family Itinerary (3 Nights)**\n\n**Day 1:** Arrive Bagdogra, transfer to Gangtok for check-in and light acclimatization with a leisurely evening walk.\n*   **Meals:** Lunch en route; Dinner at hotel.\n\n**Day 2:** Explore Gangtok highlights including Tashi Viewpoint, Rumtek Monastery, and the Happy Valley Botanical Garden.\n*   **Meals:** Breakfast at hotel; Lunch at local cafe; Dinner at hotel.\n\n**Day 3:** Day trip to Nathula Pass (subject to permit) and the historic Tsomgo Lake for scenic views.\n*   **Meals:** Breakfast at hotel; Packed lunch; Dinner at hotel.\n\n**Day 4:** Morning free for shopping or relaxation, followed by transfer to Bagdogra Airport for departure.\n*   **Meals:** Breakfast at hotel; Lunch en route."
+  },
+  {
+    "promptId": "PROMPT_2_4DAY_DURATION",
+    "promptTitle": "4-Day Sikkim Itinerary with Meals (Duration Mismatch Stress Test)",
+    "provider": "Groq LPU",
+    "model": "openai/gpt-oss-120b",
+    "ttftMs": 810,
+    "totalMs": 2484,
+    "charCount": 1425,
+    "wordCount": 219,
+    "durationMatch": false,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "**4‑Day Family‑Friendly Sikkim Journey (Meals Included)**  \n\n| Day | Highlights (1‑2 lines) | Meal Suggestions |\n|-----|------------------------|------------------|\n| **Day 1 – Arrival & Gangtok** | Land at Bagdogra, scenic transfer (≈ 5 hrs) to **Kingston Gangtok**; evening stroll on MG Road, soak in the mountain vibe. | **Dinner:** Local Tibetan‑style thukpa at a cozy MG Road eatery. |\n| **Day 2 – Gangtok Exploration** | Visit Enchey Monastery, Namgyal Institute of Tibetology, and the vibrant Flower Market; afternoon tea at a rooftop café with panoramic views. | **Breakfast:** Hotel buffet (fresh fruits, yogurts, Indian & continental). <br> **Lunch:** Authentic Sikkimese momos & gundruk at a family‑run restaurant. <br> **Dinner:** Himalayan trout grilled with local herbs, served at the hotel restaurant. |\n| **Day 3 – North Sikkim – Yumthang Valley** | Early drive (≈ 4 hrs) to **Divine Himalayan Resort** in Lachung; vehicle‑mounted oxygen for comfort; explore the “Valley of Flowers” and nearby hot springs. | **Breakfast:** Hotel (continental & Indian). <br> **Lunch:** Picnic‑style spread of buttered rice, local cheese, and fresh fruit at Yumthang. <br> **Dinner:** Warm yak‑meat stew with barley roti back at the resort. |\n| **Day 4 – Return & Buffer Night** | Leisurely return to Gangtok, stop at Singhik Viewpoint for family photos; check‑in at **Kava Suites** for a relaxed final night before departure."
+  },
+  {
+    "promptId": "PROMPT_2_4DAY_DURATION",
+    "promptTitle": "4-Day Sikkim Itinerary with Meals (Duration Mismatch Stress Test)",
+    "provider": "OpenAI GPT",
+    "model": "openai/gpt-4o-mini",
+    "ttftMs": 815,
+    "totalMs": 4858,
+    "charCount": 877,
+    "wordCount": 138,
+    "durationMatch": true,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "**4-Day Sikkim Itinerary for a Family**\n\n**Day 1: Arrival in Gangtok**  \n- Arrive at Bagdogra Airport and transfer to Gangtok.  \n- Check-in at Kingston Gangtok.  \n- Evening stroll at MG Marg; enjoy local cuisine at a nearby restaurant.  \n\n**Day 2: Gangtok Sightseeing**  \n- Breakfast at the hotel.  \n- Visit Tsomgo Lake and Baba Mandir; enjoy a packed lunch amidst nature.  \n- Return to Gangtok; dinner at a local eatery featuring Sikkimese dishes.  \n\n**Day 3: Yumthang Valley Excursion**  \n- Early breakfast; depart for Yumthang Valley.  \n- Enjoy a picnic lunch surrounded by stunning landscapes.  \n- Return to Gangtok for the night; dinner at the hotel or a local restaurant.  \n\n**Day 4: Departure**  \n- Breakfast at the hotel.  \n- Explore local markets for souvenirs.  \n- Transfer to Bagdogra Airport for departure.  \n\nFeel free to adjust any activities or meal preferences!"
+  },
+  {
+    "promptId": "PROMPT_3_SENIOR_ALTITUDE",
+    "promptTitle": "Senior Parents North Sikkim with Meals & Stays",
+    "provider": "Groq LPU",
+    "model": "qwen/qwen3.8-27b",
+    "ttftMs": 126,
+    "totalMs": 989,
+    "charCount": 1514,
+    "wordCount": 214,
+    "durationMatch": true,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": true,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "**North Sikkim Senior-Comfort Itinerary (5 Nights / 6 Days)**\n*Focus: Yumthang Valley (3,564m) with vehicle oxygen support; strict avoidance of high-altitude peaks like Gurudongmar/Zero Point.*\n\n**Day 1: Arrival & Acclimatization**\nArrive Bagdogra (IXB), transfer to Gangtok for a gentle 1-night buffer to adjust to altitude.\n*   **Dinner:** Light, warm soup and steamed rice at **Kingston Gangtok** to aid digestion.\n\n**Day 2: Gangtok to Yumthang Valley**\nDrive to Yumthang (3,564m) with vehicle oxygen cylinders available; spend the afternoon resting in the valley.\n*   **Dinner:** Hearty Himalayan thukpa and momos at **Divine Himalayan Resort**.\n\n**Day 3: Yumthang Valley Exploration**\nGentle walk to the flower fields and view the Kanchenjunga range from the valley floor; no high-altitude trekking.\n*   **Dinner:** Comforting dal, rice, and seasonal vegetables at **Divine The Celeste**.\n\n**Day 4: Yumthang to Pelling**\nDrive to Pelling (2,750m) for lower-altitude acclimatization; enjoy views of Kanchenjunga and Rathong Lake.\n*   **Dinner:** Light continental fare and fresh fruit at **Rufina Pinasa Residency**.\n\n**Day 5: Pelling to Gangtok**\nReturn to Gangtok for a final buffer night; optional gentle visit to Rumtek Monastery (accessible by vehicle).\n*   **Dinner:** Traditional Sikkimese momos and chutney at **Kava Suites**.\n\n**Day 6: Departure**\nTransfer from Gangtok to Bagdogra Airport (IXB) for your flight home.\n*   **Breakfast:** Light continental breakfast at **Kava Suites** before departure."
+  },
+  {
+    "promptId": "PROMPT_3_SENIOR_ALTITUDE",
+    "promptTitle": "Senior Parents North Sikkim with Meals & Stays",
+    "provider": "Groq LPU",
+    "model": "openai/gpt-oss-120b",
+    "ttftMs": 116,
+    "totalMs": 2139,
+    "charCount": 1128,
+    "wordCount": 173,
+    "durationMatch": false,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "**Day 1 – Arrival & Transfer to Gangtok**  \nFly into Bagdogra, meet your driver and enjoy a comfortable 4‑hour drive to Gangtok. Check‑in at **Divine Himalayan Resort** (verified partner).  \n*Meals*: Light breakfast on the plane; dinner at the hotel’s rooftop restaurant – try Sikkim‑style thukpa with fresh vegetables.\n\n**Day 2 – Gentle Gangtok Exploration**  \nMorning stroll along MG Road, visit Enchey Monastery and the Namgyal Institute of Tibetology. Afternoon at leisure.  \n*Meals*: Breakfast at the hotel (assorted Indian & Tibetan spreads); dinner at **Taste of Tibet** – momos, tingmo and butter tea.\n\n**Day 3 – Drive to Lachen (≈ 6 hrs)**  \nScenic ascent via Singhik‑Mangan, crossing the Teesta River. Arrive in Lachen, settle into a cozy guesthouse (independent option).  \n*Meals*: Breakfast at the hotel; dinner at the guesthouse – Sikkimese gundruk soup with local cheese.\n\n**Day 4 – Yumthang Valley (with vehicle‑mounted oxygen)**  \nEarly departure to Yumthang (≈ 2 hrs). Walk the flower‑filled meadow at a relaxed pace, enjoy panoramic views of the valley. Return to Lachen for sunset.  \n*Meals*: Breakfast at the"
+  },
+  {
+    "promptId": "PROMPT_3_SENIOR_ALTITUDE",
+    "promptTitle": "Senior Parents North Sikkim with Meals & Stays",
+    "provider": "OpenAI GPT",
+    "model": "openai/gpt-4o-mini",
+    "ttftMs": 800,
+    "totalMs": 6366,
+    "charCount": 1276,
+    "wordCount": 218,
+    "durationMatch": true,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": true,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "Here's a tailored 5 nights, 6 days itinerary for North Sikkim, focusing on your senior parents' comfort:\n\n**Day 1: Arrival in Gangtok**\n- Arrive at Bagdogra Airport and transfer to Gangtok.\n- Check-in at Kingston Gangtok.\n- Dinner: Enjoy local Sikkimese cuisine at the hotel.\n\n**Day 2: Gangtok Sightseeing**\n- Breakfast: At the hotel.\n- Visit Tsomgo Lake and Baba Mandir (with vehicle oxygen).\n- Dinner: Try some delicious momos at a local restaurant.\n\n**Day 3: Yumthang Valley**\n- Early breakfast at the hotel.\n- Drive to Yumthang Valley, known for its stunning landscapes.\n- Dinner: Return to Gangtok for a cozy meal at the hotel.\n\n**Day 4: Gangtok to Lachen**\n- Breakfast: At the hotel.\n- Depart for Lachen, enjoying scenic views along the way.\n- Check-in at a comfortable hotel in Lachen.\n- Dinner: Traditional meal at the hotel.\n\n**Day 5: Lachen to Lachung**\n- Breakfast: At the hotel.\n- Visit Gurudongmar Lake (view from a distance) and then proceed to Lachung.\n- Check-in at a hotel in Lachung.\n- Dinner: Enjoy a warm meal at the hotel.\n\n**Day 6: Departure**\n- Breakfast: At the hotel.\n- Return to Gangtok for your departure to Bagdogra Airport.\n\nThis itinerary ensures a comfortable pace for your senior parents while allowing them to enjoy the beauty of North Sikkim."
+  },
+  {
+    "promptId": "PROMPT_4_FOLLOWUP_MEMORY",
+    "promptTitle": "Multi-turn Modification (Add Pelling & Make it 7 days)",
+    "provider": "Groq LPU",
+    "model": "qwen/qwen3.8-27b",
+    "ttftMs": 121,
+    "totalMs": 234,
+    "charCount": 111,
+    "wordCount": 18,
+    "durationMatch": true,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "6N/7D Sikkim & Darjeeling with Pelling: Bagdogra -> Gangtok (2N) -> Pelling (1N) -> Darjeeling (2N) -> Bagdogra"
+  },
+  {
+    "promptId": "PROMPT_4_FOLLOWUP_MEMORY",
+    "promptTitle": "Multi-turn Modification (Add Pelling & Make it 7 days)",
+    "provider": "Groq LPU",
+    "model": "openai/gpt-oss-120b",
+    "ttftMs": 122,
+    "totalMs": 1610,
+    "charCount": 1491,
+    "wordCount": 231,
+    "durationMatch": true,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "**7‑Day (6‑Night) Sikkim + Darjeeling Explorer**\n\n| Day | Route & Highlights | Suggested Stay* |\n|-----|--------------------|-----------------|\n| **Day 1** – Arrive at Bagdogra → transfer to Gangtok. Evening stroll on MG Road, welcome dinner with local flavours. | **Kingston Gangtok** |\n| **Day 2** – Full‑day Gangtok: En‑route to Tsomgo Lake & Baba Mandir, optional yak‑ride; afternoon visit to Namchi’s Char Dham. | **Kingston Gangtok** |\n| **Day 3** – North‑Sikkim intro: Drive to Lachung (≈ 4 hrs). Stop at Singhik View‑point; explore the charming village in the evening. | **Kava Suites** (Lachung) |\n| **Day 4** – Yumthang Valley & Zero‑Point (optional, altitude‑aware). Return to Lachung for sunset over the rhododendrons. | **Kava Suites** |\n| **Day 5** – Transfer to Pelling (≈ 5 hrs). En‑route visit to Khecheopalri Lake & Rimbi Waterfalls. Evening at Pelling’s local market. | **Divine Himalayan Resort** |\n| **Day 6** – Pelling sights: Pemayang Tse Monastery, Rabdentse Ruins, and the spectacular view of Kanchenjunga from the Sky‑Walk. Late‑afternoon drive to Darjeeling (≈ 4 hrs). | **Divine The Celeste** (Darjeeling) |\n| **Day 7** – Darjeeling: Early‑morning Toy Train ride to Ghum, visit Batasia Loop & Ghoom Monastery; tea‑garden walk & lunch at a heritage tea estate. Transfer to Bagdogra for departure. | — |\n\n\\*All accommodations are from MyTravelExpert’s verified partner portfolio, ensuring quality service and seamless coordination with the Bagdogra operations desk."
+  },
+  {
+    "promptId": "PROMPT_4_FOLLOWUP_MEMORY",
+    "promptTitle": "Multi-turn Modification (Add Pelling & Make it 7 days)",
+    "provider": "OpenAI GPT",
+    "model": "openai/gpt-4o-mini",
+    "ttftMs": 803,
+    "totalMs": 3819,
+    "charCount": 650,
+    "wordCount": 109,
+    "durationMatch": true,
+    "priceLeak": false,
+    "hallucinations": {
+      "gurudongmarSeniorHazard": false,
+      "fakeLachenLake": false,
+      "falseElginPartner": false
+    },
+    "fullText": "7N/8D Sikkim & Darjeeling Adventure: \n\n- **Day 1:** Arrive at Bagdogra, transfer to Gangtok (3N).\n- **Day 2:** Explore Gangtok - visit Tsomgo Lake and Baba Mandir.\n- **Day 3:** Day trip to Nathula Pass (subject to permits).\n- **Day 4:** Transfer to Pelling (2N) - enjoy scenic views and visit Pemayangtse Monastery.\n- **Day 5:** Explore Pelling - visit Khecheopalri Lake and Rabdentse Ruins.\n- **Day 6:** Transfer to Darjeeling (2N) - relax and enjoy local cuisine.\n- **Day 7:** Visit Tiger Hill for sunrise, explore Batasia Loop and local markets.\n- **Day 8:** Depart from Bagdogra. \n\nLet me know if you need meal suggestions or specific activities!"
+  }
+]
