@@ -10,6 +10,8 @@
  * 4. Embeds mandatory AI-Generated disclosure metadata and visible watermark layers in all generated outputs.
  */
 
+import { GoogleGenAI } from '@google/genai';
+
 export interface DestinationPreset {
   slug: string;
   name: string;
@@ -331,7 +333,7 @@ export interface GenerationResponsePayload {
   ok: boolean;
   id: string;
   createdAt: string;
-  provider: 'procedural-himalayan-svg-v1' | 'cloudflare-flux-schnell' | 'gemini-imagen-3';
+  provider: 'procedural-himalayan-svg-v1' | 'cloudflare-flux-schnell' | 'gemini-nano-banana-2.1' | 'gemini-imagen-3';
   isAiGenerated: true;
   authenticityLabel: string;
   disclaimer: string;
@@ -739,6 +741,45 @@ async function tryCloudflareWorkersAiFlux(prompt: string, seed: number): Promise
   }
 }
 
+/**
+ * Optional Gemini Nano Banana 2.1 Image Generation (`gemini-nano-banana-2.1`)
+ * Generates high-fidelity Himalayan travel concept artwork when GOOGLE_AI_API_KEY / GEMINI_API_KEY is present.
+ */
+async function tryGeminiNanoBanana(
+  prompt: string,
+  aspectRatio: AspectRatioOption
+): Promise<string | undefined> {
+  const apiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) return undefined;
+
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+    const response = await ai.models.generateContent({
+      model: 'gemini-nano-banana-2.1',
+      contents: prompt,
+      config: {
+        imageConfig: {
+          aspectRatio: aspectRatio,
+          imageSize: '1K'
+        }
+      }
+    });
+
+    const candidates = response.candidates;
+    if (candidates && candidates[0]?.content?.parts) {
+      for (const part of candidates[0].content.parts) {
+        if (part.inlineData?.data) {
+          const mime = part.inlineData.mimeType || 'image/png';
+          return `data:${mime};base64,${part.inlineData.data}`;
+        }
+      }
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function generateTravelConceptArt(
   payload: GenerationRequestPayload
 ): Promise<{ status: number; body: GenerationResponsePayload | { ok: false; error: string; code: string } }> {
@@ -784,8 +825,18 @@ export async function generateTravelConceptArt(
   const base64Svg = Buffer.from(svgMarkup, 'utf-8').toString('base64');
   const svgDataUrl = `data:image/svg+xml;base64,${base64Svg}`;
 
-  // 3. Optionally check zero-cost Cloudflare Workers AI if configured in server environment
-  const remoteImageDataUrl = await tryCloudflareWorkersAiFlux(synthesizedPrompt, seed);
+  // 3. Check for neural image generation: Gemini Nano Banana 2.1 or Cloudflare Workers AI Flux
+  let remoteImageDataUrl: string | undefined = await tryGeminiNanoBanana(synthesizedPrompt, aspectRatio);
+  let providerType: GenerationResponsePayload['provider'] = 'gemini-nano-banana-2.1';
+
+  if (!remoteImageDataUrl) {
+    remoteImageDataUrl = await tryCloudflareWorkersAiFlux(synthesizedPrompt, seed);
+    if (remoteImageDataUrl) {
+      providerType = 'cloudflare-flux-schnell';
+    } else {
+      providerType = 'procedural-himalayan-svg-v1';
+    }
+  }
 
   return {
     status: 200,
@@ -793,7 +844,7 @@ export async function generateTravelConceptArt(
       ok: true,
       id: `AI-CONCEPT-${seed}`,
       createdAt: new Date().toISOString(),
-      provider: remoteImageDataUrl ? 'cloudflare-flux-schnell' : 'procedural-himalayan-svg-v1',
+      provider: providerType,
       isAiGenerated: true,
       authenticityLabel: 'AI-GENERATED CONCEPT ART · ILLUSTRATIVE ONLY',
       disclaimer:

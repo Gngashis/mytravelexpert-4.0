@@ -7,6 +7,8 @@
  * Standardized on Node.js Serverless runtime for 100% Vercel & local compatibility.
  */
 
+import { GoogleGenAI } from '@google/genai';
+
 export interface DayItinerary {
   dayNumber: number;
   title: string;
@@ -1074,12 +1076,12 @@ function regenerateSingleDay(
 }
 
 /**
- * Call OpenRouter for Dynamic LLM Itinerary Generation with Strict 6s Timeout
+ * Dynamic LLM Itinerary Generation
+ * Primary: Google Gemini Interactions API (gemini-4-hydrogen / gemini-3.5-flash-lite)
+ * Secondary: Groq LPU API / OpenRouter
+ * Fallback: Verified Expert Circuit Blueprint
  */
 async function generateDynamicItinerary(req: GatewayRequest): Promise<GeneratedItinerary | null> {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) return null;
-
   const dest = req.itineraryRequest?.destination || 'Sikkim & Darjeeling';
   const days = req.itineraryRequest?.durationDays || 5;
   const travellers = req.itineraryRequest?.travellers || 2;
@@ -1116,7 +1118,31 @@ STRICT RULES (NON-NEGOTIABLE):
 4. No repeated days or duplicate activities. Day ${days} must be the departure day.
 5. Output raw JSON only with no markdown backticks.`;
 
-  // 1. Primary Engine: Groq LPU API (openai/gpt-oss-120b -> qwen/qwen3.8-27b)
+  // 1. Primary Engine: Google Gemini API (gemini-4-hydrogen or gemini-3.5-flash-lite)
+  const geminiApiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
+  if (geminiApiKey) {
+    for (const geminiModel of ['gemini-4-hydrogen', 'gemini-3.5-flash-lite']) {
+      try {
+        const ai = new GoogleGenAI({ apiKey: geminiApiKey });
+        const interaction = await ai.interactions.create({
+          model: geminiModel,
+          input: prompt,
+          response_format: { type: 'json_object' }
+        });
+
+        const content = interaction.output_text || '';
+        const cleaned = content.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+          return parsed;
+        }
+      } catch {
+        // Fallback to next model or next provider
+      }
+    }
+  }
+
+  // 2. Secondary Engine: Groq LPU API (openai/gpt-oss-120b -> qwen/qwen3.8-27b)
   const groqApiKey = process.env.GROQ_API_KEY;
   if (groqApiKey) {
     for (const groqModel of ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b']) {
@@ -1158,7 +1184,8 @@ STRICT RULES (NON-NEGOTIABLE):
     }
   }
 
-  // 2. Secondary Engine: OpenRouter Free Models
+  // 3. Tertiary Engine: OpenRouter Free Models
+  const apiKey = process.env.OPENROUTER_API_KEY;
   if (apiKey) {
     try {
       const controller = new AbortController();

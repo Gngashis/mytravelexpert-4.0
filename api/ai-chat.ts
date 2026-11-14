@@ -13,6 +13,8 @@
  * - Never claims an enquiry is a confirmed booking
  */
 
+import { GoogleGenAI } from '@google/genai';
+
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
   content: string;
@@ -273,41 +275,33 @@ async function callGemini(messages: ChatMessage[]): Promise<string> {
   const apiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error('GOOGLE_AI_API_KEY not set');
 
-  const contents = messages.map((m) => ({
-    role: m.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: m.content }]
-  }));
+  const ai = new GoogleGenAI({ apiKey });
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 4000);
+  // Format messages into conversational prompt for Gemini Interactions API
+  const conversationHistory = messages
+    .filter((m) => m.role === 'user' || m.role === 'assistant')
+    .map((m) => `${m.role === 'user' ? 'Traveller' : 'MyTravelExpert Concierge'}: ${m.content}`)
+    .join('\n');
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents,
-        generationConfig: { temperature: 0.5, maxOutputTokens: 850 }
-      }),
-      signal: controller.signal
+  const prompt = `${SYSTEM_PROMPT}\n\nRecent Conversation:\n${conversationHistory}\n\nMyTravelExpert Concierge:`;
+
+  for (const model of ['gemini-4-hydrogen', 'gemini-3.5-flash-lite']) {
+    try {
+      const interaction = await ai.interactions.create({
+        model,
+        input: prompt
+      });
+
+      const reply = interaction.output_text;
+      if (reply && reply.trim().length > 0) {
+        return reply.trim();
+      }
+    } catch {
+      // try fallback model
     }
-  );
-
-  clearTimeout(timeoutId);
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`Gemini returned HTTP ${res.status}: ${errText}`);
   }
 
-  const data = await res.json();
-  const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (reply && reply.trim().length > 0) {
-    return reply.trim();
-  }
-  throw new Error('Gemini returned empty candidate');
+  throw new Error('Gemini Interactions API returned empty output');
 }
 
 /**
