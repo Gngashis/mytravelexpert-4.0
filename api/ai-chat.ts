@@ -255,8 +255,9 @@ export function retrieveVerifiedKnowledge(userQuery: string) {
   };
 }
 
-export function buildPromptContext(query: string): string {
-  const data = retrieveVerifiedKnowledge(query);
+export function buildPromptContext(query: string, fullContextQuery?: string): string {
+  const combined = fullContextQuery ? `${fullContextQuery} ${query}` : query;
+  const data = retrieveVerifiedKnowledge(combined);
 
   const destText = data.matchedDestinations
     .map((d) => `• ${d.name} (${d.region}) — Best time: ${d.bestTime}. Highlights: ${d.highlights.join(', ')}`)
@@ -350,8 +351,8 @@ export function sanitizeZeroPricing(text: string): string {
 /**
  * Generates the dynamic grounded system prompt.
  */
-function createSystemPrompt(userQuery: string): string {
-  const dynamicKnowledge = buildPromptContext(userQuery);
+function createSystemPrompt(userQuery: string, fullContextQuery?: string): string {
+  const dynamicKnowledge = buildPromptContext(userQuery, fullContextQuery);
 
   return `You are "Aria", MyTravelExpert's Senior AI Himalayan Travel Concierge stationed at the Bagdogra Airport (IXB) Operations Desk.
 MyTravelExpert is the boutique Himalayan tour and transport operator specializing exclusively in:
@@ -375,14 +376,29 @@ STRICT OPERATING INVARIANTS:
    - If the user addresses you in Hindi or Nepali, reply gracefully in that same language.
 4. RESPONSE STYLE & BREVITY (CRITICAL):
    - ORDINARY QUESTIONS (e.g., greetings, destination info, hotels, permits, weather):
-     * Answer directly in 2-5 short sentences (40-90 words).
+     * Answer directly in 2-4 short sentences (40-80 words).
      * Do NOT include lengthy introductions, repeated company bios, airport logistics, or booking policy disclaimers unless explicitly asked.
      * Offer a brief follow-up suggestion only when genuinely useful.
    - ITINERARY REQUESTS (e.g., "Plan 5 nights 6 days Sikkim and Darjeeling"):
-     * Start with a concise trip title and a 1-line route + nights distribution (e.g., **5N/6D Sikkim & Darjeeling Classic** — Bagdogra (IXB) → Gangtok (3N) → Darjeeling (2N) → Bagdogra).
-     * Present compact day-by-day summaries: strictly 1-2 short lines per day (e.g., • **Day 1:** Bagdogra (IXB) → Gangtok (125 km, 4.5-5 hrs). Evening walk at MG Marg.).
+     * Start with an attractive trip title (e.g., **5N/6D Sikkim & Darjeeling Classic**).
+     * Provide a 1-line route summary + nights distribution: *Bagdogra (IXB) → Gangtok (3N) → Darjeeling (2N) → Bagdogra*.
+     * Present compact day-by-day summaries: strictly 1 short line per day (e.g., • **Day 1:** Bagdogra (IXB) → Gangtok (125 km, 4.5-5 hrs). Evening stroll on MG Marg.).
+     * Total nights MUST strictly equal the nights requested (e.g., 5 nights = exactly 5 hotel nights, 6 calendar days).
      * Ensure 100% logical route consistency: Day 1 arrives at IXB/NJP and transfers to the first hub; never label a day "Darjeeling → Gangtok" while describing Bagdogra → Gangtok.
-     * Only provide a full, expanded hour-by-hour or detailed itinerary when the user explicitly asks for the "full detailed itinerary" or "more details".
+     * Only provide a full, expanded hour-by-hour itinerary when the user explicitly asks for the "full detailed itinerary" or "more details".
+   - FOLLOW-UP MODIFICATIONS:
+     * When modifying an existing circuit (e.g., "Make it 7 days instead", "Remove Darjeeling", "We are traveling with two senior citizens", "Can we add Pelling?"):
+     * Retain previously established context (gateway, travellers, style) and modify ONLY the requested aspect.
+     * Explain the updated route clearly in 2-4 concise sentences or updated day cards.
+   - SENIOR CITIZENS & FAMILY TRAVEL:
+     * For seniors: avoid high altitudes (>12,000 ft like Gurudongmar / Zero Point); recommend relaxed pacing, ground-floor/elevator rooms, heated partner stays (The Elgin Nor-Khill Gangtok, The Elgin Darjeeling, MAYFAIR).
+     * For children: highlight Gangtok Ropeway, Himalayan Zoo (Red Pandas), Darjeeling Toy Train.
+   - GEOGRAPHIC REALISM & IMPOSSIBLE ROUTES:
+     * High altitude safety: North Sikkim (Lachen, Lachung, Gurudongmar Lake 5,430m) is NEVER a day trip from Bagdogra or Gangtok. It strictly requires overnight stay in Lachen/Lachung for safe acclimatization and mountain road transit (6-7 hrs).
+     * If asked for an impossible day trip (e.g., Gurudongmar from Bagdogra in 1 day), politely explain the 9-10 hour mountain drive and high altitude risk, and recommend the standard safe 2N/3D North Sikkim circuit.
+   - PERMIT INVARIANTS:
+     * Nathula Pass: Strictly Indian citizens with valid Voter ID/Passport + 2 photos, applied 24-48h prior, closed Mondays & Tuesdays.
+     * Foreign nationals: Permitted in Gangtok, Pelling, Darjeeling, and Yumthang Valley (with guided permit); legally barred from Gurudongmar Lake and Nathula Pass.
    - FORMATTING:
      * Use clean **bold** for key highlights and simple bullet points (• or -).
      * Do NOT use horizontal rules (---) or giant ### headings.
@@ -467,7 +483,7 @@ async function consumeSSEStream(
 }
 
 /**
- * 1. Primary Engine: Groq LPU (openai/gpt-oss-120b with low reasoning -> failover qwen/qwen3.8-27b)
+ * 1. Primary Engine: Groq LPU (adaptive: ultra-fast qwen3.8-27b for conversational queries, gpt-oss-120b for multi-stop circuits)
  */
 async function callGroq(
   messages: ChatMessage[],
@@ -477,11 +493,22 @@ async function callGroq(
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error('GROQ_API_KEY not set');
 
-  const models: Array<{ id: string; extra?: Record<string, any> }> = [
-    { id: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } },
-    { id: 'qwen/qwen3.8-27b' }
-  ];
-  const systemPrompt = createSystemPrompt(userQuery);
+  const isItinerary = /\b(?:plan|itinerary|days?|nights?|circuit|route)\b/i.test(userQuery);
+  const models: Array<{ id: string; extra?: Record<string, any> }> = isItinerary
+    ? [
+        { id: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } },
+        { id: 'qwen/qwen3.8-27b' }
+      ]
+    : [
+        { id: 'qwen/qwen3.8-27b' },
+        { id: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } }
+      ];
+
+  const fullContextQuery = messages
+    .filter((m) => m.role === 'user')
+    .map((m) => m.content)
+    .join('; ');
+  const systemPrompt = createSystemPrompt(userQuery, fullContextQuery);
 
   const formattedMessages = [
     { role: 'system', content: systemPrompt },
@@ -568,7 +595,11 @@ async function callOpenRouter(
     'google/gemma-4-26b-a4b-it:free'
   ];
 
-  const systemPrompt = createSystemPrompt(userQuery);
+  const fullContextQuery = messages
+    .filter((m) => m.role === 'user')
+    .map((m) => m.content)
+    .join('; ');
+  const systemPrompt = createSystemPrompt(userQuery, fullContextQuery);
   const formattedMessages = [
     { role: 'system', content: systemPrompt },
     ...messages.map((m) => ({ role: m.role, content: maskCustomerPII(m.content) }))
@@ -643,7 +674,11 @@ async function callGeminiFree(
   if (!apiKey) throw new Error('GEMINI_API_KEY not configured');
 
   const model = 'gemini-3.5-flash-lite';
-  const systemPrompt = createSystemPrompt(userQuery);
+  const fullContextQuery = messages
+    .filter((m) => m.role === 'user')
+    .map((m) => m.content)
+    .join('; ');
+  const systemPrompt = createSystemPrompt(userQuery, fullContextQuery);
   const wantStream = Boolean(onDelta);
   const t0 = Date.now();
 

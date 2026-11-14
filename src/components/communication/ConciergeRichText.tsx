@@ -18,18 +18,22 @@ function isSafeUrl(url: string): boolean {
 
 /**
  * Parses inline markdown (**bold**, *italic*, `code`, [label](url)) safely into React nodes.
+ * Handles unclosed in-flight tokens gracefully during live SSE streaming.
  */
 function renderInline(line: string, isUser?: boolean): React.ReactNode[] {
   const tokens: React.ReactNode[] = [];
+  // Clean double or triple hyphens into em-dash
+  const cleanLine = line.replace(/\s*---+\s*/g, ' — ').replace(/\s*--\s*/g, ' — ');
+
   // Match [label](url), **bold**, *italic*, or `code`
   const pattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let keyIdx = 0;
 
-  while ((match = pattern.exec(line)) !== null) {
+  while ((match = pattern.exec(cleanLine)) !== null) {
     if (match.index > lastIndex) {
-      tokens.push(line.slice(lastIndex, match.index));
+      tokens.push(cleanLine.slice(lastIndex, match.index));
     }
 
     const token = match[0];
@@ -81,8 +85,21 @@ function renderInline(line: string, isUser?: boolean): React.ReactNode[] {
     lastIndex = pattern.lastIndex;
   }
 
-  if (lastIndex < line.length) {
-    tokens.push(line.slice(lastIndex));
+  if (lastIndex < cleanLine.length) {
+    const remaining = cleanLine.slice(lastIndex);
+    // If streaming an unclosed bold like `**Day 1: Arrive`, render smoothly as strong
+    const unclosedBold = remaining.match(/^(\s*)\*\*([^*]+)$/);
+    if (unclosedBold) {
+      if (unclosedBold[1]) tokens.push(unclosedBold[1]);
+      tokens.push(
+        <strong key={`b-stream-${keyIdx++}`} className={isUser ? 'font-bold text-white' : 'font-semibold text-[#0F2922]'}>
+          {unclosedBold[2]}
+        </strong>
+      );
+    } else {
+      // Strip any stray unmatched ** or ###
+      tokens.push(remaining.replace(/\*\*/g, '').replace(/###/g, ''));
+    }
   }
 
   return tokens;
