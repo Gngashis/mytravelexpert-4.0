@@ -204,7 +204,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Eastern Himalayan Destinations | Darjeeling, Sikkim, Dooars & Bhutan',
       description:
-        'Explore 12 Eastern Himalayan destinations across Sikkim, Darjeeling, Kalimpong, Zuluk, Dooars & Bhutan with altitudes, seasons, and tour links—plan your trip.',
+        'Explore 15 Eastern Himalayan & Northeast destinations across Sikkim, Darjeeling, Kalimpong, Zuluk, Dooars, Bhutan, Assam & Meghalaya—plan your trip.',
       ...getImageMeta('/images/himalayas/darjeeling.jpg'),
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -354,7 +354,7 @@ export const NOT_FOUND: RouteMeta = {
   breadcrumbs: [{ name: 'Home', path: '/' }]
 };
 
-/** Curated 140–160 char meta descriptions for all 12 destinations */
+/** Curated 140–160 char meta descriptions for all 15 destinations */
 const DESTINATION_META_DESCRIPTIONS: Record<string, { title: string; description: string }> = {
   'darjeeling-queen-of-the-himalayas': {
     title: 'Darjeeling Travel Guide, Toy Train & Tour Packages | MyTravelExpert',
@@ -420,6 +420,21 @@ const DESTINATION_META_DESCRIPTIONS: Record<string, { title: string; description
     title: 'Lachung & Yumthang Valley Travel Guide — North Sikkim | MyTravelExpert',
     description:
       'Plan your trip to Lachung (2,700 m) and Yumthang Valley of Flowers in North Sikkim with Zero Point permits. View 5N/6D and 6N/7D Sikkim packages and enquire.'
+  },
+  'assam-guwahati-kaziranga': {
+    title: 'Assam Travel Guide — Kaziranga Safaris & Kamakhya Temple | MyTravelExpert',
+    description:
+      'Explore Assam with one-horned rhino safaris in Kaziranga National Park, Kamakhya Temple in Guwahati & Brahmaputra river cruises. Custom circuits available.'
+  },
+  'meghalaya-shillong-cherrapunji': {
+    title: 'Meghalaya Travel Guide — Shillong, Cherrapunji & Living Bridges | MyTravelExpert',
+    description:
+      'Visit Meghalaya for the double-decker living root bridges, Nohkalikai Falls, Mawlynnong clean village & crystal Dawki river. Enquire for custom packages.'
+  },
+  'arunachal-pradesh-tawang-ziro': {
+    title: 'Arunachal Pradesh Travel Guide — Tawang Monastery & Ziro | MyTravelExpert',
+    description:
+      'Journey to Arunachal Pradesh across Sela Pass (13,700 ft) to Tawang Monastery, Madhuri Lake & pine-scented Ziro Valley. Full permit assistance included.'
   }
 };
 

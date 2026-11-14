@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, PACKAGES, DESTINATIONS, buildWhatsAppUrl, formatINR } from '../../data/businessData';
 import { saveSubmission } from '../../data/storage';
+import { submitEnquiry } from '../../services/enquiryService';
 
 export interface QuickEnquiryPayload {
   type?: 'package' | 'destination' | 'hotel' | 'taxi' | 'custom';
@@ -62,6 +63,7 @@ export const QuickEnquiryModal: React.FC = () => {
   const [specialRequests, setSpecialRequests] = useState('');
   const [validationError, setValidationError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const modalRef = useRef<HTMLDivElement>(null);
   const lastActiveElementRef = useRef<HTMLElement | null>(null);
@@ -187,36 +189,37 @@ export const QuickEnquiryModal: React.FC = () => {
       return;
     }
     setValidationError('');
+    setIsSubmitting(true);
 
-    const saved = saveSubmission({
-      type: payload.type === 'taxi' ? 'taxi_booking' : payload.type === 'hotel' ? 'hotel_booking' : 'package_booking',
+    submitEnquiry({
       customerName: travellerName || 'Himalayan Traveller',
-      email: travellerEmail,
       phone: travellerPhone,
-      subjectOrItem: payload.title || destination,
-      amountLabel: payload.priceLabel,
-      details: {
-        destination,
-        duration,
-        travelDate: travelDate || 'Flexible',
-        adults,
-        children,
-        hotelTier,
-        pickupHub,
-        specialRequests
+      email: travellerEmail,
+      enquiryType: payload.type === 'taxi' ? 'taxi' : payload.type === 'hotel' ? 'hotel' : 'package',
+      itemTitle: payload.title || destination,
+      destination,
+      duration,
+      travelDate: travelDate || 'Flexible',
+      adults,
+      children,
+      hotelTier,
+      pickupHub,
+      specialRequests
+    }).then((res) => {
+      setDraftId(res.leadId);
+      setSubmitted(true);
+      setStep(3);
+      setIsSubmitting(false);
+
+      try {
+        window.open(res.whatsappUrl, '_blank', 'noopener,noreferrer');
+      } catch {
+        // Popup blocked or not supported; user is on Step 3 with direct links & copy
       }
+    }).catch(() => {
+      setIsSubmitting(false);
+      setStep(3);
     });
-
-    setDraftId(saved.id);
-    setSubmitted(true);
-    setStep(3);
-
-    const url = buildWhatsAppUrl(buildEnquirySummary());
-    try {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } catch {
-      // Popup blocked or not supported; user is on Step 3 with direct links & copy
-    }
   };
 
   return (
@@ -640,9 +643,10 @@ export const QuickEnquiryModal: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="btn-himalayan-coral px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold"
+                  disabled={isSubmitting}
+                  className="btn-himalayan-coral px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold disabled:opacity-50"
                 >
-                  Stage &amp; Dispatch Request <ArrowRight className="w-4 h-4" />
+                  {isSubmitting ? 'Registering with Bagdogra Desk...' : 'Stage & Dispatch Request'} <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </>
@@ -651,14 +655,14 @@ export const QuickEnquiryModal: React.FC = () => {
               <div className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F]/30 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="px-3 py-1 rounded-full bg-[#0F2922] text-[#D96B27] font-mono-tech text-xs font-bold">
-                    Local Device Draft Ref: #{draftId || 'READY'}
+                    Bagdogra Desk Ref: #{draftId || 'READY'}
                   </span>
                   <span className="font-mono-tech text-xs text-[#0D7A6F] font-semibold">
                     Bagdogra Travel Desk
                   </span>
                 </div>
                 <h3 className="font-serif-display text-xl sm:text-2xl text-[#0F2922]">
-                  Your Itinerary Request is Ready
+                  Your Itinerary Request is Logged
                 </h3>
                 <p className="text-sm sm:text-base text-[#14211D] leading-relaxed">
                   <strong>Important Notice:</strong> To ensure direct local coordination, your request is compiled and saved locally on this device as a draft. Our Bagdogra desk receives and reviews your request once dispatched via WhatsApp, phone, or email below.

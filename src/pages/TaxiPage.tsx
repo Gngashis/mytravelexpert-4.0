@@ -19,6 +19,7 @@ import { TAXIS, COMPANY_INFO, buildWhatsAppUrl } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace, saveSubmission } from '../data/storage';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
+import { LuggageFitCalculator } from '../components/taxi/LuggageFitCalculator';
 
 const PUBLISHED_HUBS = [
   'Bagdogra Airport (IXB)',
@@ -625,6 +626,9 @@ export const TaxiPage: React.FC = () => {
             </div>
           </div>
         </section>
+
+        {/* Interactive Luggage & Mountain Vehicle Fit Guide */}
+        <LuggageFitCalculator />
 
         {/* Main Content: 17 Vehicles Grid + Live Fare Calculator & Booking Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">

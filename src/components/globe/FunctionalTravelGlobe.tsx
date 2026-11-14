@@ -418,7 +418,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       // Pulsating reticle for active selection
       const pulseGeom = new THREE.RingGeometry(3.0, 4.2, 28);
       const pulseMat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color('#FF704F'),
+        color: new THREE.Color('#D96B27'),
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0
@@ -459,11 +459,14 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     };
     window.addEventListener('resize', handleResize);
 
-    // 10. Animation Render Loop
-    let animationFrameId: number;
+    // 10. Animation Render Loop with Off-Screen Pause (Performance Optimization)
+    let animationFrameId: number = 0;
+    let isGlobeVisible = true;
+    let globeObserver: IntersectionObserver | null = null;
     const clock = (THREE as any).Timer ? new (THREE as any).Timer() : new THREE.Clock();
 
     const animate = () => {
+      if (!isGlobeVisible) return;
       animationFrameId = requestAnimationFrame(animate);
       if ((clock as any).update) (clock as any).update();
       const delta = (clock as any).getDelta ? (clock as any).getDelta() : 0.016;
@@ -510,7 +513,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
           const scale = 1.0 + wave * 0.9;
           ring.scale.set(scale, scale, 1);
           (ring.material as THREE.MeshBasicMaterial).opacity = (1 - wave) * 0.85;
-          (ring.material as THREE.MeshBasicMaterial).color.set('#FF704F');
+          (ring.material as THREE.MeshBasicMaterial).color.set('#D96B27');
         } else {
           (ring.material as THREE.MeshBasicMaterial).opacity = 0;
         }
@@ -521,7 +524,26 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
 
     animate();
 
+    // Observe visibility to eliminate idle CPU/GPU consumption off-screen
+    if (typeof IntersectionObserver !== 'undefined' && container) {
+      globeObserver = new IntersectionObserver(
+        ([entry]) => {
+          const visible = entry.isIntersecting;
+          if (visible && !isGlobeVisible) {
+            isGlobeVisible = true;
+            animationFrameId = requestAnimationFrame(animate);
+          } else if (!visible && isGlobeVisible) {
+            isGlobeVisible = false;
+            cancelAnimationFrame(animationFrameId);
+          }
+        },
+        { threshold: 0.05 }
+      );
+      globeObserver.observe(container);
+    }
+
     return () => {
+      if (globeObserver) globeObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
       if (globeGroupRef.current) {
@@ -677,17 +699,17 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     <section
       id="himalayas-interactive-map"
       data-testid="himalayan-map"
-      className={`py-12 sm:py-20 bg-[#071922] text-[#FBF9F4] border-y border-[#00C4B4]/25 relative overflow-hidden ${className}`}
+      className={`py-12 sm:py-20 bg-[#0F2922] text-[#FBF9F4] border-y border-[#0D7A6F]/30 relative overflow-hidden ${className}`}
     >
       {/* Background ambient lighting gradients */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#00C4B4]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#0D7A6F]/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#D96B27]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
         {/* Top Atlas Header Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#FBF9F4]/15">
           <div>
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#00A99D]/20 border border-[#00C4B4]/40 text-[#00C4B4] font-mono-tech text-[11px] uppercase tracking-[0.2em] mb-2.5">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#00A99D]/20 border border-[#0D7A6F]/40 text-[#0D7A6F] font-mono-tech text-[11px] uppercase tracking-[0.2em] mb-2.5">
               <GlobeIcon className="w-3.5 h-3.5" /> 3D Commercial Travel Globe · All 15 Himalayan Territories
             </div>
             <h2 className="font-serif-display text-4xl sm:text-6xl text-[#FBF9F4] leading-[0.95] tracking-tight">
@@ -708,8 +730,8 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                 onClick={() => setRegionFilter(tab)}
                 className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer ${
                   regionFilter === tab
-                    ? 'bg-[#00C4B4] text-[#071922] font-bold shadow-lg'
-                    : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#00C4B4]/20 border border-[#00C4B4]/30'
+                    ? 'bg-[#0D7A6F] text-[#071922] font-bold shadow-lg'
+                    : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#0D7A6F]/20 border border-[#0D7A6F]/30'
                 }`}
               >
                 {tab === 'All' ? 'All 15 Hubs' : tab}
@@ -720,9 +742,9 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               type="button"
               onClick={() => setIsRotating((r) => !r)}
               aria-label={isRotating ? 'Pause globe auto-rotation' : 'Resume globe auto-rotation'}
-              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FBF9F4]/10 hover:bg-[#00C4B4]/30 text-[#FBF9F4] border border-[#00C4B4]/30 font-mono-tech text-xs uppercase flex items-center gap-1.5 transition cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FBF9F4]/10 hover:bg-[#0D7A6F]/30 text-[#FBF9F4] border border-[#0D7A6F]/30 font-mono-tech text-xs uppercase flex items-center gap-1.5 transition cursor-pointer"
             >
-              {isRotating ? <Pause className="w-3.5 h-3.5 text-[#F5B82E]" /> : <Play className="w-3.5 h-3.5 text-[#00C4B4]" />}
+              {isRotating ? <Pause className="w-3.5 h-3.5 text-[#F5B82E]" /> : <Play className="w-3.5 h-3.5 text-[#0D7A6F]" />}
               <span className="hidden sm:inline">{isRotating ? 'Pause Orbit' : 'Resume Orbit'}</span>
             </button>
 
@@ -741,11 +763,11 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
         {/* Main 12-Column Layout: Left 7 Cols 3D Globe / Right 5 Cols Critical Destination Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-8">
           {/* Left 7 Columns: 3D Earth Globe Stage & Quick-Select Chips */}
-          <div className="lg:col-span-7 bg-[#0B2129] rounded-3xl p-4 sm:p-6 border-2 border-[#00C4B4]/35 shadow-2xl relative">
+          <div className="lg:col-span-7 bg-[#0A1D18] rounded-3xl p-4 sm:p-6 border-2 border-[#0D7A6F]/35 shadow-2xl relative">
             {/* Top Toolbar Telemetry */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#FBF9F4]/15">
               <div className="flex items-center gap-2 font-mono-tech text-xs">
-                <span className="px-3 py-1 rounded-md bg-[#00C4B4]/25 border border-[#00C4B4]/50 text-[#00C4B4] font-bold">
+                <span className="px-3 py-1 rounded-md bg-[#0D7A6F]/25 border border-[#0D7A6F]/50 text-[#0D7A6F] font-bold">
                   ACTIVE: {activeDest.name.split('–')[0].split('-')[0].trim()}
                 </span>
                 <span className="hidden sm:inline text-[#D96B27]">{activeDest.coordinates.label}</span>
@@ -757,7 +779,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                   type="button"
                   onClick={handleZoomIn}
                   aria-label="Zoom In 3D Globe"
-                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#00C4B4] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#0D7A6F] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
                   title="Zoom In"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -766,7 +788,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                   type="button"
                   onClick={handleZoomOut}
                   aria-label="Zoom Out 3D Globe"
-                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#00C4B4] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#0D7A6F] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
                   title="Zoom Out"
                 >
                   <ZoomOut className="w-4 h-4" />
@@ -778,7 +800,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
             {/* 3D WebGL Canvas Viewport */}
             <div
               ref={mountRef}
-              className="relative aspect-[760/520] w-full rounded-2xl bg-[#061720] border border-[#00C4B4]/30 overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center"
+              className="relative aspect-[760/520] w-full rounded-2xl bg-[#0A1D18] border border-[#0D7A6F]/30 overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center"
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
@@ -792,7 +814,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               ) : (
                 /* Accessible Graceful WebGL Fallback */
                 <div className="p-8 text-center space-y-4">
-                  <GlobeIcon className="w-16 h-16 text-[#00C4B4] mx-auto opacity-70 animate-pulse" />
+                  <GlobeIcon className="w-16 h-16 text-[#0D7A6F] mx-auto opacity-70 animate-pulse" />
                   <h3 className="font-serif-display text-2xl text-[#FBF9F4]">
                     Eastern Himalayas Geographic Gateway
                   </h3>
@@ -805,7 +827,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               {/* Floating Raycast Tooltip */}
               {hoveredMarker && tooltipPos && (
                 <div
-                  className="absolute pointer-events-none z-30 px-3.5 py-2.5 rounded-xl bg-[#071922]/95 backdrop-blur-md border border-[#00C4B4]/50 shadow-2xl text-left transition-all"
+                  className="absolute pointer-events-none z-30 px-3.5 py-2.5 rounded-xl bg-[#0F2922]/95 backdrop-blur-md border border-[#0D7A6F]/50 shadow-2xl text-left transition-all"
                   style={{
                     left: `${Math.min(mountRef.current?.clientWidth || 500 - 180, tooltipPos.x + 15)}px`,
                     top: `${Math.max(15, tooltipPos.y - 65)}px`
@@ -815,7 +837,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: hoveredMarker.color }} />
                     {hoveredMarker.name.split('–')[0].split('-')[0].trim()}
                   </div>
-                  <div className="text-[10px] font-mono-tech text-[#00C4B4] mt-0.5">
+                  <div className="text-[10px] font-mono-tech text-[#0D7A6F] mt-0.5">
                     {hoveredMarker.altitude} · {hoveredMarker.region}
                   </div>
                   <div className="text-[9.5px] font-mono-tech text-[#F5B82E] mt-0.5">
@@ -825,13 +847,13 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               )}
 
               {/* Bottom Flight & Regional Corridor Legend */}
-              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-[#071922]/90 backdrop-blur-md border border-[#FBF9F4]/15 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tech text-[#FBF9F4]/85">
+              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-[#0F2922]/90 backdrop-blur-md border border-[#FBF9F4]/15 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tech text-[#FBF9F4]/85">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center gap-1 text-[#F5B82E]">
                     <Plane className="w-3.5 h-3.5" /> Metro Feeder Arcs (DEL/CCU/BOM/BLR/GAU)
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[#00C4B4]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#00C4B4] inline-block" /> Sikkim, Bengal, Bhutan &amp; Northeast
+                  <span className="inline-flex items-center gap-1 text-[#0D7A6F]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0D7A6F] inline-block" /> Sikkim, Bengal, Bhutan &amp; Northeast
                   </span>
                 </div>
                 <span className="text-[#D96B27]">Click any pin or drag globe</span>
@@ -841,7 +863,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
             {/* All 15 Destination Quick-Select Chips (Connected to Region Filter Tabs) */}
             <div className="mt-5 pt-4 border-t border-[#FBF9F4]/15">
               <div className="flex items-center justify-between mb-2.5 font-mono-tech text-[10px] uppercase tracking-wider">
-                <span className="text-[#00C4B4]">
+                <span className="text-[#0D7A6F]">
                   SELECT ANY OF OUR {visibleDestinations.length} {regionFilter === 'All' ? 'HIMALAYAN TERRITORIES' : `${regionFilter.toUpperCase()} TERRITORIES`}
                 </span>
                 <span className="text-[#D96B27]">
@@ -861,7 +883,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                       className={`min-h-[44px] px-3 py-2 rounded-xl text-left font-mono-tech text-[11px] flex items-center justify-between gap-1.5 transition cursor-pointer ${
                         isSelected
                           ? 'bg-[#D96B27] text-[#FBF9F4] font-bold shadow-md scale-[1.02]'
-                          : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#00C4B4]/30 border border-[#FBF9F4]/10'
+                          : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#0D7A6F]/30 border border-[#FBF9F4]/10'
                       }`}
                     >
                       <span className="truncate">
@@ -879,7 +901,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
 
           {/* Right 5 Columns: CRITICAL PRESERVED DESTINATION & TOUR PACKAGES PANEL */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="rounded-3xl bg-[#FBF9F4] text-[#14211D] border-2 border-[#00C4B4]/40 shadow-2xl overflow-hidden">
+            <div className="rounded-3xl bg-[#FBF9F4] text-[#14211D] border-2 border-[#0D7A6F]/40 shadow-2xl overflow-hidden">
               {/* Destination Cover Photograph & Badges */}
               <div className="relative h-52 sm:h-56 overflow-hidden bg-[#14211D]">
                 <img
@@ -890,7 +912,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/95 via-[#0F2922]/35 to-transparent" />
 
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#00C4B4]/40">
+                  <span className="px-3 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#0D7A6F]/40">
                     {activeDest.country} · {activeDest.state_region}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-[10px] font-bold">

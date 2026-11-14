@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 
+let cachedEarthTexture: THREE.CanvasTexture | null = null;
+let cachedCloudTexture: THREE.CanvasTexture | null = null;
+
 /**
  * Procedural Realistic Earth Texture Generator for Three.js
  * Generates high-resolution equirectangular texture maps featuring:
- * - Deep oceanic bathymetric gradients (#081824 to #0a222f)
+ * - Deep oceanic bathymetric gradients (#081824 to #0F2922)
  * - Accurate world continental landmasses with special high-resolution focus on the Indian Subcontinent & Himalayas
  * - Hypsometric terrain relief (Emerald lowlands -> Ochre plateaus -> Brilliant Alpine Snow Caps across Kangchenjunga/Sikkim/Bhutan)
  * - Subtle graticule grid lines (Latitude & Longitude)
@@ -138,11 +141,11 @@ export function createRealisticEarthTexture(): THREE.CanvasTexture {
 
   // 1. Deep Oceanic Gradient with bathymetric shelf glow
   const oceanGrad = ctx.createLinearGradient(0, 0, 0, height);
-  oceanGrad.addColorStop(0, '#06131c'); // Arctic Navy
+  oceanGrad.addColorStop(0, '#0A1D18'); // Arctic Navy
   oceanGrad.addColorStop(0.3, '#081c26');
   oceanGrad.addColorStop(0.5, '#0a232f'); // Tropical Equatorial Deep Teal
   oceanGrad.addColorStop(0.7, '#081c26');
-  oceanGrad.addColorStop(1, '#06131c'); // Antarctic Navy
+  oceanGrad.addColorStop(1, '#0A1D18'); // Antarctic Navy
   ctx.fillStyle = oceanGrad;
   ctx.fillRect(0, 0, width, height);
 
@@ -165,7 +168,7 @@ export function createRealisticEarthTexture(): THREE.CanvasTexture {
   }
 
   // 2. Continents: Base Landmass Fill
-  ctx.fillStyle = '#0f3128'; // Deep Himalayan Pine & Evergreen Forest
+  ctx.fillStyle = '#18382E'; // Deep Himalayan Pine & Evergreen Forest
   CONTINENT_POLYGONS.forEach((poly) => {
     if (poly.length < 3) return;
     ctx.beginPath();
@@ -198,7 +201,7 @@ export function createRealisticEarthTexture(): THREE.CanvasTexture {
     const grad = ctx.createRadialGradient(gx, gy, 1, gx, gy, glacier.radius);
     grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
     grad.addColorStop(0.4, 'rgba(226, 248, 245, 0.85)');
-    grad.addColorStop(0.7, 'rgba(0, 196, 180, 0.45)');
+    grad.addColorStop(0.7, 'rgba(13, 122, 111, 0.35)');
     grad.addColorStop(1, 'rgba(15, 49, 40, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -207,7 +210,7 @@ export function createRealisticEarthTexture(): THREE.CanvasTexture {
   });
 
   // 5. Eastern Himalayan River Corridors (Teesta, Rangeet, Brahmaputra, Ganges)
-  ctx.strokeStyle = '#00C4B4';
+  ctx.strokeStyle = '#0D7A6F';
   ctx.lineWidth = 2.2;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -250,12 +253,12 @@ export function createRealisticEarthTexture(): THREE.CanvasTexture {
         const isHimalayas = lat >= 25 && lat <= 30 && lon >= 86 && lon <= 92;
 
         if (isHimalayas) {
-          dotCtx.fillStyle = 'rgba(245, 184, 46, 0.95)';
+          dotCtx.fillStyle = '#D96B27';
           dotCtx.beginPath();
           dotCtx.arc(x, y, 2.2, 0, Math.PI * 2);
           dotCtx.fill();
         } else {
-          dotCtx.fillStyle = 'rgba(0, 196, 180, 0.42)';
+          dotCtx.fillStyle = 'rgba(13, 122, 111, 0.40)';
           dotCtx.beginPath();
           dotCtx.arc(x, y, 1.3, 0, Math.PI * 2);
           dotCtx.fill();
@@ -325,5 +328,6 @@ export function createAtmosphericCloudTexture(): THREE.CanvasTexture {
   const texture = new THREE.CanvasTexture(canvas);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.ClampToEdgeWrapping;
+  cachedCloudTexture = texture;
   return texture;
 }

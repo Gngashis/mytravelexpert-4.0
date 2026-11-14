@@ -13,6 +13,7 @@
  */
 
 import { GoogleGenAI } from '@google/genai';
+import { enforceSecurity } from './_lib/security';
 
 export interface AudioTourRequest {
   destination?: string;
@@ -309,23 +310,23 @@ export default async function handler(req: any, res?: any): Promise<Response | v
     res.setHeader('Cache-Control', 'no-store, max-age=0');
   }
 
-  const method = isWebStandard ? req.method : req.method;
-
-  if (method === 'OPTIONS') {
+  const { pass, corsHeaders } = enforceSecurity(req, res, {
+    limit: 20,
+    windowMs: 60_000,
+    endpoint: 'ai-audio-tour'
+  });
+  if (!pass) {
     if (isWebStandard) {
-      return new Response(null, {
-        status: 204,
-        headers: {
-          'Access-Control-Allow-Origin': '*',
-          'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-          'Access-Control-Allow-Headers': 'Content-Type, Authorization'
-        }
+      const status = (req.method || '').toUpperCase() === 'OPTIONS' ? 204 : 429;
+      return new Response(status === 204 ? null : JSON.stringify({ ok: false, error: 'Rate limit exceeded' }), {
+        status,
+        headers: corsHeaders
       });
     }
-    res.statusCode = 204;
-    res.end();
     return;
   }
+
+  const method = (isWebStandard ? req.method : req.method || 'GET').toUpperCase();
 
   if (method === 'GET') {
     const info = {
@@ -350,8 +351,11 @@ export default async function handler(req: any, res?: any): Promise<Response | v
     if (isWebStandard) {
       return new Response(JSON.stringify(info), {
         status: 200,
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json', ...corsHeaders }
       });
+    }
+    for (const [k, v] of Object.entries(corsHeaders)) {
+      res.setHeader(k, v);
     }
     res.statusCode = 200;
     res.end(JSON.stringify(info));
@@ -436,10 +440,13 @@ export default async function handler(req: any, res?: any): Promise<Response | v
     if (isWebStandard) {
       return new Response(JSON.stringify(responsePayload), {
         status: 200,
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json', ...corsHeaders }
       });
     }
 
+    for (const [k, v] of Object.entries(corsHeaders)) {
+      res.setHeader(k, v);
+    }
     res.statusCode = 200;
     res.end(JSON.stringify(responsePayload));
   } catch (err: any) {
@@ -447,7 +454,15 @@ export default async function handler(req: any, res?: any): Promise<Response | v
       ok: false,
       error: err?.message || 'Failed to process Himalayan audio tour request'
     };
-    if (isWebStandard) return new Response(JSON.stringify(errObj), { status: 500 });
+    if (isWebStandard) {
+      return new Response(JSON.stringify(errObj), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json', ...corsHeaders }
+      });
+    }
+    for (const [k, v] of Object.entries(corsHeaders)) {
+      res.setHeader(k, v);
+    }
     res.statusCode = 500;
     res.end(JSON.stringify(errObj));
   }
