@@ -320,7 +320,7 @@ export const AtlasNavbar: React.FC = () => {
               }}
               aria-expanded={drawerOpen}
               aria-label="Toggle Atlas Navigation Drawer"
-              className={`min-h-[44px] px-2.5 sm:px-3.5 rounded-lg border flex items-center gap-2 text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em] font-medium transition-all duration-300 cursor-pointer shrink-0 ${
+              className={`min-h-[44px] px-3 sm:px-4 rounded-lg border flex items-center gap-2 text-sm uppercase tracking-[0.12em] font-semibold transition-all duration-300 cursor-pointer shrink-0 ${
                 drawerOpen
                   ? 'bg-[#D96B27] border-[#D96B27] text-[#0F2922] font-bold shadow'
                   : 'bg-[#FBF9F4]/10 border-[#FBF9F4]/25 text-[#FBF9F4] hover:border-[#D96B27] hover:bg-[#FBF9F4]/15'
@@ -337,7 +337,7 @@ export const AtlasNavbar: React.FC = () => {
             </button>
 
             <nav
-              className="hidden xl:flex items-center gap-0.5 text-[12.5px] font-normal text-[#FBF9F4]/90"
+              className="hidden xl:flex items-center gap-1 text-[14.5px] font-medium text-[#FBF9F4]/95"
               onMouseLeave={scheduleCloseAtlasPanel}
             >
               <button
@@ -462,25 +462,25 @@ export const AtlasNavbar: React.FC = () => {
             className="flex flex-col items-center text-center group shrink-0 px-2"
             aria-label="MyTravelExpert Home"
           >
-            <span className="font-serif-display text-xs sm:text-xl md:text-2xl font-semibold tracking-[0.10em] sm:tracking-[0.18em] uppercase text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors leading-none whitespace-nowrap block">
+            <span className="font-serif-display text-sm sm:text-xl md:text-2xl font-semibold tracking-[0.10em] sm:tracking-[0.18em] uppercase text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors leading-none whitespace-nowrap block">
               MYTRAVELEXPERT
             </span>
-            <span className="hidden sm:block font-mono-tech text-[8.5px] tracking-[0.24em] uppercase text-[#D96B27] mt-1 whitespace-nowrap">
+            <span className="hidden sm:block font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#D96B27] mt-1 whitespace-nowrap font-medium">
               {COMPANY_INFO.tagline} · IXB / SIKKIM / BHUTAN
             </span>
           </Link>
 
           {/* Right: Live IST Clock + Saved Shortlist + Primary CTA */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#FBF9F4]/8 border border-[#FBF9F4]/15 font-mono-tech text-[10.5px] text-[#EAE5DC] whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <span className="text-[#FBF9F4]/75">IXB</span>
-              <span className="text-[#FBF9F4] font-semibold">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 font-mono-tech text-xs text-[#FBF9F4] whitespace-nowrap font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              <span className="text-[#FBF9F4]/80">IXB</span>
+              <span className="text-[#FBF9F4] font-bold">
                 {istTime.hours}
                 <span className={colonVisible ? 'opacity-100' : 'opacity-25'}>:</span>
                 {istTime.minutes}
               </span>
-              <span className="text-[#D96B27]">IST</span>
+              <span className="text-[#D96B27] font-semibold">IST</span>
             </div>
 
             {/* Saved Shortlist Button (Place Saver #17 integration) */}
@@ -492,30 +492,30 @@ export const AtlasNavbar: React.FC = () => {
                 setDrawerOpen(false);
                 setSavedDrawerOpen(true);
               }}
-              className="flex relative min-w-[44px] min-h-[44px] px-2.5 sm:px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
+              className="flex relative min-w-[44px] min-h-[44px] px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
               title="Saved Himalayan Shortlist"
               aria-label="Open saved places shortlist"
             >
               <Bookmark className="w-4 h-4 text-[#D96B27]" />
-              <span className="text-xs font-mono-tech">{savedItems.length}</span>
+              <span className="text-xs sm:text-sm font-mono-tech font-bold">{savedItems.length}</span>
             </button>
 
             <a
               href={buildWhatsAppUrl('Hello MyTravelExpert! I want to plan a Darjeeling, Sikkim or Bhutan trip.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:flex min-h-[44px] px-3 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-600/40 transition-all items-center gap-1.5 text-xs font-medium shrink-0"
+              className="hidden md:flex min-h-[44px] px-3.5 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-600/40 transition-all items-center gap-1.5 text-xs sm:text-sm font-semibold shrink-0"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+              <MessageCircle className="w-4 h-4 text-emerald-400" />
               <span>WhatsApp</span>
             </a>
 
             <Link
               to="/planner"
-              className="min-h-[44px] px-3 sm:px-4 rounded-lg bg-[#D96B27] hover:bg-[#d88c59] text-[#0F2922] font-bold text-[11px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.12em] flex items-center justify-center gap-1 sm:gap-1.5 transition-all shadow-md shrink-0 whitespace-nowrap cursor-pointer"
+              className="min-h-[44px] px-3.5 sm:px-4 py-2 rounded-lg bg-[#D96B27] hover:bg-[#d88c59] text-[#0F2922] font-bold text-xs sm:text-sm uppercase tracking-[0.08em] sm:tracking-[0.12em] flex items-center justify-center gap-1 sm:gap-1.5 transition-all shadow-md shrink-0 whitespace-nowrap cursor-pointer"
             >
               <span>Book Now</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -547,7 +547,7 @@ export const AtlasNavbar: React.FC = () => {
             }`}
           >
             <div className="p-3.5 pr-2.5 flex flex-col justify-between border-r border-white/10">
-              <div className="text-[10.5px] tracking-[0.12em] uppercase text-white/35 px-2.5 pt-1.5 pb-1">
+              <div className="text-xs tracking-[0.12em] uppercase text-white/50 px-2.5 pt-1.5 pb-1 font-semibold">
                 Corridors
               </div>
               <div className="flex flex-col gap-0.5">
@@ -564,10 +564,10 @@ export const AtlasNavbar: React.FC = () => {
                       }`}
                     >
                       <div>
-                        <div className="text-[13.5px] font-normal text-white/95 tracking-[-0.01em] flex items-center gap-2">
+                        <div className="text-[14.5px] font-medium text-white/95 tracking-[-0.01em] flex items-center gap-2">
                           <span>{row.title}</span>
                         </div>
-                        <div className="text-[11.5px] text-white/45 mt-0.5">{row.sub}</div>
+                        <div className="text-xs text-white/60 mt-0.5">{row.sub}</div>
                       </div>
                       <span
                         className={`text-xs transition-all duration-200 ${
@@ -582,12 +582,12 @@ export const AtlasNavbar: React.FC = () => {
                   );
                 })}
               </div>
-              <div className="mt-1 pt-2.5 px-2.5 border-t border-white/10 flex items-center justify-between text-[11.5px] text-white/45">
+              <div className="mt-1 pt-2.5 px-2.5 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
                 <span>15 verified hubs</span>
                 <Link
                   to="/destinations"
                   onClick={() => setActivePanel(null)}
-                  className="text-white/85 hover:text-[#D96B27] transition-colors py-1"
+                  className="text-white/90 hover:text-[#D96B27] font-medium transition-colors py-1"
                 >
                   Explore all →
                 </Link>
@@ -603,22 +603,22 @@ export const AtlasNavbar: React.FC = () => {
                   className={`atlas-d-img ${discoverImgIdx === idx ? 'is-active active' : ''}`}
                 />
               ))}
-              <div className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full text-[10.5px] tracking-[0.08em] uppercase text-white/90 bg-black/45 backdrop-blur-md border border-white/15">
+              <div className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full text-xs tracking-[0.08em] uppercase text-white font-semibold bg-black/55 backdrop-blur-md border border-white/20">
                 {DISCOVER_ROWS[discoverImgIdx].badge}
               </div>
               <div className="absolute left-4 right-4 bottom-3.5 z-10 flex items-end justify-between">
                 <div>
-                  <div className="font-serif-display text-[22px] tracking-[-0.015em] text-white leading-tight">
+                  <div className="font-serif-display text-2xl tracking-[-0.015em] text-white leading-tight">
                     {DISCOVER_ROWS[discoverImgIdx].captionTitle}
                   </div>
-                  <div className="text-[11.5px] text-white/65 mt-0.5">
+                  <div className="text-xs sm:text-[13px] text-white/80 mt-0.5">
                     {DISCOVER_ROWS[discoverImgIdx].captionSub}
                   </div>
                 </div>
                 <Link
                   to={DISCOVER_ROWS[discoverImgIdx].path}
                   onClick={() => setActivePanel(null)}
-                  className="text-xs text-white/90 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 hover:bg-white/25 transition-colors"
+                  className="text-xs sm:text-sm font-medium text-white px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 hover:bg-white/30 transition-colors"
                 >
                   View →
                 </Link>
@@ -640,13 +640,13 @@ export const AtlasNavbar: React.FC = () => {
             }`}
           >
             <div className="flex items-center justify-between px-1 pb-2">
-              <span className="text-[10.5px] tracking-[0.12em] uppercase text-white/40">
+              <span className="text-xs tracking-[0.12em] uppercase text-white/60 font-semibold">
                 Curated 2026 — 16 Fixed Circuits
               </span>
               <Link
                 to="/packages"
                 onClick={() => setActivePanel(null)}
-                className="text-xs text-white/80 hover:text-[#D96B27] transition-colors py-1"
+                className="text-xs sm:text-sm font-medium text-white/90 hover:text-[#D96B27] transition-colors py-1"
               >
                 All journeys →
               </Link>
@@ -663,13 +663,13 @@ export const AtlasNavbar: React.FC = () => {
                   className="absolute inset-0 w-full h-full object-cover brightness-90 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080a0e]/90 via-[#080a0e]/25 to-transparent" />
-                <span className="relative z-10 text-[10px] tracking-[0.1em] uppercase text-white/65">
+                <span className="relative z-10 text-xs tracking-[0.1em] uppercase text-white/80 font-medium">
                   Sikkim · Darjeeling
                 </span>
-                <span className="relative z-10 font-serif-display text-[19px] text-white leading-tight mt-0.5">
+                <span className="relative z-10 font-serif-display text-xl text-white leading-tight mt-0.5">
                   Alpine &amp; Glacial Loops
                 </span>
-                <span className="relative z-10 text-[11.5px] text-white/60 mt-0.5">
+                <span className="relative z-10 text-xs sm:text-[13px] text-white/75 mt-0.5">
                   2N/3D to 6N/7D · Bespoke Circuits
                 </span>
               </Link>
@@ -685,13 +685,13 @@ export const AtlasNavbar: React.FC = () => {
                   className="absolute inset-0 w-full h-full object-cover brightness-90 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080a0e]/90 via-[#080a0e]/25 to-transparent" />
-                <span className="relative z-10 text-[10px] tracking-[0.1em] uppercase text-white/65">
+                <span className="relative z-10 text-xs tracking-[0.1em] uppercase text-white/80 font-medium">
                   Cross-Border · Royal Bhutan
                 </span>
-                <span className="relative z-10 font-serif-display text-[19px] text-white leading-tight mt-0.5">
+                <span className="relative z-10 font-serif-display text-xl text-white leading-tight mt-0.5">
                   Paro, Thimphu &amp; Dzongs
                 </span>
-                <span className="relative z-10 text-[11.5px] text-white/60 mt-0.5">
+                <span className="relative z-10 text-xs sm:text-[13px] text-white/75 mt-0.5">
                   3N/4D to 5N/6D · Permit Included
                 </span>
               </Link>
@@ -711,40 +711,40 @@ export const AtlasNavbar: React.FC = () => {
                   : ''
             }`}
           >
-            <div className="text-[10.5px] tracking-[0.12em] uppercase text-white/35 px-2.5 pt-1 pb-1">
+            <div className="text-xs tracking-[0.12em] uppercase text-white/50 px-2.5 pt-1 pb-1 font-semibold">
               Hospitality &amp; Transit
             </div>
             <Link
               to="/hotels"
               onClick={() => setActivePanel(null)}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] text-white/85 hover:bg-white/6 hover:text-white transition-colors"
+              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:bg-white/6 hover:text-white transition-colors"
             >
               <span>Partner Hotels &amp; Resorts</span>
-              <span className="text-[11px] text-white/35 font-mono-tech">06</span>
+              <span className="text-xs text-white/60 font-mono-tech">06</span>
             </Link>
             <Link
               to="/taxi"
               onClick={() => setActivePanel(null)}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] text-white/85 hover:bg-white/6 hover:text-white transition-colors"
+              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:bg-white/6 hover:text-white transition-colors"
             >
               <span>Mountain Taxi Fleet</span>
-              <span className="text-[11px] text-white/35 font-mono-tech">17</span>
+              <span className="text-xs text-white/60 font-mono-tech">17</span>
             </Link>
             <Link
               to="/planner"
               onClick={() => setActivePanel(null)}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] text-white/85 hover:bg-white/6 hover:text-white transition-colors"
+              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:bg-white/6 hover:text-white transition-colors"
             >
               <span>Travel Studio &amp; Planner</span>
-              <span className="text-[11px] text-[#D96B27] font-mono-tech">AI</span>
+              <span className="text-xs text-[#D96B27] font-mono-tech font-bold">AI</span>
             </Link>
             <Link
               to="/contact"
               onClick={() => setActivePanel(null)}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] text-white/85 hover:bg-white/6 hover:text-white transition-colors"
+              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:bg-white/6 hover:text-white transition-colors"
             >
               <span>Bagdogra (IXB) Desk</span>
-              <span className="text-[11px] text-[#D96B27] font-mono-tech">Mon–Sat 8AM–8PM</span>
+              <span className="text-xs text-[#D96B27] font-mono-tech">Mon–Sat 8AM–8PM</span>
             </Link>
           </div>
         </div>
@@ -762,7 +762,7 @@ export const AtlasNavbar: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start my-auto">
             {/* Left 7 Columns: Numbered Navigation Links with Sibling-Dimming Hover */}
             <div className="lg:col-span-7 flex flex-col">
-              <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#FBF9F4]/10 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#EAE5DC]/60">
+              <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#FBF9F4]/10 font-mono-tech text-xs uppercase tracking-[0.20em] text-[#EAE5DC]/80 font-medium">
                 <span>Directory · 01 — 07</span>
                 <span>Eastern Himalayas &amp; Bhutan</span>
               </div>
@@ -785,7 +785,7 @@ export const AtlasNavbar: React.FC = () => {
                       }`}
                     >
                       <div className="flex items-baseline gap-4 sm:gap-6">
-                        <span className="font-mono-tech text-xs text-[#D96B27] tracking-widest">
+                        <span className="font-mono-tech text-sm text-[#D96B27] font-bold tracking-widest">
                           {item.index}
                         </span>
                         <div>
@@ -794,12 +794,12 @@ export const AtlasNavbar: React.FC = () => {
                               {item.label}
                             </span>
                             {isActive && (
-                              <span className="px-2 py-0.5 text-[10px] font-mono-tech uppercase bg-[#D96B27]/20 text-[#D96B27] border border-[#D96B27]/40 rounded">
+                              <span className="px-2.5 py-0.5 text-xs font-mono-tech uppercase bg-[#D96B27]/20 text-[#D96B27] border border-[#D96B27]/40 rounded font-semibold">
                                 Active
                               </span>
                             )}
                           </div>
-                          <p className="text-xs sm:text-sm text-[#EAE5DC]/65 mt-0.5">
+                          <p className="text-sm sm:text-base text-[#EAE5DC]/80 mt-1">
                             {item.sublabel}
                           </p>
                         </div>
@@ -813,9 +813,9 @@ export const AtlasNavbar: React.FC = () => {
               </div>
 
               {/* Bottom Left: Verified Office & Admin Link */}
-              <div className="mt-8 pt-6 border-t border-[#FBF9F4]/10 flex flex-wrap items-center justify-between gap-4 text-xs text-[#EAE5DC]/75">
+              <div className="mt-8 pt-6 border-t border-[#FBF9F4]/10 flex flex-wrap items-center justify-between gap-4 text-sm text-[#EAE5DC]/85">
                 <div className="flex flex-col gap-1">
-                  <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D96B27]">
+                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#D96B27] font-semibold">
                     {COMPANY_INFO.office_label} · {COMPANY_INFO.operating_hours.mon_sat} (Sun Closed)
                   </span>
                   <span>{COMPANY_INFO.address}</span>
@@ -824,16 +824,16 @@ export const AtlasNavbar: React.FC = () => {
                   <Link
                     to="/terms"
                     onClick={() => setDrawerOpen(false)}
-                    className="min-h-[44px] px-3.5 py-2 rounded border border-[#FBF9F4]/15 hover:border-[#D96B27] transition-colors inline-flex items-center"
+                    className="min-h-[44px] px-3.5 py-2 rounded border border-[#FBF9F4]/15 hover:border-[#D96B27] transition-colors inline-flex items-center font-medium"
                   >
                     Terms &amp; Refund Policy
                   </Link>
                   <Link
                     to="/contact"
                     onClick={() => setDrawerOpen(false)}
-                    className="min-h-[44px] px-3.5 py-2 rounded bg-[#FBF9F4]/8 border border-[#D96B27]/40 text-[#D96B27] hover:bg-[#D96B27] hover:text-[#0F2922] transition-colors inline-flex items-center gap-1.5 font-mono-tech"
+                    className="min-h-[44px] px-3.5 py-2 rounded bg-[#FBF9F4]/8 border border-[#D96B27]/40 text-[#D96B27] hover:bg-[#D96B27] hover:text-[#0F2922] transition-colors inline-flex items-center gap-1.5 font-mono-tech font-semibold"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <ShieldCheck className="w-4 h-4" />
                     <span>Bagdogra Desk</span>
                   </Link>
                 </div>
@@ -851,10 +851,10 @@ export const AtlasNavbar: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922] via-transparent to-black/30" />
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full liquid-glass text-[11px] font-mono-tech uppercase tracking-wider text-[#FBF9F4]">
+                  <span className="px-3 py-1 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider text-[#FBF9F4] font-medium">
                     {activePreview.previewBadge}
                   </span>
-                  <span className="px-2.5 py-1 rounded bg-[#0F2922]/80 text-[10px] font-mono-tech text-[#D96B27] border border-[#D96B27]/30">
+                  <span className="px-2.5 py-1 rounded bg-[#0F2922]/80 text-xs font-mono-tech text-[#D96B27] border border-[#D96B27]/30">
                     {activePreview.previewCoords}
                   </span>
                 </div>
@@ -862,7 +862,7 @@ export const AtlasNavbar: React.FC = () => {
                   <p className="font-serif-display text-2xl text-[#FBF9F4]">
                     {activePreview.label}
                   </p>
-                  <p className="text-xs text-[#EAE5DC]/80">{activePreview.sublabel}</p>
+                  <p className="text-sm text-[#EAE5DC]/85 mt-0.5">{activePreview.sublabel}</p>
                 </div>
               </div>
 
@@ -881,7 +881,7 @@ export const AtlasNavbar: React.FC = () => {
                     className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[#D96B27] text-[#0F2922] font-semibold">
+                    <span className="font-mono-tech text-xs uppercase tracking-widest px-2.5 py-1 rounded bg-[#D96B27] text-[#0F2922] font-bold">
                       Featured 6N/7D
                     </span>
                     <ArrowUpRight className="w-4 h-4 text-[#FBF9F4]" />
@@ -890,7 +890,7 @@ export const AtlasNavbar: React.FC = () => {
                     <p className="font-serif-display text-lg text-[#FBF9F4] leading-snug">
                       Sikkim 6N-7D (Gangtok–Lachung–Lachen)
                     </p>
-                    <p className="font-mono-tech text-xs text-[#00C4B4] mt-0.5">
+                    <p className="font-mono-tech text-xs sm:text-[13px] text-[#00C4B4] mt-0.5 font-medium">
                       Bespoke Himalayan Circuit
                     </p>
                   </div>
@@ -909,7 +909,7 @@ export const AtlasNavbar: React.FC = () => {
                     className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[#FBF9F4]/15 text-[#FBF9F4]">
+                    <span className="font-mono-tech text-xs uppercase tracking-widest px-2.5 py-1 rounded bg-[#FBF9F4]/20 text-[#FBF9F4] font-semibold">
                       17 Mountain Vehicles
                     </span>
                     <Car className="w-4 h-4 text-[#D96B27]" />
@@ -918,7 +918,7 @@ export const AtlasNavbar: React.FC = () => {
                     <p className="font-serif-display text-lg text-[#FBF9F4] leading-snug">
                       IXB Airport &amp; NJP Rail Transfers
                     </p>
-                    <p className="font-mono-tech text-xs text-[#EAE5DC]/80 mt-0.5">
+                    <p className="font-mono-tech text-xs sm:text-[13px] text-[#EAE5DC]/85 mt-0.5">
                       Innova Crysta · Fortuner · Hiace
                     </p>
                   </div>
@@ -932,13 +932,13 @@ export const AtlasNavbar: React.FC = () => {
                   setDrawerOpen(false);
                   setSavedDrawerOpen(true);
                 }}
-                className="w-full mt-4 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#D96B27]/15 border border-[#D96B27]/30 text-[#D96B27] hover:bg-[#D96B27]/25 flex items-center justify-between font-mono-tech text-xs uppercase tracking-wider cursor-pointer"
+                className="w-full mt-4 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#D96B27]/15 border border-[#D96B27]/30 text-[#D96B27] hover:bg-[#D96B27]/25 flex items-center justify-between font-mono-tech text-sm font-semibold uppercase tracking-wider cursor-pointer"
               >
                 <div className="flex items-center gap-2">
                   <Bookmark className="w-4 h-4 text-[#D96B27]" />
                   <span>Saved Himalayan Shortlist</span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[#D96B27] text-[#0F2922] font-bold text-[10px]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#D96B27] text-[#0F2922] font-bold text-xs">
                   {savedItems.length} Saved
                 </span>
               </button>
@@ -954,10 +954,10 @@ export const AtlasNavbar: React.FC = () => {
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-[#FBF9F4]/12">
                 <div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D96B27]">
+                  <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#D96B27] font-semibold">
                     Place Saver Shortlist
                   </span>
-                  <h3 className="font-serif-display text-2xl">Saved Himalayan Places ({savedItems.length})</h3>
+                  <h3 className="font-serif-display text-2xl sm:text-3xl">Saved Himalayan Places ({savedItems.length})</h3>
                 </div>
                 <button
                   type="button"
@@ -970,10 +970,10 @@ export const AtlasNavbar: React.FC = () => {
               </div>
 
               {savedItems.length === 0 ? (
-                <div className="py-16 text-center text-[#EAE5DC]/60">
-                  <Bookmark className="w-10 h-10 mx-auto mb-3 text-[#D96B27]/60" />
-                  <p className="text-sm">Your shortlist is empty.</p>
-                  <p className="text-xs mt-1">
+                <div className="py-16 text-center text-[#EAE5DC]/70">
+                  <Bookmark className="w-10 h-10 mx-auto mb-3 text-[#D96B27]/70" />
+                  <p className="text-base font-medium">Your shortlist is empty.</p>
+                  <p className="text-sm mt-1">
                     Tap the Bookmark icon on any destination, tour package, hotel, or vehicle to save it here.
                   </p>
                 </div>
@@ -990,17 +990,17 @@ export const AtlasNavbar: React.FC = () => {
                         className="w-16 h-16 rounded-lg object-cover shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <span className="text-[10px] font-mono-tech uppercase text-[#D96B27]">
+                        <span className="text-xs font-mono-tech uppercase text-[#D96B27] font-semibold">
                           {item.kind}
                         </span>
                         <Link
                           to={item.slugOrLink}
                           onClick={() => setSavedDrawerOpen(false)}
-                          className="block text-sm font-medium text-[#FBF9F4] truncate hover:text-[#D96B27]"
+                          className="block text-sm sm:text-base font-medium text-[#FBF9F4] truncate hover:text-[#D96B27]"
                         >
                           {item.title}
                         </Link>
-                        <span className="text-xs font-mono-tech text-[#EAE5DC]/75">{item.priceLabel}</span>
+                        <span className="text-xs sm:text-sm font-mono-tech text-[#EAE5DC]/85">{item.priceLabel}</span>
                       </div>
                       <button
                         type="button"
@@ -1022,7 +1022,7 @@ export const AtlasNavbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleExportSavedToWhatsApp}
-                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#D96B27] text-[#0F2922] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#D96B27] text-[#0F2922] font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Send Shortlist to WhatsApp Desk</span>
@@ -1031,7 +1031,7 @@ export const AtlasNavbar: React.FC = () => {
               <Link
                 to="/planner"
                 onClick={() => setSavedDrawerOpen(false)}
-                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 text-[#FBF9F4] text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 text-[#FBF9F4] text-sm uppercase tracking-wider flex items-center justify-center gap-2 font-medium"
               >
                 <Compass className="w-4 h-4 text-[#D96B27]" />
                 <span>Open Travel Studio &amp; Planner</span>

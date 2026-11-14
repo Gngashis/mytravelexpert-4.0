@@ -396,14 +396,14 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
       <div className="rounded-[28px] border border-[#0F2922]/12 bg-white p-6 shadow-sm no-print">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#0F2922]/10">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-tech bg-[#0D7A6F]/10 text-[#0D7A6F] border border-[#0D7A6F]/20 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-mono-tech bg-[#0D7A6F]/10 text-[#0D7A6F] border border-[#0D7A6F]/20 mb-2">
               <Sparkles className="w-3.5 h-3.5 text-[#D96B27]" />
               Multi-Model AI Travel Planner &amp; Route Sequencer
             </div>
             <h2 className="font-serif-display text-2xl lg:text-3xl text-[#0F2922]">
               Himalayan Studio Itinerary Builder
             </h2>
-            <p className="text-sm text-[#0F2922]/70 mt-1 max-w-2xl">
+            <p className="text-base text-[#0F2922]/80 mt-1 max-w-2xl leading-relaxed">
               Geographically sequenced circuits across Darjeeling, Sikkim, Bhutan, and Northeast India. Zero guesswork, verified road transit times, and official desk quotation handoff.
             </p>
           </div>
@@ -412,7 +412,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             <button
               type="button"
               onClick={handlePrintPdf}
-              className="min-h-[44px] px-4 rounded-xl border border-[#0F2922]/20 hover:bg-[#FBF9F4] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 text-[#0F2922] transition cursor-pointer"
+              className="min-h-[46px] px-4 rounded-xl border border-[#0F2922]/20 hover:bg-[#FBF9F4] text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 text-[#0F2922] transition cursor-pointer"
               title="Print itinerary or save as PDF via high-resolution print stylesheet"
             >
               <FileDown className="w-4 h-4 text-[#0D7A6F]" /> Print / Save as PDF
@@ -420,7 +420,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             <button
               type="button"
               onClick={saveCurrentItinerary}
-              className="min-h-[44px] px-4 rounded-xl bg-[#0F2922] text-[#FBF9F4] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#153D35] transition shadow cursor-pointer"
+              className="min-h-[46px] px-4 rounded-xl bg-[#0F2922] text-[#FBF9F4] text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#153D35] transition shadow cursor-pointer"
             >
               <Save className="w-4 h-4 text-[#D96B27]" /> Save Draft
             </button>
@@ -430,13 +430,13 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
         {/* AI Prompt & Parameters Bar */}
         <div className="mt-6 grid gap-4 lg:grid-cols-12 items-end">
           <div className="lg:col-span-4 space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#0F2922]/70 flex items-center gap-1.5">
+            <label className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0F2922]/80 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#D96B27]" /> Primary Destination
             </label>
             <select
               value={destinationChoice}
               onChange={(e) => setDestinationChoice(e.target.value)}
-              className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-sm text-[#0F2922] focus:outline-none focus:ring-2 focus:ring-[#0D7A6F]"
+              className="w-full min-h-[46px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-base text-[#0F2922] focus:outline-none focus:ring-2 focus:ring-[#0D7A6F]"
             >
               <option value="Sikkim & Darjeeling">Sikkim &amp; Darjeeling Classic</option>
               <option value="North Sikkim Expedition">North Sikkim (Lachung, Yumthang &amp; Gurudongmar)</option>
@@ -449,7 +449,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
           </div>
 
           <div className="lg:col-span-2 space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#0F2922]/70 flex items-center gap-1.5">
+            <label className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0F2922]/80 flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5 text-[#0D7A6F]" /> Travellers
             </label>
             <input
@@ -458,12 +458,12 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               max={20}
               value={travellerCount}
               onChange={(e) => setTravellerCount(Math.max(1, parseInt(e.target.value) || 1))}
-              className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-sm text-[#0F2922]"
+              className="w-full min-h-[46px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-base text-[#0F2922]"
             />
           </div>
 
           <div className="lg:col-span-4 space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#0F2922]/70">
+            <label className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0F2922]/80">
               Trip Focus / Preferences
             </label>
             <input
@@ -471,7 +471,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               value={promptText}
               onChange={(e) => setPromptText(e.target.value)}
               placeholder="e.g. relaxed family pace, sunrise views, monastery visits"
-              className="w-full min-h-[44px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-sm text-[#0F2922]"
+              className="w-full min-h-[46px] rounded-xl border border-[#0F2922]/20 bg-[#FBF9F4] px-3.5 text-base text-[#0F2922]"
             />
           </div>
 
@@ -480,7 +480,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               type="button"
               disabled={isGenerating}
               onClick={handleAIGenerateFull}
-              className="w-full min-h-[44px] px-4 rounded-xl bg-[#D96B27] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-[#b85619] transition shadow cursor-pointer disabled:opacity-60"
+              className="w-full min-h-[46px] px-4 rounded-xl bg-[#D96B27] text-white text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-[#b85619] transition shadow cursor-pointer disabled:opacity-60"
             >
               <Sparkles className="w-4 h-4 animate-spin-slow" />
               {isGenerating ? 'Sequencing...' : 'AI Generate'}
@@ -489,7 +489,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
         </div>
 
         {aiStatusMessage && (
-          <div className="mt-4 p-3 rounded-xl bg-[#0D7A6F]/10 border border-[#0D7A6F]/20 text-xs text-[#0D7A6F] flex items-center justify-between">
+          <div className="mt-4 p-3 rounded-xl bg-[#0D7A6F]/10 border border-[#0D7A6F]/20 text-sm text-[#0D7A6F] flex items-center justify-between">
             <span className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#0D7A6F]" />
               {aiStatusMessage}
@@ -505,7 +505,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
         )}
 
         {saveSuccessMsg && (
-          <div className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+          <div className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-800 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             Itinerary saved successfully to your browser storage.
           </div>
@@ -523,7 +523,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
           <div className="p-6 rounded-[28px] border border-[#0F2922]/12 bg-[#FBF9F4] shadow-sm space-y-2">
             <div className="flex items-center justify-between gap-3">
               <div className="space-y-1">
-                <span className="text-xs uppercase tracking-widest font-mono-tech text-[#D96B27]">
+                <span className="text-xs sm:text-sm uppercase tracking-widest font-mono-tech text-[#D96B27] font-bold">
                   MyTravelExpert Operations Blueprint
                 </span>
                 <input
@@ -533,11 +533,11 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   className="font-serif-display text-2xl lg:text-3xl text-[#0F2922] bg-transparent border-b border-transparent hover:border-[#0F2922]/20 focus:border-[#0D7A6F] focus:outline-none w-full"
                 />
               </div>
-              <span className="px-3 py-1 rounded-full text-xs font-mono-tech bg-[#0F2922] text-[#FBF9F4] shrink-0">
+              <span className="px-3 py-1 rounded-full text-xs sm:text-sm font-mono-tech bg-[#0F2922] text-[#FBF9F4] shrink-0 font-medium">
                 {itineraryDays.length} Days · {safeTravellers} Guests
               </span>
             </div>
-            <p className="text-xs text-[#0F2922]/70 font-mono-tech">
+            <p className="text-xs sm:text-sm text-[#0F2922]/80 font-mono-tech">
               Circuit: {destinationChoice} · Official desk inquiry reference: MTE-DESK-IXB
             </p>
           </div>
@@ -552,14 +552,14 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 {/* Day Header */}
                 <div className="flex items-center justify-between gap-2 border-b border-[#0F2922]/10 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-full bg-[#0D7A6F] text-white text-xs font-bold flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-full bg-[#0D7A6F] text-white text-sm font-bold flex items-center justify-center">
                       {day.dayNumber}
                     </span>
                     <input
                       type="text"
                       value={day.title}
                       onChange={(e) => updateDay(idx, { title: e.target.value })}
-                      className="font-serif font-bold text-base text-[#0F2922] bg-transparent border-b border-transparent hover:border-[#0F2922]/20 focus:border-[#0D7A6F] focus:outline-none"
+                      className="font-serif font-bold text-lg text-[#0F2922] bg-transparent border-b border-transparent hover:border-[#0F2922]/20 focus:border-[#0D7A6F] focus:outline-none"
                     />
                   </div>
 
@@ -605,23 +605,23 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 </div>
 
                 {/* Day Details Grid */}
-                <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                <div className="grid gap-3 sm:grid-cols-2 text-sm">
                   <div>
-                    <label className="font-semibold text-[#0F2922]/70 block mb-1">Destination &amp; Corridor</label>
+                    <label className="font-bold text-xs sm:text-sm uppercase tracking-wider text-[#0F2922]/80 block mb-1">Destination &amp; Corridor</label>
                     <input
                       type="text"
                       value={day.destination}
                       onChange={(e) => updateDay(idx, { destination: e.target.value })}
-                      className="w-full min-h-[38px] rounded-lg border border-[#0F2922]/15 px-3 bg-[#FBF9F4] text-[#0F2922]"
+                      className="w-full min-h-[42px] rounded-lg border border-[#0F2922]/15 px-3 bg-[#FBF9F4] text-sm sm:text-base text-[#0F2922]"
                     />
                   </div>
                   <div>
-                    <label className="font-semibold text-[#0F2922]/70 block mb-1">Partner Mountain Stay</label>
+                    <label className="font-bold text-xs sm:text-sm uppercase tracking-wider text-[#0F2922]/80 block mb-1">Partner Mountain Stay</label>
                     <input
                       type="text"
                       value={day.hotel}
                       onChange={(e) => updateDay(idx, { hotel: e.target.value })}
-                      className="w-full min-h-[38px] rounded-lg border border-[#0F2922]/15 px-3 bg-[#FBF9F4] text-[#0F2922]"
+                      className="w-full min-h-[42px] rounded-lg border border-[#0F2922]/15 px-3 bg-[#FBF9F4] text-sm sm:text-base text-[#0F2922]"
                     />
                   </div>
                 </div>
@@ -629,13 +629,13 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 {/* Activities List */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#0D7A6F]">
+                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0D7A6F]">
                       Key Highlights &amp; Activities
                     </span>
                     <button
                       type="button"
                       onClick={() => addActivity(idx)}
-                      className="no-print text-xs text-[#0D7A6F] font-semibold hover:underline inline-flex items-center gap-1 cursor-pointer"
+                      className="no-print text-xs sm:text-sm text-[#0D7A6F] font-bold hover:underline inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Stop
                     </button>
@@ -652,12 +652,12 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                             newActs[actIdx] = e.target.value;
                             updateDay(idx, { activities: newActs });
                           }}
-                          className="flex-1 min-h-[34px] rounded-md border border-[#0F2922]/10 px-2.5 text-xs text-[#0F2922] bg-white focus:outline-none focus:border-[#0D7A6F]"
+                          className="flex-1 min-h-[38px] rounded-md border border-[#0F2922]/10 px-3 text-sm text-[#0F2922] bg-white focus:outline-none focus:border-[#0D7A6F]"
                         />
                         <button
                           type="button"
                           onClick={() => removeActivity(idx, actIdx)}
-                          className="no-print w-7 h-7 rounded-md border border-[#0F2922]/10 hover:bg-red-50 hover:text-red-600 text-[#0F2922]/50 inline-flex items-center justify-center cursor-pointer"
+                          className="no-print w-8 h-8 rounded-md border border-[#0F2922]/10 hover:bg-red-50 hover:text-red-600 text-[#0F2922]/50 inline-flex items-center justify-center cursor-pointer"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
@@ -667,15 +667,15 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 </div>
 
                 {/* Verified Operational Notes */}
-                <div className="p-3 rounded-xl bg-[#FBF9F4] border border-[#0F2922]/10 space-y-1">
-                  <span className="text-[11px] font-mono-tech uppercase tracking-wide text-[#0F2922]/60 block">
+                <div className="p-3.5 rounded-xl bg-[#FBF9F4] border border-[#0F2922]/10 space-y-1">
+                  <span className="text-xs font-mono-tech uppercase tracking-wide text-[#0F2922]/70 font-semibold block">
                     Operational Note &amp; Permits
                   </span>
                   <textarea
                     rows={2}
                     value={day.verifiedNotes}
                     onChange={(e) => updateDay(idx, { verifiedNotes: e.target.value })}
-                    className="w-full text-xs text-[#0F2922]/80 bg-transparent border-0 p-0 focus:ring-0 resize-none font-sans"
+                    className="w-full text-sm text-[#0F2922]/85 bg-transparent border-0 p-0 focus:ring-0 resize-none font-sans leading-relaxed"
                   />
                 </div>
               </article>
@@ -687,14 +687,14 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             <button
               type="button"
               onClick={addDay}
-              className="min-h-[44px] px-6 rounded-full border-2 border-dashed border-[#0D7A6F]/40 hover:border-[#0D7A6F] text-xs font-bold uppercase tracking-wider text-[#0D7A6F] inline-flex items-center gap-2 transition hover:bg-[#0D7A6F]/5 cursor-pointer"
+              className="min-h-[48px] px-6 rounded-full border-2 border-dashed border-[#0D7A6F]/40 hover:border-[#0D7A6F] text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0D7A6F] inline-flex items-center gap-2 transition hover:bg-[#0D7A6F]/5 cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add Next Journey Day
             </button>
           </div>
 
           {/* Printable Official Footer Notice */}
-          <div className="p-4 rounded-xl border border-[#0F2922]/20 text-[11px] text-[#0F2922]/80 space-y-1">
+          <div className="p-4 rounded-xl border border-[#0F2922]/20 text-xs sm:text-sm text-[#0F2922]/85 space-y-1 leading-relaxed">
             <strong className="block text-[#0F2922]">MyTravelExpert Official Bagdogra Operations Desk</strong>
             <p>Direct Coordination: WhatsApp +91 8001247778 · Email: infomytravelexpert4306@gmail.com</p>
             <p>All tour package and mountain vehicle quotes are personalized with transparent terms and verified room photos.</p>
@@ -705,16 +705,16 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
         <aside className="lg:col-span-5 space-y-6 no-print">
           {/* Official Handoff Card */}
           <div className="rounded-[28px] border border-[#0F2922]/12 bg-[#0F2922] text-[#FBF9F4] p-6 space-y-5 shadow-lg">
-            <div className="flex items-center gap-2 text-[#D96B27] font-mono-tech text-xs uppercase tracking-[0.2em]">
+            <div className="flex items-center gap-2 text-[#D96B27] font-mono-tech text-xs sm:text-sm uppercase tracking-[0.2em] font-bold">
               <ShieldCheck className="w-4 h-4" /> Official Desk Quotation
             </div>
 
             <div className="space-y-1">
-              <span className="text-xs text-white/70">Journey Status</span>
+              <span className="text-xs sm:text-sm text-white/75">Journey Status</span>
               <h3 className="text-2xl font-serif-display text-white">Bespoke Blueprint Ready</h3>
             </div>
 
-            <div className="grid gap-2.5 text-xs text-white/85 font-mono-tech border-y border-white/10 py-3.5">
+            <div className="grid gap-2.5 text-xs sm:text-sm text-white/90 font-mono-tech border-y border-white/10 py-3.5">
               <div className="flex justify-between">
                 <span>Party Size:</span>
                 <span className="text-white font-bold">{safeTravellers} Guests</span>
@@ -733,7 +733,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-xs text-white/75 leading-relaxed">
+            <p className="text-sm text-white/85 leading-relaxed">
               In accordance with our verified operational standards, zero prices are displayed online. Connect with our Bagdogra desk for an official itemized quotation including verified hotel room photos.
             </p>
 
@@ -741,13 +741,13 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               <button
                 type="button"
                 onClick={() => window.open(whatsappMessage, '_blank', 'noopener,noreferrer')}
-                className="min-h-[46px] rounded-full bg-[#D96B27] text-white inline-flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider hover:bg-[#b85619] transition cursor-pointer shadow"
+                className="min-h-[48px] rounded-full bg-[#D96B27] text-white inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#b85619] transition cursor-pointer shadow"
               >
                 <MessageSquare className="w-4 h-4" /> WhatsApp Quote
               </button>
               <a
                 href={emailMailto}
-                className="min-h-[46px] rounded-full bg-white/15 text-white inline-flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-wider hover:bg-white/25 transition cursor-pointer"
+                className="min-h-[48px] rounded-full bg-white/15 text-white inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-white/25 transition cursor-pointer"
               >
                 <Mail className="w-4 h-4" /> Email Quote
               </a>
@@ -761,7 +761,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 <FolderOpen className="w-5 h-5 text-[#0D7A6F]" />
                 Saved Itineraries
               </h3>
-              <span className="text-xs font-mono-tech text-[#0F2922]/60">
+              <span className="text-xs sm:text-sm font-mono-tech text-[#0F2922]/70">
                 {savedItineraries.length} Saved
               </span>
             </div>
@@ -771,15 +771,15 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 <div
                   key={item.id}
                   onClick={() => reopenItinerary(item)}
-                  className={`p-3 rounded-xl border text-left cursor-pointer transition flex items-center justify-between gap-3 ${
+                  className={`p-3.5 rounded-xl border text-left cursor-pointer transition flex items-center justify-between gap-3 ${
                     activeItineraryId === item.id
                       ? 'border-[#D96B27] bg-[#FFF6EE]'
                       : 'border-[#0F2922]/10 hover:bg-[#FBF9F4]'
                   }`}
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <p className="font-semibold text-xs text-[#0F2922] truncate">{item.title}</p>
-                    <p className="text-[11px] text-[#0F2922]/60 font-mono-tech">
+                    <p className="font-semibold text-sm text-[#0F2922] truncate">{item.title}</p>
+                    <p className="text-xs text-[#0F2922]/70 font-mono-tech">
                       {item.days.length} days · {item.travellers} guests · {item.savedAt}
                     </p>
                   </div>
@@ -794,7 +794,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 </div>
               ))}
               {savedItineraries.length === 0 && (
-                <p className="text-xs text-[#0F2922]/60 py-4 text-center">
+                <p className="text-sm text-[#0F2922]/70 py-4 text-center">
                   No saved drafts yet. Click "Save Draft" to store plans locally.
                 </p>
               )}
@@ -814,12 +814,12 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   to={item.slugOrLink}
                   className="rounded-xl border border-[#0F2922]/10 p-3 hover:bg-[#FBF9F4] block transition"
                 >
-                  <p className="font-medium text-xs text-[#0F2922]">{item.title}</p>
-                  <p className="text-[11px] text-[#0F2922]/60">{item.subtitle}</p>
+                  <p className="font-medium text-sm text-[#0F2922]">{item.title}</p>
+                  <p className="text-xs text-[#0F2922]/70">{item.subtitle}</p>
                 </Link>
               ))}
               {savedItems.length === 0 && (
-                <p className="text-xs text-[#0F2922]/60 py-2">Bookmark attractions across the site to access them here.</p>
+                <p className="text-sm text-[#0F2922]/70 py-2">Bookmark attractions across the site to access them here.</p>
               )}
             </div>
           </div>

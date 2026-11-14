@@ -39,6 +39,24 @@
   --font-mono: 'JetBrains Mono', monospace;
   --atlas-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --atlas-morph: 0.44s;
+
+  /* ============================================================================
+     PREMIUM HIMALAYAN TYPOGRAPHY SCALE (WCAG 2.1 AA/AAA READABLE)
+     Increases readability across all devices while preserving luxury brand identity.
+     ============================================================================ */
+  --text-micro: 0.75rem;          /* 12px: Minimum legible badge/timestamp */
+  --text-meta: 0.8125rem;         /* 13px: Subtitle, tag, secondary metadata */
+  --text-sub: 0.875rem;           /* 14px: Navigation, compact labels, breadcrumbs */
+  --text-interactive: 0.9375rem;   /* 15px: Buttons, form controls, tabs, chat */
+  --text-body: 1rem;              /* 16px: Standard paragraph text */
+  --text-body-lg: 1.0625rem;      /* 17px: Premium editorial paragraph text */
+  --text-lead: 1.125rem;          /* 18px: Section intro and lead editorial copy */
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-normal: 1.55;
+  --lh-relaxed: 1.68;
+  --lh-loose: 1.8;
 }
 
 html {
@@ -46,6 +64,8 @@ html {
   background-color: var(--cloud-white);
   color: var(--forest-abyss);
   font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -54,6 +74,8 @@ body {
   overflow-x: hidden;
   margin: 0;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: var(--lh-relaxed);
 }
 
 .font-serif-display {
@@ -80,10 +102,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 46px;
+  padding: 0.75rem 1.5rem;
   background: linear-gradient(135deg, #D96B27 0%, #C55E1F 100%);
   color: #FFFDF7;
+  font-size: var(--text-interactive);
   font-weight: 700;
+  letter-spacing: 0.08em;
   border-radius: 9999px;
   box-shadow: 0 10px 26px -6px rgba(217, 107, 39, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.32);
   transition: transform 0.22s var(--atlas-ease), box-shadow 0.22s ease, filter 0.22s ease;
@@ -106,10 +131,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 46px;
+  padding: 0.75rem 1.5rem;
   background: linear-gradient(135deg, #0D7A6F 0%, #08544D 100%);
   color: #FFFDF7;
+  font-size: var(--text-interactive);
   font-weight: 700;
+  letter-spacing: 0.08em;
   border-radius: 9999px;
   box-shadow: 0 10px 26px -6px rgba(13, 122, 111, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transition: transform 0.22s var(--atlas-ease), box-shadow 0.22s ease, filter 0.22s ease;
@@ -128,10 +156,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 46px;
+  padding: 0.75rem 1.5rem;
   background: linear-gradient(135deg, #D96B27 0%, #B85315 100%);
   color: #FFFDF7;
+  font-size: var(--text-interactive);
   font-weight: 700;
+  letter-spacing: 0.08em;
   border-radius: 9999px;
   box-shadow: 0 10px 26px -6px rgba(217, 107, 39, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   transition: transform 0.22s var(--atlas-ease), box-shadow 0.22s ease, filter 0.22s ease;
@@ -771,4 +802,138 @@ body {
 /* All homepage interactive MotionSites & 3D modules (#himalayan-globe, #map,
    #lakes, #wildlife, #trails, #wild-portal) remain visible and accessible in
    the homepage narrative flow per Master Directive Sections 7.1 & 7.2. */
+
+/* ============================================================================
+   TYPOGRAPHY UPGRADE & READABILITY ARCHITECTURE (WCAG 2.1 AA/AAA)
+   ============================================================================ */
+
+/* 1. Global Baseline Typography & Contrast */
+p {
+  line-height: var(--lh-relaxed);
+  text-wrap: pretty;
+}
+
+/* Ensure strong contrast across light parchment surfaces */
+.text-\[\#14211D\]\/75,
+.text-\[\#14211D\]\/80,
+.text-\[\#14211D\]\/70,
+.text-\[\#0F2922\]\/70 {
+  color: rgba(20, 33, 29, 0.88) !important;
+}
+
+/* Ensure strong contrast across dark monastery pine surfaces */
+.text-\[\#FBF9F4\]\/75,
+.text-\[\#FBF9F4\]\/80,
+.text-\[\#FBF9F4\]\/70,
+.text-\[\#EAE5DC\]\/65,
+.text-\[\#EAE5DC\]\/75,
+.text-white\/75,
+.text-white\/80 {
+  color: rgba(251, 249, 244, 0.90) !important;
+}
+
+/* 2. Atlas Navigation Bar Readability (Requirement 1: 14-16px) */
+#atlas-navbar nav a,
+#atlas-navbar nav button {
+  font-size: var(--text-nav);
+  letter-spacing: -0.01em;
+}
+
+#atlas-navbar .atlas-dd .atlas-panel .font-serif-display {
+  font-size: 1.1875rem; /* 19px */
+}
+
+/* 3. AI Concierge Chat Typography (Requirements 5 & 6: 15-16px messages & inputs) */
+[aria-label="MyTravelExpert Business Communication Desk"],
+.concierge-dialog {
+  font-family: var(--font-sans);
+}
+
+[aria-label="MyTravelExpert Business Communication Desk"] .whitespace-pre-line,
+[aria-label="MyTravelExpert Business Communication Desk"] [class*="rounded-2xl"][class*="p-3.5"] p {
+  font-size: 0.9375rem !important; /* 15px */
+  line-height: 1.62 !important;
+  letter-spacing: -0.01em !important;
+}
+
+@media (min-width: 640px) {
+  [aria-label="MyTravelExpert Business Communication Desk"] .whitespace-pre-line,
+  [aria-label="MyTravelExpert Business Communication Desk"] [class*="rounded-2xl"][class*="p-3.5"] p {
+    font-size: 1rem !important; /* 16px */
+  }
+}
+
+/* AI Concierge Chat Input & Placeholder (Requirement 6: 15–16px) */
+[aria-label="MyTravelExpert Business Communication Desk"] form input[type="text"],
+[aria-label="MyTravelExpert Business Communication Desk"] input[placeholder*="Ask about Sikkim"] {
+  font-size: 0.9375rem !important; /* 15px */
+  min-height: 46px !important;
+}
+
+@media (min-width: 640px) {
+  [aria-label="MyTravelExpert Business Communication Desk"] form input[type="text"],
+  [aria-label="MyTravelExpert Business Communication Desk"] input[placeholder*="Ask about Sikkim"] {
+    font-size: 1rem !important; /* 16px */
+  }
+}
+
+[aria-label="MyTravelExpert Business Communication Desk"] form input[type="text"]::placeholder,
+[aria-label="MyTravelExpert Business Communication Desk"] input[placeholder*="Ask about Sikkim"]::placeholder {
+  font-size: 0.9375rem !important; /* 15px */
+  color: rgba(15, 41, 34, 0.65) !important;
+}
+
+@media (min-width: 640px) {
+  [aria-label="MyTravelExpert Business Communication Desk"] form input[type="text"]::placeholder,
+  [aria-label="MyTravelExpert Business Communication Desk"] input[placeholder*="Ask about Sikkim"]::placeholder {
+    font-size: 1rem !important; /* 16px */
+  }
+}
+
+/* AI Concierge timestamps & action pills */
+[aria-label="MyTravelExpert Business Communication Desk"] [class*="font-mono-tech"][class*="text-\[10px\]"] {
+  font-size: 0.75rem !important; /* 12px */
+}
+
+[aria-label="MyTravelExpert Business Communication Desk"] button[class*="text-\[11px\]"],
+[aria-label="MyTravelExpert Business Communication Desk"] [class*="text-\[11px\]"] {
+  font-size: 0.8125rem !important; /* 13px */
+}
+
+/* AI Concierge WhatsApp & Email Desk Form Fields (Requirement 4) */
+[aria-label="MyTravelExpert Business Communication Desk"] form label {
+  font-size: 0.875rem !important; /* 14px */
+  font-weight: 600 !important;
+  color: #0F2922 !important;
+}
+
+[aria-label="MyTravelExpert Business Communication Desk"] form input,
+[aria-label="MyTravelExpert Business Communication Desk"] form select,
+[aria-label="MyTravelExpert Business Communication Desk"] form textarea {
+  font-size: 0.9375rem !important; /* 15px */
+  min-height: 44px !important;
+}
+
+[aria-label="MyTravelExpert Business Communication Desk"] form button[type="submit"] {
+  font-size: 0.875rem !important; /* 14px */
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  min-height: 46px !important;
+}
+
+/* 4. Form Labels, Inputs & Dropdowns Everywhere (Requirement 4) */
+label {
+  font-size: var(--text-sub);
+}
+
+select, input, textarea {
+  font-size: var(--text-interactive);
+}
+
+/* 5. Responsive WCAG Zoom 200% Safety */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents auto-zoom on iOS */
+  }
+}
 

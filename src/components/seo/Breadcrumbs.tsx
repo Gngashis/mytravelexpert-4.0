@@ -18,12 +18,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   const resolved = items || resolveRouteMeta(pathname).breadcrumbs;
   if (!resolved || resolved.length <= 1) return null;
 
-  const textMuted = variant === 'dark' ? 'text-[#FFFDF7]/75 hover:text-[#F5B82E]' : 'text-[#153D35]/70 hover:text-[#087F5B]';
-  const textActive = variant === 'dark' ? 'text-[#F5B82E]' : 'text-[#087F5B] font-semibold';
-  const sepColor = variant === 'dark' ? 'text-[#FFFDF7]/45' : 'text-[#153D35]/40';
+  const textMuted = variant === 'dark' ? 'text-[#FFFDF7]/85 hover:text-[#F5B82E]' : 'text-[#153D35]/85 hover:text-[#087F5B]';
+  const textActive = variant === 'dark' ? 'text-[#F5B82E] font-semibold' : 'text-[#087F5B] font-bold';
+  const sepColor = variant === 'dark' ? 'text-[#FFFDF7]/60' : 'text-[#153D35]/50';
 
   return (
-    <nav aria-label="Breadcrumb" className={`font-mono-tech text-xs uppercase tracking-wider ${className}`}>
+    <nav aria-label="Breadcrumb" className={`font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-medium ${className}`}>
       <ol className="flex flex-wrap items-center gap-1.5">
         {resolved.map((crumb, idx) => {
           const isLast = idx === resolved.length - 1;

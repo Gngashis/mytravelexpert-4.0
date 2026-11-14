@@ -297,7 +297,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
         <div className="flex justify-end pointer-events-auto">
           <Link
             to={mode === 'hotels' ? '/hotels' : '/packages'}
-            className="px-3.5 py-1.5 rounded-full bg-[#141312] text-[#F7F5F0] text-[10px] font-mono-tech uppercase tracking-[0.18em] hover:bg-[#C87D4B] hover:text-[#0B1118] transition-colors flex items-center gap-1.5"
+            className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#141312] text-[#F7F5F0] text-xs font-mono-tech uppercase tracking-[0.15em] font-semibold hover:bg-[#C87D4B] hover:text-[#0B1118] transition-colors flex items-center gap-1.5"
           >
             <span>{mode === 'hotels' ? 'All 6 Partner Hotels' : 'All 16 Packages'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -316,19 +316,19 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
 
       {/* Active Center Editorial Title & Price Callout (Top-Left of Stage) */}
       <div className="absolute top-20 left-6 sm:left-10 z-30 max-w-md pointer-events-none">
-        <span className="inline-block px-2.5 py-1 rounded bg-[#141312]/8 border border-[#141312]/12 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C87D4B] mb-2">
+        <span className="inline-block px-3 py-1 rounded-md bg-[#141312]/8 border border-[#141312]/12 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#C87D4B] font-bold mb-2">
           {currentSlide.badge}
         </span>
         <h3 className="font-serif-display text-2xl sm:text-4xl text-[#141312] leading-[1.05] tracking-tight">
           {currentSlide.title}
         </h3>
         <div className="mt-2.5 flex items-center gap-4 pointer-events-auto">
-          <span className="font-mono-tech text-sm sm:text-base font-semibold text-[#141312]">
+          <span className="font-mono-tech text-base sm:text-lg font-bold text-[#141312]">
             {currentSlide.price}
           </span>
           <Link
             to={currentSlide.href}
-            className="text-xs font-mono-tech uppercase tracking-[0.16em] text-[#C87D4B] hover:text-[#141312] underline underline-offset-4 transition-colors flex items-center gap-1"
+            className="text-xs sm:text-sm font-mono-tech uppercase tracking-[0.14em] font-semibold text-[#C87D4B] hover:text-[#141312] underline underline-offset-4 transition-colors flex items-center gap-1"
           >
             <span>Inspect {mode === 'hotels' ? 'Property' : 'Itinerary'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -476,7 +476,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             type="button"
             aria-label="Previous runway slide"
             onClick={() => stepRunway(-1)}
-            className="px-3 py-1.5 rounded-full border border-[#141312]/20 bg-[#F4F1EC]/70 hover:bg-[#141312] hover:text-[#F7F5F0] transition-colors text-[10px] cursor-pointer"
+            className="min-h-[36px] px-3.5 py-1.5 rounded-full border border-[#141312]/20 bg-[#F4F1EC]/70 hover:bg-[#141312] hover:text-[#F7F5F0] transition-colors text-xs font-semibold cursor-pointer"
           >
             ← Prev
           </button>
@@ -484,7 +484,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             type="button"
             aria-label="Next runway slide"
             onClick={() => stepRunway(1)}
-            className="px-3 py-1.5 rounded-full border border-[#141312]/20 bg-[#F4F1EC]/70 hover:bg-[#141312] hover:text-[#F7F5F0] transition-colors text-[10px] cursor-pointer"
+            className="min-h-[36px] px-3.5 py-1.5 rounded-full border border-[#141312]/20 bg-[#F4F1EC]/70 hover:bg-[#141312] hover:text-[#F7F5F0] transition-colors text-xs font-semibold cursor-pointer"
           >
             Next →
           </button>
@@ -521,14 +521,14 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
               }}
               className=" absolute left-0 top-0 w-[308px] h-[398px] bg-[#F4F1EC] rounded-[12px] p-4 flex flex-col justify-between shadow-[0_1px_0_rgba(255,255,255,0.7)_inset,0_18px_40px_-22px_rgba(20,19,18,0.18)] border border-[#141312]/8 will-change-transform cursor-pointer group hover:border-[#C87D4B] focus:outline-none focus:ring-2 focus:ring-[#C87D4B] transition-colors"
             >
-              <div className="flex items-start justify-between gap-2 text-[11px] leading-[1.25]">
+              <div className="flex items-start justify-between gap-2 text-xs leading-[1.3]">
                 <div>
-                  <div className="font-semibold text-[#141312] line-clamp-1 group-hover:text-[#C87D4B] transition-colors">
+                  <div className="font-semibold text-sm text-[#141312] line-clamp-1 group-hover:text-[#C87D4B] transition-colors">
                     {c.name}
                   </div>
-                  <div className="text-[#141312]/50 text-[10px] mt-0.5 line-clamp-1">{c.sub}</div>
+                  <div className="text-[#141312]/60 text-xs mt-0.5 line-clamp-1">{c.sub}</div>
                 </div>
-                <div className="font-mono-tech font-semibold text-[#141312] shrink-0">
+                <div className="font-mono-tech font-semibold text-xs text-[#141312] shrink-0">
                   {c.price}
                 </div>
               </div>
@@ -542,9 +542,9 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
                 />
               </div>
 
-              <div className="flex items-center justify-between text-[10px] tracking-[0.06em] uppercase font-mono-tech text-[#141312]/60">
-                <span className="truncate max-w-[185px]">{c.tag}</span>
-                <span className="px-2.5 py-1 rounded-full bg-[#141312]/8 text-[#141312] font-semibold group-hover:bg-[#C87D4B] group-hover:text-[#0B1118] transition-colors">
+              <div className="flex items-center justify-between text-xs tracking-[0.06em] uppercase font-mono-tech text-[#141312]/70">
+                <span className="truncate max-w-[185px] font-medium">{c.tag}</span>
+                <span className="px-3 py-1 rounded-full bg-[#141312]/8 text-[#141312] font-semibold group-hover:bg-[#C87D4B] group-hover:text-[#0B1118] transition-colors">
                   Explore →
                 </span>
               </div>

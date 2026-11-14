@@ -153,7 +153,7 @@ export const HotelsPage: React.FC = () => {
     <div className="min-h-screen bg-[#FBF9F4] text-[#14211D] pt-24 pb-24">
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 pb-8">
         <Breadcrumbs className="mb-4" />
-        <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#0D7A6F] font-bold block mb-2">
+        <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#0D7A6F] font-bold block mb-2">
           PARTNER HOSPITALITY CATALOGUE · 6 PROPERTIES IN SIKKIM &amp; DARJEELING
         </span>
         <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#14211D]">
@@ -161,21 +161,21 @@ export const HotelsPage: React.FC = () => {
             ? `${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})`
             : 'Hotels & Mountain Stays in Sikkim and Darjeeling'}
         </h1>
-        <p className="text-sm sm:text-base text-[#14211D]/80 mt-2 max-w-2xl">
+        <p className="text-base sm:text-lg text-[#14211D]/85 mt-2 max-w-2xl font-light leading-relaxed">
           {normalizedSlug
             ? activeHotel.description
             : 'Compare 6 partner properties across Gangtok, Darjeeling, Pelling, and Namchi with verified room categories, amenities, and Bagdogra desk booking support.'}
         </p>
 
         {/* Ethical Transparency Banner */}
-        <div className="mt-6 p-4 rounded-2xl bg-[#E2DBD0]/60 border border-[#14211D]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#14211D]/85">
+        <div className="mt-6 p-4 rounded-2xl bg-[#E2DBD0]/60 border border-[#14211D]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#14211D]/85 leading-relaxed">
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-[#0D7A6F] shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-[#0D7A6F] shrink-0" />
             <span>
               <strong>Visual Transparency Notice:</strong> Property visuals showcase regional mountain architectural styles and room categories. Authentic real-time room photography and bathroom inspection videos are provided directly via WhatsApp before booking confirmation.
             </span>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-[#0D7A6F]/10 text-[#0D7A6F] font-mono-tech text-[10px] font-bold shrink-0">
+          <span className="px-3 py-1 rounded-full bg-[#0D7A6F]/10 text-[#0D7A6F] font-mono-tech text-xs font-bold shrink-0">
             Verified Partner Stays
           </span>
         </div>
@@ -187,7 +187,7 @@ export const HotelsPage: React.FC = () => {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 pb-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#0D7A6F] font-bold block mb-2">
+            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#0D7A6F] font-bold block mb-2">
               3D PROPERTY LOOKBOOK · REGIONAL VISTAS &amp; SUITE MOODS
             </span>
             <h2 className="font-serif-display text-3xl sm:text-5xl leading-[0.95] tracking-tight text-[#14211D]">
@@ -199,10 +199,10 @@ export const HotelsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewMode('exterior')}
-              className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center ${
+              className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center ${
                 viewMode === 'exterior'
                   ? 'bg-[#0F2922] text-[#FBF9F4] shadow-sm font-bold'
-                  : 'text-[#14211D]/75 hover:text-[#14211D]'
+                  : 'text-[#14211D]/75 hover:text-[#14211D] font-medium'
               }`}
             >
               01 · Regional Vista Lookbook
@@ -210,10 +210,10 @@ export const HotelsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewMode('specs')}
-              className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center ${
+              className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center ${
                 viewMode === 'specs'
                   ? 'bg-[#0F2922] text-[#FBF9F4] shadow-sm font-bold'
-                  : 'text-[#14211D]/75 hover:text-[#14211D]'
+                  : 'text-[#14211D]/75 hover:text-[#14211D] font-medium'
               }`}
             >
               02 · Valley &amp; Suite Mood
@@ -249,26 +249,26 @@ export const HotelsPage: React.FC = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/95 via-[#0F2922]/30 to-transparent" />
                     <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                      <span className="px-2.5 py-1 rounded-full bg-[#0F2922]/80 backdrop-blur-md text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider">
+                      <span className="px-2.5 py-1 rounded-full bg-[#0F2922]/80 backdrop-blur-md text-[#FBF9F4] font-mono-tech text-xs uppercase tracking-wider font-medium">
                         {hotel.city}, {hotel.state}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-[10px] font-bold">
+                      <span className="px-2.5 py-1 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs font-bold">
                         Partner Stay
                       </span>
                     </div>
                     <div className="absolute bottom-4 left-4 right-4 text-[#FBF9F4]">
-                      <span className="font-mono-tech text-[9.5px] uppercase tracking-wider text-[#0D7A6F] block bg-white/90 px-2 py-0.5 rounded w-fit mb-1 font-semibold">
+                      <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] block bg-white/95 px-2.5 py-0.5 rounded w-fit mb-1 font-bold">
                         {hotel.image_caption}
                       </span>
                       <h3 className="font-serif-display text-2xl leading-tight mt-0.5">{hotel.name}</h3>
                       {hotel.also_known_as && (
-                        <p className="text-[11px] text-[#FBF9F4]/75">Also known as: {hotel.also_known_as}</p>
+                        <p className="text-xs text-[#FBF9F4]/80">Also known as: {hotel.also_known_as}</p>
                       )}
                       <div className="mt-2 pt-2 border-t border-[#FBF9F4]/15 flex items-baseline justify-between">
-                        <span className="font-mono-tech text-xs font-bold text-[#D96B27]">
+                        <span className="font-mono-tech text-xs sm:text-sm font-bold text-[#D96B27]">
                           Partner Stay
                         </span>
-                        <span className="font-mono-tech text-[10px] text-[#FBF9F4]/80">Rates on Enquiry</span>
+                        <span className="font-mono-tech text-xs text-[#FBF9F4]/85">Rates on Enquiry</span>
                       </div>
                     </div>
                   </div>
@@ -285,7 +285,7 @@ export const HotelsPage: React.FC = () => {
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
-              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#14211D]">
+              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-widest text-[#14211D] font-medium">
                 Property 0{activeIndex + 1} of 0{HOTELS.length} · Use ← / → Keys
               </span>
               <button
@@ -304,28 +304,28 @@ export const HotelsPage: React.FC = () => {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#E2DBD0] text-[#0F2922] font-mono-tech text-[10px] uppercase font-bold tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E2DBD0] text-[#0F2922] font-mono-tech text-xs uppercase font-bold tracking-wider">
                     {activeHotel.category} · {activeHotel.city}
                   </span>
-                  <span className="font-mono-tech text-[11px] text-[#0D7A6F] font-bold">
+                  <span className="font-mono-tech text-xs text-[#0D7A6F] font-bold">
                     Partner Property
                   </span>
                   {activeHotel.photos > 0 ? (
-                    <span className="px-2 py-0.5 rounded-full bg-[#0D7A6F]/15 text-[#0D7A6F] font-mono-tech text-[10px] font-semibold flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
+                    <span className="px-2 py-0.5 rounded-full bg-[#0D7A6F]/15 text-[#0D7A6F] font-mono-tech text-xs font-semibold flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
                       Verified Photos
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full bg-[#D96B27]/15 text-[#D96B27] font-mono-tech text-[10px] font-semibold flex items-center gap-1">
-                      <Camera className="w-3 h-3" />
+                    <span className="px-2 py-0.5 rounded-full bg-[#D96B27]/15 text-[#D96B27] font-mono-tech text-xs font-semibold flex items-center gap-1">
+                      <Camera className="w-3.5 h-3.5" />
                       Representative Visual
                     </span>
                   )}
                 </div>
                 <h3 className="font-serif-display text-3xl sm:text-4xl text-[#14211D] mt-1">{activeHotel.name}</h3>
                 {activeHotel.address && (
-                  <p className="text-xs text-[#14211D]/75 flex items-center gap-1 mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#0D7A6F] shrink-0" />
+                  <p className="text-xs sm:text-sm text-[#14211D]/80 flex items-center gap-1 mt-1 font-light">
+                    <MapPin className="w-4 h-4 text-[#D96B27] shrink-0" />
                     {activeHotel.address}
                   </p>
                 )}
@@ -356,24 +356,24 @@ export const HotelsPage: React.FC = () => {
               </button>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-[#F3EFE6] border border-[#14211D]/10 text-[11px] font-mono-tech text-[#0D7A6F] flex items-center gap-2">
-              <Camera className="w-3.5 h-3.5 shrink-0 text-[#D96B27]" />
+            <div className="p-2.5 rounded-xl bg-[#F3EFE6] border border-[#14211D]/10 text-xs font-mono-tech text-[#0D7A6F] flex items-center gap-2">
+              <Camera className="w-4 h-4 shrink-0 text-[#D96B27]" />
               <span>{activeHotel.image_caption} (Authentic room photos sent via WhatsApp on enquiry)</span>
             </div>
 
-            <p className="text-sm text-[#14211D]/85 leading-relaxed">{activeHotel.description}</p>
+            <p className="text-sm sm:text-base text-[#14211D]/85 leading-relaxed font-light">{activeHotel.description}</p>
 
             <div>
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold block mb-2">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold block mb-2">
                 PUBLISHED AMENITIES ({activeHotel.amenities.length})
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {activeHotel.amenities.map((am) => (
                   <span
                     key={am}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FBF9F4] border border-[#14211D]/10 text-xs text-[#14211D]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FBF9F4] border border-[#14211D]/10 text-xs sm:text-[13px] text-[#14211D]"
                   >
-                    <CheckCircle2 className="w-3 h-3 text-[#0D7A6F]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0D7A6F]" />
                     {am}
                   </span>
                 ))}
@@ -383,7 +383,7 @@ export const HotelsPage: React.FC = () => {
             {activeHotel.room_types && activeHotel.room_types.length > 0 && (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold">
+                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold">
                     SELECT ROOM TIER &amp; AMBIENCE
                   </span>
                 </div>
@@ -395,16 +395,16 @@ export const HotelsPage: React.FC = () => {
                         key={rt}
                         type="button"
                         onClick={() => setSelectedRoomType(rt)}
-                        className={`min-h-[46px] p-2.5 rounded-xl border text-left text-xs transition cursor-pointer flex flex-col justify-between ${
+                        className={`min-h-[46px] p-2.5 rounded-xl border text-left text-xs sm:text-sm transition cursor-pointer flex flex-col justify-between ${
                           isSelected
-                            ? 'bg-[#0F2922] text-[#FBF9F4] border-[#0F2922] shadow-sm'
-                            : 'bg-[#FBF9F4] text-[#14211D] border-[#14211D]/15 hover:border-[#0D7A6F]'
+                            ? 'bg-[#0F2922] text-[#FBF9F4] border-[#0F2922] shadow-sm font-semibold'
+                            : 'bg-[#FBF9F4] text-[#14211D] border-[#14211D]/15 hover:border-[#0D7A6F] font-medium'
                         }`}
                       >
                         <div className="flex items-center justify-between w-full">
                           <BedDouble className={`w-3.5 h-3.5 ${isSelected ? 'text-[#D96B27]' : 'text-[#0D7A6F]'}`} />
                         </div>
-                        <span className="font-medium block mt-1 leading-snug">{rt}</span>
+                        <span className="block mt-1 leading-snug">{rt}</span>
                       </button>
                     );
                   })}
@@ -414,10 +414,10 @@ export const HotelsPage: React.FC = () => {
 
             <div className="pt-4 border-t border-[#14211D]/10 flex items-center justify-between gap-2">
               <div>
-                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/60 block">
+                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#14211D]/70 block font-semibold">
                   AVAILABILITY STATUS
                 </span>
-                <span className="font-mono-tech text-lg font-bold text-[#14211D]">
+                <span className="font-mono-tech text-lg sm:text-xl font-bold text-[#14211D]">
                   Partner Stay Availability
                 </span>
               </div>
@@ -432,13 +432,13 @@ export const HotelsPage: React.FC = () => {
                       priceLabel: 'Partner Stay'
                     })
                   }
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold hover:brightness-110 transition cursor-pointer flex items-center"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold hover:brightness-110 transition cursor-pointer flex items-center"
                 >
                   Quick Quote
                 </button>
                 <a
                   href="#hotel-booking-form"
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold hover:brightness-110 transition flex items-center"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold hover:brightness-110 transition flex items-center"
                 >
                   Reserve ↓
                 </a>
@@ -452,14 +452,14 @@ export const HotelsPage: React.FC = () => {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-7 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-serif-display text-3xl text-[#14211D]">All 6 Partner Properties</h2>
+            <h2 className="font-serif-display text-3xl sm:text-4xl text-[#14211D]">All 6 Partner Properties</h2>
             <div className="flex flex-wrap gap-2">
               {cities.map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setSelectedCity(c)}
-                  className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs transition cursor-pointer flex items-center ${
+                  className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center ${
                     selectedCity === c
                       ? 'bg-[#0D7A6F] text-white font-bold'
                       : 'bg-[#F3EFE6] border border-[#14211D]/15 text-[#14211D] hover:bg-[#E2DBD0]'
@@ -499,30 +499,30 @@ export const HotelsPage: React.FC = () => {
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/90 via-transparent to-transparent" />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px]">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-xs font-medium">
                         {hotel.city}, {hotel.state}
                       </span>
-                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-[10px] font-bold">
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs font-bold">
                         Partner Stay
                       </span>
-                      <span className="absolute bottom-2.5 left-3 right-3 font-mono-tech text-[9.5px] text-[#0D7A6F] bg-white/90 px-2 py-0.5 rounded w-fit truncate font-semibold">
+                      <span className="absolute bottom-2.5 left-3 right-3 font-mono-tech text-xs text-[#0D7A6F] bg-white/95 px-2.5 py-0.5 rounded w-fit truncate font-semibold">
                         {hotel.image_caption}
                       </span>
                     </div>
                     <div className="p-5">
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="font-mono-tech text-[10px] uppercase font-bold text-[#0D7A6F] tracking-wider">
+                        <span className="font-mono-tech text-xs uppercase font-bold text-[#0D7A6F] tracking-wider">
                           {hotel.category}
                         </span>
-                        <span className="font-mono-tech text-[10px] text-[#D96B27] font-semibold">
+                        <span className="font-mono-tech text-xs text-[#D96B27] font-semibold">
                           EP / CP / MAP Available
                         </span>
                       </div>
-                      <h3 className="font-serif-display text-xl text-[#14211D]">{hotel.name}</h3>
-                      <p className="text-xs text-[#14211D]/75 mt-1 line-clamp-2">{hotel.description}</p>
+                      <h3 className="font-serif-display text-2xl text-[#14211D]">{hotel.name}</h3>
+                      <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 line-clamp-2 leading-relaxed">{hotel.description}</p>
 
                       {hotel.room_types && hotel.room_types.length > 0 && (
-                        <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px] font-mono-tech text-[#14211D]/85">
+                        <div className="mt-2.5 flex items-center gap-1.5 text-xs sm:text-[13px] font-mono-tech text-[#14211D]/85">
                           <BedDouble className="w-3.5 h-3.5 text-[#0D7A6F] shrink-0" />
                           <span className="truncate">Rooms: {hotel.room_types.join(' · ')}</span>
                         </div>
@@ -530,7 +530,7 @@ export const HotelsPage: React.FC = () => {
 
                       <div className="flex flex-wrap gap-1 mt-3">
                         {hotel.amenities.slice(0, 4).map((am) => (
-                          <span key={am} className="px-2 py-0.5 rounded bg-[#FBF9F4] border border-[#14211D]/10 text-[10px] text-[#14211D]">
+                          <span key={am} className="px-2.5 py-0.5 rounded bg-[#FBF9F4] border border-[#14211D]/10 text-xs text-[#14211D]">
                             {am}
                           </span>
                         ))}
@@ -540,7 +540,7 @@ export const HotelsPage: React.FC = () => {
                   <div className="px-5 py-3.5 bg-[#F3EFE6] border-t border-[#14211D]/10 flex items-center justify-between">
                     <div>
                       <span className="font-mono-tech text-xs font-bold text-[#0D7A6F] block uppercase tracking-wider">Partner Stay</span>
-                      <span className="font-mono-tech text-[11px] text-[#14211D]/75">Verified Room Inventory</span>
+                      <span className="font-mono-tech text-xs text-[#14211D]/75">Verified Room Inventory</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <button
@@ -554,7 +554,7 @@ export const HotelsPage: React.FC = () => {
                             priceLabel: 'Partner Stay'
                           });
                         }}
-                        className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-white font-mono-tech text-[11px] uppercase font-bold hover:brightness-110 transition cursor-pointer flex items-center"
+                        className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs sm:text-sm uppercase font-bold hover:brightness-110 transition cursor-pointer flex items-center"
                       >
                         Enquire Stay
                       </button>
@@ -569,22 +569,22 @@ export const HotelsPage: React.FC = () => {
         {/* Partner Hotel Booking Form */}
         <div className="lg:col-span-5" id="hotel-booking-form">
           <div className="sticky top-28 bg-white rounded-[28px] p-6 sm:p-8 border border-[#14211D]/15 shadow-xl">
-            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold block">
+            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold block">
               PARTNER HOTEL BOOKING DESK
             </span>
             <h2 className="font-serif-display text-2xl sm:text-3xl mt-1 text-[#14211D]">Reserve {activeHotel.name}</h2>
-            <p className="text-xs text-[#14211D]/75 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#14211D]/75 mt-0.5">
               {activeHotel.city}, {activeHotel.state} · Verified Partner Stay
             </p>
 
             {submittedHotelBooking ? (
               <div className="space-y-4 mt-6">
                 <div className="p-4 rounded-2xl bg-[#E2DBD0]/60 border border-[#0D7A6F]">
-                  <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs uppercase font-bold mb-1">
+                  <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                     <ShieldCheck className="w-4 h-4" />
                     Stay Enquiry Prepared · Ref {submittedHotelBooking.id}
                   </div>
-                  <p className="text-xs text-[#14211D]">
+                  <p className="text-xs sm:text-sm text-[#14211D] leading-relaxed">
                     Your stay enquiry for <strong>{activeHotel.name}</strong> ({selectedRoomType}) is prepared. Send it via WhatsApp to verify live room availability and request meal plans.
                   </p>
                 </div>
@@ -592,7 +592,7 @@ export const HotelsPage: React.FC = () => {
                   href={submittedHotelBooking.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full min-h-[48px] py-3.5 px-5 rounded-full bg-[#0D7A6F] text-white text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
+                  className="w-full min-h-[48px] py-3.5 px-5 rounded-full bg-[#0D7A6F] text-white text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Send Enquiry via WhatsApp ({COMPANY_INFO.phone_display})
@@ -600,7 +600,7 @@ export const HotelsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSubmittedHotelBooking(null)}
-                  className="w-full min-h-[44px] py-2 text-xs font-mono-tech text-[#14211D]/70 hover:text-[#14211D] cursor-pointer flex items-center justify-center"
+                  className="w-full min-h-[44px] py-2 text-xs sm:text-sm font-mono-tech text-[#14211D]/70 hover:text-[#14211D] cursor-pointer flex items-center justify-center font-semibold"
                 >
                   Modify Details
                 </button>
@@ -608,7 +608,7 @@ export const HotelsPage: React.FC = () => {
             ) : (
               <form onSubmit={handleHotelBookingSubmit} className="space-y-4 mt-5">
                 <div>
-                  <label htmlFor="hotel-property-select" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                  <label htmlFor="hotel-property-select" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                     Select Property
                   </label>
                   <select
@@ -619,7 +619,7 @@ export const HotelsPage: React.FC = () => {
                       const idx = HOTELS.findIndex((h) => h.slug === e.target.value);
                       if (idx >= 0) setActiveIndex(idx);
                     }}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm font-medium text-[#14211D]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base font-medium text-[#14211D]"
                   >
                     {HOTELS.map((h) => (
                       <option key={h.slug} value={h.slug}>
@@ -630,7 +630,7 @@ export const HotelsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="hotel-guest-fullname" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                  <label htmlFor="hotel-guest-fullname" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                     Full Name *
                   </label>
                   <input
@@ -641,13 +641,13 @@ export const HotelsPage: React.FC = () => {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Guest full name"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm text-[#14211D]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base text-[#14211D]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="hotel-guest-email" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                    <label htmlFor="hotel-guest-email" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                       Email Address *
                     </label>
                     <input
@@ -658,11 +658,11 @@ export const HotelsPage: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm text-[#14211D]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base text-[#14211D]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="hotel-guest-phone" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                    <label htmlFor="hotel-guest-phone" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                       Phone Number *
                     </label>
                     <input
@@ -673,14 +673,14 @@ export const HotelsPage: React.FC = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98XXX XXXXX"
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm text-[#14211D]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base text-[#14211D]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="hotel-check-in-input" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                    <label htmlFor="hotel-check-in-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                       Check In *
                     </label>
                     <input
@@ -689,11 +689,11 @@ export const HotelsPage: React.FC = () => {
                       required
                       value={checkIn}
                       onChange={(e) => setCheckIn(e.target.value)}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm text-[#14211D]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base text-[#14211D]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="hotel-check-out-input" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                    <label htmlFor="hotel-check-out-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                       Check Out *
                     </label>
                     <input
@@ -702,21 +702,21 @@ export const HotelsPage: React.FC = () => {
                       required
                       value={checkOut}
                       onChange={(e) => setCheckOut(e.target.value)}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm text-[#14211D]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base text-[#14211D]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="hotel-guests-select" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                    <label htmlFor="hotel-guests-select" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                       Guests
                     </label>
                     <select
                       id="hotel-guests-select"
                       value={guests}
                       onChange={(e) => setGuests(e.target.value)}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm text-[#14211D]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base text-[#14211D]"
                     >
                       {['1 Guest', '2 Guests', '3 Guests', '4 Guests', '5+ Guests'].map((g) => (
                         <option key={g} value={g}>
@@ -726,14 +726,14 @@ export const HotelsPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="hotel-rooms-select" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                    <label htmlFor="hotel-rooms-select" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                       Rooms
                     </label>
                     <select
                       id="hotel-rooms-select"
                       value={rooms}
                       onChange={(e) => setRooms(e.target.value)}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm text-[#14211D]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base text-[#14211D]"
                     >
                       {['1 Room', '2 Rooms', '3 Rooms', '4+ Rooms'].map((r) => (
                         <option key={r} value={r}>
@@ -745,7 +745,7 @@ export const HotelsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="hotel-guest-requests" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/80 mb-1 font-bold">
+                  <label htmlFor="hotel-guest-requests" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] mb-1 font-bold">
                     Special Requests
                   </label>
                   <textarea
@@ -755,20 +755,20 @@ export const HotelsPage: React.FC = () => {
                     value={specialRequests}
                     onChange={(e) => setSpecialRequests(e.target.value)}
                     placeholder="Kanchenjunga view room, extra mattress, early check-in..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm text-[#14211D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/15 text-sm sm:text-base text-[#14211D]"
                   />
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-[#F3EFE6] border border-[#14211D]/10 flex items-center justify-between">
-                  <span className="font-mono-tech text-xs text-[#14211D]">
+                  <span className="font-mono-tech text-xs sm:text-sm text-[#14211D]">
                     Stay Selection
                   </span>
-                  <span className="font-mono-tech text-xs font-bold text-[#0D7A6F]">{nightsCount} Night(s) · {rooms}</span>
+                  <span className="font-mono-tech text-xs sm:text-sm font-bold text-[#0D7A6F]">{nightsCount} Night(s) · {rooms}</span>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs uppercase tracking-widest font-bold hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs sm:text-sm uppercase tracking-widest font-bold hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>Request Stay Availability &amp; Quote</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -783,24 +783,24 @@ export const HotelsPage: React.FC = () => {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-16">
         <div className="rounded-3xl bg-[#F3EFE6] border border-[#14211D]/15 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 shadow-sm">
           <Link to="/packages" className="p-4 rounded-2xl bg-white border border-[#14211D]/10 hover:border-[#D96B27] transition min-h-[44px]">
-            <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold">16 Tour Circuits</span>
-            <h3 className="font-serif-display text-xl text-[#14211D] mt-1">Himalayan Tour Packages</h3>
-            <p className="text-xs text-[#14211D]/75 mt-1">Combine stays with 2N/3D to 6N/7D Sikkim, Darjeeling &amp; Bhutan packages.</p>
+            <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold">16 Tour Circuits</span>
+            <h3 className="font-serif-display text-xl sm:text-2xl text-[#14211D] mt-1">Himalayan Tour Packages</h3>
+            <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 leading-relaxed">Combine stays with 2N/3D to 6N/7D Sikkim, Darjeeling &amp; Bhutan packages.</p>
           </Link>
           <Link to="/destinations" className="p-4 rounded-2xl bg-white border border-[#14211D]/10 hover:border-[#D96B27] transition min-h-[44px]">
-            <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold">15 Destinations</span>
-            <h3 className="font-serif-display text-xl text-[#14211D] mt-1">Sikkim &amp; Darjeeling Guides</h3>
-            <p className="text-xs text-[#14211D]/75 mt-1">Explore Gangtok, Darjeeling, Pelling, Namchi, Lachung, and Zuluk.</p>
+            <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold">15 Destinations</span>
+            <h3 className="font-serif-display text-xl sm:text-2xl text-[#14211D] mt-1">Sikkim &amp; Darjeeling Guides</h3>
+            <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 leading-relaxed">Explore Gangtok, Darjeeling, Pelling, Namchi, Lachung, and Zuluk.</p>
           </Link>
           <Link to="/taxi" className="p-4 rounded-2xl bg-white border border-[#14211D]/10 hover:border-[#D96B27] transition min-h-[44px]">
-            <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold">17 Hill Vehicles</span>
-            <h3 className="font-serif-display text-xl text-[#14211D] mt-1">IXB &amp; NJP Airport Transfers</h3>
-            <p className="text-xs text-[#14211D]/75 mt-1">Book point-to-point mountain cabs from Bagdogra and NJP to your hotel.</p>
+            <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold">17 Hill Vehicles</span>
+            <h3 className="font-serif-display text-xl sm:text-2xl text-[#14211D] mt-1">IXB &amp; NJP Airport Transfers</h3>
+            <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 leading-relaxed">Book point-to-point mountain cabs from Bagdogra and NJP to your hotel.</p>
           </Link>
           <Link to="/contact" className="p-4 rounded-2xl bg-white border border-[#14211D]/10 hover:border-[#D96B27] transition min-h-[44px]">
-            <span className="font-mono-tech text-[10px] uppercase text-[#0D7A6F] font-bold">Direct Support</span>
-            <h3 className="font-serif-display text-xl text-[#14211D] mt-1">Contact Bagdogra Travel Desk</h3>
-            <p className="text-xs text-[#14211D]/75 mt-1">Request actual room photos, group rates, or custom MAP meal plans.</p>
+            <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold">Direct Support</span>
+            <h3 className="font-serif-display text-xl sm:text-2xl text-[#14211D] mt-1">Contact Bagdogra Travel Desk</h3>
+            <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 leading-relaxed">Request actual room photos, group rates, or custom MAP meal plans.</p>
           </Link>
         </div>
       </section>

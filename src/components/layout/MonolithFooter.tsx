@@ -47,8 +47,8 @@ export const MonolithFooter: React.FC = () => {
             </svg>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FBF9F4]/10 border border-[#D96B27]/40 text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#D96B27] mb-5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#0D7A6F]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FBF9F4]/10 border border-[#D96B27]/40 text-xs font-mono-tech uppercase tracking-[0.2em] text-[#D96B27] mb-5 font-semibold">
+            <ShieldCheck className="w-4 h-4 text-[#0D7A6F]" />
             <span>Bagdogra (IXB) Operations Desk · Darjeeling, Sikkim, Dooars &amp; Bhutan</span>
           </div>
 
@@ -63,7 +63,7 @@ export const MonolithFooter: React.FC = () => {
             Explore the Eastern Himalayas with Local Support
           </h2>
 
-          <p className="text-sm sm:text-base text-[#FBF9F4]/80 mt-4 max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-[#FBF9F4]/90 mt-4 max-w-2xl leading-relaxed">
             {COMPANY_INFO.footer_promise}
           </p>
 
@@ -77,7 +77,7 @@ export const MonolithFooter: React.FC = () => {
                   subtitle: 'Direct confirmation with our Bagdogra (IXB) operations desk'
                 })
               }
-              className="btn-himalayan-coral px-6 py-3.5 text-xs uppercase tracking-[0.16em] cursor-pointer"
+              className="btn-himalayan-coral px-6 py-3.5 text-xs sm:text-sm uppercase tracking-[0.12em] font-bold cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>Start Trip Enquiry</span>
@@ -85,7 +85,7 @@ export const MonolithFooter: React.FC = () => {
 
             <Link
               to="/packages"
-              className="btn-himalayan-teal px-6 py-3.5 text-xs uppercase tracking-[0.16em]"
+              className="btn-himalayan-teal px-6 py-3.5 text-xs sm:text-sm uppercase tracking-[0.12em] font-bold"
             >
               <span>Browse 16 Tour Packages</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -95,7 +95,7 @@ export const MonolithFooter: React.FC = () => {
               href={buildWhatsAppUrl('Hello! I want to explore bespoke travel packages.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] px-6 py-3.5 rounded-full bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/20 border border-[#D96B27]/40 text-[#FBF9F4] font-semibold text-xs uppercase tracking-[0.16em] flex items-center gap-2 transition-all cursor-pointer"
+              className="min-h-[44px] px-6 py-3.5 rounded-full bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/20 border border-[#D96B27]/40 text-[#FBF9F4] font-semibold text-xs sm:text-sm uppercase tracking-[0.12em] flex items-center gap-2 transition-all cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 text-[#D96B27]" />
               <span>WhatsApp +91 8001247778</span>
@@ -136,10 +136,10 @@ export const MonolithFooter: React.FC = () => {
                 <span className="font-mono-tech text-xs text-[#D96B27] px-2.5 py-1 rounded bg-[#D96B27]/15 border border-[#D96B27]/35 font-bold">
                   ASSURANCE {card.num}
                 </span>
-                <span className="font-mono-tech text-[11px] text-[#0D7A6F] font-semibold">{card.metric}</span>
+                <span className="font-mono-tech text-xs text-[#0D7A6F] font-bold">{card.metric}</span>
               </div>
-              <h3 className="font-serif-display text-2xl text-[#FBF9F4] mb-2">{card.title}</h3>
-              <p className="text-xs text-[#FBF9F4]/75 leading-relaxed">{card.desc}</p>
+              <h3 className="font-serif-display text-2xl sm:text-[26px] text-[#FBF9F4] mb-2">{card.title}</h3>
+              <p className="text-sm text-[#FBF9F4]/85 leading-relaxed">{card.desc}</p>
             </div>
           ))}
         </div>
@@ -147,13 +147,13 @@ export const MonolithFooter: React.FC = () => {
         {/* Seasonal Updates + Direct WhatsApp Strip */}
         <div className="mt-16 p-6 sm:p-8 rounded-2xl bg-[#0F2922] border border-[#D96B27]/40 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#D96B27] font-bold">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#D96B27] font-bold">
               Travel Updates &amp; Road Advisories
             </span>
             <h3 className="font-serif-display text-2xl sm:text-3xl text-[#FBF9F4] mt-1">
               Ask Us for Seasonal Sikkim, Darjeeling &amp; Bhutan Updates
             </h3>
-            <p className="text-xs text-[#FFFDF7]/80 mt-1">
+            <p className="text-sm text-[#FFFDF7]/90 mt-1 leading-relaxed">
               Message our Bagdogra operations desk directly for current Nathula / North Sikkim permit windows, road advisories, and custom itinerary planning.
             </p>
           </div>
@@ -162,25 +162,25 @@ export const MonolithFooter: React.FC = () => {
               href={buildWhatsAppUrl('Hello MyTravelExpert! Please share seasonal travel advisories and new package updates for the Eastern Himalayas.')}
               target="_blank"
               rel="noreferrer"
-              className="btn-himalayan-coral h-12 px-6 w-full text-xs uppercase tracking-wider"
+              className="btn-himalayan-coral h-12 px-6 w-full text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2"
             >
               <span>Ask Our Desk on WhatsApp</span>
-              <Send className="w-3.5 h-3.5" />
+              <Send className="w-4 h-4" />
             </a>
           </div>
         </div>
 
         {/* 5-Column Sitemap & Verified Corporate Office Directory */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mt-16 pt-12 border-t border-[#FBF9F4]/15 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mt-16 pt-12 border-t border-[#FBF9F4]/15 text-sm">
           {/* Col 1: Verified Contact Block */}
           <div className="lg:col-span-2 space-y-3 pr-4">
-            <div className="font-serif-display text-2xl tracking-[0.2em] uppercase text-[#FBF9F4] font-bold">
+            <div className="font-serif-display text-2xl sm:text-3xl tracking-[0.2em] uppercase text-[#FBF9F4] font-bold">
               MYTRAVELEXPERT
             </div>
-            <p className="text-[#D96B27] font-mono-tech text-[11px] uppercase tracking-wider font-semibold">
+            <p className="text-[#D96B27] font-mono-tech text-xs uppercase tracking-wider font-semibold">
               {COMPANY_INFO.tagline} · {COMPANY_INFO.office_label}
             </p>
-            <div className="space-y-2 text-[#FBF9F4]/85 pt-1">
+            <div className="space-y-2 text-[#FBF9F4]/90 pt-1 text-sm sm:text-[15px]">
               <p className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#0D7A6F] shrink-0 mt-0.5" />
                 <span>{COMPANY_INFO.address}</span>
@@ -209,7 +209,7 @@ export const MonolithFooter: React.FC = () => {
                 href={COMPANY_INFO.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-[#FBF9F4]/10 hover:bg-[#0D7A6F] text-[#FBF9F4] transition-colors font-mono-tech text-[11px]"
+                className="px-3.5 py-1.5 rounded-lg bg-[#FBF9F4]/10 hover:bg-[#0D7A6F] text-[#FBF9F4] transition-colors font-mono-tech text-xs font-medium"
               >
                 Facebook
               </a>
@@ -217,7 +217,7 @@ export const MonolithFooter: React.FC = () => {
                 href={COMPANY_INFO.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-[#FBF9F4]/10 hover:bg-[#D96B27] text-[#FBF9F4] transition-colors font-mono-tech text-[11px]"
+                className="px-3.5 py-1.5 rounded-lg bg-[#FBF9F4]/10 hover:bg-[#D96B27] text-[#FBF9F4] transition-colors font-mono-tech text-xs font-medium"
               >
                 Instagram (@mytravelexpert.in)
               </a>
@@ -225,7 +225,7 @@ export const MonolithFooter: React.FC = () => {
                 href={COMPANY_INFO.whatsapp_link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-[#0D7A6F] text-[#FBF9F4] border border-[#0D7A6F]/40 hover:brightness-110 transition-colors font-mono-tech text-[11px] font-semibold"
+                className="px-3.5 py-1.5 rounded-lg bg-[#0D7A6F] text-[#FBF9F4] border border-[#0D7A6F]/40 hover:brightness-110 transition-colors font-mono-tech text-xs font-bold"
               >
                 WhatsApp Desk
               </a>
@@ -234,10 +234,10 @@ export const MonolithFooter: React.FC = () => {
 
           {/* Col 2: Destinations */}
           <div>
-            <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#0D7A6F] font-bold mb-4">
+            <h3 className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#0D7A6F] font-bold mb-4">
               15 Destinations
             </h3>
-            <ul className="space-y-2 text-[#FBF9F4]/80">
+            <ul className="space-y-2 text-[#FBF9F4]/85 text-sm">
               {DESTINATIONS.slice(0, 8).map((d) => (
                 <li key={d.slug}>
                   <Link to={`/destinations/${d.slug}`} className="hover:text-[#D96B27] transition-colors">
@@ -255,10 +255,10 @@ export const MonolithFooter: React.FC = () => {
 
           {/* Col 3: Popular Tour Packages */}
           <div>
-            <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#0D7A6F] font-bold mb-4">
+            <h3 className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#0D7A6F] font-bold mb-4">
               Featured Packages
             </h3>
-            <ul className="space-y-2 text-[#FBF9F4]/80">
+            <ul className="space-y-2 text-[#FBF9F4]/85 text-sm">
               {PACKAGES.slice(0, 7).map((p) => (
                 <li key={p.slug}>
                   <Link to={`/packages/${p.slug}`} className="hover:text-[#D96B27] transition-colors line-clamp-1">
@@ -276,10 +276,10 @@ export const MonolithFooter: React.FC = () => {
 
           {/* Col 4: Stays, Fleet & Legal */}
           <div>
-            <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#0D7A6F] font-bold mb-4">
+            <h3 className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#0D7A6F] font-bold mb-4">
               Stays, Fleet &amp; Policies
             </h3>
-            <ul className="space-y-2 text-[#FBF9F4]/80">
+            <ul className="space-y-2 text-[#FBF9F4]/85 text-sm">
               {HOTELS.slice(0, 4).map((h) => (
                 <li key={h.slug}>
                   <Link to={`/hotels/${h.slug}`} className="hover:text-[#D96B27] transition-colors">
@@ -327,7 +327,7 @@ export const MonolithFooter: React.FC = () => {
         </div>
 
         {/* Bottom Legal & Status Bar */}
-        <div className="mt-12 pt-6 border-t border-[#FBF9F4]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-tech text-[#FBF9F4]/70">
+        <div className="mt-12 pt-6 border-t border-[#FBF9F4]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-tech text-[#FBF9F4]/80">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#0D7A6F]" />
             <span>© 2026 MyTravelExpert. All rights reserved. Jurisdiction: Siliguri, West Bengal.</span>
