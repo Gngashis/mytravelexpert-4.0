@@ -38,7 +38,7 @@ export const MagazineIndexPage: React.FC = () => {
             <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#C87D4B] block mb-2 font-bold">
               MYTRAVELEXPERT EDITORIAL JOURNAL · EASTERN HIMALAYAN TRAVEL GUIDES
             </span>
-            <h1 className="font-serif text-4xl sm:text-6xl leading-[0.95] tracking-tight">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight">
               Eastern Himalayan Travel Journal &amp; Field Guides
             </h1>
           </div>
@@ -236,7 +236,7 @@ export const MagazineDetailPage: React.FC = () => {
         <div className="relative z-10 max-w-4xl mx-auto w-full space-y-4">
           <Breadcrumbs variant="dark" />
 
-          <h1 className="font-serif text-4xl sm:text-6xl leading-[0.96]">{article.title}</h1>
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] leading-[1.08]">{article.title}</h1>
           <p className="text-base sm:text-lg text-white/90 leading-relaxed">{article.subtitle}</p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs sm:text-sm text-white/75">

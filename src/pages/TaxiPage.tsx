@@ -372,7 +372,7 @@ export const TaxiPage: React.FC = () => {
               <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D96B27] block font-semibold">
                 CROSS-BORDER TRANSIT TELEMETRY · 17 FLEET VEHICLES
               </span>
-              <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#FBF9F4]">
+              <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#FBF9F4]">
                 Bagdogra (IXB), Sikkim, Darjeeling &amp; Bhutan Fleet.
               </h1>
               <p className="text-base sm:text-lg text-[#FBF9F4]/90 leading-relaxed font-light">

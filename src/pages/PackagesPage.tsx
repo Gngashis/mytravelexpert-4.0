@@ -209,7 +209,7 @@ export const PackagesIndexPage: React.FC = () => {
             <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D96B27] block mb-3 font-semibold">
               HIMALAYAN EXPEDITIONS · ALL 16 TOUR PACKAGES
             </span>
-            <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.96] tracking-tight mb-4 text-[#FBF9F4]">
+            <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-tight mb-4 text-[#FBF9F4]">
               Eastern Himalayas &amp; Bhutan Circuit Catalogue.
             </h1>
             <p className="text-base sm:text-lg text-[#FBF9F4]/90 leading-relaxed font-light">
@@ -712,7 +712,7 @@ export const PackageDetailPage: React.FC = () => {
             <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#0F2922]/90 border border-[#D96B27]/70 text-[#FBF9F4] font-mono-tech text-xs sm:text-sm font-bold uppercase tracking-widest shadow-sm">
               CURATED HIMALAYAN EXPEDITION · {nightsCount} NIGHTS / {pkg.days.length} DAYS
             </span>
-            <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#FBF9F4]">
+            <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight text-[#FBF9F4]">
               {pkg.name}
             </h1>
             <p className="text-base sm:text-lg text-[#FBF9F4]/90 max-w-3xl leading-relaxed font-light">{pkg.overview}</p>

@@ -98,7 +98,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div className="relative z-10 space-y-4">
-              <h1 className="font-serif text-4xl sm:text-5xl leading-[0.95] text-white">
+              <h1 className="font-serif text-3xl sm:text-5xl leading-[1.08] text-white">
                 Contact MyTravelExpert — Bagdogra Travel Desk
               </h1>
               <p className="text-sm sm:text-base text-white/85 leading-relaxed">
@@ -345,7 +345,7 @@ export const AboutPage: React.FC = () => {
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#C87D4B] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold">
               OUR STORY &amp; FIELD OPERATIONS · BAGDOGRA HEADQUARTERS
             </span>
-            <h1 className="font-serif text-4xl sm:text-6xl leading-[0.95] tracking-tight text-white">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-white">
               About MyTravelExpert — Bagdogra (IXB) Himalayan Travel Desk
             </h1>
             <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
@@ -463,7 +463,7 @@ export const TermsPage: React.FC = () => {
           <span className="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#C87D4B] flex items-center gap-2 font-bold">
             <Scale className="w-4 h-4" /> LEGAL &amp; BOOKING TERMS
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl mt-2">Terms &amp; Conditions</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl mt-2 leading-[1.15]">Terms &amp; Conditions</h1>
           <p className="font-mono text-xs sm:text-sm text-white/70 mt-2">
             Published Date: {VERIFIED_POLICIES.last_updated} · Governing Jurisdiction: Siliguri, West Bengal
           </p>
@@ -542,7 +542,7 @@ export const PrivacyPage: React.FC = () => {
           <span className="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#C87D4B] flex items-center gap-2 font-bold">
             <Lock className="w-4 h-4" /> PRIVACY POLICY
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl mt-2">Privacy Policy</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl mt-2 leading-[1.15]">Privacy Policy</h1>
           <p className="font-mono text-xs sm:text-sm text-white/70 mt-2">
             Last Updated: {VERIFIED_POLICIES.last_updated} · MyTravelExpert (Bagdogra, Darjeeling)
           </p>

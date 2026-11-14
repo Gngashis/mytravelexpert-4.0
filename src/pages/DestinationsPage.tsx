@@ -102,7 +102,7 @@ export const DestinationsIndexPage: React.FC = () => {
             <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
               15 Eastern Himalayan Destinations · Sikkim, Darjeeling, Dooars, Bhutan, Assam, Meghalaya &amp; Arunachal Pradesh
             </span>
-            <h1 className="font-serif-display text-4xl sm:text-6xl text-[#14211D] mt-2">
+            <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[52px] text-[#14211D] mt-2 leading-[1.08]">
               Eastern Himalayan Destinations
             </h1>
             <p className="text-base sm:text-lg text-[#14211D]/85 mt-2 max-w-2xl font-light leading-relaxed">
@@ -563,7 +563,7 @@ export const DestinationDetailPage: React.FC = () => {
           <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-[#F5B82E] font-semibold">
             {dest.country} · {dest.state_region} · {dest.coordinates.label}
           </span>
-          <h1 className="font-serif-display text-5xl sm:text-7xl md:text-8xl font-normal text-[#FFFDF7] mt-3 leading-[0.98]">
+          <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[56px] font-normal text-[#FFFDF7] mt-3 leading-[1.06]">
             {dest.name}
           </h1>
           <p className="text-base sm:text-lg text-[#FFFDF7]/90 max-w-2xl mt-4 font-light leading-relaxed">
