@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import aiPhotoStudioHandler from './api/ai-photo-studio';
 import aiChatHandler from './api/ai-chat';
 import aiGatewayHandler from './api/ai-gateway';
+import aiAudioTourHandler from './api/ai-audio-tour';
 
 const slugify = (v: string): string =>
   v.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -90,6 +91,14 @@ function mteGenuine404Plugin(): Plugin {
     }
     if (rawUrl === '/api/ai-chat') {
       Promise.resolve(aiChatHandler(req, res)).catch((err) => {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
+      });
+      return;
+    }
+    if (rawUrl === '/api/ai-audio-tour') {
+      Promise.resolve(aiAudioTourHandler(req, res)).catch((err) => {
         res.statusCode = 500;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         res.end(JSON.stringify({ ok: false, error: err?.message || 'Internal Server Error' }));
