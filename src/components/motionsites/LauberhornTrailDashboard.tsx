@@ -206,7 +206,7 @@ export const LauberhornTrailDashboard: React.FC<{ defaultCorridorIdx?: number }>
                 key={c.id}
                 type="button"
                 onClick={() => setCorridorIdx(idx)}
-                className={`px-3 py-1.5 rounded-[7px] text-[11px] font-medium transition-all cursor-pointer ${
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-all cursor-pointer ${
                   corridorIdx === idx
                     ? 'bg-[#1F1F1D] text-white shadow-sm'
                     : 'text-[#6B675E] hover:text-[#1F1F1D]'
@@ -219,7 +219,7 @@ export const LauberhornTrailDashboard: React.FC<{ defaultCorridorIdx?: number }>
 
           <Link
             to={`/packages/${corridor.packageSlug}`}
-            className="px-4 py-2 rounded-[8px] bg-[#F4F0E9]/95 text-[#1F1F1D] text-xs font-mono-tech uppercase tracking-[0.14em] hover:bg-[#C87D4B] hover:text-[#0B1118] transition-colors flex items-center gap-1.5 shadow-md"
+            className="min-h-[38px] px-4 py-2 rounded-[8px] bg-[#F4F0E9]/95 text-[#1F1F1D] text-xs sm:text-sm font-mono-tech uppercase tracking-[0.12em] font-semibold hover:bg-[#C87D4B] hover:text-[#0B1118] transition-colors flex items-center gap-1.5 shadow-md"
           >
             <span>Plan This Journey</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -228,7 +228,7 @@ export const LauberhornTrailDashboard: React.FC<{ defaultCorridorIdx?: number }>
 
         {/* Centerpiece Display Title over the Mountain Ridge Horizon */}
         <div className="my-auto py-8 text-center pointer-events-none">
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] mb-2">
+          <p className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] mb-2 font-medium">
             {corridor.regionSubtitle}
           </p>
           <h2

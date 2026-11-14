@@ -75,7 +75,7 @@ export const PlannerPage: React.FC = () => {
         <div className="relative z-10 max-w-[1440px] mx-auto w-full">
           <Breadcrumbs variant="dark" className="mb-4" />
           <div className="max-w-3xl space-y-4">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D96B27] font-bold block">
+            <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#D96B27] font-bold block">
               EASTERN HIMALAYAN EXPEDITION &amp; ITINERARY DESIGN
             </span>
             <h1
@@ -85,7 +85,7 @@ export const PlannerPage: React.FC = () => {
               Every Mountain Has a Story. <br />
               <em className="font-normal italic text-[#D96B27]">Shape Yours Day by Day.</em>
             </h1>
-            <p className="text-sm sm:text-base text-[#FBF9F4]/80 font-light max-w-2xl">
+            <p className="text-base sm:text-lg text-[#FBF9F4]/90 font-light max-w-2xl leading-relaxed">
               Design tailored circuits across Sikkim, Darjeeling, Bhutan, and the Northeast.
               Customize day-by-day activities, generate AI concept photos, and receive transparent itemized quotes from our Bagdogra desk.
             </p>
@@ -96,7 +96,7 @@ export const PlannerPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('studio')}
-              className={`min-h-[44px] px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'studio'
                   ? 'bg-[#0D7A6F] text-white font-bold shadow-lg scale-105'
                   : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -108,7 +108,7 @@ export const PlannerPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('photo-studio')}
-              className={`min-h-[44px] px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'photo-studio'
                   ? 'bg-[#0D7A6F] text-white font-bold shadow-lg scale-105'
                   : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -120,7 +120,7 @@ export const PlannerPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('matcher')}
-              className={`min-h-[44px] px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'matcher'
                   ? 'bg-[#0D7A6F] text-white font-bold shadow-lg scale-105'
                   : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -152,7 +152,7 @@ export const PlannerPage: React.FC = () => {
         <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 animate-fade-in">
           <div className="bg-[#0F2922] rounded-[32px] p-6 sm:p-10 border border-white/15 text-[#FBF9F4] space-y-6">
             <div className="space-y-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#D96B27] font-bold">
+              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#D96B27] font-bold">
                 Natural-Language Circuit Search
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl text-white">
@@ -166,7 +166,7 @@ export const PlannerPage: React.FC = () => {
                 value={promptText}
                 onChange={(e) => setPromptText(e.target.value)}
                 placeholder="e.g. 5-day Sikkim & Darjeeling family trip with Tsomgo Lake and Tiger Hill..."
-                className="w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-sm focus:outline-none focus:border-[#0D7A6F]"
+                className="w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-white/60 text-base focus:outline-none focus:border-[#0D7A6F]"
               />
 
               <div className="flex flex-wrap items-center gap-2">
@@ -175,7 +175,7 @@ export const PlannerPage: React.FC = () => {
                     key={r}
                     type="button"
                     onClick={() => setRegionFilter(r)}
-                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-mono text-xs transition cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
                       regionFilter === r ? 'bg-[#0D7A6F] text-white font-bold' : 'bg-white/10 text-white/70 hover:bg-white/20'
                     }`}
                   >
@@ -187,7 +187,7 @@ export const PlannerPage: React.FC = () => {
                     key={d}
                     type="button"
                     onClick={() => setDurationFilter(d)}
-                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-mono text-xs transition cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
                       durationFilter === d ? 'bg-[#D96B27] text-white font-bold' : 'bg-white/10 text-white/70 hover:bg-white/20'
                     }`}
                   >
@@ -199,7 +199,7 @@ export const PlannerPage: React.FC = () => {
 
             {/* Matched Packages List (Zero Customer Pricing) */}
             <div className="space-y-3 pt-4 border-t border-white/10">
-              <h3 className="font-mono text-xs text-[#D96B27] uppercase tracking-wider flex items-center gap-1.5 font-bold">
+              <h3 className="font-mono text-xs sm:text-sm text-[#D96B27] uppercase tracking-wider flex items-center gap-1.5 font-bold">
                 <Sparkles className="w-4 h-4" />
                 <span>Top Matching Himalayan Circuits ({matchedRecommendations.length})</span>
               </h3>
@@ -210,24 +210,24 @@ export const PlannerPage: React.FC = () => {
                     className="rounded-2xl bg-black/40 border border-white/15 p-5 flex flex-col justify-between space-y-4 hover:border-[#0D7A6F] transition-all"
                   >
                     <div>
-                      <div className="flex items-center justify-between font-mono text-[10px] text-[#D96B27]">
+                      <div className="flex items-center justify-between font-mono text-xs font-semibold text-[#D96B27]">
                         <span>MATCH #0{idx + 1} · {pkg.duration}</span>
                         <span>{pkg.destination}</span>
                       </div>
-                      <h4 className="font-serif text-xl text-white mt-1">{pkg.name}</h4>
-                      <p className="text-xs text-white/75 line-clamp-3 mt-2 leading-relaxed">{pkg.overview}</p>
-                      <span className="inline-block mt-3 font-mono text-[10px] text-[#00C4B4]">
+                      <h4 className="font-serif text-xl sm:text-2xl text-white mt-1">{pkg.name}</h4>
+                      <p className="text-sm text-white/85 line-clamp-3 mt-2 leading-relaxed">{pkg.overview}</p>
+                      <span className="inline-block mt-3 font-mono text-xs text-[#00C4B4]">
                         Bespoke Himalayan Circuit tailored for your party
                       </span>
                     </div>
 
                     <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-[#F5B82E]">
+                      <span className="font-mono text-xs sm:text-sm font-bold text-[#F5B82E]">
                         Custom Tour
                       </span>
                       <Link
                         to={`/packages/${pkg.slug}`}
-                        className="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#0D7A6F] text-white font-mono text-xs uppercase tracking-wider flex items-center gap-1.5 hover:brightness-110 transition"
+                        className="min-h-[44px] px-4 py-2 rounded-full bg-[#0D7A6F] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold flex items-center gap-1.5 hover:brightness-110 transition"
                       >
                         <span>View Circuit</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -245,7 +245,7 @@ export const PlannerPage: React.FC = () => {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-20">
         <div className="rounded-[32px] bg-[#E2DBD0] p-6 sm:p-12 border border-[#14211D]/10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-sm">
           <div className="lg:col-span-6 space-y-5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D96B27] block font-bold">
+            <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#D96B27] block font-bold">
               PLACE-SAVER SHORTLIST ENGINE · PERSISTENT LOCAL BOOKMARKS
             </span>
             <h2
@@ -254,7 +254,7 @@ export const PlannerPage: React.FC = () => {
             >
               Never Lose a Mountain Pass, Monastery, or Suite You Love.
             </h2>
-            <p className="text-sm text-[#14211D]/80 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#14211D]/85 leading-relaxed">
               Bookmark any of our 15 destinations, 16 tour packages, 6 hotels, or 17 fleet vehicles while browsing.
               Export your entire saved shortlist to our Bagdogra travel desk in a single WhatsApp message.
             </p>
@@ -262,14 +262,14 @@ export const PlannerPage: React.FC = () => {
             {/* User's Live Saved Items */}
             <div className="bg-white rounded-2xl p-5 border border-[#14211D]/10 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#14211D] font-bold">
+                <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#14211D] font-bold">
                   Your Saved Shortlist ({savedItems.length})
                 </span>
                 <Smartphone className="w-4 h-4 text-[#D96B27]" />
               </div>
 
               {savedItems.length === 0 ? (
-                <p className="text-xs text-[#14211D]/65 py-4">
+                <p className="text-sm text-[#14211D]/75 py-4">
                   No items bookmarked yet. Click the bookmark icon on any destination, package, hotel, or vehicle to
                   save it here.
                 </p>
@@ -294,11 +294,11 @@ export const PlannerPage: React.FC = () => {
                           <div className="min-w-0">
                             <Link
                               to={item.slugOrLink}
-                              className="font-medium text-xs text-[#14211D] hover:text-[#D96B27] truncate block"
+                              className="font-medium text-sm text-[#14211D] hover:text-[#D96B27] truncate block"
                             >
                               {item.title}
                             </Link>
-                            <span className="font-mono text-[10px] text-[#14211D]/65 block">
+                            <span className="font-mono text-xs text-[#14211D]/75 block">
                               {item.subtitle} · {item.priceLabel}
                             </span>
                           </div>

@@ -46,13 +46,13 @@ export const DestinationsIndexPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#14211D]/15">
           <div>
-            <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
+            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#0D7A6F] font-bold">
               15 Eastern Himalayan Destinations · Sikkim, Darjeeling, Dooars, Bhutan, Assam, Meghalaya &amp; Arunachal Pradesh
             </span>
             <h1 className="font-serif-display text-4xl sm:text-6xl text-[#14211D] mt-2">
               Eastern Himalayan Destinations
             </h1>
-            <p className="text-sm sm:text-base text-[#14211D]/80 mt-2 max-w-2xl">
+            <p className="text-base sm:text-lg text-[#14211D]/85 mt-2 max-w-2xl font-light leading-relaxed">
               Discover all 15 published destinations—from the 8 package hubs (Sikkim, Darjeeling, Bhutan, Kurseong, Zuluk, Dooars, Lachen, Kalimpong) to the custom guide hubs across the Eastern Himalayas and Northeast (Ravangla, Mirik, Pelling, Lachung, Assam, Meghalaya, Arunachal Pradesh).
             </p>
           </div>
@@ -63,7 +63,7 @@ export const DestinationsIndexPage: React.FC = () => {
                 key={tab}
                 type="button"
                 onClick={() => setRegionFilter(tab)}
-                className={`min-h-[44px] px-4 py-2.5 rounded-xl font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center ${
+                className={`min-h-[44px] px-4 py-2.5 rounded-xl font-mono-tech text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer flex items-center font-semibold ${
                   regionFilter === tab
                     ? 'bg-[#0D7A6F] text-white font-bold shadow-md'
                     : 'bg-[#E2DBD0] text-[#14211D] hover:bg-[#0D7A6F]/20'
@@ -92,18 +92,18 @@ export const DestinationsIndexPage: React.FC = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0B2621] via-[#0B2621]/40 to-transparent" />
                   <div className="absolute top-6 left-6 z-10 flex items-center gap-2">
-                    <span className="px-3.5 py-1 rounded-full bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-xs font-bold uppercase tracking-wider">
+                    <span className="px-3.5 py-1 rounded-full bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-xs sm:text-sm font-bold uppercase tracking-wider">
                       Featured Territory · 01
                     </span>
-                    <span className="px-3 py-1 rounded-full liquid-glass font-mono-tech text-xs text-white">
+                    <span className="px-3 py-1 rounded-full liquid-glass font-mono-tech text-xs sm:text-sm text-white font-medium">
                       {filtered[0].state_region}
                     </span>
                   </div>
                   <div className="absolute bottom-6 left-6 z-10 hidden sm:block">
-                    <span className="font-mono-tech text-xs text-[#F5B82E] tracking-widest block">
+                    <span className="font-mono-tech text-xs uppercase tracking-widest text-[#F5B82E] font-bold block">
                       ALTITUDE SPAN
                     </span>
-                    <span className="font-serif-display text-2xl text-[#FFFDF7]">
+                    <span className="font-serif-display text-2xl sm:text-3xl text-[#FFFDF7]">
                       {filtered[0].altitude || '1,650 m – 5,430 m'}
                     </span>
                   </div>
@@ -112,25 +112,25 @@ export const DestinationsIndexPage: React.FC = () => {
                 {/* Right 5 Columns: Editorial Dossier */}
                 <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between space-y-6">
                   <div className="space-y-4">
-                    <div className="font-mono-tech text-xs text-[#00C4B4] uppercase tracking-[0.25em]">
+                    <div className="font-mono-tech text-xs sm:text-sm text-[#00C4B4] uppercase tracking-[0.25em] font-semibold">
                       {filtered[0].coordinates.label}
                     </div>
                     <h2 className="font-serif-display text-3xl sm:text-5xl text-[#FFFDF7] leading-tight">
                       {filtered[0].name}
                     </h2>
-                    <p className="text-sm sm:text-base text-[#FFFDF7]/85 font-light leading-relaxed">
+                    <p className="text-base sm:text-lg text-[#FFFDF7]/90 font-light leading-relaxed">
                       {filtered[0].overview}
                     </p>
 
                     <div className="pt-2">
-                      <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#F5B82E] block mb-2">
+                      <span className="font-mono-tech text-xs uppercase tracking-wider text-[#F5B82E] block mb-2 font-bold">
                         Published Waypoints &amp; Stops:
                       </span>
                       <div className="flex flex-wrap gap-2">
                         {filtered[0].attractions.slice(0, 4).map((att, i) => (
                           <span
                             key={i}
-                            className="px-3 py-1 rounded-lg bg-[#FFFDF7]/10 border border-[#00A99D]/35 text-xs text-[#FFFDF7]"
+                            className="px-3 py-1 rounded-lg bg-[#FFFDF7]/10 border border-[#00A99D]/35 text-xs sm:text-[13px] text-[#FFFDF7]"
                           >
                             {att}
                           </span>
@@ -141,14 +141,14 @@ export const DestinationsIndexPage: React.FC = () => {
 
                   <div className="pt-6 border-t border-[#FFFDF7]/15 flex items-center justify-between gap-3">
                     <div>
-                      <span className="font-mono-tech text-xs text-[#FFFDF7]/70 block">Plan Your Journey</span>
-                      <span className="font-mono-tech text-xl font-bold text-[#F5B82E]">
+                      <span className="font-mono-tech text-xs sm:text-sm text-[#FFFDF7]/75 block">Plan Your Journey</span>
+                      <span className="font-mono-tech text-xl sm:text-2xl font-bold text-[#F5B82E]">
                         Bespoke Himalayan Circuit
                       </span>
                     </div>
                     <Link
                       to={`/destinations/${filtered[0].slug}`}
-                      className="btn-himalayan-coral px-6 py-3 font-mono-tech text-xs uppercase tracking-wider"
+                      className="btn-himalayan-coral px-6 py-3 font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold"
                     >
                       <span>Read Field Guide</span>
                       <ArrowUpRight className="w-4 h-4" />
@@ -185,10 +185,10 @@ export const DestinationsIndexPage: React.FC = () => {
                   {/* Top Metadata Pills */}
                   <div className="relative z-10 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-full liquid-glass font-mono-tech text-[11px] text-[#FFFDF7]">
+                      <span className="px-3 py-1 rounded-full liquid-glass font-mono-tech text-xs text-[#FFFDF7] font-medium">
                         0{idx + 2} · {dest.state_region}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-[10px] font-bold">
+                      <span className="px-2.5 py-1 rounded-full bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-xs font-bold">
                         {dest.package_count > 0 ? `${dest.package_count} ${dest.package_count === 1 ? 'Tour' : 'Tours'}` : 'Retreat Hub'}
                       </span>
                     </div>
@@ -221,16 +221,16 @@ export const DestinationsIndexPage: React.FC = () => {
 
                   {/* Mid/Lower Content */}
                   <div className="relative z-10 mb-10">
-                    <div className="font-mono-tech text-[11px] text-[#F5B82E] uppercase tracking-wider font-semibold">
+                    <div className="font-mono-tech text-xs sm:text-[13px] text-[#F5B82E] uppercase tracking-wider font-semibold">
                       {dest.altitude || dest.coordinates.label}
                     </div>
                     <h3 className="font-serif-display text-2xl sm:text-3xl text-[#FFFDF7] mt-1 leading-snug">
                       {dest.name}
                     </h3>
-                    <p className="text-xs text-[#FFFDF7]/85 mt-1.5 line-clamp-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#FFFDF7]/90 mt-1.5 line-clamp-2 leading-relaxed">
                       {dest.overview}
                     </p>
-                    <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#FFFDF7]/15 font-mono-tech text-xs text-[#FFFDF7]">
+                    <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#FFFDF7]/15 font-mono-tech text-xs sm:text-sm text-[#FFFDF7]">
                       <span className="text-[#00C4B4] font-bold">
                         Bespoke Himalayan Journey
                       </span>
@@ -406,9 +406,9 @@ export const DestinationDetailPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Link
               to="/destinations"
-              className="min-h-[44px] px-4 py-2 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider flex items-center gap-2 hover:border-[#F5B82E]"
+              className="min-h-[44px] px-4 py-2 rounded-full liquid-glass text-xs sm:text-sm font-mono-tech uppercase tracking-wider flex items-center gap-2 hover:border-[#F5B82E] font-semibold"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               <span>All 15 Destinations</span>
             </Link>
 
@@ -416,7 +416,7 @@ export const DestinationDetailPage: React.FC = () => {
               type="button"
               onClick={toggleAmbientSound}
               aria-pressed={audioOn}
-              className="min-h-[44px] px-4 py-2 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider flex items-center gap-2 cursor-pointer hover:border-[#F5B82E]"
+              className="min-h-[44px] px-4 py-2 rounded-full liquid-glass text-xs sm:text-sm font-mono-tech uppercase tracking-wider flex items-center gap-2 cursor-pointer hover:border-[#F5B82E] font-semibold"
             >
               {audioOn ? <Volume2 className="w-4 h-4 text-[#00C4B4]" /> : <VolumeX className="w-4 h-4 text-[#F5B82E]" />}
               <span>{audioOn ? 'Alpine Breeze Active' : 'Enable Alpine Breeze'}</span>
@@ -425,7 +425,7 @@ export const DestinationDetailPage: React.FC = () => {
         </div>
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 w-full relative z-10 my-auto py-12">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.25em] text-[#F5B82E]">
+          <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-[#F5B82E] font-semibold">
             {dest.country} · {dest.state_region} · {dest.coordinates.label}
           </span>
           <h1 className="font-serif-display text-5xl sm:text-7xl md:text-8xl font-normal text-[#FFFDF7] mt-3 leading-[0.98]">
@@ -440,34 +440,34 @@ export const DestinationDetailPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 w-full relative z-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#FFFDF7]/15 rounded-2xl liquid-glass-strong border border-[#00A99D]/35">
             <div className="p-4 sm:p-5">
-              <span className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#00C4B4]">
+              <span className="block font-mono-tech text-xs uppercase tracking-wider text-[#00C4B4] font-semibold">
                 01 · ELEVATION / ALTITUDE
               </span>
-              <span className="font-mono-tech text-lg sm:text-xl font-semibold text-[#FFFDF7] mt-1 block">
+              <span className="font-mono-tech text-lg sm:text-xl font-bold text-[#FFFDF7] mt-1 block">
                 {dest.altitude || dest.coordinates.label.split(' · ')[2] || 'Himalayan Hill Belt'}
               </span>
             </div>
             <div className="p-4 sm:p-5">
-              <span className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#00C4B4]">
+              <span className="block font-mono-tech text-xs uppercase tracking-wider text-[#00C4B4] font-semibold">
                 02 · BEST SEASON TO VISIT
               </span>
-              <span className="font-mono-tech text-lg sm:text-xl font-semibold text-[#FFFDF7] mt-1 block">
+              <span className="font-mono-tech text-lg sm:text-xl font-bold text-[#FFFDF7] mt-1 block">
                 {dest.best_time || 'Mar–Jun, Oct–Dec'}
               </span>
             </div>
             <div className="p-4 sm:p-5">
-              <span className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#00C4B4]">
+              <span className="block font-mono-tech text-xs uppercase tracking-wider text-[#00C4B4] font-semibold">
                 03 · PUBLISHED PACKAGES
               </span>
-              <span className="font-mono-tech text-lg sm:text-xl font-semibold text-[#FFFDF7] mt-1 block">
+              <span className="font-mono-tech text-lg sm:text-xl font-bold text-[#FFFDF7] mt-1 block">
                 {dest.package_count} {dest.package_count === 1 ? 'Direct Tour' : 'Direct Tours'}
               </span>
             </div>
             <div className="p-4 sm:p-5">
-              <span className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#00C4B4]">
+              <span className="block font-mono-tech text-xs uppercase tracking-wider text-[#00C4B4] font-semibold">
                 04 · ITINERARY QUOTATION
               </span>
-              <span className="font-mono-tech text-lg sm:text-xl font-semibold text-[#F5B82E] mt-1 block">
+              <span className="font-mono-tech text-lg sm:text-xl font-bold text-[#F5B82E] mt-1 block">
                 Bespoke Himalayan Journey
               </span>
             </div>
@@ -480,7 +480,7 @@ export const DestinationDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left 7 Columns: Editorial Overview & Why Visit */}
           <div className="lg:col-span-7 space-y-6">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#087F5B] font-bold">
+            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.2em] text-[#087F5B] font-bold">
               Destination Dossier · {dest.city}, {dest.state_region}
             </span>
             <h2 className="font-serif-display text-3xl sm:text-5xl text-[#153D35] leading-tight">
@@ -492,13 +492,13 @@ export const DestinationDetailPage: React.FC = () => {
 
             {/* Why Visit List */}
             <div className="p-6 rounded-2xl bg-[#E6F4EF] border border-[#00A99D]/25 space-y-3 mt-6">
-              <h3 className="font-mono-tech text-xs uppercase tracking-widest text-[#087F5B] font-bold">
+              <h3 className="font-mono-tech text-xs sm:text-sm uppercase tracking-widest text-[#087F5B] font-bold">
                 Why Visit {dest.city}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {dest.why_visit.map((reason, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#153D35]">
-                    <Sparkles className="w-4 h-4 text-[#FF704F] shrink-0 mt-0.5" />
+                  <div key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-[#153D35] leading-relaxed">
+                    <Sparkles className="w-4 h-4 text-[#FF704F] shrink-0 mt-1" />
                     <span>{reason}</span>
                   </div>
                 ))}
@@ -509,10 +509,10 @@ export const DestinationDetailPage: React.FC = () => {
           {/* Right 5 Columns: Published Attractions Card */}
           <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[#F3FAF7] border-2 border-[#00A99D]/25 space-y-5">
             <div className="flex items-center justify-between border-b border-[#00A99D]/20 pb-3">
-              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#087F5B] font-bold">
+              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#087F5B] font-bold">
                 Top Landmarks &amp; Sights
               </span>
-              <span className="font-mono-tech text-xs text-[#153D35]/70">
+              <span className="font-mono-tech text-xs sm:text-sm text-[#153D35]/70">
                 {dest.attractions.length > 0 ? `${dest.attractions.length} Published Stops` : 'Key Highlights'}
               </span>
             </div>
@@ -522,15 +522,15 @@ export const DestinationDetailPage: React.FC = () => {
                 {dest.attractions.map((att, i) => (
                   <li
                     key={i}
-                    className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#00A99D]/20 flex items-center gap-3 text-sm font-medium text-[#153D35]"
+                    className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#00A99D]/20 flex items-center gap-3 text-sm sm:text-base font-medium text-[#153D35]"
                   >
-                    <span className="font-mono-tech text-xs text-[#FF704F] font-bold">0{i + 1}</span>
+                    <span className="font-mono-tech text-xs sm:text-sm text-[#FF704F] font-bold">0{i + 1}</span>
                     <span>{att}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-[#153D35]/80 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#153D35]/80 leading-relaxed">
                 Key highlights in {dest.city} include scenic Himalayan viewpoints, tea estates, monasteries, and peaceful mountain walks featured in our regional itineraries.
               </p>
             )}
@@ -547,7 +547,7 @@ export const DestinationDetailPage: React.FC = () => {
                     defaultDestination: dest.name
                   })
                 }
-                className="btn-himalayan-coral w-full py-3.5 px-4 font-mono-tech text-xs uppercase tracking-wider cursor-pointer"
+                className="btn-himalayan-coral w-full min-h-[46px] py-3.5 px-4 font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Plan A Trip To {dest.city}</span>
@@ -557,7 +557,7 @@ export const DestinationDetailPage: React.FC = () => {
                 href={buildWhatsAppUrl(`Hello MyTravelExpert! I would like to plan a trip to ${dest.name}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-himalayan-teal w-full py-3 px-4 font-mono-tech text-xs uppercase tracking-wider"
+                className="btn-himalayan-teal w-full min-h-[46px] py-3 px-4 font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Chat with Bagdogra Desk</span>
@@ -572,7 +572,7 @@ export const DestinationDetailPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#087F5B] font-bold">
+              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#087F5B] font-bold">
                 Landmark Sights Carousel · {dest.city}
               </span>
               <h2 className="font-ogg text-3xl sm:text-5xl text-[#153D35] mt-1">
@@ -621,17 +621,17 @@ export const DestinationDetailPage: React.FC = () => {
                     )}
                   </div>
                   <div>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#FF704F] font-bold">
+                    <span className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#FF704F] font-bold">
                       STOP 0{(idx % baseSights.length) + 1}
                     </span>
                     <h3 className="font-ogg text-2xl text-[#153D35] leading-snug mt-1">
                       {sight.title}
                     </h3>
-                    <p className="text-xs text-[#153D35]/75 leading-relaxed mt-2 line-clamp-3">
+                    <p className="text-xs sm:text-sm text-[#153D35]/80 leading-relaxed mt-2 line-clamp-3">
                       {sight.sub}
                     </p>
                   </div>
-                  <div className="pt-3 mt-3 border-t border-[#00A99D]/15 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-wider text-[#087F5B] font-semibold">
+                  <div className="pt-3 mt-3 border-t border-[#00A99D]/15 flex items-center justify-between font-mono-tech text-xs uppercase tracking-wider text-[#087F5B] font-semibold">
                     <span>{dest.city}</span>
                     <span>Included in Circuit</span>
                   </div>
@@ -646,7 +646,7 @@ export const DestinationDetailPage: React.FC = () => {
       <section className="py-20 bg-[#0B2621] text-[#FFFDF7] border-y border-[#00A99D]/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
           <div className="mb-10">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#00C4B4]">
+            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#00C4B4] font-bold">
               Interactive Topographic &amp; Landmark Blueprint · Click Pulsing Nodes
             </span>
             <h2 className="font-serif-display text-3xl sm:text-5xl text-[#FFFDF7] mt-1">
@@ -697,9 +697,9 @@ export const DestinationDetailPage: React.FC = () => {
                 );
               })}
 
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono-tech text-[11px] text-[#FBF9F4]/85">
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono-tech text-xs text-[#FBF9F4]/90">
                 <span>COORDINATES: {dest.coordinates.label}</span>
-                <span className="text-[#D96B27] font-semibold">HOTSPOT {hotspot.id} SELECTED</span>
+                <span className="text-[#D96B27] font-bold">HOTSPOT {hotspot.id} SELECTED</span>
               </div>
             </div>
 
@@ -708,10 +708,10 @@ export const DestinationDetailPage: React.FC = () => {
                 <span className="px-3 py-1 rounded-full bg-[#D96B27] text-white font-mono-tech text-xs font-bold">
                   WAYPOINT {hotspot.id}
                 </span>
-                <span className="font-mono-tech text-xs text-[#D96B27] font-semibold">{hotspot.metric}</span>
+                <span className="font-mono-tech text-xs sm:text-sm text-[#D96B27] font-semibold">{hotspot.metric}</span>
               </div>
               <h3 className="font-serif-display text-3xl text-[#FBF9F4]">{hotspot.title}</h3>
-              <p className="text-sm text-[#FBF9F4]/85 leading-relaxed">{hotspot.description}</p>
+              <p className="text-sm sm:text-base text-[#FBF9F4]/85 leading-relaxed font-light">{hotspot.description}</p>
 
               <div className="pt-4 border-t border-[#FBF9F4]/15 flex flex-wrap gap-2">
                 {dest.blueprint_hotspots.map((s, idx) => (
@@ -719,7 +719,7 @@ export const DestinationDetailPage: React.FC = () => {
                     key={s.id}
                     type="button"
                     onClick={() => setActiveHotspot(idx)}
-                    className={`min-h-[44px] px-3.5 py-2 rounded-lg font-mono-tech text-xs transition-colors cursor-pointer flex items-center ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-lg font-mono-tech text-xs sm:text-sm transition-colors cursor-pointer flex items-center ${
                       idx === activeHotspot
                         ? 'bg-[#0D7A6F] text-white font-bold'
                         : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#FBF9F4]/20'
@@ -738,7 +738,7 @@ export const DestinationDetailPage: React.FC = () => {
       <section className="py-20 max-w-[1440px] mx-auto px-4 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#14211D]/15">
           <div>
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#0D7A6F] font-bold">
+            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.2em] text-[#0D7A6F] font-bold">
               Tour Package Mapping · {dest.name}
             </span>
             <h2 className="font-serif-display text-3xl sm:text-5xl text-[#14211D] mt-1">
@@ -748,14 +748,14 @@ export const DestinationDetailPage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#E2DBD0] border border-[#14211D]/15 flex flex-wrap items-center gap-3 font-mono-tech text-xs">
+          <div className="p-3.5 rounded-xl bg-[#E2DBD0] border border-[#14211D]/15 flex flex-wrap items-center gap-3 font-mono-tech text-xs sm:text-sm">
             <span className="text-[#14211D] font-medium">Trip Advisory:</span>
             <span className="text-[#0D7A6F] font-bold">Custom itemized quotations provided transparently by Bagdogra operations desk</span>
           </div>
         </div>
 
         {directPackages.length === 0 && (
-          <div className="mt-6 p-5 rounded-2xl bg-[#E2DBD0] border border-[#0D7A6F]/40 text-xs sm:text-sm text-[#14211D]">
+          <div className="mt-6 p-5 rounded-2xl bg-[#E2DBD0] border border-[#0D7A6F]/40 text-sm sm:text-base text-[#14211D] leading-relaxed">
             <strong className="font-semibold text-[#0D7A6F]">Multi-Stop Himalayan Circuit:</strong> {dest.city} is explored as a featured highland stop in multi-city itineraries, or as a bespoke private cab excursion from our Bagdogra desk.
           </div>
         )}
@@ -780,14 +780,14 @@ export const DestinationDetailPage: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/85 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px]">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-xs font-semibold">
                       {pkg.duration} · {pkg.group_size}
                     </span>
                   </div>
                   <div className="p-5">
                     <h3 className="font-serif-display text-2xl text-[#14211D]">{pkg.name}</h3>
-                    <p className="text-xs text-[#14211D]/75 mt-2 line-clamp-3">{pkg.overview}</p>
-                    <div className="mt-3 p-2 rounded-lg bg-[#FBF9F4] border border-[#14211D]/10 text-[10.5px] font-mono-tech text-[#0D7A6F]">
+                    <p className="text-xs sm:text-sm text-[#14211D]/80 mt-2 line-clamp-3 leading-relaxed">{pkg.overview}</p>
+                    <div className="mt-3 p-2 rounded-lg bg-[#FBF9F4] border border-[#14211D]/10 text-xs font-mono-tech text-[#0D7A6F]">
                       Bespoke Himalayan journey tailored for your group
                     </div>
                   </div>
@@ -800,7 +800,7 @@ export const DestinationDetailPage: React.FC = () => {
                   </div>
                   <Link
                     to={`/packages/${pkg.slug}`}
-                    className="min-h-[44px] px-4 py-2 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold hover:brightness-110 transition flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-semibold hover:brightness-110 transition flex items-center gap-1.5"
                   >
                     <span>Full Itinerary</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -817,7 +817,7 @@ export const DestinationDetailPage: React.FC = () => {
         <div className="p-8 rounded-3xl bg-[#E6F4EF] border-2 border-[#00A99D]/30 shadow-lg">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
-              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#087F5B] font-bold block mb-1">
+              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-widest text-[#087F5B] font-bold block mb-1">
                 COMPLETE LOGISTICS FOR {dest.city.toUpperCase()}
               </span>
               <h2 className="font-serif-display text-2xl sm:text-3xl text-[#153D35]">
@@ -830,28 +830,28 @@ export const DestinationDetailPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/taxi"
-                className="btn-himalayan-teal px-5 py-3 text-xs uppercase tracking-wider"
+                className="btn-himalayan-teal px-5 py-3 text-xs sm:text-sm uppercase tracking-wider font-semibold"
               >
                 <span>Mountain Taxi Fleet</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 to="/hotels"
-                className="min-h-[44px] px-5 py-3 rounded-full bg-[#FFFDF7] text-[#153D35] border border-[#00A99D]/40 font-semibold text-xs uppercase tracking-wider hover:bg-[#00A99D] hover:text-[#FFFDF7] transition-all flex items-center gap-1.5"
+                className="min-h-[44px] px-5 py-3 rounded-full bg-[#FFFDF7] text-[#153D35] border border-[#00A99D]/40 font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#00A99D] hover:text-[#FFFDF7] transition-all flex items-center gap-1.5"
               >
                 <span>Partner Hotels</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 to="/planner"
-                className="btn-himalayan-coral px-5 py-3 text-xs uppercase tracking-wider"
+                className="btn-himalayan-coral px-5 py-3 text-xs sm:text-sm uppercase tracking-wider font-semibold"
               >
                 <span>Trip Planner</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 to="/contact"
-                className="min-h-[44px] px-5 py-3 rounded-full bg-[#153D35] text-[#FFFDF7] font-semibold text-xs uppercase tracking-wider hover:bg-[#00A99D] transition-all flex items-center gap-1.5"
+                className="min-h-[44px] px-5 py-3 rounded-full bg-[#153D35] text-[#FFFDF7] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#00A99D] transition-all flex items-center gap-1.5"
               >
                 <span>Contact Bagdogra Desk</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

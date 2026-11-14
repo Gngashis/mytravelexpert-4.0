@@ -206,13 +206,13 @@ export const PackagesIndexPage: React.FC = () => {
         {/* Header */}
         <div className="rounded-[28px] bg-gradient-to-br from-[#0F2922] via-[#14211D] to-[#0D7A6F] text-[#FBF9F4] p-8 sm:p-12 mb-10 relative overflow-hidden border border-[#0D7A6F]/35 shadow-xl">
           <div className="relative z-10 max-w-3xl">
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#D96B27] block mb-3 font-semibold">
+            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D96B27] block mb-3 font-semibold">
               HIMALAYAN EXPEDITIONS · ALL 16 TOUR PACKAGES
             </span>
             <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.96] tracking-tight mb-4 text-[#FBF9F4]">
               Eastern Himalayas &amp; Bhutan Circuit Catalogue.
             </h1>
-            <p className="text-sm sm:text-base text-[#FBF9F4]/85 leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-[#FBF9F4]/90 leading-relaxed font-light">
               Every itinerary includes Bagdogra Airport (IXB) / NJP Railway Station pickup &amp; drop, partner stays,
               daily breakfast &amp; dinner (MAP), and dedicated mountain vehicles. Tailored quotations and private vehicle options confirmed by our Bagdogra desk.
             </p>
@@ -223,14 +223,14 @@ export const PackagesIndexPage: React.FC = () => {
         <div className="mb-14 rounded-[32px] overflow-hidden border-2 border-[#0D7A6F]/25 shadow-xl bg-[#F3EFE6]">
           <div className="p-6 sm:p-8 border-b border-[#0D7A6F]/20 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#0D7A6F] font-bold">
+              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.2em] text-[#0D7A6F] font-bold">
                 Interactive 3D Depth Runway · Drag or Use Arrow Keys
               </span>
               <h2 className="font-serif-display text-3xl sm:text-4xl text-[#14211D] mt-1">
                 Signature Expedition Circuits
               </h2>
             </div>
-            <span className="font-mono-tech text-xs text-[#14211D]/70">
+            <span className="font-mono-tech text-xs sm:text-sm text-[#14211D]/80">
               Drag horizontally · Click card to inspect itinerary
             </span>
           </div>
@@ -251,7 +251,7 @@ export const PackagesIndexPage: React.FC = () => {
                   updateParams({ q: e.target.value }, { replace: true });
                 }}
                 placeholder="Search by circuit, pass (Nathula, Zuluk, Paro, Lachung)..."
-                className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-sm text-[#14211D] focus:outline-none focus:border-[#0D7A6F]"
+                className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-sm sm:text-base text-[#14211D] focus:outline-none focus:border-[#0D7A6F]"
               />
             </div>
 
@@ -262,7 +262,7 @@ export const PackagesIndexPage: React.FC = () => {
                   type="button"
                   aria-pressed={selectedDuration === dur}
                   onClick={() => updateParams({ duration: dur === 'All' ? null : dur })}
-                  className={`min-h-[44px] px-3.5 py-2 rounded-xl font-mono-tech text-xs whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-xl font-mono-tech text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer ${
                     selectedDuration === dur
                       ? 'bg-[#0D7A6F] text-[#FBF9F4] font-bold shadow'
                       : 'bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/20 hover:bg-[#F3EFE6]'
@@ -277,7 +277,7 @@ export const PackagesIndexPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen((o) => !o)}
-                className="md:hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs font-mono-tech text-[#14211D] font-bold flex items-center gap-1 cursor-pointer"
+                className="md:hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs sm:text-sm font-mono-tech text-[#14211D] font-bold flex items-center gap-1 cursor-pointer"
               >
                 <span>{mobileFilterOpen ? 'Hide Filters' : 'More Filters (Region/Hub)'}</span>
               </button>
@@ -286,7 +286,7 @@ export const PackagesIndexPage: React.FC = () => {
                 aria-label="Sort tour packages"
                 value={sortBy}
                 onChange={(e) => updateParams({ sort: e.target.value === 'featured' ? null : e.target.value })}
-                className="w-full md:w-auto min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs font-mono-tech uppercase tracking-wider text-[#14211D]"
+                className="w-full md:w-auto min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs sm:text-sm font-mono-tech uppercase tracking-wider text-[#14211D] font-medium"
               >
                 <option value="featured">Sort: Catalogue Order (#1–#16)</option>
                 <option value="duration-asc">Duration: Shortest to Longest</option>
@@ -299,7 +299,7 @@ export const PackagesIndexPage: React.FC = () => {
           <div className={`${mobileFilterOpen ? 'block' : 'hidden md:block'} space-y-3 pt-3 border-t border-[#0D7A6F]/15 transition-all`}>
             {/* Region Filter Row */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold mr-1">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold mr-1">
                 Region:
               </span>
               {regionOptions.map((reg) => (
@@ -308,7 +308,7 @@ export const PackagesIndexPage: React.FC = () => {
                   type="button"
                   aria-pressed={selectedRegion === reg}
                   onClick={() => updateParams({ region: reg === 'All' ? null : reg })}
-                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     selectedRegion === reg
                       ? 'bg-[#14211D] text-[#FBF9F4] font-semibold'
                       : 'bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/20 hover:bg-[#F3EFE6]'
@@ -321,7 +321,7 @@ export const PackagesIndexPage: React.FC = () => {
 
             {/* Destination Hub Filter Row */}
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0D7A6F]/10">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold mr-1">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold mr-1">
                 Destination Hub:
               </span>
               {destinationOptions.map((dest) => (
@@ -330,7 +330,7 @@ export const PackagesIndexPage: React.FC = () => {
                   type="button"
                   aria-pressed={selectedDest === dest}
                   onClick={() => updateParams({ destination: dest === 'All' ? null : dest })}
-                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     selectedDest === dest
                       ? 'bg-[#D96B27] text-[#FBF9F4] font-bold'
                       : 'bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/20 hover:bg-[#F3EFE6]'
@@ -344,7 +344,7 @@ export const PackagesIndexPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 mb-8">
-          <p role="status" aria-live="polite" className="font-mono-tech text-xs text-[#0D7A6F] font-bold mr-auto">
+          <p role="status" aria-live="polite" className="font-mono-tech text-xs sm:text-sm text-[#0D7A6F] font-bold mr-auto">
             Showing {filtered.length} of {PACKAGES.length} published packages
           </p>
           {query.trim() && (
@@ -352,7 +352,7 @@ export const PackagesIndexPage: React.FC = () => {
               type="button"
               onClick={() => updateParams({ q: null })}
               aria-label={`Remove search filter: ${query.trim()}`}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs sm:text-sm text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
             >
               Search: {query.trim()}
               <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -363,7 +363,7 @@ export const PackagesIndexPage: React.FC = () => {
               type="button"
               onClick={() => updateParams({ region: null })}
               aria-label={`Remove region filter: ${selectedRegion}`}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs sm:text-sm text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
             >
               Region: {selectedRegion}
               <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -374,7 +374,7 @@ export const PackagesIndexPage: React.FC = () => {
               type="button"
               onClick={() => updateParams({ duration: null })}
               aria-label={`Remove duration filter: ${selectedDuration}`}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs sm:text-sm text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
             >
               Duration: {selectedDuration}
               <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -385,7 +385,7 @@ export const PackagesIndexPage: React.FC = () => {
               type="button"
               onClick={() => updateParams({ destination: null })}
               aria-label={`Remove destination filter: ${selectedDest}`}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FBF9F4] border border-[#0D7A6F]/30 text-xs sm:text-sm text-[#14211D] hover:bg-[#F3EFE6] cursor-pointer"
             >
               Hub: {selectedDest}
               <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -395,7 +395,7 @@ export const PackagesIndexPage: React.FC = () => {
             <button
               type="button"
               onClick={clearAllFilters}
-              className="min-h-[44px] px-3 py-2 text-xs font-mono-tech uppercase tracking-wider text-[#0D7A6F] font-bold underline underline-offset-4 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 text-xs sm:text-sm font-mono-tech uppercase tracking-wider text-[#0D7A6F] font-bold underline underline-offset-4 cursor-pointer"
             >
               Clear all filters
             </button>
@@ -409,13 +409,13 @@ export const PackagesIndexPage: React.FC = () => {
             <div className="col-span-full py-16 text-center bg-[#F3FAF7] rounded-3xl border border-[#00A99D]/25 p-8 space-y-4">
               <Compass className="w-12 h-12 text-[#00A99D] mx-auto" />
               <h3 className="font-serif-display text-2xl sm:text-3xl text-[#153D35]">No packages match the current filters.</h3>
-              <p className="text-sm text-[#153D35]/70 max-w-md mx-auto">
+              <p className="text-sm sm:text-base text-[#153D35]/80 max-w-md mx-auto leading-relaxed">
                 Try clearing the active duration or region filter to view all 16 published Himalayan expeditions.
               </p>
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="btn-himalayan-teal px-6 py-2.5 font-mono-tech text-xs uppercase tracking-wider cursor-pointer"
+                className="btn-himalayan-teal px-6 py-2.5 font-mono-tech text-xs sm:text-sm uppercase tracking-wider cursor-pointer"
               >
                 Reset All Filters (Show All 16 Packages)
               </button>
@@ -442,10 +442,10 @@ export const PackagesIndexPage: React.FC = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/90 via-[#0F2922]/25 to-transparent" />
                   <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 pr-12">
-                    <span className="px-2.5 py-1 rounded-full bg-[#0F2922]/85 backdrop-blur-md text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded-full bg-[#0F2922]/85 backdrop-blur-md text-[#FBF9F4] font-mono-tech text-xs uppercase tracking-wider font-medium">
                       {pkg.destination}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-[10px] uppercase font-bold tracking-wider">
+                    <span className="px-2.5 py-1 rounded-full bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-xs uppercase font-bold tracking-wider">
                       {nightsCount}N / {pkg.days.length}D
                     </span>
                   </div>
@@ -461,7 +461,7 @@ export const PackagesIndexPage: React.FC = () => {
                   </button>
                   <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between text-[#FBF9F4]">
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#F5B82E] block font-bold">
+                      <span className="font-mono-tech text-xs uppercase tracking-widest text-[#F5B82E] block font-bold">
                         EXPEDITION #{String(pkg.source_id).replace('pkg', '')} · {pkg.difficulty}
                       </span>
                       <h3 className="font-serif-display text-2xl leading-snug text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors">
@@ -473,12 +473,12 @@ export const PackagesIndexPage: React.FC = () => {
 
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
-                    <p className="text-xs text-[#14211D]/80 line-clamp-2 leading-relaxed">{pkg.overview}</p>
+                    <p className="text-sm sm:text-base text-[#14211D]/85 line-clamp-2 leading-relaxed font-light">{pkg.overview}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {pkg.highlights.slice(0, 4).map((h, hIdx) => (
                         <span
                           key={`${h}-${hIdx}`}
-                          className="px-2 py-0.5 rounded-md bg-[#F3EFE6] border border-[#0D7A6F]/20 text-[11px] text-[#14211D]"
+                          className="px-2.5 py-1 rounded-md bg-[#F3EFE6] border border-[#0D7A6F]/20 text-xs sm:text-[13px] text-[#14211D]"
                         >
                           {h}
                         </span>
@@ -486,17 +486,17 @@ export const PackagesIndexPage: React.FC = () => {
                     </div>
 
                     {/* Circuit Inclusions Badge */}
-                    <div className="text-[10.5px] font-mono-tech text-[#0D7A6F] bg-[#F3EFE6] px-2.5 py-1 rounded-lg border border-[#0D7A6F]/20 leading-tight">
+                    <div className="text-xs sm:text-[13px] font-mono-tech text-[#0D7A6F] bg-[#F3EFE6] px-3 py-1.5 rounded-lg border border-[#0D7A6F]/20 leading-relaxed">
                       Dedicated vehicle transfers · Personalized itinerary for couples &amp; private parties
                     </div>
                   </div>
 
                   <div className="pt-4 border-t border-[#0D7A6F]/15 flex items-center justify-between gap-2">
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0D7A6F] font-bold block">
+                      <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold block">
                         Bespoke Circuit
                       </span>
-                      <span className="font-mono-tech text-sm font-bold text-[#14211D]">Custom Quote on Request</span>
+                      <span className="font-mono-tech text-sm sm:text-base font-bold text-[#14211D]">Custom Quote on Request</span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
@@ -513,14 +513,14 @@ export const PackagesIndexPage: React.FC = () => {
                             defaultDuration: pkg.duration
                           })
                         }
-                        className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-[#FBF9F4] hover:brightness-110 transition text-xs font-mono-tech font-bold cursor-pointer"
+                        className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-[#FBF9F4] hover:brightness-110 transition text-xs sm:text-sm font-mono-tech font-bold cursor-pointer"
                       >
                         Enquire
                       </button>
 
                       <Link
                         to={`/packages/${pkg.slug}`}
-                        className="min-h-[44px] inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#14211D] text-[#FBF9F4] hover:bg-[#0D7A6F] transition-colors text-xs font-medium"
+                        className="min-h-[44px] inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#14211D] text-[#FBF9F4] hover:bg-[#0D7A6F] transition-colors text-xs sm:text-sm font-medium"
                       >
                         Itinerary
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -673,7 +673,7 @@ export const PackageDetailPage: React.FC = () => {
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest text-[#FBF9F4]/80">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm font-mono-tech uppercase tracking-widest text-[#FBF9F4]/85">
               <Link to="/" className="hover:text-[#D96B27] transition-colors">
                 Home
               </Link>
@@ -699,23 +699,23 @@ export const PackageDetailPage: React.FC = () => {
                 });
                 setTick((t) => t + 1);
               }}
-              className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer font-semibold ${
                 saved ? 'bg-[#D96B27] text-[#FBF9F4]' : 'liquid-glass text-[#FBF9F4] hover:bg-white/15'
               }`}
             >
-              <Bookmark className="w-3.5 h-3.5 fill-current" />
+              <Bookmark className="w-4 h-4 fill-current" />
               {saved ? 'Saved in Shortlist' : 'Save Itinerary'}
             </button>
           </div>
 
           <div className="max-w-4xl space-y-4">
-            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#0F2922]/90 border border-[#D96B27]/70 text-[#FBF9F4] font-mono-tech text-[11px] font-bold uppercase tracking-widest shadow-sm">
+            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#0F2922]/90 border border-[#D96B27]/70 text-[#FBF9F4] font-mono-tech text-xs sm:text-sm font-bold uppercase tracking-widest shadow-sm">
               CURATED HIMALAYAN EXPEDITION · {nightsCount} NIGHTS / {pkg.days.length} DAYS
             </span>
             <h1 className="font-serif-display text-4xl sm:text-6xl leading-[0.95] tracking-tight text-[#FBF9F4]">
               {pkg.name}
             </h1>
-            <p className="text-sm sm:text-base text-[#FBF9F4]/85 max-w-3xl leading-relaxed font-light">{pkg.overview}</p>
+            <p className="text-base sm:text-lg text-[#FBF9F4]/90 max-w-3xl leading-relaxed font-light">{pkg.overview}</p>
           </div>
         </div>
 
@@ -723,61 +723,61 @@ export const PackageDetailPage: React.FC = () => {
         <div className="relative z-10 max-w-[1440px] mx-auto w-full mt-10 space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div className="cream-glass-hud rounded-2xl p-4">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/65 block">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#14211D]/75 block font-semibold">
                 Circuit Quotation
               </span>
-              <p className="font-mono-tech text-lg font-bold text-[#14211D] mt-1">Bespoke Tour</p>
-              <span className="font-mono-tech text-[10px] text-[#0D7A6F] font-bold">Quoted on Request</span>
+              <p className="font-mono-tech text-xl font-bold text-[#14211D] mt-1">Bespoke Tour</p>
+              <span className="font-mono-tech text-xs text-[#0D7A6F] font-bold">Quoted on Request</span>
             </div>
 
             <div className="cream-glass-hud rounded-2xl p-4">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/65 block">Duration</span>
-              <p className="font-mono-tech text-lg font-bold text-[#14211D] mt-1">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#14211D]/75 block font-semibold">Duration</span>
+              <p className="font-mono-tech text-xl font-bold text-[#14211D] mt-1">
                 {nightsCount}N / {pkg.days.length}D
               </p>
-              <span className="font-mono-tech text-[10px] text-[#14211D]/70">
+              <span className="font-mono-tech text-xs text-[#14211D]/75">
                 {nightsCount} Overnight Stays
               </span>
             </div>
 
             <div className="cream-glass-hud rounded-2xl p-4">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/65 block">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#14211D]/75 block font-semibold">
                 Group Baseline
               </span>
-              <p className="font-mono-tech text-lg font-bold text-[#14211D] mt-1">{pkg.group_size}</p>
-              <span className="font-mono-tech text-[10px] text-[#14211D]/70">Private Vehicle Transfers</span>
+              <p className="font-mono-tech text-xl font-bold text-[#14211D] mt-1">{pkg.group_size}</p>
+              <span className="font-mono-tech text-xs text-[#14211D]/75">Private Vehicle Transfers</span>
             </div>
 
             <div className="cream-glass-hud rounded-2xl p-4">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/65 block">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#14211D]/75 block font-semibold">
                 Terrain Grade
               </span>
-              <p className="font-mono-tech text-lg font-bold text-[#14211D] mt-1">{pkg.difficulty}</p>
-              <span className="font-mono-tech text-[10px] text-[#14211D]/70">Guided Mountain Circuit</span>
+              <p className="font-mono-tech text-xl font-bold text-[#14211D] mt-1">{pkg.difficulty}</p>
+              <span className="font-mono-tech text-xs text-[#14211D]/75">Guided Mountain Circuit</span>
             </div>
 
             <div className="cream-glass-hud rounded-2xl p-4">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/65 block">Meal Plan</span>
-              <p className="font-mono-tech text-lg font-bold text-[#14211D] mt-1">MAP Plan</p>
-              <span className="font-mono-tech text-[10px] text-[#14211D]/70">Daily Breakfast &amp; Dinner</span>
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#14211D]/75 block font-semibold">Meal Plan</span>
+              <p className="font-mono-tech text-xl font-bold text-[#14211D] mt-1">MAP Plan</p>
+              <span className="font-mono-tech text-xs text-[#14211D]/75">Daily Breakfast &amp; Dinner</span>
             </div>
 
             <div className="cream-glass-hud rounded-2xl p-4">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#14211D]/65 block">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#14211D]/75 block font-semibold">
                 Transit Gateway
               </span>
-              <p className="font-mono-tech text-lg font-bold text-[#14211D] mt-1">IXB / NJP</p>
-              <span className="font-mono-tech text-[10px] text-[#14211D]/70">Pickup &amp; Drop Included</span>
+              <p className="font-mono-tech text-xl font-bold text-[#14211D] mt-1">IXB / NJP</p>
+              <span className="font-mono-tech text-xs text-[#14211D]/75">Pickup &amp; Drop Included</span>
             </div>
           </div>
 
           {/* Interactive Expedition Elevation Profile Scrubber */}
           <div className="liquid-glass rounded-2xl p-4 sm:p-5 border border-[#0D7A6F]/35">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#F5B82E] font-bold">
+              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-widest text-[#F5B82E] font-bold">
                 EXPEDITION ELEVATION PROFILE · CLICK ANY DAY NODE TO INSPECT ALTITUDE &amp; STAGE
               </span>
-              <span className="font-mono-tech text-xs text-[#FBF9F4]/90">
+              <span className="font-mono-tech text-xs sm:text-sm text-[#FBF9F4]/95 font-medium">
                 Active Stage: Day {elevationNodes[activeDayIdx]?.day} — {elevationNodes[activeDayIdx]?.title} (Est.{' '}
                 {elevationNodes[activeDayIdx]?.ft.toLocaleString()} ft)
               </span>
@@ -794,11 +794,11 @@ export const PackageDetailPage: React.FC = () => {
                       : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/85 border-[#FBF9F4]/15 hover:bg-[#0D7A6F]/30'
                   }`}
                 >
-                  <div className="flex items-center justify-between font-mono-tech text-[10px]">
-                    <span>DAY 0{node.day}</span>
+                  <div className="flex items-center justify-between font-mono-tech text-xs">
+                    <span className="font-bold">DAY 0{node.day}</span>
                     <span>{node.ft.toLocaleString()} ft</span>
                   </div>
-                  <p className="text-xs font-medium truncate mt-1">{node.title}</p>
+                  <p className="text-xs sm:text-[13px] font-medium truncate mt-1">{node.title}</p>
                 </button>
               ))}
             </div>
@@ -812,8 +812,8 @@ export const PackageDetailPage: React.FC = () => {
         <div className="lg:col-span-8 space-y-10">
           {pkg.audit_note && (
             <div className="p-4 rounded-2xl bg-[#E6F4EF] border border-[#00A99D]/35 flex items-start gap-3">
-              <Info className="w-4 h-4 text-[#087F5B] shrink-0 mt-0.5" />
-              <div className="text-xs text-[#153D35] leading-relaxed font-medium">
+              <Info className="w-5 h-5 text-[#087F5B] shrink-0 mt-0.5" />
+              <div className="text-sm sm:text-base text-[#153D35] leading-relaxed font-medium">
                 {pkg.audit_note}
               </div>
             </div>
@@ -829,7 +829,7 @@ export const PackageDetailPage: React.FC = () => {
                   className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FFFDF7] border border-[#00A99D]/20"
                 >
                   <Mountain className="w-4 h-4 text-[#00A99D] shrink-0" />
-                  <span className="text-xs font-medium text-[#153D35]">{h}</span>
+                  <span className="text-sm font-medium text-[#153D35]">{h}</span>
                 </div>
               ))}
             </div>
@@ -839,12 +839,12 @@ export const PackageDetailPage: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#087F5B] font-bold block">
+                <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-widest text-[#087F5B] font-bold block">
                   DAY-BY-DAY EXPEDITION SCHEDULE ({nightsCount} OVERNIGHT STAYS)
                 </span>
                 <h2 className="font-serif-display text-3xl sm:text-4xl text-[#153D35]">Day-by-Day Expedition Itinerary</h2>
               </div>
-              <span className="font-mono-tech text-xs text-[#087F5B] font-bold">
+              <span className="font-mono-tech text-xs sm:text-sm text-[#087F5B] font-bold">
                 {pkg.days.length} Days · {nightsCount} Nights
               </span>
             </div>
@@ -865,37 +865,37 @@ export const PackageDetailPage: React.FC = () => {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-3">
-                        <span className="px-3 py-1 rounded-full bg-[#153D35] text-[#FFFDF7] font-mono-tech text-xs font-bold">
+                        <span className="px-3 py-1 rounded-full bg-[#153D35] text-[#FFFDF7] font-mono-tech text-xs sm:text-sm font-bold">
                           DAY {day.day}
                         </span>
                         <h3 className="font-serif-display text-xl sm:text-2xl text-[#153D35]">{day.title}</h3>
                       </div>
                       {day.stay ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EF] border border-[#00A99D]/30 text-[#087F5B] font-mono-tech text-[11px] font-bold">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EF] border border-[#00A99D]/30 text-[#087F5B] font-mono-tech text-xs font-bold">
                           <BedDouble className="w-3.5 h-3.5 text-[#00A99D]" />
                           Overnight Stay: {day.stay}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8E7] border border-[#F5B82E]/50 text-[#153D35] font-mono-tech text-[11px] font-semibold">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8E7] border border-[#F5B82E]/50 text-[#153D35] font-mono-tech text-xs font-semibold">
                           Onward Departure Day
                         </span>
                       )}
                     </div>
 
-                    <p className="text-sm text-[#153D35]/85 leading-relaxed mb-4">{dayBody}</p>
+                    <p className="text-base sm:text-lg text-[#153D35]/90 leading-relaxed mb-4 font-normal">{dayBody}</p>
 
                     {day.bullets && day.bullets.length > 0 && (
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
                         {day.bullets.map((b, bi) => (
-                          <li key={bi} className="flex items-start gap-2 text-xs text-[#153D35]/85">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF704F] mt-1.5 shrink-0" />
+                          <li key={bi} className="flex items-start gap-2 text-sm text-[#153D35]/85">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF704F] mt-2 shrink-0" />
                             <span>{b}</span>
                           </li>
                         ))}
                       </ul>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#00A99D]/15 text-xs text-[#153D35]/80">
+                    <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#00A99D]/15 text-sm text-[#153D35]/85">
                       {day.stops_text && (
                         <div className="flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5 text-[#00A99D]" />
@@ -929,14 +929,14 @@ export const PackageDetailPage: React.FC = () => {
               {pkg.inclusions.length > 0 ? (
                 <ul className="space-y-2.5">
                   {pkg.inclusions.map((inc, incIdx) => (
-                    <li key={`${inc}-${incIdx}`} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#153D35]/85">
+                    <li key={`${inc}-${incIdx}`} className="flex items-start gap-2.5 text-sm sm:text-base text-[#153D35]/90 leading-relaxed">
                       <CheckCircle2 className="w-4 h-4 text-[#087F5B] shrink-0 mt-0.5" />
                       <span>{inc}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs sm:text-sm text-[#153D35]/80 leading-relaxed bg-[#FFFDF7] p-4 rounded-xl border border-[#00A99D]/20">
+                <p className="text-sm sm:text-base text-[#153D35]/85 leading-relaxed bg-[#FFFDF7] p-4 rounded-xl border border-[#00A99D]/20">
                   Not separately published in the source archive for this circuit — our Bagdogra operations desk confirms the complete written inclusion list (transfers, sightseeing, accommodation &amp; meal plan) prior to booking.
                 </p>
               )}
@@ -950,14 +950,14 @@ export const PackageDetailPage: React.FC = () => {
               {pkg.exclusions.length > 0 ? (
                 <ul className="space-y-2.5">
                   {pkg.exclusions.map((exc, excIdx) => (
-                    <li key={`${exc}-${excIdx}`} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#153D35]/85">
+                    <li key={`${exc}-${excIdx}`} className="flex items-start gap-2.5 text-sm sm:text-base text-[#153D35]/90 leading-relaxed">
                       <XCircle className="w-4 h-4 text-[#D96B27] shrink-0 mt-0.5" />
                       <span>{exc}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs sm:text-sm text-[#14211D]/80 leading-relaxed bg-[#FBF9F4] p-4 rounded-xl border border-[#D96B27]/25">
+                <p className="text-sm sm:text-base text-[#14211D]/85 leading-relaxed bg-[#FBF9F4] p-4 rounded-xl border border-[#D96B27]/25">
                   Not separately published in the source archive for this circuit — personal expenses, monument/safari entry fees, and applicable taxes/permits are confirmed in writing by our Bagdogra desk prior to booking.
                 </p>
               )}
@@ -969,14 +969,14 @@ export const PackageDetailPage: React.FC = () => {
         <div className="lg:col-span-4">
           <div id="booking-form-card" className="sticky top-28 bg-[#FBF9F4] rounded-[28px] p-6 sm:p-8 border-2 border-[#0D7A6F]/30 shadow-xl">
             <div className="pb-5 mb-5 border-b border-[#0D7A6F]/20">
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#0D7A6F] font-bold block">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold block">
                 DIRECT EXPEDITION RESERVATION
               </span>
-              <h2 className="font-serif-display text-2xl text-[#14211D] mt-1">Request Itinerary &amp; Quote</h2>
+              <h2 className="font-serif-display text-2xl sm:text-3xl text-[#14211D] mt-1">Request Itinerary &amp; Quote</h2>
               <div className="mt-1">
-                <span className="font-mono-tech text-2xl font-bold text-[#14211D]">Custom Private Circuit</span>
+                <span className="font-mono-tech text-2xl sm:text-3xl font-bold text-[#14211D]">Custom Private Circuit</span>
               </div>
-              <p className="font-mono-tech text-[11px] text-[#14211D]/70 mt-1">
+              <p className="font-mono-tech text-xs sm:text-[13px] text-[#14211D]/75 mt-1 leading-relaxed">
                 Dedicated vehicle &amp; MAP stays · Tailored for your party size.
               </p>
             </div>
@@ -984,11 +984,11 @@ export const PackageDetailPage: React.FC = () => {
             {submittedBooking ? (
               <div className="space-y-4 py-4">
                 <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F] text-[#14211D]">
-                  <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs uppercase font-bold mb-1">
+                  <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                     <ShieldCheck className="w-4 h-4" />
                     Enquiry Prepared · Ref {submittedBooking.id}
                   </div>
-                  <p className="text-xs text-[#14211D] leading-relaxed">
+                  <p className="text-sm text-[#14211D] leading-relaxed">
                     Your enquiry for <strong>{pkg.name}</strong> is ready. Send it to our Bagdogra operations desk on WhatsApp to confirm room availability, permits, and deposit.
                   </p>
                 </div>
@@ -997,7 +997,7 @@ export const PackageDetailPage: React.FC = () => {
                   href={submittedBooking.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-himalayan-teal w-full min-h-[44px] py-3.5 px-5 text-xs uppercase tracking-wider"
+                  className="btn-himalayan-teal w-full min-h-[44px] py-3.5 px-5 text-xs sm:text-sm uppercase tracking-wider font-bold"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Send Enquiry via WhatsApp ({COMPANY_INFO.phone_display})
@@ -1006,7 +1006,7 @@ export const PackageDetailPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSubmittedBooking(null)}
-                  className="w-full min-h-[44px] py-2.5 text-xs font-mono-tech text-[#153D35]/70 hover:text-[#153D35] cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 text-xs sm:text-sm font-mono-tech text-[#153D35]/70 hover:text-[#153D35] cursor-pointer font-semibold"
                 >
                   Modify Details
                 </button>
@@ -1016,53 +1016,53 @@ export const PackageDetailPage: React.FC = () => {
                 <form onSubmit={handleBookingSubmit} className="space-y-4">
                   {/* Party / Group-Size Selector */}
                   <div className="space-y-1.5 pb-2 border-b border-[#00A99D]/15">
-                    <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80">
+                    <span className="block font-mono-tech text-xs uppercase tracking-wider text-[#153D35] font-bold">
                       Select Party / Group Size:
                     </span>
                     <div className="grid grid-cols-3 gap-2">
                       <button
                         type="button"
                         onClick={() => setAdults(2)}
-                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
                           adults === 2
                             ? 'bg-[#D96B27] text-[#FBF9F4] border-[#D96B27] shadow'
                             : 'bg-[#FBF9F4] text-[#14211D] border-[#14211D]/20 hover:border-[#D96B27]'
                         }`}
                       >
                         <span>2 Guests</span>
-                        <span className="text-[9px] opacity-85">Couple / Duo</span>
+                        <span className="text-[10px] opacity-85">Couple / Duo</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setAdults(4)}
-                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
                           adults === 4
                             ? 'bg-[#D96B27] text-[#FBF9F4] border-[#D96B27] shadow'
                             : 'bg-[#FBF9F4] text-[#14211D] border-[#14211D]/20 hover:border-[#D96B27]'
                         }`}
                       >
                         <span>4 Guests</span>
-                        <span className="text-[9px] opacity-85">Small Family</span>
+                        <span className="text-[10px] opacity-85">Small Family</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setAdults(6)}
-                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                        className={`min-h-[44px] px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
                           adults >= 6
                             ? 'bg-[#D96B27] text-[#FBF9F4] border-[#D96B27] shadow'
                             : 'bg-[#FBF9F4] text-[#14211D] border-[#14211D]/20 hover:border-[#D96B27]'
                         }`}
                       >
                         <span>6+ Guests</span>
-                        <span className="text-[9px] opacity-85">Group Circuit</span>
+                        <span className="text-[10px] opacity-85">Group Circuit</span>
                       </button>
                     </div>
-                    <p className="text-[10px] text-[#0D7A6F] font-mono-tech mt-1 bg-[#E8E2D5]/50 p-2 rounded-lg leading-relaxed">
+                    <p className="text-xs text-[#0D7A6F] font-mono-tech mt-1 bg-[#E8E2D5]/50 p-2 rounded-lg leading-relaxed">
                       ℹ️ For {adults} guests in a private vehicle, our Bagdogra desk will confirm exact customized circuit inclusions.
                     </p>
                   </div>
                   <div>
-                    <label htmlFor="pkg-form-fullname" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="pkg-form-fullname" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
                       Full Name *
                     </label>
                     <input
@@ -1073,13 +1073,13 @@ export const PackageDetailPage: React.FC = () => {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Enter your full name"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="pkg-form-email" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="pkg-form-email" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
                         Email Address *
                       </label>
                       <input
@@ -1090,11 +1090,11 @@ export const PackageDetailPage: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="pkg-form-phone" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="pkg-form-phone" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
                         Phone Number *
                       </label>
                       <input
@@ -1105,13 +1105,13 @@ export const PackageDetailPage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="pkg-form-date" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="pkg-form-date" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
                       Travel Date
                     </label>
                     <input
@@ -1120,13 +1120,13 @@ export const PackageDetailPage: React.FC = () => {
                       aria-label="Travel Date"
                       value={travelDate}
                       onChange={(e) => setTravelDate(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="pkg-form-adults" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="pkg-form-adults" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
                         Adults (18+)
                       </label>
                       <select
@@ -1134,7 +1134,7 @@ export const PackageDetailPage: React.FC = () => {
                         aria-label="Adults count"
                         value={adults}
                         onChange={(e) => setAdults(Number(e.target.value))}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
                       >
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                           <option key={n} value={n}>
@@ -1144,7 +1144,7 @@ export const PackageDetailPage: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="pkg-form-children" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                      <label htmlFor="pkg-form-children" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
                         Children (2–12)
                       </label>
                       <select
@@ -1152,7 +1152,7 @@ export const PackageDetailPage: React.FC = () => {
                         aria-label="Children count"
                         value={children}
                         onChange={(e) => setChildren(Number(e.target.value))}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                        className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
                       >
                         {[0, 1, 2, 3, 4, 5, 6].map((n) => (
                           <option key={n} value={n}>
@@ -1164,7 +1164,7 @@ export const PackageDetailPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="pkg-form-requests" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#153D35]/80 mb-1">
+                    <label htmlFor="pkg-form-requests" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
                       Special Requests / Dietary Requirements
                     </label>
                     <textarea
@@ -1174,26 +1174,26 @@ export const PackageDetailPage: React.FC = () => {
                       value={specialRequests}
                       onChange={(e) => setSpecialRequests(e.target.value)}
                       placeholder="Pickup flight/train number, Jain/veg meals, Nathula permit request..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm text-[#153D35]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
                     />
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-[#E6F4EF] border border-[#00A99D]/30 flex items-center justify-between">
-                    <span className="font-mono-tech text-xs text-[#153D35]">
+                    <span className="font-mono-tech text-xs sm:text-sm text-[#153D35]">
                       Party Configuration
                     </span>
-                    <span className="font-mono-tech text-sm font-bold text-[#087F5B]">{adults} Adults{children > 0 ? `, ${children} Children` : ''}</span>
+                    <span className="font-mono-tech text-sm sm:text-base font-bold text-[#087F5B]">{adults} Adults{children > 0 ? `, ${children} Children` : ''}</span>
                   </div>
 
                   {bookingError && (
-                    <div role="alert" className="p-3 rounded-xl bg-[#FFF3EE] border border-[#FF704F] text-xs font-medium text-[#153D35]">
+                    <div role="alert" className="p-3 rounded-xl bg-[#FFF3EE] border border-[#FF704F] text-xs sm:text-sm font-medium text-[#153D35]">
                       {bookingError}
                     </div>
                   )}
 
                   <button
                     type="submit"
-                    className="btn-himalayan-teal w-full py-4 px-6 font-mono-tech text-xs uppercase tracking-widest cursor-pointer"
+                    className="btn-himalayan-teal w-full py-4 px-6 font-mono-tech text-xs sm:text-sm uppercase tracking-widest font-bold cursor-pointer"
                   >
                     <span>Request Custom Circuit Quote</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -1210,51 +1210,51 @@ export const PackageDetailPage: React.FC = () => {
         <div className="p-8 rounded-3xl bg-[#F3EFE6] border-2 border-[#0D7A6F]/30 shadow-lg">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
-              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#0D7A6F] font-bold block mb-1">
+              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-widest text-[#0D7A6F] font-bold block mb-1">
                 COMPLEMENTARY HIMALAYAN SERVICES
               </span>
               <h2 className="font-serif-display text-2xl sm:text-3xl text-[#14211D]">
                 Customise Your Stays &amp; Airport Transfers
               </h2>
-              <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 max-w-2xl leading-relaxed font-light">
+              <p className="text-sm sm:text-base text-[#14211D]/85 mt-1 max-w-2xl leading-relaxed font-light">
                 Extend this {pkg.duration} circuit with partner hotels in Sikkim and Darjeeling, private chauffeured cabs from Bagdogra (IXB) or NJP, or our Travel Studio itinerary planner.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/destinations"
-                className="btn-himalayan-teal px-5 py-3 text-xs uppercase tracking-wider min-h-[44px] flex items-center"
+                className="btn-himalayan-teal px-5 py-3 text-xs sm:text-sm uppercase tracking-wider min-h-[44px] flex items-center font-semibold"
               >
                 <span>Destinations Guide</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/hotels"
-                className="min-h-[44px] px-5 py-3 rounded-full bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/40 font-semibold text-xs uppercase tracking-wider hover:bg-[#0D7A6F] hover:text-[#FBF9F4] transition-all flex items-center gap-1.5"
+                className="min-h-[44px] px-5 py-3 rounded-full bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/40 font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#0D7A6F] hover:text-[#FBF9F4] transition-all flex items-center gap-1.5"
               >
                 <span>Partner Hotels</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/taxi"
-                className="btn-himalayan-coral px-5 py-3 text-xs uppercase tracking-wider min-h-[44px] flex items-center"
+                className="btn-himalayan-coral px-5 py-3 text-xs sm:text-sm uppercase tracking-wider min-h-[44px] flex items-center font-semibold"
               >
                 <span>Mountain Fleet</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/planner"
-                className="min-h-[44px] px-5 py-3 rounded-full bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/40 font-semibold text-xs uppercase tracking-wider hover:bg-[#0D7A6F] hover:text-[#FBF9F4] transition-all flex items-center gap-1.5"
+                className="min-h-[44px] px-5 py-3 rounded-full bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/40 font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#0D7A6F] hover:text-[#FBF9F4] transition-all flex items-center gap-1.5"
               >
                 <span>Trip Planner</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/contact"
-                className="min-h-[44px] px-5 py-3 rounded-full bg-[#14211D] text-[#FBF9F4] font-semibold text-xs uppercase tracking-wider hover:bg-[#0D7A6F] transition-all flex items-center gap-1.5"
+                className="min-h-[44px] px-5 py-3 rounded-full bg-[#14211D] text-[#FBF9F4] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#0D7A6F] transition-all flex items-center gap-1.5"
               >
                 <span>Bagdogra Desk</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -1264,8 +1264,8 @@ export const PackageDetailPage: React.FC = () => {
       {/* Safe-Area Aware Sticky Booking Bar on Mobile */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0F2922]/95 backdrop-blur-md border-t border-[#FBF9F4]/15 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-2xl">
         <div>
-          <span className="font-mono-tech text-[10px] text-[#D96B27] uppercase tracking-wider block">Bespoke Circuit</span>
-          <span className="font-mono-tech text-sm font-bold text-[#FBF9F4]">Custom Quote</span>
+          <span className="font-mono-tech text-xs text-[#D96B27] uppercase tracking-wider block font-bold">Bespoke Circuit</span>
+          <span className="font-mono-tech text-sm sm:text-base font-bold text-[#FBF9F4]">Custom Quote</span>
         </div>
         <div className="flex items-center gap-2">
           <a
