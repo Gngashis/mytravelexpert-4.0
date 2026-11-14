@@ -303,7 +303,7 @@ export const AtlasNavbar: React.FC = () => {
               : 'bg-gradient-to-b from-[#0F2922]/95 via-[#0F2922]/75 to-[#0F2922]/25 backdrop-blur-sm py-3 sm:py-3.5'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 lg:gap-3 relative w-full">
+        <div className="max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-3 relative w-full">
           {/* Left: Atlas Menu Trigger + Morphing Dropdown Triggers */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
@@ -320,7 +320,7 @@ export const AtlasNavbar: React.FC = () => {
               }}
               aria-expanded={drawerOpen}
               aria-label="Toggle Atlas Navigation Drawer"
-              className={`min-h-[44px] px-3 sm:px-4 rounded-lg border flex items-center gap-2 text-sm uppercase tracking-[0.12em] font-semibold transition-all duration-300 cursor-pointer shrink-0 ${
+              className={`min-h-[38px] sm:min-h-[44px] px-2 sm:px-4 rounded-lg border flex items-center gap-1 sm:gap-2 text-xs sm:text-sm uppercase tracking-[0.08em] sm:tracking-[0.12em] font-semibold transition-all duration-300 cursor-pointer shrink-0 ${
                 drawerOpen
                   ? 'bg-[#D96B27] border-[#D96B27] text-[#0F2922] font-bold shadow'
                   : 'bg-[#FBF9F4]/10 border-[#FBF9F4]/25 text-[#FBF9F4] hover:border-[#D96B27] hover:bg-[#FBF9F4]/15'
@@ -456,23 +456,23 @@ export const AtlasNavbar: React.FC = () => {
             </nav>
           </div>
 
-          {/* Center: Brand Wordmark Lockup (Protected with shrink-0 so it never collides with adjacent links) */}
+          {/* Center: Brand Wordmark Lockup (Protected with responsive scaling so it never collides on mobile) */}
           <Link
             to="/"
-            className="flex flex-col items-center text-center group shrink-0 px-2"
+            className="flex flex-col items-center text-center group shrink-0 px-1 sm:px-2 min-w-0"
             aria-label="MyTravelExpert Home"
           >
-            <span className="font-serif-display text-sm sm:text-xl md:text-2xl font-semibold tracking-[0.10em] sm:tracking-[0.18em] uppercase text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors leading-none whitespace-nowrap block">
+            <span className="font-serif-display text-xs sm:text-lg md:text-2xl font-semibold tracking-[0.06em] sm:tracking-[0.18em] uppercase text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors leading-none whitespace-nowrap block">
               MYTRAVELEXPERT
             </span>
-            <span className="hidden sm:block font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#D96B27] mt-1 whitespace-nowrap font-medium">
+            <span className="hidden 2xl:block font-mono-tech text-[10px] xl:text-[11px] tracking-[0.16em] uppercase text-[#D96B27] mt-1 whitespace-nowrap font-medium">
               {COMPANY_INFO.tagline} · IXB / SIKKIM / BHUTAN
             </span>
           </Link>
 
           {/* Right: Live IST Clock + Saved Shortlist + Primary CTA */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 font-mono-tech text-xs text-[#FBF9F4] whitespace-nowrap font-medium">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+            <div className="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 font-mono-tech text-xs text-[#FBF9F4] whitespace-nowrap font-medium">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
               <span className="text-[#FBF9F4]/80">IXB</span>
               <span className="text-[#FBF9F4] font-bold">
@@ -492,19 +492,19 @@ export const AtlasNavbar: React.FC = () => {
                 setDrawerOpen(false);
                 setSavedDrawerOpen(true);
               }}
-              className="flex relative min-w-[44px] min-h-[44px] px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1.5 cursor-pointer shrink-0"
+              className="flex relative min-w-[34px] sm:min-w-[44px] min-h-[38px] sm:min-h-[44px] px-2 sm:px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shrink-0"
               title="Saved Himalayan Shortlist"
               aria-label="Open saved places shortlist"
             >
-              <Bookmark className="w-4 h-4 text-[#D96B27]" />
-              <span className="text-xs sm:text-sm font-mono-tech font-bold">{savedItems.length}</span>
+              <Bookmark className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D96B27]" />
+              <span className="text-[11px] sm:text-sm font-mono-tech font-bold">{savedItems.length}</span>
             </button>
 
             <a
               href={buildWhatsAppUrl('Hello MyTravelExpert! I want to plan a Darjeeling, Sikkim or Bhutan trip.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:flex min-h-[44px] px-3.5 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-600/40 transition-all items-center gap-1.5 text-xs sm:text-sm font-semibold shrink-0"
+              className="hidden 2xl:flex min-h-[44px] px-3.5 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-600/40 transition-all items-center gap-1.5 text-xs sm:text-sm font-semibold shrink-0"
             >
               <MessageCircle className="w-4 h-4 text-emerald-400" />
               <span>WhatsApp</span>
@@ -512,10 +512,10 @@ export const AtlasNavbar: React.FC = () => {
 
             <Link
               to="/planner"
-              className="min-h-[44px] px-3.5 sm:px-4 py-2 rounded-lg bg-[#D96B27] hover:bg-[#d88c59] text-[#0F2922] font-bold text-xs sm:text-sm uppercase tracking-[0.08em] sm:tracking-[0.12em] flex items-center justify-center gap-1 sm:gap-1.5 transition-all shadow-md shrink-0 whitespace-nowrap cursor-pointer"
+              className="min-h-[38px] sm:min-h-[44px] px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#D96B27] hover:bg-[#d88c59] text-[#0F2922] font-bold text-[11px] sm:text-sm uppercase tracking-[0.04em] sm:tracking-[0.12em] flex items-center justify-center gap-1 sm:gap-1.5 transition-all shadow-md shrink-0 whitespace-nowrap cursor-pointer"
             >
               <span>Book Now</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </Link>
           </div>
         </div>
