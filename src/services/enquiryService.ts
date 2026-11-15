@@ -2,11 +2,13 @@
  * MyTravelExpert — Centralized Customer Enquiry Service
  * Path: src/services/enquiryService.ts
  *
- * Resolves the "Local-Only Draft Trap":
- * 1. Synchronously preserves offline backup in localStorage
+ * Implements Truthful Enquiry Status Guarantee:
+ * 1. Synchronously preserves offline draft backup in localStorage (never presented as confirmed server registration)
  * 2. Asynchronously posts lead payload to /api/lead-webhook
- * 3. Prepares WhatsApp deep-link for instant operator handoff
- * 4. Dispatches privacy-safe analytics event
+ * 3. Enforces strict content-type and JSON parsing (rejects SPA HTML responses)
+ * 4. Demands confirmed durable server-side acceptance before returning ok: true
+ * 5. Prepares WhatsApp deep-link for direct Bagdogra operations continuation
+ * 6. Dispatches privacy-safe analytics event
  */
 
 import { saveSubmission, BookingSubmission } from '../data/storage';
@@ -34,17 +36,18 @@ export interface EnquiryResult {
   leadId: string;
   whatsappUrl: string;
   serverAccepted: boolean;
+  isDuplicate?: boolean;
   error?: string;
 }
 
 /**
- * Submit an enquiry through the resilient 2-tier pipeline
+ * Submit an enquiry with guaranteed truthful server-side status
  */
 export async function submitEnquiry(data: EnquirySubmissionData): Promise<EnquiryResult> {
-  // 1. Immediate local draft backup
-  let localRecord: BookingSubmission | null = null;
+  // 1. Immediate local draft backup (safeguards form inputs against accidental tab closure)
+  let localDraft: BookingSubmission | null = null;
   try {
-    localRecord = saveSubmission({
+    localDraft = saveSubmission({
       type:
         data.enquiryType === 'taxi'
           ? 'taxi_booking'
@@ -71,10 +74,12 @@ export async function submitEnquiry(data: EnquirySubmissionData): Promise<Enquir
     console.warn('[ENQUIRY_LOCAL_BACKUP_WARN]', storageErr);
   }
 
+  const fallbackDraftId = localDraft?.id || `DRAFT-${Date.now()}`;
+
   // 2. Prepare WhatsApp dispatch text
   const messageLines = [
     `🏔️ *Himalayan Travel Enquiry — MyTravelExpert*`,
-    `📋 *Reference:* ${localRecord?.id || 'MTE-DIRECT'}`,
+    `📋 *Reference:* ${localDraft?.id || 'MTE-DIRECT'}`,
     `👤 *Guest Name:* ${data.customerName}`,
     `📞 *Phone / WA:* ${data.phone}`,
     data.email ? `✉️ *Email:* ${data.email}` : null,
@@ -93,25 +98,53 @@ export async function submitEnquiry(data: EnquirySubmissionData): Promise<Enquir
 
   // 3. Post to /api/lead-webhook server endpoint
   let serverAccepted = false;
-  let finalLeadId = localRecord?.id || `MTE-${Date.now()}`;
+  let finalLeadId = fallbackDraftId;
+  let isDuplicate = false;
+  let submissionError: string | undefined;
 
   try {
-    const res = await fetch('/api/lead-webhook', {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
+
+    const res = await fetch('/api/enquiry', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(data),
+      signal: controller ? controller.signal : undefined
     });
 
-    if (res.ok) {
-      const json = await res.json();
-      if (json.ok) {
+    if (timeoutId) clearTimeout(timeoutId);
+
+    // Validate Content-Type: Reject HTML responses (such as SPA 404/index fallback)
+    const contentType = res.headers.get('content-type') || '';
+    const isJson = contentType.includes('application/json');
+
+    if (!isJson) {
+      submissionError = 'Server returned unexpected non-JSON content. Endpoint may not be properly mounted.';
+      console.error('[ENQUIRY_NON_JSON_RESPONSE]', { status: res.status, contentType });
+    } else if (!res.ok) {
+      const errJson = await res.json().catch(() => null);
+      submissionError = errJson?.error || `Server responded with HTTP error ${res.status}.`;
+    } else {
+      const json = await res.json().catch(() => null);
+      const leadRef = json?.referenceNumber || json?.leadId;
+      if (json && json.ok && json.serverAccepted && leadRef) {
         serverAccepted = true;
-        if (json.leadId) finalLeadId = json.leadId;
+        finalLeadId = leadRef;
+        isDuplicate = Boolean(json.duplicate);
+      } else {
+        submissionError = json?.error || 'Server did not confirm durable lead acceptance.';
       }
     }
-  } catch (netErr) {
-    // Graceful network degradation: User is still covered by WhatsApp & local storage
-    console.info('[LEAD_WEBHOOK_OFFLINE_OR_PENDING]', netErr);
+  } catch (netErr: any) {
+    submissionError =
+      netErr?.name === 'AbortError'
+        ? 'Request timed out connecting to the booking server. Please retry or contact our desk via WhatsApp.'
+        : 'Network connection failed. Please check your internet connection or reach our Bagdogra desk directly via WhatsApp.';
+    console.info('[LEAD_WEBHOOK_NETWORK_FAILURE]', netErr?.message);
   }
 
   // 4. Track conversion event
@@ -119,14 +152,27 @@ export async function submitEnquiry(data: EnquirySubmissionData): Promise<Enquir
     trackEvent('enquiry_submit', {
       enquiry_type: data.enquiryType,
       item: data.itemTitle || data.destination,
-      server_accepted: serverAccepted
+      server_accepted: serverAccepted,
+      has_error: Boolean(submissionError)
     });
   } catch {}
+
+  // 5. Return Truthful Result: ok MUST be true ONLY when confirmed serverAccepted
+  if (!serverAccepted) {
+    return {
+      ok: false,
+      leadId: finalLeadId,
+      whatsappUrl,
+      serverAccepted: false,
+      error: submissionError || 'Unable to confirm enquiry registration with our Bagdogra desk.'
+    };
+  }
 
   return {
     ok: true,
     leadId: finalLeadId,
     whatsappUrl,
-    serverAccepted
+    serverAccepted: true,
+    isDuplicate
   };
 }

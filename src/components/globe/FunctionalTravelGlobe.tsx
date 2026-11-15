@@ -29,7 +29,11 @@ import {
   buildWhatsAppUrl
 } from '../../data/businessData';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
-import { createRealisticEarthTexture, createAtmosphericCloudTexture } from './earthTexture';
+import {
+  createRealisticEarthTexture,
+  createAtmosphericCloudTexture,
+  loadGoogleEarthSatelliteTextures
+} from './earthTexture';
 import {
   GLOBE_DESTINATIONS,
   BAGDOGRA_GATEWAY,
@@ -42,6 +46,13 @@ import {
 } from './globeData';
 
 const GLOBE_RADIUS = 85;
+
+// Pre-calculated destination positions for 60fps screen-projected HTML markers
+const MARKER_VECTORS = GLOBE_DESTINATIONS.map((d) =>
+  latLonToVector3(d.lat, d.lon, GLOBE_RADIUS)
+);
+const tempVecA = new THREE.Vector3();
+const tempVecB = new THREE.Vector3();
 
 export interface FunctionalTravelGlobeProps {
   initialSlug?: string;
@@ -62,10 +73,12 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
   const [webglSupported, setWebglSupported] = useState<boolean>(true);
   const [hoveredMarker, setHoveredMarker] = useState<GlobeDestinationMarker | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
+  const [showPackageDrawer, setShowPackageDrawer] = useState<boolean>(true);
 
   // Canvas & Three.js refs
   const mountRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pinOverlayRefs = useRef<(HTMLDivElement | null)[]>([]);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -184,7 +197,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     const height = container.clientHeight || 520;
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 0, 240);
+    camera.position.set(0, 0, 205);
     cameraRef.current = camera;
 
     // Probe WebGL availability cleanly on an offscreen canvas first so headless environments never emit noisy WebGLRenderer console errors
@@ -227,17 +240,39 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     renderer.setSize(width, height);
     rendererRef.current = renderer;
 
-    // 2. Lighting (Atmospheric Himalayan Sunrise Lighting)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
+    // 2. Lighting (Natural Solar Illumination for Google Earth look)
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 1.15);
     scene.add(ambientLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff7e6, 2.4);
-    sunLight.position.set(160, 110, 180);
+    const sunLight = new THREE.DirectionalLight(0xffffff, 2.35);
+    sunLight.position.set(180, 100, 200);
     scene.add(sunLight);
 
-    const tealRimLight = new THREE.PointLight(0x00c4b4, 1.8, 400);
-    tealRimLight.position.set(-100, -80, 150);
-    scene.add(tealRimLight);
+    const rimFillLight = new THREE.PointLight(0x4da6ff, 1.2, 420);
+    rimFillLight.position.set(-120, -60, 140);
+    scene.add(rimFillLight);
+
+    // Subtle 3D Space Starfield (Google Earth backdrop)
+    const starCount = 900;
+    const starPositions = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const r = 360 + Math.random() * 240;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      starPositions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const starGeom = new THREE.BufferGeometry();
+    starGeom.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    const starMat = new THREE.PointsMaterial({
+      color: 0xe2e8f0,
+      size: 1.1,
+      transparent: true,
+      opacity: 0.65
+    });
+    const starField = new THREE.Points(starGeom, starMat);
+    scene.add(starField);
 
     // 3. Globe Parent Group
     const globeGroup = new THREE.Group();
@@ -252,16 +287,26 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     );
     globeGroup.quaternion.copy(initQuat);
 
-    // 4. Realistic Earth Sphere with Custom Canvas Texture
+    // 4. Google Earth Satellite Sphere
     const earthTexture = createRealisticEarthTexture();
     const earthGeometry = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
-    const earthMaterial = new THREE.MeshStandardMaterial({
+    const earthMaterial = new THREE.MeshPhongMaterial({
       map: earthTexture,
-      roughness: 0.65,
-      metalness: 0.12
+      specular: new THREE.Color('#224466'),
+      shininess: 14
     });
     const earthMesh = new THREE.Mesh(earthGeometry, earthMaterial);
     globeGroup.add(earthMesh);
+
+    // Upgrade asynchronously to NASA Blue Marble satellite imagery + 3D terrain bump map
+    loadGoogleEarthSatelliteTextures((satMap, bumpMap) => {
+      earthMaterial.map = satMap;
+      if (bumpMap) {
+        earthMaterial.bumpMap = bumpMap;
+        earthMaterial.bumpScale = 1.8;
+      }
+      earthMaterial.needsUpdate = true;
+    });
 
     // 5. Cloud Layer Sphere
     const cloudTexture = createAtmosphericCloudTexture();
@@ -269,7 +314,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     const cloudMaterial = new THREE.MeshStandardMaterial({
       map: cloudTexture,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.38,
       depthWrite: false,
       blending: THREE.NormalBlending
     });
@@ -277,8 +322,8 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     globeGroup.add(cloudsMesh);
     cloudsMeshRef.current = cloudsMesh;
 
-    // 6. Atmospheric Fresnel Rim Glow (Glacial Teal & Solar Gold)
-    const atmosphereGeometry = new THREE.SphereGeometry(GLOBE_RADIUS * 1.14, 48, 48);
+    // 6. Natural Earth Atmospheric Horizon Glow (Mild, thin, translucent horizon glow)
+    const atmosphereGeometry = new THREE.SphereGeometry(GLOBE_RADIUS * 1.02, 64, 64);
     const atmosphereMaterial = new THREE.ShaderMaterial({
       vertexShader: `
         varying vec3 vNormal;
@@ -296,11 +341,11 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
         void main() {
           vec3 normal = normalize(vNormal);
           vec3 viewDir = normalize(vViewPosition);
-          float intensity = pow(0.68 - dot(normal, viewDir), 2.2);
-          vec3 tealGlow = vec3(0.0, 0.77, 0.71);
-          vec3 amberGlow = vec3(0.96, 0.72, 0.18);
-          vec3 glow = mix(tealGlow, amberGlow, intensity * 0.45);
-          gl_FragColor = vec4(glow, intensity * 0.82);
+          // Very mild, delicate thin limb falloff
+          float rim = 1.0 - max(0.0, abs(dot(normal, viewDir)));
+          float glow = pow(rim, 4.0) * 0.35;
+          vec3 atmosphereColor = vec3(0.42, 0.76, 1.0);
+          gl_FragColor = vec4(atmosphereColor, glow);
         }
       `,
       blending: THREE.AdditiveBlending,
@@ -367,12 +412,12 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       const normal = markerPos.clone().normalize();
 
       // Base ring on surface
-      const ringGeom = new THREE.RingGeometry(1.6, 2.6, 24);
+      const ringGeom = new THREE.RingGeometry(2.0, 3.8, 24);
       const ringMat = new THREE.MeshBasicMaterial({
         color: new THREE.Color(dest.color),
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.75
+        opacity: 0.85
       });
       const ringMesh = new THREE.Mesh(ringGeom, ringMat);
       ringMesh.position.copy(markerPos.clone().multiplyScalar(1.002));
@@ -380,12 +425,13 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       markersGroup.add(ringMesh);
 
       // Vertical altitude pin stalk
-      const stalkHeight = 4.5;
-      const stalkGeom = new THREE.CylinderGeometry(0.35, 0.35, stalkHeight, 8);
-      const stalkMat = new THREE.MeshBasicMaterial({
+      const stalkHeight = 6.0;
+      const stalkGeom = new THREE.CylinderGeometry(0.5, 0.5, stalkHeight, 8);
+      const stalkMat = new THREE.MeshStandardMaterial({
         color: new THREE.Color(dest.color),
-        transparent: true,
-        opacity: 0.85
+        emissive: new THREE.Color(dest.color),
+        emissiveIntensity: 0.8,
+        roughness: 0.2
       });
       const stalkMesh = new THREE.Mesh(stalkGeom, stalkMat);
       const stalkCenter = markerPos.clone().add(normal.clone().multiplyScalar(stalkHeight / 2));
@@ -393,21 +439,27 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       stalkMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
       markersGroup.add(stalkMesh);
 
-      // Top glowing gemstone beacon
-      const headGeom = new THREE.SphereGeometry(1.8, 16, 16);
+      // Top glowing gemstone beacon (Prominent, high-luminance)
+      const headGeom = new THREE.SphereGeometry(3.0, 16, 16);
       const headMat = new THREE.MeshStandardMaterial({
         color: new THREE.Color(dest.color),
         emissive: new THREE.Color(dest.color),
-        emissiveIntensity: 0.85,
-        roughness: 0.2
+        emissiveIntensity: 1.1,
+        roughness: 0.15
       });
       const headMesh = new THREE.Mesh(headGeom, headMat);
-      const headPos = markerPos.clone().add(normal.clone().multiplyScalar(stalkHeight + 1.2));
+      const headPos = markerPos.clone().add(normal.clone().multiplyScalar(stalkHeight + 1.5));
       headMesh.position.copy(headPos);
+
+      // Inner high-luminance white core
+      const coreGeom = new THREE.SphereGeometry(1.4, 12, 12);
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const coreMesh = new THREE.Mesh(coreGeom, coreMat);
+      headMesh.add(coreMesh);
       markersGroup.add(headMesh);
 
-      // Invisible larger hit-test mesh for frictionless clicking/hovering
-      const hitGeom = new THREE.SphereGeometry(6.5, 12, 12);
+      // Large hit-test mesh for frictionless clicking/hovering
+      const hitGeom = new THREE.SphereGeometry(14.0, 12, 12);
       const hitMat = new THREE.MeshBasicMaterial({ visible: false });
       const hitMesh = new THREE.Mesh(hitGeom, hitMat);
       hitMesh.position.copy(headPos);
@@ -416,9 +468,9 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       markerMeshes.push({ mesh: hitMesh, marker: dest });
 
       // Pulsating reticle for active selection
-      const pulseGeom = new THREE.RingGeometry(3.0, 4.2, 28);
+      const pulseGeom = new THREE.RingGeometry(3.6, 6.0, 32);
       const pulseMat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color('#D96B27'),
+        color: new THREE.Color('#FF704F'),
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0
@@ -459,14 +511,11 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     };
     window.addEventListener('resize', handleResize);
 
-    // 10. Animation Render Loop with Off-Screen Pause (Performance Optimization)
-    let animationFrameId: number = 0;
-    let isGlobeVisible = true;
-    let globeObserver: IntersectionObserver | null = null;
+    // 10. Animation Render Loop
+    let animationFrameId: number;
     const clock = (THREE as any).Timer ? new (THREE as any).Timer() : new THREE.Clock();
 
     const animate = () => {
-      if (!isGlobeVisible) return;
       animationFrameId = requestAnimationFrame(animate);
       if ((clock as any).update) (clock as any).update();
       const delta = (clock as any).getDelta ? (clock as any).getDelta() : 0.016;
@@ -485,8 +534,8 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
           targetQuaternionRef.current = null;
         }
       } else if (isRotatingRef.current && !isPointerDownRef.current && !reducedMotionRef.current && globeGroupRef.current) {
-        // Gentle horizontal auto-rotation
-        globeGroupRef.current.rotation.y += 0.0012;
+        // Gentle horizontal auto-rotation (calm pacing)
+        globeGroupRef.current.rotation.y += 0.0006;
       } else if (globeGroupRef.current) {
         // Momentum damping
         globeGroupRef.current.rotation.y += pointerVelocityRef.current.x;
@@ -513,37 +562,52 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
           const scale = 1.0 + wave * 0.9;
           ring.scale.set(scale, scale, 1);
           (ring.material as THREE.MeshBasicMaterial).opacity = (1 - wave) * 0.85;
-          (ring.material as THREE.MeshBasicMaterial).color.set('#D96B27');
+          (ring.material as THREE.MeshBasicMaterial).color.set('#FF704F');
         } else {
           (ring.material as THREE.MeshBasicMaterial).opacity = 0;
         }
       });
+
+      // Update screen-projected HTML destination & package pins
+      if (mountRef.current && cameraRef.current && globeGroupRef.current) {
+        const w = mountRef.current.clientWidth;
+        const h = mountRef.current.clientHeight;
+        const cam = cameraRef.current;
+        const quat = globeGroupRef.current.quaternion;
+
+        MARKER_VECTORS.forEach((mVec, idx) => {
+          const el = pinOverlayRefs.current[idx];
+          if (!el) return;
+
+          // Lift slightly off surface for pin head position
+          const worldPos = tempVecA.copy(mVec).multiplyScalar(1.08).applyQuaternion(quat);
+          // Only show when in front hemisphere facing camera
+          const isFacing = worldPos.z > 6;
+
+          if (!isFacing) {
+            if (el.style.opacity !== '0') {
+              el.style.opacity = '0';
+              el.style.pointerEvents = 'none';
+            }
+            return;
+          }
+
+          const proj = tempVecB.copy(worldPos).project(cam);
+          const px = (proj.x * 0.5 + 0.5) * w;
+          const py = (-proj.y * 0.5 + 0.5) * h;
+
+          el.style.opacity = '1';
+          el.style.pointerEvents = 'auto';
+          el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        });
+      }
 
       renderer.render(scene, camera);
     };
 
     animate();
 
-    // Observe visibility to eliminate idle CPU/GPU consumption off-screen
-    if (typeof IntersectionObserver !== 'undefined' && container) {
-      globeObserver = new IntersectionObserver(
-        ([entry]) => {
-          const visible = entry.isIntersecting;
-          if (visible && !isGlobeVisible) {
-            isGlobeVisible = true;
-            animationFrameId = requestAnimationFrame(animate);
-          } else if (!visible && isGlobeVisible) {
-            isGlobeVisible = false;
-            cancelAnimationFrame(animationFrameId);
-          }
-        },
-        { threshold: 0.05 }
-      );
-      globeObserver.observe(container);
-    }
-
     return () => {
-      if (globeObserver) globeObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
       if (globeGroupRef.current) {
@@ -669,47 +733,47 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     e.preventDefault();
     if (!cameraRef.current) return;
     const currentZ = cameraRef.current.position.z;
-    const nextZ = Math.max(160, Math.min(320, currentZ + e.deltaY * 0.15));
+    const nextZ = Math.max(145, Math.min(280, currentZ + e.deltaY * 0.15));
     cameraRef.current.position.z = nextZ;
-    setZoomLevel(+(240 / nextZ).toFixed(2));
+    setZoomLevel(+(205 / nextZ).toFixed(2));
   };
 
   // Reset Globe View to Eastern Himalayas
   const handleResetView = () => {
     handleSelectDestination('gangtok-nathula-lachung-lachen-pelling-zuluk');
     if (cameraRef.current) {
-      cameraRef.current.position.z = 240;
+      cameraRef.current.position.z = 205;
       setZoomLevel(1);
     }
   };
 
   const handleZoomIn = () => {
     if (!cameraRef.current) return;
-    cameraRef.current.position.z = Math.max(160, cameraRef.current.position.z - 25);
-    setZoomLevel(+(240 / cameraRef.current.position.z).toFixed(2));
+    cameraRef.current.position.z = Math.max(145, cameraRef.current.position.z - 20);
+    setZoomLevel(+(205 / cameraRef.current.position.z).toFixed(2));
   };
 
   const handleZoomOut = () => {
     if (!cameraRef.current) return;
-    cameraRef.current.position.z = Math.min(320, cameraRef.current.position.z + 25);
-    setZoomLevel(+(240 / cameraRef.current.position.z).toFixed(2));
+    cameraRef.current.position.z = Math.min(280, cameraRef.current.position.z + 20);
+    setZoomLevel(+(205 / cameraRef.current.position.z).toFixed(2));
   };
 
   return (
     <section
       id="himalayas-interactive-map"
       data-testid="himalayan-map"
-      className={`py-12 sm:py-20 bg-[#0F2922] text-[#FBF9F4] border-y border-[#0D7A6F]/30 relative overflow-hidden ${className}`}
+      className={`py-12 sm:py-20 bg-[#071922] text-[#FBF9F4] border-y border-[#00C4B4]/25 relative overflow-hidden ${className}`}
     >
       {/* Background ambient lighting gradients */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#0D7A6F]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#00C4B4]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#D96B27]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
         {/* Top Atlas Header Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#FBF9F4]/15">
           <div>
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#00A99D]/20 border border-[#0D7A6F]/40 text-[#0D7A6F] font-mono-tech text-[11px] uppercase tracking-[0.2em] mb-2.5">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#00A99D]/20 border border-[#00C4B4]/40 text-[#00C4B4] font-mono-tech text-[11px] uppercase tracking-[0.2em] mb-2.5">
               <GlobeIcon className="w-3.5 h-3.5" /> 3D Commercial Travel Globe · All 15 Himalayan Territories
             </div>
             <h2 className="font-serif-display text-4xl sm:text-6xl text-[#FBF9F4] leading-[0.95] tracking-tight">
@@ -730,8 +794,8 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                 onClick={() => setRegionFilter(tab)}
                 className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer ${
                   regionFilter === tab
-                    ? 'bg-[#0D7A6F] text-[#071922] font-bold shadow-lg'
-                    : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#0D7A6F]/20 border border-[#0D7A6F]/30'
+                    ? 'bg-[#00C4B4] text-[#071922] font-bold shadow-lg'
+                    : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#00C4B4]/20 border border-[#00C4B4]/30'
                 }`}
               >
                 {tab === 'All' ? 'All 15 Hubs' : tab}
@@ -742,9 +806,9 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               type="button"
               onClick={() => setIsRotating((r) => !r)}
               aria-label={isRotating ? 'Pause globe auto-rotation' : 'Resume globe auto-rotation'}
-              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FBF9F4]/10 hover:bg-[#0D7A6F]/30 text-[#FBF9F4] border border-[#0D7A6F]/30 font-mono-tech text-xs uppercase flex items-center gap-1.5 transition cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#FBF9F4]/10 hover:bg-[#00C4B4]/30 text-[#FBF9F4] border border-[#00C4B4]/30 font-mono-tech text-xs uppercase flex items-center gap-1.5 transition cursor-pointer"
             >
-              {isRotating ? <Pause className="w-3.5 h-3.5 text-[#F5B82E]" /> : <Play className="w-3.5 h-3.5 text-[#0D7A6F]" />}
+              {isRotating ? <Pause className="w-3.5 h-3.5 text-[#F5B82E]" /> : <Play className="w-3.5 h-3.5 text-[#00C4B4]" />}
               <span className="hidden sm:inline">{isRotating ? 'Pause Orbit' : 'Resume Orbit'}</span>
             </button>
 
@@ -763,11 +827,11 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
         {/* Main 12-Column Layout: Left 7 Cols 3D Globe / Right 5 Cols Critical Destination Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-8">
           {/* Left 7 Columns: 3D Earth Globe Stage & Quick-Select Chips */}
-          <div className="lg:col-span-7 bg-[#0A1D18] rounded-3xl p-4 sm:p-6 border-2 border-[#0D7A6F]/35 shadow-2xl relative">
+          <div className="lg:col-span-7 bg-[#0B2129] rounded-3xl p-4 sm:p-6 shadow-2xl relative">
             {/* Top Toolbar Telemetry */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#FBF9F4]/15">
               <div className="flex items-center gap-2 font-mono-tech text-xs">
-                <span className="px-3 py-1 rounded-md bg-[#0D7A6F]/25 border border-[#0D7A6F]/50 text-[#0D7A6F] font-bold">
+                <span className="px-3 py-1 rounded-md bg-[#00C4B4]/25 text-[#00C4B4] font-bold">
                   ACTIVE: {activeDest.name.split('–')[0].split('-')[0].trim()}
                 </span>
                 <span className="hidden sm:inline text-[#D96B27]">{activeDest.coordinates.label}</span>
@@ -779,7 +843,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                   type="button"
                   onClick={handleZoomIn}
                   aria-label="Zoom In 3D Globe"
-                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#0D7A6F] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#00C4B4] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
                   title="Zoom In"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -788,7 +852,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                   type="button"
                   onClick={handleZoomOut}
                   aria-label="Zoom Out 3D Globe"
-                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#0D7A6F] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#00C4B4] text-[#FBF9F4] flex items-center justify-center transition cursor-pointer"
                   title="Zoom Out"
                 >
                   <ZoomOut className="w-4 h-4" />
@@ -800,7 +864,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
             {/* 3D WebGL Canvas Viewport */}
             <div
               ref={mountRef}
-              className="relative aspect-[760/520] w-full rounded-2xl bg-[#0A1D18] border border-[#0D7A6F]/30 overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center"
+              className="relative aspect-[760/520] w-full rounded-2xl bg-[#02060d] overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none flex items-center justify-center"
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
@@ -814,7 +878,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               ) : (
                 /* Accessible Graceful WebGL Fallback */
                 <div className="p-8 text-center space-y-4">
-                  <GlobeIcon className="w-16 h-16 text-[#0D7A6F] mx-auto opacity-70 animate-pulse" />
+                  <GlobeIcon className="w-16 h-16 text-[#00C4B4] mx-auto opacity-70 animate-pulse" />
                   <h3 className="font-serif-display text-2xl text-[#FBF9F4]">
                     Eastern Himalayas Geographic Gateway
                   </h3>
@@ -824,36 +888,152 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                 </div>
               )}
 
-              {/* Floating Raycast Tooltip */}
-              {hoveredMarker && tooltipPos && (
-                <div
-                  className="absolute pointer-events-none z-30 px-3.5 py-2.5 rounded-xl bg-[#0F2922]/95 backdrop-blur-md border border-[#0D7A6F]/50 shadow-2xl text-left transition-all"
-                  style={{
-                    left: `${Math.min(mountRef.current?.clientWidth || 500 - 180, tooltipPos.x + 15)}px`,
-                    top: `${Math.max(15, tooltipPos.y - 65)}px`
-                  }}
-                >
-                  <div className="text-xs font-bold text-[#FBF9F4] flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: hoveredMarker.color }} />
-                    {hoveredMarker.name.split('–')[0].split('-')[0].trim()}
+              {/* Screen-Projected Floating Interactive Destination & Package Badges */}
+              <div className="absolute inset-0 pointer-events-none overflow-hidden z-20">
+                {GLOBE_DESTINATIONS.map((dest, idx) => {
+                  const isSelected = dest.slug === activeDest.slug;
+                  const isHovered = hoveredMarker?.slug === dest.slug;
+                  return (
+                    <div
+                      key={dest.slug}
+                      ref={(el) => {
+                        pinOverlayRefs.current[idx] = el;
+                      }}
+                      className="absolute top-0 left-0 -translate-x-1/2 -translate-y-full transition-opacity duration-150 will-change-transform"
+                      style={{ opacity: 0, pointerEvents: 'none' }}
+                    >
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSelectDestination(dest.slug);
+                        }}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onMouseEnter={() => setHoveredMarker(dest)}
+                        onMouseLeave={() => setHoveredMarker(null)}
+                        aria-label={`Explore holiday packages in ${dest.name}`}
+                        className={`group flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-md shadow-2xl transition-all duration-200 cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#D96B27] text-[#FBF9F4] font-bold ring-2 ring-[#FBF9F4]/70 scale-110 z-30'
+                            : isHovered
+                            ? 'bg-[#00C4B4] text-[#071922] font-bold ring-2 ring-[#00C4B4]/50 scale-105 z-20'
+                            : 'bg-[#071922]/90 hover:bg-[#00C4B4] text-[#FBF9F4] hover:text-[#071922] border border-[#00C4B4]/40 text-[10.5px]'
+                        }`}
+                      >
+                        <span
+                          className="w-2 h-2 rounded-full shrink-0 shadow-sm"
+                          style={{ backgroundColor: isSelected ? '#FBF9F4' : dest.color }}
+                        />
+                        <span className="font-mono-tech whitespace-nowrap text-[10.5px]">
+                          {dest.shortName}
+                        </span>
+                        <span
+                          className={`text-[9px] font-mono-tech font-bold px-1.5 py-0.2 rounded-full ${
+                            isSelected ? 'bg-black/25 text-[#FBF9F4]' : 'bg-[#FBF9F4]/15 text-[#FBF9F4]'
+                          }`}
+                        >
+                          {dest.packageCount > 0 ? `${dest.packageCount}P` : 'Hub'}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Floating Interactive Holiday Packages Drawer directly on Globe */}
+              <div className="absolute top-3 left-3 z-30 max-w-[92%] sm:max-w-[340px] transition-all">
+                {showPackageDrawer ? (
+                  <div className="p-3.5 rounded-2xl bg-[#071922]/95 backdrop-blur-md border border-[#00C4B4]/40 shadow-2xl space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#00C4B4] animate-pulse shrink-0" />
+                        <h4 className="font-serif-display text-base text-[#FBF9F4] leading-tight truncate">
+                          {activeDest.name.split('–')[0].split('-')[0].trim()}
+                        </h4>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="px-2 py-0.5 rounded-full bg-[#D96B27] text-[#FBF9F4] text-[9.5px] font-mono-tech font-bold">
+                          {linkedPackages.length} Holiday Tours
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowPackageDrawer(false)}
+                          aria-label="Collapse holiday packages card"
+                          className="w-5 h-5 rounded-md hover:bg-white/10 text-white/70 hover:text-white flex items-center justify-center text-xs transition cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="text-[10.5px] text-[#FBF9F4]/75 font-light leading-snug">
+                      Click any holiday package below to explore or enquire directly:
+                    </div>
+
+                    {/* Direct Package List */}
+                    <div className="space-y-1.5 max-h-[145px] overflow-y-auto pr-1">
+                      {linkedPackages.length > 0 ? (
+                        linkedPackages.map((pkg) => (
+                          <div
+                            key={pkg.slug}
+                            className="p-2 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#00C4B4]/20 border border-[#FBF9F4]/10 flex items-center justify-between gap-2 transition group"
+                          >
+                            <div className="min-w-0 flex-1">
+                              <Link
+                                to={`/packages/${pkg.slug}`}
+                                className="text-xs font-bold text-[#FBF9F4] group-hover:text-[#00C4B4] transition block truncate"
+                                title={pkg.name}
+                              >
+                                {pkg.name}
+                              </Link>
+                              <div className="text-[9.5px] font-mono-tech text-[#FBF9F4]/70">
+                                {pkg.duration} · {pkg.days.length - 1} Nights Stay
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openQuickEnquiry({
+                                  type: 'package',
+                                  title: pkg.name,
+                                  subtitle: `${pkg.duration} · ${pkg.days.length - 1} Nights Stay`,
+                                  priceLabel: pkg.price_current,
+                                  defaultDestination: activeDest.name
+                                })
+                              }
+                              className="px-2.5 py-1 rounded-lg bg-[#D96B27] hover:bg-[#bf5a1c] text-[#FBF9F4] text-[9.5px] font-mono-tech font-bold uppercase shrink-0 transition cursor-pointer"
+                            >
+                              Enquire
+                            </button>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="p-2 text-xs text-[#FBF9F4]/70 italic">
+                          Bespoke tours available on request for this hub.
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <div className="text-[10px] font-mono-tech text-[#0D7A6F] mt-0.5">
-                    {hoveredMarker.altitude} · {hoveredMarker.region}
-                  </div>
-                  <div className="text-[9.5px] font-mono-tech text-[#F5B82E] mt-0.5">
-                    {hoveredMarker.packageCount > 0 ? `${hoveredMarker.packageCount} Tour Packages` : "Custom Expedition Hub"} · Click to View
-                  </div>
-                </div>
-              )}
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowPackageDrawer(true)}
+                    className="px-3 py-1.5 rounded-xl bg-[#071922]/90 hover:bg-[#00C4B4] text-[#FBF9F4] hover:text-[#071922] backdrop-blur-md border border-[#00C4B4]/40 font-mono-tech text-[10.5px] flex items-center gap-1.5 shadow-xl transition cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-[#F5B82E]" />
+                    <span>View {linkedPackages.length} Tours for {activeDest.name.split('–')[0].split('-')[0].trim()}</span>
+                  </button>
+                )}
+              </div>
 
               {/* Bottom Flight & Regional Corridor Legend */}
-              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-[#0F2922]/90 backdrop-blur-md border border-[#FBF9F4]/15 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tech text-[#FBF9F4]/85">
+              <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-[#071922]/90 backdrop-blur-md border border-[#FBF9F4]/15 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tech text-[#FBF9F4]/85">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center gap-1 text-[#F5B82E]">
                     <Plane className="w-3.5 h-3.5" /> Metro Feeder Arcs (DEL/CCU/BOM/BLR/GAU)
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[#0D7A6F]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#0D7A6F] inline-block" /> Sikkim, Bengal, Bhutan &amp; Northeast
+                  <span className="inline-flex items-center gap-1 text-[#00C4B4]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#00C4B4] inline-block" /> Sikkim, Bengal, Bhutan &amp; Northeast
                   </span>
                 </div>
                 <span className="text-[#D96B27]">Click any pin or drag globe</span>
@@ -863,7 +1043,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
             {/* All 15 Destination Quick-Select Chips (Connected to Region Filter Tabs) */}
             <div className="mt-5 pt-4 border-t border-[#FBF9F4]/15">
               <div className="flex items-center justify-between mb-2.5 font-mono-tech text-[10px] uppercase tracking-wider">
-                <span className="text-[#0D7A6F]">
+                <span className="text-[#00C4B4]">
                   SELECT ANY OF OUR {visibleDestinations.length} {regionFilter === 'All' ? 'HIMALAYAN TERRITORIES' : `${regionFilter.toUpperCase()} TERRITORIES`}
                 </span>
                 <span className="text-[#D96B27]">
@@ -883,7 +1063,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                       className={`min-h-[44px] px-3 py-2 rounded-xl text-left font-mono-tech text-[11px] flex items-center justify-between gap-1.5 transition cursor-pointer ${
                         isSelected
                           ? 'bg-[#D96B27] text-[#FBF9F4] font-bold shadow-md scale-[1.02]'
-                          : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#0D7A6F]/30 border border-[#FBF9F4]/10'
+                          : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#00C4B4]/30 border border-[#FBF9F4]/10'
                       }`}
                     >
                       <span className="truncate">
@@ -901,7 +1081,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
 
           {/* Right 5 Columns: CRITICAL PRESERVED DESTINATION & TOUR PACKAGES PANEL */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="rounded-3xl bg-[#FBF9F4] text-[#14211D] border-2 border-[#0D7A6F]/40 shadow-2xl overflow-hidden">
+            <div className="rounded-3xl bg-[#FBF9F4] text-[#14211D] border-2 border-[#00C4B4]/40 shadow-2xl overflow-hidden">
               {/* Destination Cover Photograph & Badges */}
               <div className="relative h-52 sm:h-56 overflow-hidden bg-[#14211D]">
                 <img
@@ -912,7 +1092,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/95 via-[#0F2922]/35 to-transparent" />
 
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#0D7A6F]/40">
+                  <span className="px-3 py-1 rounded-full bg-[#0F2922]/85 text-[#FBF9F4] font-mono-tech text-[10px] uppercase tracking-wider border border-[#00C4B4]/40">
                     {activeDest.country} · {activeDest.state_region}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-[10px] font-bold">

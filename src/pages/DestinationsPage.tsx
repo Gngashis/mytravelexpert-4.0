@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, Suspense } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -23,12 +23,13 @@ import {
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
-import { EasternHimalayasMap } from '../components/motionsites/EasternHimalayasMap';
-import { HimalayanGatewayGlobe } from '../components/motionsites/HimalayanGatewayGlobe';
-import { FunctionalTravelGlobe } from '../components/globe/FunctionalTravelGlobe';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { NotFoundPage } from './NotFoundPage';
+
+const FunctionalTravelGlobe = React.lazy(() =>
+  import('../components/globe/FunctionalTravelGlobe').then((m) => ({ default: m.FunctionalTravelGlobe }))
+);
 
 export const DestinationsIndexPage: React.FC = () => {
   const [regionFilter, setRegionFilter] = useState<'All' | 'Sikkim' | 'West Bengal' | 'Bhutan' | 'Assam' | 'Meghalaya' | 'Arunachal Pradesh'>('All');
@@ -392,8 +393,17 @@ export const DestinationsIndexPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-20">
-        <FunctionalTravelGlobe />
+      <div className="mt-20 min-h-[480px]">
+        <Suspense
+          fallback={
+            <div className="h-[480px] flex flex-col items-center justify-center text-[#14211D]/60 font-mono-tech text-xs gap-3">
+              <div className="w-8 h-8 rounded-full border-2 border-[#0D7A6F] border-t-transparent animate-spin" />
+              <span>Loading 3D Himalayan Travel Globe...</span>
+            </div>
+          }
+        >
+          <FunctionalTravelGlobe />
+        </Suspense>
       </div>
     </div>
   );

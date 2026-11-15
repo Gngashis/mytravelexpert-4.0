@@ -7,6 +7,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { VisualComponentInspector } from './components/dev/VisualComponentInspector';
 
 import { HomePage } from './pages/HomePage';
 const UnderDevelopmentPage = lazy(() =>
@@ -70,7 +71,7 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <Seo />
       <ScrollToTop />
-      <div className="mte-app min-h-screen flex flex-col bg-[#F7F5F0] text-[#171327] selection:bg-[#3843FF] selection:text-white">
+      <div className="mte-app min-h-screen flex flex-col bg-[#FBF9F4] text-[#0F2922] selection:bg-[#0D7A6F] selection:text-[#FBF9F4]">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#153D35] focus:text-[#FFFDF7] focus:px-4 focus:py-2 focus:rounded-lg shadow-lg"
@@ -120,6 +121,7 @@ export const App: React.FC = () => {
         <MonolithFooter />
         <QuickEnquiryModal />
         <LiveChatWidget />
+        <VisualComponentInspector />
       </div>
     </BrowserRouter>
   );
