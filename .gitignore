@@ -1,4 +1,5 @@
 # Dependencies
+node_modules
 node_modules/
 .pnp
 .pnp.js
@@ -27,6 +28,8 @@ bun.log
 
 # Temporary QA & Scratch
 qa-screenshots/
+artifacts/
+.selected-component.json
 scripts/data-backups/
 .data/
 .data/
