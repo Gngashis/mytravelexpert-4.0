@@ -71,7 +71,7 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <Seo />
       <ScrollToTop />
-      <div className="mte-app min-h-screen flex flex-col bg-[#FBF9F4] text-[#0F2922] selection:bg-[#0D7A6F] selection:text-[#FBF9F4]">
+      <div className="mte-app min-h-screen flex flex-col bg-[#F7F5F0] text-[#171327] selection:bg-[#3843FF] selection:text-white">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#153D35] focus:text-[#FFFDF7] focus:px-4 focus:py-2 focus:rounded-lg shadow-lg"
