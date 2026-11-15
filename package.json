@@ -9,6 +9,7 @@
     "preview:status": "bun scripts/preview-mgr.ts status",
     "preview:check": "bun scripts/preview-mgr.ts check",
     "preview:integrate": "bun scripts/preview-mgr.ts integrate",
+    "test": "bun scripts/test-master-regression.ts && bun scripts/test-enquiry-architecture.ts && bun scripts/test-enquiry-reliability.ts",
     "build": "tsc -b && bun scripts/gen-sitemap.ts && vite build && bun scripts/prerender.ts",
     "preview": "vite preview --port 4300 --host",
     "serve": "node scripts/serve.mjs"

@@ -175,8 +175,34 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
     let rafId = 0;
     let last = performance.now();
     let lastReportedIdx = 0;
+    let isVisible = true;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          const visible = entry ? entry.isIntersecting : true;
+          if (visible && !isVisible) {
+            isVisible = true;
+            if (!rafId) {
+              last = performance.now();
+              rafId = requestAnimationFrame(frame);
+            }
+          } else {
+            isVisible = visible;
+          }
+        },
+        { rootMargin: '120px' }
+      );
+      observer.observe(container);
+    }
 
     const frame = (now: number) => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       const dt = Math.min(64, now - last);
       last = now;
       const st = physicsRef.current;
@@ -247,6 +273,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
     rafId = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
       window.removeEventListener('resize', measure);
     };
   }, [N, CN]);

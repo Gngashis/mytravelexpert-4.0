@@ -13,12 +13,16 @@ import {
   Bike,
   Bus,
   ArrowUpRight,
-  AlertTriangle
+  AlertTriangle,
+  Compass,
+  Clock
 } from 'lucide-react';
 import { TAXIS, COMPANY_INFO, buildWhatsAppUrl } from '../data/businessData';
-import { isPlaceSaved, toggleSavedPlace, saveSubmission } from '../data/storage';
+import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
+import { submitEnquiry } from '../services/enquiryService';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
+import { LuggageFitCalculator } from '../components/taxi/LuggageFitCalculator';
 
 const PUBLISHED_HUBS = [
   'Bagdogra Airport (IXB)',
@@ -278,7 +282,9 @@ export const TaxiPage: React.FC = () => {
   const [luggageBags, setLuggageBags] = useState(2);
   const [estDurationHours, setEstDurationHours] = useState(8);
   const [routeNotes, setRouteNotes] = useState('');
-  const [submittedTaxiBooking, setSubmittedTaxiBooking] = useState<{ id: string; whatsappUrl: string } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [taxiBookingError, setTaxiBookingError] = useState('');
+  const [submittedTaxiBooking, setSubmittedTaxiBooking] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
 
   const categories = ['All Taxis', '4 Seater Cabs', '6 Seater Cabs', '8+ Seater Cabs', '2-Wheeler'];
   const hubs = ['All Hubs', 'BAGDOGRA (IXB)', 'Siliguri', 'Darjeeling', 'Gangtok', 'Thimphu'];
@@ -326,39 +332,36 @@ export const TaxiPage: React.FC = () => {
     e.preventDefault();
     if (!fullName || !email || !phone || !pickupDate || !pickupTime) return;
 
-    const record = saveSubmission({
-      type: 'taxi_booking',
-      customerName: fullName,
-      email,
-      phone,
-      subjectOrItem: `${activeVehicle.name} (${activeVehicle.make} ${activeVehicle.year} · ${activeVehicle.hub})`,
-      amountLabel: displayedTotalLabel,
-      details: {
-        vehicleId: activeVehicle.id,
-        vehicleName: `${activeVehicle.name} (${activeVehicle.make} ${activeVehicle.year})`,
-        hub: activeVehicle.hub,
-        pickupLocation,
-        dropDestination,
-        pickupDate,
-        pickupTime,
-        passengers,
-        luggageBags,
-        routeNotes: routeNotes || 'None'
-      }
-    });
-
-    const waText = `Hello MyTravelExpert! I would like to request a Mountain Cab / Transfer Quote (Ref: ${record.id}):
-• Vehicle: #${activeVehicle.id} ${activeVehicle.name} (${activeVehicle.make} ${activeVehicle.year} · ${activeVehicle.seats} Seats · Hub: ${activeVehicle.hub})
-• Pickup: ${pickupLocation} on ${pickupDate} at ${pickupTime}
-• Drop: ${dropDestination}
-• Passengers & Bags: ${passengers} Pax · ${luggageBags} Bags
-• Name: ${fullName} (${phone})
-• Route Notes: ${routeNotes || 'Standard mountain transfer'}`;
-
-    setSubmittedTaxiBooking({
-      id: record.id,
-      whatsappUrl: buildWhatsAppUrl(waText)
-    });
+    setIsSubmitting(true);
+    setTaxiBookingError('');
+    submitEnquiry({
+      customerName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      enquiryType: 'taxi',
+      itemTitle: `${activeVehicle.name} (${activeVehicle.make} ${activeVehicle.year})`,
+      pickupHub: pickupLocation,
+      destination: dropDestination,
+      travelDate: `${pickupDate} at ${pickupTime}`,
+      adults: passengers,
+      specialRequests: `Luggage: ${luggageBags} bags | Vehicle: #${activeVehicle.id} ${activeVehicle.name} | ${routeNotes || 'Standard transfer'}`
+    })
+      .then((res) => {
+        setIsSubmitting(false);
+        if (res.ok && res.serverAccepted) {
+          setSubmittedTaxiBooking({
+            id: res.leadId,
+            whatsappUrl: res.whatsappUrl,
+            serverAccepted: true
+          });
+        } else {
+          setTaxiBookingError(res.error || 'Server registration could not be confirmed. Please retry or contact our desk directly.');
+        }
+      })
+      .catch(() => {
+        setIsSubmitting(false);
+        setTaxiBookingError('Network error connecting to booking server. Please retry or contact our desk via WhatsApp.');
+      });
   };
 
   return (
@@ -626,6 +629,9 @@ export const TaxiPage: React.FC = () => {
           </div>
         </section>
 
+        {/* Interactive Luggage & Mountain Vehicle Fit Guide */}
+        <LuggageFitCalculator />
+
         {/* Main Content: 17 Vehicles Grid + Live Fare Calculator & Booking Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left 7 Columns: All 17 Fleet Vehicles */}
@@ -836,11 +842,12 @@ export const TaxiPage: React.FC = () => {
                   <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F]">
                     <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                       <ShieldCheck className="w-4 h-4" />
-                      Ride Enquiry Prepared · Ref {submittedTaxiBooking.id}
+                      Enquiry received — Reference #{submittedTaxiBooking.id}
                     </div>
                     <p className="text-sm text-[#14211D] leading-relaxed">
-                      Your cab enquiry for <strong>{activeVehicle.name}</strong> from <strong>{pickupLocation}</strong>{' '}
-                      to <strong>{dropDestination}</strong> is ready. Send it to our Bagdogra dispatch desk on WhatsApp for the route quotation.
+                      Your transfer request for <strong>{activeVehicle.name}</strong> from <strong>{pickupLocation}</strong>{' '}
+                      to <strong>{dropDestination}</strong> is safely logged in our Bagdogra dispatch records.
+                      Connect with our operations desk on WhatsApp for live vehicle confirmation and driver roster details.
                     </p>
                   </div>
 
@@ -851,7 +858,7 @@ export const TaxiPage: React.FC = () => {
                     className="btn-himalayan-teal w-full min-h-[44px] py-3.5 px-5 text-xs sm:text-sm uppercase tracking-wider font-bold"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    Send Enquiry via WhatsApp ({COMPANY_INFO.phone_display})
+                    Continue on WhatsApp ({COMPANY_INFO.phone_display})
                   </a>
 
                   <button
@@ -1147,17 +1154,26 @@ export const TaxiPage: React.FC = () => {
                     </p>
                   </div>
 
+                  {taxiBookingError && (
+                    <div role="alert" className="p-3.5 rounded-xl bg-[#FFF1F0] border border-[#D9383A] text-xs sm:text-sm font-medium text-[#14211D]">
+                      <div className="font-bold text-[#D9383A] mb-1">Transfer Request Incomplete</div>
+                      <p>{taxiBookingError}</p>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    disabled={isVehicleMismatched}
+                    disabled={isVehicleMismatched || isSubmitting}
                     className={`w-full min-h-[48px] py-3.5 px-6 rounded-full transition-all font-mono-tech text-xs sm:text-sm uppercase tracking-widest font-bold shadow-lg flex items-center justify-center gap-2 ${
-                      isVehicleMismatched
+                      isVehicleMismatched || isSubmitting
                         ? 'bg-[#14211D]/20 text-[#14211D]/45 cursor-not-allowed'
                         : 'btn-himalayan-coral cursor-pointer'
                     }`}
                   >
                     <span>
-                      {isVehicleMismatched
+                      {isSubmitting
+                        ? 'Registering with Bagdogra Desk...'
+                        : isVehicleMismatched
                         ? 'Select an India Fleet Cab for this Route'
                         : 'Request Mountain Cab Dispatch'}
                     </span>
@@ -1168,6 +1184,102 @@ export const TaxiPage: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Real-World Mountain Transit Warnings & Operational Realities */}
+        <section className="pt-14 pb-2" aria-labelledby="mountain-transit-advisory-title">
+          <div className="rounded-3xl bg-[#0F2922] text-[#FBF9F4] p-6 sm:p-10 border border-[#0D7A6F]/30 shadow-2xl relative overflow-hidden">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#FBF9F4]/15">
+              <div>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D96B27]/20 border border-[#D96B27]/40 text-[#D96B27] font-mono-tech text-xs uppercase tracking-wider font-semibold mb-2">
+                  <AlertTriangle className="w-3.5 h-3.5" /> High-Altitude Safety &amp; Corridor Protocols
+                </span>
+                <h2 id="mountain-transit-advisory-title" className="font-serif-display text-2xl sm:text-4xl text-[#FBF9F4] leading-tight">
+                  Real-World Mountain Transit Realities
+                </h2>
+                <p className="text-xs sm:text-sm text-[#FBF9F4]/80 mt-1 max-w-2xl leading-relaxed">
+                  Himalayan travel differs fundamentally from plains highway driving. Our Bagdogra operations desk enforces these mandatory safety buffers across all chauffeured fleet transfers.
+                </p>
+              </div>
+              <span className="font-mono-tech text-xs text-[#0D7A6F] bg-[#FBF9F4]/10 px-3.5 py-1.5 rounded-full self-start md:self-auto font-semibold">
+                Updated Daily from BRO &amp; Sikkim Police Telemetry
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-8">
+              {/* Card 1: Monsoon NH10 Landslide Protocol */}
+              <div className="p-5 rounded-2xl bg-[#14211D] border border-[#0D7A6F]/30 flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-[#D96B27]/15 text-[#D96B27] flex items-center justify-center mb-3">
+                    <Compass className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-lg text-[#FBF9F4] font-bold mb-1.5">
+                    Monsoon NH10 Landslide Protocols
+                  </h3>
+                  <p className="text-xs text-[#FBF9F4]/80 leading-relaxed">
+                    National Highway 10 along the Teesta gorge is susceptible to monsoon debris slips (June–September). During closures, our drivers automatically detour via alternate corridors (Lava–Algarah or Mongsong), adding <strong>2.5 to 4 hours</strong>. Plan buffer time accordingly.
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#D96B27]">
+                  Corridor: Siliguri ↔ Gangtok (Teesta)
+                </div>
+              </div>
+
+              {/* Card 2: Airport Buffer */}
+              <div className="p-5 rounded-2xl bg-[#14211D] border border-[#0D7A6F]/30 flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-[#0D7A6F]/20 text-[#0D7A6F] flex items-center justify-center mb-3">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-lg text-[#FBF9F4] font-bold mb-1.5">
+                    90-Min Bagdogra (IXB) Buffer
+                  </h3>
+                  <p className="text-xs text-[#FBF9F4]/80 leading-relaxed">
+                    For outbound flights from Bagdogra Airport (IXB), always depart hill stations (Gangtok, Pelling, Darjeeling) at least <strong>5.5 to 6.5 hours</strong> before departure. Airport entry queues and Siliguri junction bottlenecks require arrival at IXB 90 minutes before domestic boarding.
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#0D7A6F]">
+                  Mandatory Return Flight Departure Rule
+                </div>
+              </div>
+
+              {/* Card 3: Bhutan Cross-Border Handover */}
+              <div className="p-5 rounded-2xl bg-[#14211D] border border-[#0D7A6F]/30 flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-[#D96B27]/15 text-[#D96B27] flex items-center justify-center mb-3">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-lg text-[#FBF9F4] font-bold mb-1.5">
+                    Bhutan Border Vehicle Transfer
+                  </h3>
+                  <p className="text-xs text-[#FBF9F4]/80 leading-relaxed">
+                    Per Royal Government of Bhutan transit regulations, Indian commercial cabs (WB/SK plates) cannot operate inland circuits past Phuentsholing/Jaigaon. All Bhutan journeys involve a seamless handover at the border to our licensed Bhutanese tourist vehicles (BP plates) with certified guides.
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#D96B27]">
+                  Phuentsholing Border Roster Protocol
+                </div>
+              </div>
+
+              {/* Card 4: North Sikkim Checkpoint Cutoffs */}
+              <div className="p-5 rounded-2xl bg-[#14211D] border border-[#0D7A6F]/30 flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-[#0D7A6F]/20 text-[#0D7A6F] flex items-center justify-center mb-3">
+                    <AlertTriangle className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-lg text-[#FBF9F4] font-bold mb-1.5">
+                    Checkpoint Cutoffs &amp; 4WD Rule
+                  </h3>
+                  <p className="text-xs text-[#FBF9F4]/80 leading-relaxed">
+                    North Sikkim military checkpoints (Chungthang/Mangan) close for upward tourist movement after <strong>2:00 PM</strong> for safety. High-altitude sectors (Nathula at 14,140 ft, Gurudongmar at 17,800 ft) are operated exclusively with 4WD or heavy-duty hill-rated vehicles (Innova, Scorpio, Bolero).
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#0D7A6F]">
+                  Army Checkpoint &amp; Pass Safety
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Connected Packages, Hotels, Destinations & Planner Links */}
         <section className="pt-16">

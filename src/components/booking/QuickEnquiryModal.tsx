@@ -18,10 +18,12 @@ import {
   Check,
   Mail,
   PhoneCall,
-  ExternalLink
+  ExternalLink,
+  AlertTriangle
 } from 'lucide-react';
 import { COMPANY_INFO, PACKAGES, DESTINATIONS, buildWhatsAppUrl, formatINR } from '../../data/businessData';
 import { saveSubmission } from '../../data/storage';
+import { submitEnquiry } from '../../services/enquiryService';
 
 export interface QuickEnquiryPayload {
   type?: 'package' | 'destination' | 'hotel' | 'taxi' | 'custom';
@@ -61,7 +63,9 @@ export const QuickEnquiryModal: React.FC = () => {
   const [travellerEmail, setTravellerEmail] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
   const [validationError, setValidationError] = useState('');
+  const [submissionError, setSubmissionError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const modalRef = useRef<HTMLDivElement>(null);
   const lastActiveElementRef = useRef<HTMLElement | null>(null);
@@ -187,36 +191,41 @@ export const QuickEnquiryModal: React.FC = () => {
       return;
     }
     setValidationError('');
+    setSubmissionError('');
+    setIsSubmitting(true);
 
-    const saved = saveSubmission({
-      type: payload.type === 'taxi' ? 'taxi_booking' : payload.type === 'hotel' ? 'hotel_booking' : 'package_booking',
+    submitEnquiry({
       customerName: travellerName || 'Himalayan Traveller',
-      email: travellerEmail,
       phone: travellerPhone,
-      subjectOrItem: payload.title || destination,
-      amountLabel: payload.priceLabel,
-      details: {
-        destination,
-        duration,
-        travelDate: travelDate || 'Flexible',
-        adults,
-        children,
-        hotelTier,
-        pickupHub,
-        specialRequests
+      email: travellerEmail,
+      enquiryType: payload.type === 'taxi' ? 'taxi' : payload.type === 'hotel' ? 'hotel' : 'package',
+      itemTitle: payload.title || destination,
+      destination,
+      duration,
+      travelDate: travelDate || 'Flexible',
+      adults,
+      children,
+      hotelTier,
+      pickupHub,
+      specialRequests
+    }).then((res) => {
+      setIsSubmitting(false);
+      if (res.ok && res.serverAccepted) {
+        setDraftId(res.leadId);
+        setSubmitted(true);
+        setStep(3);
+        try {
+          window.open(res.whatsappUrl, '_blank', 'noopener,noreferrer');
+        } catch {
+          // Popup blocked or not supported; user is on Step 3 with direct links & copy
+        }
+      } else {
+        setSubmissionError(res.error || 'Server registration could not be confirmed. Please retry or connect with our desk directly.');
       }
+    }).catch((err) => {
+      setIsSubmitting(false);
+      setSubmissionError('Network error connecting to booking server. Please retry or contact our Bagdogra desk directly.');
     });
-
-    setDraftId(saved.id);
-    setSubmitted(true);
-    setStep(3);
-
-    const url = buildWhatsAppUrl(buildEnquirySummary());
-    try {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } catch {
-      // Popup blocked or not supported; user is on Step 3 with direct links & copy
-    }
   };
 
   return (
@@ -630,6 +639,36 @@ export const QuickEnquiryModal: React.FC = () => {
                 <strong>Transparent Booking Process:</strong> Submitting formats your itinerary request for direct confirmation with our Bagdogra operations desk via WhatsApp (<span className="font-mono-tech font-semibold">{COMPANY_INFO.phone_display}</span>), direct call, or email. Per Terms &amp; Conditions §1–2, bookings are confirmed upon deposit/payment after permit &amp; room verification; applicable GST is added to final invoicing.
               </div>
 
+              {submissionError && (
+                <div className="p-4 rounded-2xl bg-[#FFF1F0] border-2 border-[#D9383A] text-[#14211D] space-y-2 animate-fadeIn" role="alert">
+                  <div className="flex items-center gap-2 text-[#D9383A] font-mono-tech text-xs uppercase font-bold">
+                    <AlertTriangle className="w-4 h-4" />
+                    Enquiry Registration Incomplete
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#14211D] leading-relaxed">
+                    {submissionError}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="px-4 py-2 rounded-full bg-[#D9383A] text-white font-mono-tech text-xs uppercase tracking-wider font-bold hover:brightness-110 cursor-pointer disabled:opacity-50"
+                    >
+                      {isSubmitting ? 'Retrying...' : 'Retry Registration'}
+                    </button>
+                    <a
+                      href={buildWhatsAppUrl(buildEnquirySummary())}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs uppercase tracking-wider font-bold hover:brightness-110 cursor-pointer inline-flex items-center gap-1.5"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      Connect via WhatsApp ({COMPANY_INFO.phone_display})
+                    </a>
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <button
                   type="button"
@@ -640,9 +679,10 @@ export const QuickEnquiryModal: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="btn-himalayan-coral px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold"
+                  disabled={isSubmitting}
+                  className="btn-himalayan-coral px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold disabled:opacity-50"
                 >
-                  Stage &amp; Dispatch Request <ArrowRight className="w-4 h-4" />
+                  {isSubmitting ? 'Registering with Bagdogra Desk...' : 'Stage & Dispatch Request'} <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </>
@@ -650,18 +690,18 @@ export const QuickEnquiryModal: React.FC = () => {
             <div className="space-y-5 py-2">
               <div className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F]/30 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="px-3 py-1 rounded-full bg-[#0F2922] text-[#D96B27] font-mono-tech text-xs font-bold">
-                    Local Device Draft Ref: #{draftId || 'READY'}
+                  <span className="px-3 py-1 rounded-full bg-[#0F2922] text-[#00A99D] font-mono-tech text-xs font-bold">
+                    Bagdogra Ledger Ref: #{draftId || 'READY'}
                   </span>
                   <span className="font-mono-tech text-xs text-[#0D7A6F] font-semibold">
-                    Bagdogra Travel Desk
+                    Bagdogra Travel Desk · Verified
                   </span>
                 </div>
                 <h3 className="font-serif-display text-xl sm:text-2xl text-[#0F2922]">
-                  Your Itinerary Request is Ready
+                  Enquiry received — Reference #{draftId || 'READY'}
                 </h3>
                 <p className="text-sm sm:text-base text-[#14211D] leading-relaxed">
-                  <strong>Important Notice:</strong> To ensure direct local coordination, your request is compiled and saved locally on this device as a draft. Our Bagdogra desk receives and reviews your request once dispatched via WhatsApp, phone, or email below.
+                  Your enquiry has been durably recorded in our Bagdogra operations ledger (Ref: <strong>#{draftId}</strong>). Our trip coordinator will review hotel room allocations, vehicle permits, and seasonal logistics, then connect directly with you.
                 </p>
               </div>
 
@@ -689,7 +729,7 @@ export const QuickEnquiryModal: React.FC = () => {
                   className="btn-himalayan-coral min-h-[48px] px-5 py-3 text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer font-bold"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Open WhatsApp &amp; Send</span>
+                  <span>Continue on WhatsApp</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
 

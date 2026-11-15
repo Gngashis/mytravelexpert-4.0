@@ -10,7 +10,9 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { VisualComponentInspector } from './components/dev/VisualComponentInspector';
 
 import { HomePage } from './pages/HomePage';
-import { UnderDevelopmentPage } from './pages/UnderDevelopmentPage';
+const UnderDevelopmentPage = lazy(() =>
+  import('./pages/UnderDevelopmentPage').then((m) => ({ default: m.UnderDevelopmentPage }))
+);
 
 /**
  * UNDER DEVELOPMENT SWITCH:

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo, Suspense } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   MapPin,
   MessageCircle,
   Mountain,
+  Search,
   Sparkles,
   Volume2,
   VolumeX
@@ -22,22 +23,75 @@ import {
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
-import { EasternHimalayasMap } from '../components/motionsites/EasternHimalayasMap';
-import { HimalayanGatewayGlobe } from '../components/motionsites/HimalayanGatewayGlobe';
-import { FunctionalTravelGlobe } from '../components/globe/FunctionalTravelGlobe';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { NotFoundPage } from './NotFoundPage';
 
+const FunctionalTravelGlobe = React.lazy(() =>
+  import('../components/globe/FunctionalTravelGlobe').then((m) => ({ default: m.FunctionalTravelGlobe }))
+);
+
 export const DestinationsIndexPage: React.FC = () => {
   const [regionFilter, setRegionFilter] = useState<'All' | 'Sikkim' | 'West Bengal' | 'Bhutan' | 'Assam' | 'Meghalaya' | 'Arunachal Pradesh'>('All');
-  const [, setTick] = useState(0);
+  const [query, setQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'featured' | 'name-asc' | 'altitude-asc' | 'altitude-desc' | 'price-asc' | 'price-desc'>('featured');
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [tick, setTick] = useState(0);
 
-  const filtered = DESTINATIONS.filter((d) => {
-    if (regionFilter === 'All') return true;
-    if (regionFilter === 'Bhutan') return d.country === 'Bhutan' || d.state_region === 'Bhutan';
-    return d.state_region === regionFilter;
-  });
+  const filtered = useMemo(() => {
+    void tick; // re-evaluate saved-place state when bookmarks change
+    const q = query.trim().toLowerCase();
+    const list = DESTINATIONS.filter((d) => {
+      if (regionFilter !== 'All') {
+        if (regionFilter === 'Bhutan') {
+          if (d.country !== 'Bhutan' && d.state_region !== 'Bhutan') return false;
+        } else if (d.state_region !== regionFilter) {
+          return false;
+        }
+      }
+      if (savedOnly && !isPlaceSaved(`dest-${d.slug}`)) return false;
+      if (q) {
+        const haystack = [
+          d.name,
+          d.city,
+          d.state_region,
+          d.country,
+          d.altitude || '',
+          d.overview,
+          ...d.attractions
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === 'name-asc') {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    const parseAlt = (alt?: string | null) => {
+      const m = alt?.match(/\d[\d,]*/);
+      return m ? parseInt(m[0].replace(/,/g, ''), 10) : 0;
+    };
+    if (sortBy === 'altitude-asc') {
+      return [...list].sort((a, b) => parseAlt(a.altitude) - parseAlt(b.altitude));
+    }
+    if (sortBy === 'altitude-desc') {
+      return [...list].sort((a, b) => parseAlt(b.altitude) - parseAlt(a.altitude));
+    }
+    return list;
+  }, [regionFilter, query, sortBy, savedOnly, tick]);
+
+  const hasActiveFilters =
+    regionFilter !== 'All' || query.trim() !== '' || savedOnly || sortBy !== 'featured';
+
+  const clearFilters = () => {
+    setRegionFilter('All');
+    setQuery('');
+    setSortBy('featured');
+    setSavedOnly(false);
+  };
 
   return (
     <div className="bg-[#FBF9F4] text-[#14211D] min-h-screen pt-28 pb-20">
@@ -57,12 +111,13 @@ export const DestinationsIndexPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter destinations by region">
             {(['All', 'Sikkim', 'West Bengal', 'Bhutan', 'Assam', 'Meghalaya', 'Arunachal Pradesh'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setRegionFilter(tab)}
+                aria-pressed={regionFilter === tab}
                 className={`min-h-[44px] px-4 py-2.5 rounded-xl font-mono-tech text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer flex items-center font-semibold ${
                   regionFilter === tab
                     ? 'bg-[#0D7A6F] text-white font-bold shadow-md'
@@ -75,8 +130,89 @@ export const DestinationsIndexPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Discovery Toolbar: search, sort, saved places */}
+        <div className="mt-8 flex flex-col lg:flex-row lg:items-center gap-3">
+          <div className="relative flex-1">
+            <Search
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#14211D]/50 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search destinations, cities, attractions…"
+              aria-label="Search destinations"
+              className="w-full min-h-[48px] pl-11 pr-4 rounded-xl bg-white border border-[#14211D]/15 text-sm text-[#14211D] placeholder:text-[#14211D]/45 focus:outline-none focus:ring-2 focus:ring-[#0D7A6F]/50 focus:border-[#0D7A6F] transition-shadow"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="flex items-center gap-2">
+              <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#14211D]/70">
+                Sort
+              </span>
+              <select
+                value={sortBy}
+                onChange={(e) =>
+                  setSortBy(e.target.value as 'featured' | 'name-asc' | 'price-asc' | 'price-desc')
+                }
+                aria-label="Sort destinations"
+                className="min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#14211D]/15 text-xs font-mono-tech uppercase tracking-wider text-[#14211D] focus:outline-none focus:ring-2 focus:ring-[#0D7A6F]/50 cursor-pointer"
+              >
+                <option value="featured">Featured</option>
+                <option value="name-asc">Name A–Z</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </label>
+
+            <button
+              type="button"
+              onClick={() => setSavedOnly((v) => !v)}
+              aria-pressed={savedOnly}
+              className={`min-h-[44px] px-4 py-2.5 rounded-xl font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
+                savedOnly
+                  ? 'bg-[#D96B27] text-white font-bold shadow-md'
+                  : 'bg-[#E2DBD0] text-[#14211D] hover:bg-[#0D7A6F]/20'
+              }`}
+            >
+              <Bookmark className={`w-3.5 h-3.5 ${savedOnly ? 'fill-current' : ''}`} />
+              Saved Only
+            </button>
+          </div>
+        </div>
+
+        <p aria-live="polite" className="mt-4 font-mono-tech text-xs text-[#14211D]/60">
+          Showing {filtered.length} of {DESTINATIONS.length} published destinations
+          {query.trim() !== '' && ` matching “${query.trim()}”`}
+          {regionFilter !== 'All' && ` in ${regionFilter}`}
+          {savedOnly && ' · saved places only'}
+        </p>
+
         {/* Editorial Territory Atlas Layout */}
-        <div className="mt-12 space-y-10">
+        <div className="mt-8 space-y-10">
+          {filtered.length === 0 && (
+            <div className="rounded-[28px] border-2 border-dashed border-[#14211D]/20 bg-white/60 px-6 py-20 text-center">
+              <Compass className="w-10 h-10 mx-auto text-[#0D7A6F]/60" aria-hidden="true" />
+              <h2 className="font-serif-display text-2xl sm:text-3xl text-[#14211D] mt-4">
+                No destinations match your search
+              </h2>
+              <p className="text-sm text-[#14211D]/70 mt-2 max-w-md mx-auto">
+                Try a different keyword, region, or clear the saved-only filter to explore all
+                12 published destinations.
+              </p>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="mt-6 min-h-[44px] px-6 py-3 rounded-xl bg-[#0D7A6F] text-white font-mono-tech text-xs uppercase tracking-wider hover:bg-[#0B5F56] transition-colors cursor-pointer"
+                >
+                  Clear all filters
+                </button>
+              )}
+            </div>
+          )}
           {/* Featured Territory Spotlight */}
           {filtered.length > 0 && (
             <div className="relative rounded-[32px] overflow-hidden bg-[#0B2621] text-[#FFFDF7] border-2 border-[#00A99D]/35 shadow-2xl">
@@ -257,8 +393,17 @@ export const DestinationsIndexPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-20">
-        <FunctionalTravelGlobe />
+      <div className="mt-20 min-h-[480px]">
+        <Suspense
+          fallback={
+            <div className="h-[480px] flex flex-col items-center justify-center text-[#14211D]/60 font-mono-tech text-xs gap-3">
+              <div className="w-8 h-8 rounded-full border-2 border-[#0D7A6F] border-t-transparent animate-spin" />
+              <span>Loading 3D Himalayan Travel Globe...</span>
+            </div>
+          }
+        >
+          <FunctionalTravelGlobe />
+        </Suspense>
       </div>
     </div>
   );
