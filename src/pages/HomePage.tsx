@@ -26,7 +26,6 @@ import {
 } from '../data/businessData';
 import { toggleSavedPlace, isPlaceSaved } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
-import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { PassApertureHero } from '../components/motion/PassApertureHero';
 import { ElevationRibbon } from '../components/motion/ElevationRibbon';
@@ -528,7 +527,7 @@ export const HomePage: React.FC = () => {
             <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
           </Link>
         </div>
-        <div id="curated-packages" className="max-w-[1440px] mx-auto px-5 sm:px-10 pb-10 space-y-10">
+        <div id="curated-packages" className="max-w-[1440px] mx-auto px-5 sm:px-10 pb-14">
           <MomentumGallery
             title="Featured Signature Circuits"
             eyebrow="3D Momentum Carousel · Drag or Use Arrow Keys"
@@ -545,7 +544,6 @@ export const HomePage: React.FC = () => {
               price: 'Bespoke Quotation'
             }))}
           />
-          <VellRunwayLookbook mode="circuits" />
         </div>
       </section>
 
