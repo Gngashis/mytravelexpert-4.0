@@ -17,6 +17,7 @@ import { getSavedPlaces, toggleSavedPlace, SavedPlaceItem } from '../../data/sto
 import { HorizonSeal } from '../brand/HorizonSeal';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { MagneticControl } from '../motion/MagneticControl';
+import { isTactileAudioEnabled, setTactileAudioEnabled, triggerTactileFeedback } from '../../utils/tactileFeedback';
 
 interface DrawerNavItem {
   index: string;
@@ -149,6 +150,7 @@ export const AtlasNavbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [lightPolarity, setLightPolarity] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [tactileAudio, setTactileAudio] = useState<boolean>(() => isTactileAudioEnabled());
 
   const [activePanel, setActivePanel] = useState<AtlasPanelId | null>(null);
   const [prevPanel, setPrevPanel] = useState<AtlasPanelId | null>(null);
@@ -334,8 +336,8 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.discover = el;
                 }}
                 onMouseEnter={() => openAtlasPanel('discover')}
-                onClick={() => navigate('/destinations')}
-                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer"
+                onClick={() => { triggerTactileFeedback('light'); navigate('/destinations'); }}
+                className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer ${location.pathname.startsWith('/destinations') ? 'cc-nav-active' : ''}`}
               >
                 <span>Destinations</span>
                 <span>Destinations</span>
@@ -346,8 +348,8 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.journeys = el;
                 }}
                 onMouseEnter={() => openAtlasPanel('journeys')}
-                onClick={() => navigate('/packages')}
-                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer"
+                onClick={() => { triggerTactileFeedback('light'); navigate('/packages'); }}
+                className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer ${location.pathname.startsWith('/packages') ? 'cc-nav-active' : ''}`}
               >
                 <span>Journeys</span>
                 <span>Journeys</span>
@@ -358,8 +360,8 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.regions = el;
                 }}
                 onMouseEnter={() => openAtlasPanel('regions')}
-                onClick={() => navigate('/hotels')}
-                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer"
+                onClick={() => { triggerTactileFeedback('light'); navigate('/hotels'); }}
+                className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer ${location.pathname.startsWith('/hotels') || location.pathname.startsWith('/taxi') ? 'cc-nav-active' : ''}`}
               >
                 <span>Stays &amp; Fleet</span>
                 <span>Stays &amp; Fleet</span>
@@ -367,7 +369,8 @@ export const AtlasNavbar: React.FC = () => {
               <Link
                 to="/planner"
                 onMouseEnter={scheduleCloseAtlasPanel}
-                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em]"
+                onClick={() => triggerTactileFeedback('light')}
+                className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] ${location.pathname.startsWith('/planner') ? 'cc-nav-active' : ''}`}
               >
                 <span>Studio</span>
                 <span>Studio</span>
@@ -375,7 +378,8 @@ export const AtlasNavbar: React.FC = () => {
               <Link
                 to="/magazine"
                 onMouseEnter={scheduleCloseAtlasPanel}
-                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em]"
+                onClick={() => triggerTactileFeedback('light')}
+                className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] ${location.pathname.startsWith('/magazine') ? 'cc-nav-active' : ''}`}
               >
                 <span>Journal</span>
                 <span>Journal</span>
@@ -427,7 +431,7 @@ export const AtlasNavbar: React.FC = () => {
                     priceLabel: 'Bespoke Quotation'
                   })
                 }
-                className="min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
+                className="cc-tactile-press min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
               >
                 <span className="hidden sm:inline">Plan a Journey</span>
                 <span className="sm:hidden">Enquire</span>
@@ -678,6 +682,14 @@ export const AtlasNavbar: React.FC = () => {
                   <span>{COMPANY_INFO.address}</span>
                 </div>
                 <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    aria-pressed={tactileAudio}
+                    onClick={() => setTactileAudio(setTactileAudioEnabled(!tactileAudio))}
+                    className="cc-tactile-press px-3.5 py-2 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] font-mono-tech text-[11px] uppercase tracking-wider text-[#E9D7B7] cursor-pointer"
+                  >
+                    Tactile Sound: {tactileAudio ? "On" : "Off"}
+                  </button>
                   <Link to="/terms" onClick={() => setDrawerOpen(false)} className="px-3.5 py-2 rounded-full border border-[#F4F0E8]/18 hover:border-[#B88B4A]">
                     Terms &amp; Refunds
                   </Link>

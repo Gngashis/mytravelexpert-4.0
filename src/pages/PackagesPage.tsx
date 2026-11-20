@@ -367,14 +367,101 @@ export const PackagesIndexPage: React.FC = () => {
             </div>
           )}
 
-          {filtered.map((pkg) => {
+          {filtered.map((pkg, idx) => {
             const saved = isPlaceSaved(`pkg-${pkg.slug}`);
             const nightsCount = pkg.days.filter((d) => d.stay).length;
             const imgMeta = getImageMeta(pkg.image);
+            const isLeadCircuit = idx === 0 && activeFilterCount === 0 && filtered.length > 2;
+            if (isLeadCircuit) {
+              return (
+                <article
+                  key={pkg.slug}
+                  className="cc-editorial-card group lg:col-span-2 rounded-3xl bg-[#0E1318] text-[#F4F0E8] overflow-hidden border border-[#B88B4A]/35 grid grid-cols-1 md:grid-cols-12 shadow-2xl"
+                >
+                  <div className="md:col-span-7 relative min-h-[260px] md:min-h-[360px] overflow-hidden">
+                    <img
+                      src={pkg.image}
+                      alt={`${pkg.name} — ${imgMeta.imageAlt}`}
+                      width={imgMeta.imageWidth}
+                      height={imgMeta.imageHeight}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-black/20" />
+                    <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
+                      <span className="px-3 py-1 rounded-full bg-[#0E1318]/82 backdrop-blur-md border border-[#B88B4A]/45 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E9D7B7]">
+                        SIGNATURE LEAD · {pkg.destination}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-[#C85A32] text-[#FAF8F3] font-mono-tech text-[11px] font-semibold">
+                        {nightsCount}N / {pkg.days.length}D
+                      </span>
+                    </div>
+                    <span className="cc-index-numeral absolute bottom-3 left-5 text-6xl text-[#F4F0E8]/25 select-none">
+                      01
+                    </span>
+                  </div>
+                  <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#B88B4A]">
+                          CIRCUIT #{String(pkg.source_id).replace("pkg", "")} · {pkg.difficulty}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleBookmark(pkg)}
+                          aria-label="Save package"
+                          className={`cc-tactile-press w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                            saved ? "bg-[#C85A32] text-[#FAF8F3]" : "bg-[#162620] text-[#F4F0E8] hover:bg-[#B88B4A]"
+                          }`}
+                        >
+                          <Bookmark className="w-4 h-4 fill-current" />
+                        </button>
+                      </div>
+                      <h3 className="font-serif-display text-3xl font-light text-[#F4F0E8] leading-[1.08] mt-2">
+                        {pkg.name}
+                      </h3>
+                      <p className="text-sm text-[#F4F0E8]/78 mt-3 leading-relaxed font-light line-clamp-3">
+                        {pkg.overview}
+                      </p>
+                      <p className="mt-4 pt-3 border-t border-[#F4F0E8]/12 font-mono-tech text-xs text-[#E9D7B7]/85 line-clamp-2">
+                        {pkg.highlights.slice(0, 3).join(" · ")}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openQuickEnquiry({
+                            type: "package",
+                            title: pkg.name,
+                            packageSlug: pkg.slug,
+                            subtitle: `${pkg.destination} · ${pkg.duration}`,
+                            priceLabel: "Bespoke Circuit",
+                            defaultDestination: pkg.destination,
+                            defaultDuration: pkg.duration
+                          })
+                        }
+                        className="cc-tactile-press cc-btn-vermilion px-5 py-2.5 text-[11px] font-mono-tech uppercase cursor-pointer"
+                      >
+                        Enquire Circuit
+                      </button>
+                      <Link
+                        to={`/packages/${pkg.slug}`}
+                        className="cc-tactile-press min-h-[44px] inline-flex items-center gap-1 px-4 py-2 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-[#F4F0E8] text-[11px] font-mono-tech uppercase"
+                      >
+                        Full Dossier
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
             return (
               <article
                 key={pkg.slug}
-                className="group bg-[#FAF8F3] rounded-2xl overflow-hidden border border-[#162620]/14 hover:border-[#B88B4A] hover:shadow-xl transition-all duration-400 flex flex-col"
+                className="cc-editorial-card group bg-[#FAF8F3] rounded-2xl overflow-hidden border border-[#162620]/14 hover:border-[#B88B4A] hover:shadow-xl flex flex-col"
               >
                 <div className="relative h-60 overflow-hidden bg-[#0E1318]">
                   <img
