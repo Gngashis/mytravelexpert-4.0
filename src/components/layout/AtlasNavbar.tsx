@@ -8,10 +8,14 @@ import {
   Trash2,
   ShieldCheck,
   MessageCircle,
-  X
+  X,
+  Sparkles,
+  Map
 } from 'lucide-react';
 import { COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
 import { getSavedPlaces, toggleSavedPlace, SavedPlaceItem } from '../../data/storage';
+import { HorizonSeal } from '../brand/HorizonSeal';
+import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 
 interface DrawerNavItem {
   index: string;
@@ -36,7 +40,7 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
   {
     index: '02',
     label: 'Tour Packages',
-    sublabel: '16 Fixed Itineraries · Curated 2N/3D to 6N/7D Circuits',
+    sublabel: '16 Curated Circuits · 2N/3D to 6N/7D Bespoke Itineraries',
     path: '/packages',
     previewImage: '/images/himalayas/sikkim.jpg',
     previewBadge: '2N/3D to 6N/7D Curated Tours',
@@ -44,21 +48,21 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
   },
   {
     index: '03',
-    label: 'Hotels & Stays',
-    sublabel: '6 Partner Properties · Gangtok, Darjeeling, Pelling & Namchi',
+    label: 'Partner Stays',
+    sublabel: '6 Verified Properties · Gangtok, Darjeeling, Pelling & Namchi',
     path: '/hotels',
     previewImage: '/images/himalayas/pelling.jpg',
-    previewBadge: 'Partner Mountain Stays',
+    previewBadge: 'Verified Partner Stays',
     previewCoords: 'GANGTOK · DARJEELING · PELLING · NAMCHI'
   },
   {
     index: '04',
-    label: 'Taxi & Mountain Fleet',
-    sublabel: '17 Vehicles · SUVs, Crysta, Fortuner, Tempo Traveller & Bikes',
+    label: 'Mountain Fleet',
+    sublabel: '17 Chauffeur Vehicles · Crysta, Fortuner, HiAce & Tempo Traveller',
     path: '/taxi',
     previewImage: '/images/himalayas/zuluk.jpg',
     previewBadge: 'Bagdogra (IXB), Siliguri, Gangtok & Thimphu',
-    previewCoords: 'CHAUFFEURED MOUNTAIN TRANSFERS'
+    previewCoords: '12 INDIA · 5 BHUTAN VEHICLES'
   },
   {
     index: '05',
@@ -66,13 +70,13 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
     sublabel: 'Interactive Day-by-Day Itinerary Builder & AI Photo Studio',
     path: '/planner',
     previewImage: '/images/himalayas/bhutan.jpg',
-    previewBadge: 'Interactive Route & Itinerary Studio',
+    previewBadge: 'Mountain Desk Studio',
     previewCoords: 'CUSTOM DAY-BY-DAY CIRCUIT DESIGN'
   },
   {
     index: '06',
-    label: 'Travel Magazine',
-    sublabel: 'Sikkim & Darjeeling 2026 Guides + Silk Route Dispatches',
+    label: 'Travel Journal',
+    sublabel: 'Sikkim & Darjeeling 2026 Guides + Old Silk Route Dispatches',
     path: '/magazine',
     previewImage: '/images/himalayas/darjeeling_train.jpg',
     previewBadge: 'Eastern Himalayan Field Guides',
@@ -80,7 +84,7 @@ const DRAWER_ITEMS: DrawerNavItem[] = [
   },
   {
     index: '07',
-    label: 'Contact & Bagdogra Desk',
+    label: 'Bagdogra Desk & Contact',
     sublabel: 'Bagdogra M.E.S. Colony · +91 8001247778 · Mon–Sat 8AM–8PM',
     path: '/contact',
     previewImage: '/images/himalayas/punakha.jpg',
@@ -93,7 +97,7 @@ const DISCOVER_ROWS = [
   {
     title: 'Darjeeling & Heritage Tea',
     sub: 'Tiger Hill · Toy Train · Kurseong · Mirik',
-    badge: 'Featured · Darjeeling Hills',
+    badge: 'Darjeeling Hills · 2,042 M',
     captionTitle: 'Queen of the Himalayas (6,700 ft)',
     captionSub: '6 curated circuits · Bespoke Quotes',
     image: '/images/himalayas/darjeeling_train.jpg',
@@ -102,7 +106,7 @@ const DISCOVER_ROWS = [
   {
     title: 'Sikkim Glacial & Alpine',
     sub: 'Gangtok · Lachung · Lachen · Pelling',
-    badge: 'Featured · North & West Sikkim',
+    badge: 'North & West Sikkim · 5,430 M',
     captionTitle: 'Gurudongmar & Tsomgo Corridors',
     captionSub: '11 curated circuits · Bespoke Quotes',
     image: '/images/himalayas/sikkim.jpg',
@@ -113,14 +117,14 @@ const DISCOVER_ROWS = [
     sub: 'Paro Taktsang · Thimphu · Punakha Dzong',
     badge: 'Cross-Border · Royal Bhutan',
     captionTitle: 'Paro, Thimphu & Punakha Fortresses',
-    captionSub: '3 curated circuits · Bespoke Quotes',
+    captionSub: '3 curated circuits · Permit Guided',
     image: '/images/himalayas/bhutan.jpg',
     path: '/destinations/thimphu-paro-punakha'
   },
   {
     title: 'Old Silk Route & Dooars',
     sub: 'Zuluk 32 Hairpins · Jaldapara · Gorumara',
-    badge: 'Expedition · Silk Route & Foothills',
+    badge: 'Silk Route & Foothills',
     captionTitle: 'Zuluk Switchbacks & Rhino Reserves',
     captionSub: '3N/4D to 5N/6D · Bespoke Quotes',
     image: '/images/himalayas/zuluk.jpg',
@@ -133,23 +137,22 @@ const PANEL_ORDER: AtlasPanelId[] = ['discover', 'journeys', 'regions'];
 const PANEL_DIMS: Record<AtlasPanelId, { w: number; h: number }> = {
   discover: { w: 664, h: 358 },
   journeys: { w: 460, h: 312 },
-  regions: { w: 256, h: 244 }
+  regions: { w: 268, h: 244 }
 };
 
 export const AtlasNavbar: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [savedDrawerOpen, setSavedDrawerOpen] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const [istTime, setIstTime] = useState<{ hours: string; minutes: string }>({ hours: '10', minutes: '30' });
-  const [colonVisible, setColonVisible] = useState(true);
   const [savedItems, setSavedItems] = useState<SavedPlaceItem[]>([]);
   const [scrolled, setScrolled] = useState(false);
+  const [lightPolarity, setLightPolarity] = useState(false);
 
-  // Original atlas-nav (#01) morphing dropdown state
   const [activePanel, setActivePanel] = useState<AtlasPanelId | null>(null);
   const [prevPanel, setPrevPanel] = useState<AtlasPanelId | null>(null);
   const [ddX, setDdX] = useState<number>(180);
   const [discoverImgIdx, setDiscoverImgIdx] = useState<number>(0);
+
   const headerRef = React.useRef<HTMLElement | null>(null);
   const triggerRefs = React.useRef<Record<AtlasPanelId, HTMLButtonElement | null>>({
     discover: null,
@@ -157,6 +160,10 @@ export const AtlasNavbar: React.FC = () => {
     regions: null
   });
   const closeTimerRef = React.useRef<number | null>(null);
+
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomeRoute = location.pathname === '/';
 
   const openAtlasPanel = (id: AtlasPanelId) => {
     if (drawerOpen) return;
@@ -174,9 +181,7 @@ export const AtlasNavbar: React.FC = () => {
       const clamped = Math.max(16, Math.min(ideal, barRect.width - w - 16));
       setDdX(Math.round(clamped));
     }
-    if (activePanel && activePanel !== id) {
-      setPrevPanel(activePanel);
-    }
+    if (activePanel && activePanel !== id) setPrevPanel(activePanel);
     setActivePanel(id);
   };
 
@@ -195,53 +200,40 @@ export const AtlasNavbar: React.FC = () => {
     }
   };
 
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  // Close drawers on route change
   useEffect(() => {
     setDrawerOpen(false);
     setSavedDrawerOpen(false);
     setActivePanel(null);
     setPrevPanel(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname]);
 
-  // Automatically close active desktop dropdowns whenever Mega-Drawer opens
+  // Auto-adapting polarity: transparent dark on Hero -> frosted Parchment on light sections
   useEffect(() => {
-    if (drawerOpen) {
-      if (closeTimerRef.current) {
-        window.clearTimeout(closeTimerRef.current);
-        closeTimerRef.current = null;
+    const syncPolarity = () => {
+      const y = window.scrollY;
+      setScrolled(y > 32);
+      if (!isHomeRoute) {
+        setLightPolarity(true);
+        return;
       }
-      setActivePanel(null);
-      setPrevPanel(null);
-    }
-  }, [drawerOpen]);
-
-  // Live IST Clock (Reused from atlas-nav #01 clock engine)
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      const parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).formatToParts(now);
-      const h = parts.find((p) => p.type === 'hour')?.value || '12';
-      const m = parts.find((p) => p.type === 'minute')?.value || '00';
-      setIstTime({ hours: h, minutes: m });
-      setColonVisible((prev) => !prev);
+      const heroEl = document.getElementById('hero-stage');
+      if (!heroEl) {
+        setLightPolarity(y > 120);
+        return;
+      }
+      const heroBottom = heroEl.getBoundingClientRect().bottom;
+      setLightPolarity(heroBottom <= 80);
     };
-    updateClock();
-    const timer = setInterval(updateClock, 1000);
-    return () => clearInterval(timer);
-  }, []);
+    syncPolarity();
+    window.addEventListener('scroll', syncPolarity, { passive: true });
+    window.addEventListener('resize', syncPolarity, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', syncPolarity);
+      window.removeEventListener('resize', syncPolarity);
+    };
+  }, [isHomeRoute, location.pathname]);
 
-  // Scroll detector & Escape key handler
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setDrawerOpen(false);
@@ -249,15 +241,10 @@ export const AtlasNavbar: React.FC = () => {
         setActivePanel(null);
       }
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Sync saved places from storage
   useEffect(() => {
     const sync = () => setSavedItems(getSavedPlaces());
     sync();
@@ -269,75 +256,72 @@ export const AtlasNavbar: React.FC = () => {
 
   const handleExportSavedToWhatsApp = () => {
     if (savedItems.length === 0) return;
-    const listText = savedItems.map((it, i) => `${i + 1}. [${it.kind.toUpperCase()}] ${it.title} (${it.priceLabel})`).join('\n');
+    const listText = savedItems.map((it, i) => `${i + 1}. [${it.kind.toUpperCase()}] ${it.title}`).join('\n');
     const url = buildWhatsAppUrl(
-      `Hello MyTravelExpert! Here is my saved Himalayan shortlist (${savedItems.length} items):\n\n${listText}\n\nPlease share availability and a combined quote.`
+      `Hello MyTravelExpert! Here is my saved Himalayan shortlist (${savedItems.length} items):\n\n${listText}\n\nPlease share availability and a bespoke quote.`
     );
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  // Helper to calculate exact transition state for morphing panels (fixes blank content)
   const getPanelState = (panelId: AtlasPanelId): string => {
     if (activePanel === panelId) return 'active';
     if (prevPanel === panelId && activePanel) {
-      return PANEL_ORDER.indexOf(activePanel) > PANEL_ORDER.indexOf(panelId)
-        ? 'exit-left'
-        : 'exit-right';
+      return PANEL_ORDER.indexOf(activePanel) > PANEL_ORDER.indexOf(panelId) ? 'exit-left' : 'exit-right';
     }
     return 'idle';
   };
 
-  const isDarkHeroRoute = location.pathname === '/';
+  const useLightBar = lightPolarity && !drawerOpen && !activePanel;
 
   return (
     <>
-      {/* Pinned Top Header Bar (z-index: 60 — Reused from atlas-nav #01 with non-overlapping 3-zone geometry) */}
       <header
         id="atlas-navbar"
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-60 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-60 transition-all duration-450 ${
           drawerOpen
-            ? 'bg-[#0F2922]/98 border-b border-[#FBF9F4]/12 py-3 sm:py-3.5'
-            : scrolled || activePanel || !isDarkHeroRoute
-              ? 'bg-[#0F2922]/95 backdrop-blur-xl border-b border-[#FBF9F4]/12 py-2.5 sm:py-3 shadow-lg'
-              : 'bg-gradient-to-b from-[#0F2922]/95 via-[#0F2922]/75 to-[#0F2922]/25 backdrop-blur-sm py-3 sm:py-3.5'
+            ? 'bg-[#0E1318] text-[#F4F0E8] border-b border-[#F4F0E8]/12 py-3'
+            : useLightBar
+              ? 'bg-[#F4F0E8]/92 text-[#162620] backdrop-blur-xl border-b border-[#162620]/14 py-2.5 shadow-sm'
+              : scrolled || activePanel
+                ? 'bg-[#0E1318]/90 text-[#F4F0E8] backdrop-blur-xl border-b border-[#B88B4A]/25 py-2.5 shadow-lg'
+                : 'bg-gradient-to-b from-[#0E1318]/85 to-transparent text-[#F4F0E8] py-3.5'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-3 relative w-full">
-          {/* Left: Atlas Menu Trigger + Morphing Dropdown Triggers */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 sm:gap-4 relative w-full">
+          {/* Left: Menu Trigger + Slot-Roll Desktop Links */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => {
-                if (closeTimerRef.current) {
-                  window.clearTimeout(closeTimerRef.current);
-                  closeTimerRef.current = null;
-                }
                 setActivePanel(null);
                 setPrevPanel(null);
                 setSavedDrawerOpen(false);
                 setDrawerOpen((prev) => !prev);
               }}
               aria-expanded={drawerOpen}
-              aria-label="Toggle Atlas Navigation Drawer"
-              className={`min-h-[38px] sm:min-h-[44px] px-2 sm:px-4 rounded-lg border flex items-center gap-1 sm:gap-2 text-xs sm:text-sm uppercase tracking-[0.08em] sm:tracking-[0.12em] font-semibold transition-all duration-300 cursor-pointer shrink-0 ${
+              aria-label="Toggle Navigation Index"
+              className={`min-h-[40px] sm:min-h-[42px] px-3 sm:px-4 rounded-full border flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer ${
                 drawerOpen
-                  ? 'bg-[#D96B27] border-[#D96B27] text-[#0F2922] font-bold shadow'
-                  : 'bg-[#FBF9F4]/10 border-[#FBF9F4]/25 text-[#FBF9F4] hover:border-[#D96B27] hover:bg-[#FBF9F4]/15'
+                  ? 'bg-[#C85A32] border-[#C85A32] text-[#FAF8F3]'
+                  : useLightBar
+                    ? 'border-[#162620]/20 text-[#162620] hover:border-[#B88B4A]'
+                    : 'border-[#F4F0E8]/25 text-[#F4F0E8] hover:border-[#B88B4A]'
               }`}
             >
               <span
-                className="relative w-3.5 h-3.5 flex items-center justify-center transition-transform duration-300 shrink-0"
+                className="relative w-3 h-3 flex items-center justify-center transition-transform duration-300"
                 style={{ transform: drawerOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
               >
-                <span className="absolute w-3.5 h-[1.5px] bg-current" />
-                <span className="absolute h-3.5 w-[1.5px] bg-current" />
+                <span className="absolute w-3 h-[1.5px] bg-current" />
+                <span className="absolute h-3 w-[1.5px] bg-current" />
               </span>
-              <span>{drawerOpen ? 'Close' : 'Menu'}</span>
+              <span>{drawerOpen ? 'Close' : 'Index'}</span>
             </button>
 
             <nav
-              className="hidden xl:flex items-center gap-1 text-[14.5px] font-medium text-[#FBF9F4]/95"
+              aria-label="Primary Navigation"
+              className="hidden xl:flex items-center gap-5 pl-2"
               onMouseLeave={scheduleCloseAtlasPanel}
             >
               <button
@@ -345,182 +329,109 @@ export const AtlasNavbar: React.FC = () => {
                 ref={(el) => {
                   triggerRefs.current.discover = el;
                 }}
-                aria-haspopup="true"
-                aria-expanded={activePanel === 'discover' && !drawerOpen}
                 onMouseEnter={() => openAtlasPanel('discover')}
                 onClick={() => navigate('/destinations')}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowDown' || e.key === ' ') {
-                    e.preventDefault();
-                    openAtlasPanel('discover');
-                  }
-                }}
-                className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
-                  activePanel === 'discover' && !drawerOpen
-                    ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
-                    : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
-                }`}
+                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer"
               >
-                <span>Discover</span>
-                <svg
-                  className={`w-2.5 h-2.5 transition-transform duration-300 ${
-                    activePanel === 'discover' && !drawerOpen ? 'rotate-180 opacity-100' : 'opacity-55'
-                  }`}
-                  viewBox="0 0 10 10"
-                  fill="none"
-                >
-                  <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <span>Destinations</span>
+                <span>Destinations</span>
               </button>
-
               <button
                 type="button"
                 ref={(el) => {
                   triggerRefs.current.journeys = el;
                 }}
-                aria-haspopup="true"
-                aria-expanded={activePanel === 'journeys' && !drawerOpen}
                 onMouseEnter={() => openAtlasPanel('journeys')}
                 onClick={() => navigate('/packages')}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowDown' || e.key === ' ') {
-                    e.preventDefault();
-                    openAtlasPanel('journeys');
-                  }
-                }}
-                className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
-                  activePanel === 'journeys' && !drawerOpen
-                    ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
-                    : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
-                }`}
+                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer"
               >
                 <span>Journeys</span>
-                <svg
-                  className={`w-2.5 h-2.5 transition-transform duration-300 ${
-                    activePanel === 'journeys' && !drawerOpen ? 'rotate-180 opacity-100' : 'opacity-55'
-                  }`}
-                  viewBox="0 0 10 10"
-                  fill="none"
-                >
-                  <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <span>Journeys</span>
               </button>
-
               <button
                 type="button"
                 ref={(el) => {
                   triggerRefs.current.regions = el;
                 }}
-                aria-haspopup="true"
-                aria-expanded={activePanel === 'regions' && !drawerOpen}
                 onMouseEnter={() => openAtlasPanel('regions')}
                 onClick={() => navigate('/hotels')}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowDown' || e.key === ' ') {
-                    e.preventDefault();
-                    openAtlasPanel('regions');
-                  }
-                }}
-                className={`min-h-[44px] px-2.5 py-2 rounded-md inline-flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
-                  activePanel === 'regions' && !drawerOpen
-                    ? 'bg-[#FBF9F4]/12 text-[#FBF9F4]'
-                    : 'text-[#FBF9F4]/85 hover:text-[#FBF9F4] hover:bg-[#FBF9F4]/8'
-                }`}
+                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer"
               >
                 <span>Stays &amp; Fleet</span>
-                <svg
-                  className={`w-2.5 h-2.5 transition-transform duration-300 ${
-                    activePanel === 'regions' && !drawerOpen ? 'rotate-180 opacity-100' : 'opacity-55'
-                  }`}
-                  viewBox="0 0 10 10"
-                  fill="none"
-                >
-                  <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <span>Stays &amp; Fleet</span>
               </button>
-
               <Link
                 to="/planner"
                 onMouseEnter={scheduleCloseAtlasPanel}
-                className="min-h-[44px] inline-flex items-center px-2.5 py-2 rounded-md text-[#FBF9F4]/85 hover:text-[#00C4B4] transition-colors whitespace-nowrap"
+                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em]"
               >
-                Planner
+                <span>Studio</span>
+                <span>Studio</span>
               </Link>
               <Link
                 to="/magazine"
                 onMouseEnter={scheduleCloseAtlasPanel}
-                className="min-h-[44px] inline-flex items-center px-2.5 py-2 rounded-md text-[#FBF9F4]/85 hover:text-[#00C4B4] transition-colors whitespace-nowrap"
+                className="cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em]"
               >
-                Stories
+                <span>Journal</span>
+                <span>Journal</span>
               </Link>
             </nav>
           </div>
 
-          {/* Center: Brand Wordmark Lockup (Protected with responsive scaling so it never collides on mobile) */}
-          <Link
-            to="/"
-            className="flex flex-col items-center text-center group shrink-0 px-1 sm:px-2 min-w-0"
-            aria-label="MyTravelExpert Home"
-          >
-            <span className="font-serif-display text-xs sm:text-lg md:text-2xl font-semibold tracking-[0.06em] sm:tracking-[0.18em] uppercase text-[#FBF9F4] group-hover:text-[#D96B27] transition-colors leading-none whitespace-nowrap block">
-              MYTRAVELEXPERT
-            </span>
-            <span className="hidden 2xl:block font-mono-tech text-[10px] xl:text-[11px] tracking-[0.16em] uppercase text-[#D96B27] mt-1 whitespace-nowrap font-medium">
-              {COMPANY_INFO.tagline} · IXB / SIKKIM / BHUTAN
+          {/* Center: Horizon Seal + Sculpted Serif Wordmark */}
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0" aria-label="MyTravelExpert Home">
+            <HorizonSeal size={34} variant={useLightBar ? 'dark' : 'light'} />
+            <span className="flex flex-col items-start leading-none">
+              <span className="font-serif-display text-base sm:text-xl md:text-[22px] font-medium tracking-[0.2em] uppercase whitespace-nowrap">
+                MYTRAVELEXPERT
+              </span>
+              <span className="hidden sm:block font-mono-tech text-[9px] tracking-[0.2em] uppercase opacity-70 mt-1">
+                DARJEELING · SIKKIM · BHUTAN
+              </span>
             </span>
           </Link>
 
-          {/* Right: Live IST Clock + Saved Shortlist + Primary CTA */}
-          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
-            <div className="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 font-mono-tech text-xs text-[#FBF9F4] whitespace-nowrap font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <span className="text-[#FBF9F4]/80">IXB</span>
-              <span className="text-[#FBF9F4] font-bold">
-                {istTime.hours}
-                <span className={colonVisible ? 'opacity-100' : 'opacity-25'}>:</span>
-                {istTime.minutes}
-              </span>
-              <span className="text-[#D96B27] font-semibold">IST</span>
-            </div>
-
-            {/* Saved Shortlist Button (Place Saver #17 integration) */}
+          {/* Right: Shortlist + Plan a Journey CTA */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => {
                 setActivePanel(null);
-                setPrevPanel(null);
                 setDrawerOpen(false);
                 setSavedDrawerOpen(true);
               }}
-              className="flex relative min-w-[34px] sm:min-w-[44px] min-h-[38px] sm:min-h-[44px] px-2 sm:px-3 rounded-lg bg-[#FBF9F4]/10 border border-[#FBF9F4]/20 text-[#FBF9F4] hover:border-[#D96B27] transition-all items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shrink-0"
-              title="Saved Himalayan Shortlist"
-              aria-label="Open saved places shortlist"
+              aria-label="Open saved Himalayan shortlist"
+              className={`min-h-[40px] px-3 rounded-full border flex items-center gap-1.5 font-mono-tech text-xs transition-colors cursor-pointer ${
+                useLightBar
+                  ? 'border-[#162620]/20 text-[#162620] hover:border-[#B88B4A]'
+                  : 'border-[#F4F0E8]/25 text-[#F4F0E8] hover:border-[#B88B4A]'
+              }`}
             >
-              <Bookmark className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D96B27]" />
-              <span className="text-[11px] sm:text-sm font-mono-tech font-bold">{savedItems.length}</span>
+              <Bookmark className="w-3.5 h-3.5 text-[#B88B4A]" />
+              <span>{savedItems.length}</span>
             </button>
 
-            <a
-              href={buildWhatsAppUrl('Hello MyTravelExpert! I want to plan a Darjeeling, Sikkim or Bhutan trip.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden 2xl:flex min-h-[44px] px-3.5 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-600/40 transition-all items-center gap-1.5 text-xs sm:text-sm font-semibold shrink-0"
+            <button
+              type="button"
+              onClick={() =>
+                openQuickEnquiry({
+                  type: 'custom',
+                  title: 'Plan a Bespoke Himalayan Journey',
+                  subtitle: 'Direct confirmation with our Bagdogra (IXB) desk',
+                  priceLabel: 'Bespoke Quotation'
+                })
+              }
+              className="min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4 text-emerald-400" />
-              <span>WhatsApp</span>
-            </a>
-
-            <Link
-              to="/planner"
-              className="min-h-[38px] sm:min-h-[44px] px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#D96B27] hover:bg-[#d88c59] text-[#0F2922] font-bold text-[11px] sm:text-sm uppercase tracking-[0.04em] sm:tracking-[0.12em] flex items-center justify-center gap-1 sm:gap-1.5 transition-all shadow-md shrink-0 whitespace-nowrap cursor-pointer"
-            >
-              <span>Book Now</span>
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </Link>
+              <span className="hidden sm:inline">Plan a Journey</span>
+              <span className="sm:hidden">Enquire</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
 
-        {/* Original atlas-nav (#01) Morphing Dropdown Container (.atlas-dd) */}
+        {/* Morphing Dropdown Container (Cloudline & Cedar Slate/Brass) */}
         <div
           className={`atlas-dd hidden xl:block ${activePanel && !drawerOpen ? 'open' : ''}`}
           style={
@@ -533,61 +444,42 @@ export const AtlasNavbar: React.FC = () => {
           onMouseEnter={cancelCloseAtlasPanel}
           onMouseLeave={scheduleCloseAtlasPanel}
         >
-          {/* PANEL A: DISCOVER (664x358 — 4 rows + 4 crossfading blurred/scaled Himalayan photos) */}
+          {/* PANEL A: DISCOVER */}
           <div
             data-state={getPanelState('discover')}
-            className={`atlas-panel w-[664px] h-[358px] grid grid-cols-[236px_1fr] ${
-              activePanel === 'discover' && !drawerOpen
-                ? 'active'
-                : prevPanel === 'discover' && activePanel
-                  ? PANEL_ORDER.indexOf(activePanel) > PANEL_ORDER.indexOf('discover')
-                    ? 'exit-left'
-                    : 'exit-right'
-                  : ''
+            className={`atlas-panel w-[664px] h-[358px] grid grid-cols-[240px_1fr] ${
+              activePanel === 'discover' && !drawerOpen ? 'active' : ''
             }`}
           >
-            <div className="p-3.5 pr-2.5 flex flex-col justify-between border-r border-white/10">
-              <div className="text-xs tracking-[0.12em] uppercase text-white/50 px-2.5 pt-1.5 pb-1 font-semibold">
-                Corridors
+            <div className="p-4 pr-3 flex flex-col justify-between border-r border-[#F4F0E8]/12">
+              <div className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#B88B4A] px-2 pt-1">
+                Corridors · 15 Hubs
               </div>
               <div className="flex flex-col gap-0.5">
-                {DISCOVER_ROWS.map((row, idx) => {
-                  const isRowActive = discoverImgIdx === idx;
-                  return (
-                    <Link
-                      key={row.path}
-                      to={row.path}
-                      onMouseEnter={() => setDiscoverImgIdx(idx)}
-                      onClick={() => setActivePanel(null)}
-                      className={`group flex items-center justify-between px-2.5 py-2.5 rounded-lg transition-colors ${
-                        isRowActive ? 'bg-white/8' : 'hover:bg-white/6'
-                      }`}
-                    >
-                      <div>
-                        <div className="text-[14.5px] font-medium text-white/95 tracking-[-0.01em] flex items-center gap-2">
-                          <span>{row.title}</span>
-                        </div>
-                        <div className="text-xs text-white/60 mt-0.5">{row.sub}</div>
-                      </div>
-                      <span
-                        className={`text-xs transition-all duration-200 ${
-                          isRowActive
-                            ? 'opacity-100 translate-x-0 text-white/80'
-                            : 'opacity-0 -translate-x-1 text-white/40'
-                        }`}
-                      >
-                        →
-                      </span>
-                    </Link>
-                  );
-                })}
+                {DISCOVER_ROWS.map((row, idx) => (
+                  <Link
+                    key={row.path}
+                    to={row.path}
+                    onMouseEnter={() => setDiscoverImgIdx(idx)}
+                    onClick={() => setActivePanel(null)}
+                    className={`group flex items-center justify-between px-2.5 py-2.5 rounded-lg transition-colors ${
+                      discoverImgIdx === idx ? 'bg-[#F4F0E8]/10' : 'hover:bg-[#F4F0E8]/6'
+                    }`}
+                  >
+                    <div>
+                      <div className="text-sm font-medium text-[#F4F0E8]">{row.title}</div>
+                      <div className="text-xs text-[#F4F0E8]/60 mt-0.5">{row.sub}</div>
+                    </div>
+                    <span className="text-xs text-[#B88B4A]">→</span>
+                  </Link>
+                ))}
               </div>
-              <div className="mt-1 pt-2.5 px-2.5 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
-                <span>15 verified hubs</span>
+              <div className="pt-2.5 px-2 border-t border-[#F4F0E8]/12 flex items-center justify-between text-xs">
+                <span className="text-[#F4F0E8]/60 font-mono-tech">15 territories</span>
                 <Link
                   to="/destinations"
                   onClick={() => setActivePanel(null)}
-                  className="text-white/90 hover:text-[#D96B27] font-medium transition-colors py-1"
+                  className="text-[#B88B4A] hover:text-[#F4F0E8] font-medium"
                 >
                   Explore all →
                 </Link>
@@ -603,22 +495,22 @@ export const AtlasNavbar: React.FC = () => {
                   className={`atlas-d-img ${discoverImgIdx === idx ? 'is-active active' : ''}`}
                 />
               ))}
-              <div className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full text-xs tracking-[0.08em] uppercase text-white font-semibold bg-black/55 backdrop-blur-md border border-white/20">
+              <div className="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase tracking-[0.12em] text-[#F4F0E8] bg-[#0E1318]/75 backdrop-blur-md border border-[#B88B4A]/35">
                 {DISCOVER_ROWS[discoverImgIdx].badge}
               </div>
-              <div className="absolute left-4 right-4 bottom-3.5 z-10 flex items-end justify-between">
+              <div className="absolute left-4 right-4 bottom-4 z-10 flex items-end justify-between gap-2">
                 <div>
-                  <div className="font-serif-display text-2xl tracking-[-0.015em] text-white leading-tight">
+                  <div className="font-serif-display text-2xl text-[#F4F0E8] leading-tight">
                     {DISCOVER_ROWS[discoverImgIdx].captionTitle}
                   </div>
-                  <div className="text-xs sm:text-[13px] text-white/80 mt-0.5">
+                  <div className="text-xs text-[#F4F0E8]/80 mt-0.5">
                     {DISCOVER_ROWS[discoverImgIdx].captionSub}
                   </div>
                 </div>
                 <Link
                   to={DISCOVER_ROWS[discoverImgIdx].path}
                   onClick={() => setActivePanel(null)}
-                  className="text-xs sm:text-sm font-medium text-white px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 hover:bg-white/30 transition-colors"
+                  className="text-xs font-mono-tech uppercase text-[#FAF8F3] px-3.5 py-1.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27]"
                 >
                   View →
                 </Link>
@@ -626,151 +518,112 @@ export const AtlasNavbar: React.FC = () => {
             </div>
           </div>
 
-          {/* PANEL B: JOURNEYS (460x312 — 2 zoom photo cards from atlas-nav #01) */}
+          {/* PANEL B: JOURNEYS */}
           <div
             data-state={getPanelState('journeys')}
             className={`atlas-panel w-[460px] h-[312px] p-4 flex flex-col justify-between ${
-              activePanel === 'journeys' && !drawerOpen
-                ? 'active'
-                : prevPanel === 'journeys' && activePanel
-                  ? PANEL_ORDER.indexOf(activePanel) > PANEL_ORDER.indexOf('journeys')
-                    ? 'exit-left'
-                    : 'exit-right'
-                  : ''
+              activePanel === 'journeys' && !drawerOpen ? 'active' : ''
             }`}
           >
             <div className="flex items-center justify-between px-1 pb-2">
-              <span className="text-xs tracking-[0.12em] uppercase text-white/60 font-semibold">
-                Curated 2026 — 16 Fixed Circuits
+              <span className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#B88B4A]">
+                16 Curated Himalayan Circuits
               </span>
               <Link
                 to="/packages"
                 onClick={() => setActivePanel(null)}
-                className="text-xs sm:text-sm font-medium text-white/90 hover:text-[#D96B27] transition-colors py-1"
+                className="text-xs font-medium text-[#F4F0E8] hover:text-[#B88B4A]"
               >
                 All journeys →
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-2.5 flex-1">
+            <div className="grid grid-cols-2 gap-3 flex-1">
               <Link
                 to="/packages"
                 onClick={() => setActivePanel(null)}
-                className="group relative rounded-[9px] overflow-hidden border border-white/10 flex flex-col justify-end p-3.5"
+                className="group relative rounded-xl overflow-hidden border border-[#F4F0E8]/14 flex flex-col justify-end p-4"
               >
                 <img
                   src="/images/himalayas/lachung.jpg"
-                  alt="Small Group Expeditions"
-                  className="absolute inset-0 w-full h-full object-cover brightness-90 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500"
+                  alt="Alpine & Glacial Loops"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080a0e]/90 via-[#080a0e]/25 to-transparent" />
-                <span className="relative z-10 text-xs tracking-[0.1em] uppercase text-white/80 font-medium">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/92 via-[#0E1318]/25 to-transparent" />
+                <span className="relative z-10 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#B88B4A]">
                   Sikkim · Darjeeling
                 </span>
-                <span className="relative z-10 font-serif-display text-xl text-white leading-tight mt-0.5">
+                <span className="relative z-10 font-serif-display text-xl text-[#F4F0E8] leading-tight mt-0.5">
                   Alpine &amp; Glacial Loops
                 </span>
-                <span className="relative z-10 text-xs sm:text-[13px] text-white/75 mt-0.5">
-                  2N/3D to 6N/7D · Bespoke Circuits
-                </span>
               </Link>
-
               <Link
                 to="/packages/bhutan-phuentsholing-thimphu-paro-5n-6d"
                 onClick={() => setActivePanel(null)}
-                className="group relative rounded-[9px] overflow-hidden border border-white/10 flex flex-col justify-end p-3.5"
+                className="group relative rounded-xl overflow-hidden border border-[#F4F0E8]/14 flex flex-col justify-end p-4"
               >
                 <img
                   src="/images/himalayas/punakha.jpg"
                   alt="Kingdom of Bhutan"
-                  className="absolute inset-0 w-full h-full object-cover brightness-90 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080a0e]/90 via-[#080a0e]/25 to-transparent" />
-                <span className="relative z-10 text-xs tracking-[0.1em] uppercase text-white/80 font-medium">
-                  Cross-Border · Royal Bhutan
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/92 via-[#0E1318]/25 to-transparent" />
+                <span className="relative z-10 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#B88B4A]">
+                  Royal Bhutan
                 </span>
-                <span className="relative z-10 font-serif-display text-xl text-white leading-tight mt-0.5">
+                <span className="relative z-10 font-serif-display text-xl text-[#F4F0E8] leading-tight mt-0.5">
                   Paro, Thimphu &amp; Dzongs
-                </span>
-                <span className="relative z-10 text-xs sm:text-[13px] text-white/75 mt-0.5">
-                  3N/4D to 5N/6D · Permit Included
                 </span>
               </Link>
             </div>
           </div>
 
-          {/* PANEL C: STAYS & FLEET (256x244 — compact list from atlas-nav #01) */}
+          {/* PANEL C: STAYS & FLEET */}
           <div
             data-state={getPanelState('regions')}
-            className={`atlas-panel w-[256px] h-[244px] p-3 flex flex-col justify-between ${
-              activePanel === 'regions' && !drawerOpen
-                ? 'active'
-                : prevPanel === 'regions' && activePanel
-                  ? PANEL_ORDER.indexOf(activePanel) > PANEL_ORDER.indexOf('regions')
-                    ? 'exit-left'
-                    : 'exit-right'
-                  : ''
+            className={`atlas-panel w-[268px] h-[244px] p-4 flex flex-col justify-between ${
+              activePanel === 'regions' && !drawerOpen ? 'active' : ''
             }`}
           >
-            <div className="text-xs tracking-[0.12em] uppercase text-white/50 px-2.5 pt-1 pb-1 font-semibold">
+            <div className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#B88B4A] px-2">
               Hospitality &amp; Transit
             </div>
-            <Link
-              to="/hotels"
-              onClick={() => setActivePanel(null)}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:bg-white/6 hover:text-white transition-colors"
-            >
-              <span>Partner Hotels &amp; Resorts</span>
-              <span className="text-xs text-white/60 font-mono-tech">06</span>
+            <Link to="/hotels" onClick={() => setActivePanel(null)} className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm text-[#F4F0E8] hover:bg-[#F4F0E8]/8">
+              <span>Partner Stays</span>
+              <span className="font-mono-tech text-xs text-[#B88B4A]">06</span>
             </Link>
-            <Link
-              to="/taxi"
-              onClick={() => setActivePanel(null)}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:bg-white/6 hover:text-white transition-colors"
-            >
-              <span>Mountain Taxi Fleet</span>
-              <span className="text-xs text-white/60 font-mono-tech">17</span>
+            <Link to="/taxi" onClick={() => setActivePanel(null)} className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm text-[#F4F0E8] hover:bg-[#F4F0E8]/8">
+              <span>Mountain Fleet</span>
+              <span className="font-mono-tech text-xs text-[#B88B4A]">17</span>
             </Link>
-            <Link
-              to="/planner"
-              onClick={() => setActivePanel(null)}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:bg-white/6 hover:text-white transition-colors"
-            >
-              <span>Travel Studio &amp; Planner</span>
-              <span className="text-xs text-[#D96B27] font-mono-tech font-bold">AI</span>
+            <Link to="/planner" onClick={() => setActivePanel(null)} className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm text-[#F4F0E8] hover:bg-[#F4F0E8]/8">
+              <span>Mountain Desk Studio</span>
+              <span className="font-mono-tech text-xs text-[#C85A32]">AI</span>
             </Link>
-            <Link
-              to="/contact"
-              onClick={() => setActivePanel(null)}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm font-medium text-white/90 hover:bg-white/6 hover:text-white transition-colors"
-            >
+            <Link to="/contact" onClick={() => setActivePanel(null)} className="flex items-center justify-between px-2.5 py-2 rounded-lg text-sm text-[#F4F0E8] hover:bg-[#F4F0E8]/8">
               <span>Bagdogra (IXB) Desk</span>
-              <span className="text-xs text-[#D96B27] font-mono-tech">Mon–Sat 8AM–8PM</span>
+              <span className="font-mono-tech text-[11px] text-[#F4F0E8]/60">8AM–8PM</span>
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Full-Viewport Expandable Mega-Drawer (Reused from atlas-nav #01) */}
+      {/* Full-Screen Architectural Index Drawer */}
       <div
         aria-hidden={!drawerOpen}
         inert={!drawerOpen ? true : undefined}
-        className={`fixed inset-0 z-55 bg-[#0F2922] text-[#FBF9F4] transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-y-auto ${
+        className={`fixed inset-0 z-55 bg-[#0E1318] text-[#F4F0E8] transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto ${
           drawerOpen ? 'translate-y-0 pointer-events-auto' : '-translate-y-full pointer-events-none'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 pb-12 min-h-screen flex flex-col justify-between">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start my-auto">
-            {/* Left 7 Columns: Numbered Navigation Links with Sibling-Dimming Hover */}
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 pt-24 pb-24 min-h-screen flex flex-col justify-between">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start my-auto">
             <div className="lg:col-span-7 flex flex-col">
-              <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#FBF9F4]/10 font-mono-tech text-xs uppercase tracking-[0.20em] text-[#EAE5DC]/80 font-medium">
-                <span>Directory · 01 — 07</span>
-                <span>Eastern Himalayas &amp; Bhutan</span>
+              <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#F4F0E8]/14 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A]">
+                <span>Index · 01 — 07</span>
+                <span>Cloudline &amp; Cedar · IXB Desk</span>
               </div>
 
-              <div
-                className="flex flex-col divide-y divide-[#FBF9F4]/8"
-                onMouseLeave={() => setHoveredIdx(null)}
-              >
+              <div className="flex flex-col divide-y divide-[#F4F0E8]/10" onMouseLeave={() => setHoveredIdx(null)}>
                 {DRAWER_ITEMS.map((item, idx) => {
                   const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
                   const isActive = location.pathname === item.path;
@@ -780,31 +633,27 @@ export const AtlasNavbar: React.FC = () => {
                       to={item.path}
                       onMouseEnter={() => setHoveredIdx(idx)}
                       onClick={() => setDrawerOpen(false)}
-                      className={`group py-4 sm:py-5 flex items-center justify-between gap-4 transition-all duration-300 ${
+                      className={`group py-4 sm:py-5 flex items-center justify-between gap-4 transition-opacity duration-300 ${
                         isDimmed ? 'opacity-35' : 'opacity-100'
                       }`}
                     >
                       <div className="flex items-baseline gap-4 sm:gap-6">
-                        <span className="font-mono-tech text-sm text-[#D96B27] font-bold tracking-widest">
-                          {item.index}
-                        </span>
+                        <span className="font-mono-tech text-xs text-[#B88B4A]">{item.index}</span>
                         <div>
                           <div className="flex items-center gap-3">
-                            <span className="font-serif-display text-2xl sm:text-4xl font-normal tracking-tight text-[#FBF9F4] group-hover:translate-x-3 transition-transform duration-300 inline-block">
+                            <span className="font-serif-display text-2xl sm:text-4xl font-light text-[#F4F0E8] group-hover:translate-x-2 transition-transform duration-300 inline-block">
                               {item.label}
                             </span>
                             {isActive && (
-                              <span className="px-2.5 py-0.5 text-xs font-mono-tech uppercase bg-[#D96B27]/20 text-[#D96B27] border border-[#D96B27]/40 rounded font-semibold">
-                                Active
+                              <span className="px-2 py-0.5 text-[10px] font-mono-tech uppercase border border-[#C85A32] text-[#C85A32] rounded-full">
+                                Current
                               </span>
                             )}
                           </div>
-                          <p className="text-sm sm:text-base text-[#EAE5DC]/80 mt-1">
-                            {item.sublabel}
-                          </p>
+                          <p className="text-xs sm:text-sm text-[#F4F0E8]/68 mt-1">{item.sublabel}</p>
                         </div>
                       </div>
-                      <span className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full border border-[#FBF9F4]/15 flex items-center justify-center group-hover:bg-[#D96B27] group-hover:border-[#D96B27] group-hover:text-[#0F2922] transition-all shrink-0">
+                      <span className="w-10 h-10 rounded-full border border-[#F4F0E8]/18 flex items-center justify-center group-hover:bg-[#C85A32] group-hover:border-[#C85A32] transition-colors shrink-0">
                         <ArrowUpRight className="w-4 h-4" />
                       </span>
                     </Link>
@@ -812,202 +661,111 @@ export const AtlasNavbar: React.FC = () => {
                 })}
               </div>
 
-              {/* Bottom Left: Verified Office & Admin Link */}
-              <div className="mt-8 pt-6 border-t border-[#FBF9F4]/10 flex flex-wrap items-center justify-between gap-4 text-sm text-[#EAE5DC]/85">
-                <div className="flex flex-col gap-1">
-                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#D96B27] font-semibold">
-                    {COMPANY_INFO.office_label} · {COMPANY_INFO.operating_hours.mon_sat} (Sun Closed)
+              <div className="mt-8 pt-6 border-t border-[#F4F0E8]/12 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#F4F0E8]/75">
+                <div>
+                  <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#B88B4A]">
+                    {COMPANY_INFO.office_label} · {COMPANY_INFO.operating_hours.mon_sat}
                   </span>
                   <span>{COMPANY_INFO.address}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Link
-                    to="/terms"
-                    onClick={() => setDrawerOpen(false)}
-                    className="min-h-[44px] px-3.5 py-2 rounded border border-[#FBF9F4]/15 hover:border-[#D96B27] transition-colors inline-flex items-center font-medium"
-                  >
-                    Terms &amp; Refund Policy
+                  <Link to="/terms" onClick={() => setDrawerOpen(false)} className="px-3.5 py-2 rounded-full border border-[#F4F0E8]/18 hover:border-[#B88B4A]">
+                    Terms &amp; Refunds
                   </Link>
-                  <Link
-                    to="/contact"
-                    onClick={() => setDrawerOpen(false)}
-                    className="min-h-[44px] px-3.5 py-2 rounded bg-[#FBF9F4]/8 border border-[#D96B27]/40 text-[#D96B27] hover:bg-[#D96B27] hover:text-[#0F2922] transition-colors inline-flex items-center gap-1.5 font-mono-tech font-semibold"
-                  >
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>Bagdogra Desk</span>
+                  <Link to="/about" onClick={() => setDrawerOpen(false)} className="px-3.5 py-2 rounded-full border border-[#B88B4A]/45 text-[#B88B4A] hover:bg-[#B88B4A] hover:text-[#0E1318] transition-colors">
+                    About Us
                   </Link>
                 </div>
               </div>
             </div>
 
-            {/* Right 5 Columns: Dynamic Crossfading Preview + 2 Promo Cards (Reused from atlas-nav #01) */}
             <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="relative aspect-16/10 w-full rounded-xl overflow-hidden border border-[#FBF9F4]/15 bg-[#131B24]">
+              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#B88B4A]/28 bg-[#162620]">
                 <img
                   key={activePreview.previewImage}
                   src={activePreview.previewImage}
                   alt={activePreview.previewBadge}
-                  className="w-full h-full object-cover transition-all duration-500 scale-102"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922] via-transparent to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-black/25" />
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full liquid-glass text-xs font-mono-tech uppercase tracking-wider text-[#FBF9F4] font-medium">
+                  <span className="px-3 py-1 rounded-full bg-[#0E1318]/75 backdrop-blur-md text-[11px] font-mono-tech uppercase text-[#F4F0E8] border border-[#F4F0E8]/15">
                     {activePreview.previewBadge}
-                  </span>
-                  <span className="px-2.5 py-1 rounded bg-[#0F2922]/80 text-xs font-mono-tech text-[#D96B27] border border-[#D96B27]/30">
-                    {activePreview.previewCoords}
                   </span>
                 </div>
                 <div className="absolute bottom-4 left-4 right-4">
-                  <p className="font-serif-display text-2xl text-[#FBF9F4]">
-                    {activePreview.label}
-                  </p>
-                  <p className="text-sm text-[#EAE5DC]/85 mt-0.5">{activePreview.sublabel}</p>
+                  <p className="font-serif-display text-2xl text-[#F4F0E8]">{activePreview.label}</p>
+                  <p className="text-xs font-mono-tech text-[#B88B4A] mt-1">{activePreview.previewCoords}</p>
                 </div>
               </div>
 
-              {/* Dual Promo Strip from atlas-nav (#01) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div
-                  onClick={() => {
-                    setDrawerOpen(false);
-                    navigate('/packages/gangtok-lachung-lachen');
-                  }}
-                  className="group relative rounded-xl overflow-hidden border border-[#FBF9F4]/12 bg-[#131B24] p-4 flex flex-col justify-between min-h-[145px] cursor-pointer hover:border-[#D96B27] transition-all"
+              <div className="grid grid-cols-2 gap-3">
+                <Link
+                  to="/packages/gangtok-lachung-lachen"
+                  onClick={() => setDrawerOpen(false)}
+                  className="p-4 rounded-xl bg-[#162620] border border-[#B88B4A]/28 hover:border-[#C85A32] transition-colors"
                 >
-                  <img
-                    src="/images/himalayas/lachen.jpg"
-                    alt="North Sikkim Expedition"
-                    className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-mono-tech text-xs uppercase tracking-widest px-2.5 py-1 rounded bg-[#D96B27] text-[#0F2922] font-bold">
-                      Featured 6N/7D
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#FBF9F4]" />
-                  </div>
-                  <div className="relative z-10 mt-6">
-                    <p className="font-serif-display text-lg text-[#FBF9F4] leading-snug">
-                      Sikkim 6N-7D (Gangtok–Lachung–Lachen)
-                    </p>
-                    <p className="font-mono-tech text-xs sm:text-[13px] text-[#00C4B4] mt-0.5 font-medium">
-                      Bespoke Himalayan Circuit
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  onClick={() => {
-                    setDrawerOpen(false);
-                    navigate('/taxi');
-                  }}
-                  className="group relative rounded-xl overflow-hidden border border-[#FBF9F4]/12 bg-[#131B24] p-4 flex flex-col justify-between min-h-[145px] cursor-pointer hover:border-[#D96B27] transition-all"
+                  <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#B88B4A]">6N / 7D Circuit</span>
+                  <p className="font-serif-display text-lg text-[#F4F0E8] mt-1">North Sikkim Alpine Loop</p>
+                </Link>
+                <Link
+                  to="/taxi"
+                  onClick={() => setDrawerOpen(false)}
+                  className="p-4 rounded-xl bg-[#162620] border border-[#B88B4A]/28 hover:border-[#C85A32] transition-colors"
                 >
-                  <img
-                    src="/images/himalayas/zuluk.jpg"
-                    alt="IXB & NJP Transfers"
-                    className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-mono-tech text-xs uppercase tracking-widest px-2.5 py-1 rounded bg-[#FBF9F4]/20 text-[#FBF9F4] font-semibold">
-                      17 Mountain Vehicles
-                    </span>
-                    <Car className="w-4 h-4 text-[#D96B27]" />
-                  </div>
-                  <div className="relative z-10 mt-6">
-                    <p className="font-serif-display text-lg text-[#FBF9F4] leading-snug">
-                      IXB Airport &amp; NJP Rail Transfers
-                    </p>
-                    <p className="font-mono-tech text-xs sm:text-[13px] text-[#EAE5DC]/85 mt-0.5">
-                      Innova Crysta · Fortuner · Hiace
-                    </p>
-                  </div>
-                </div>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#B88B4A]">17 Mountain Cabs</span>
+                  <p className="font-serif-display text-lg text-[#F4F0E8] mt-1">IXB &amp; NJP Transfers</p>
+                </Link>
               </div>
-
-              {/* Mobile Shortlist Drawer Trigger */}
-              <button
-                type="button"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  setSavedDrawerOpen(true);
-                }}
-                className="w-full mt-4 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#D96B27]/15 border border-[#D96B27]/30 text-[#D96B27] hover:bg-[#D96B27]/25 flex items-center justify-between font-mono-tech text-sm font-semibold uppercase tracking-wider cursor-pointer"
-              >
-                <div className="flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-[#D96B27]" />
-                  <span>Saved Himalayan Shortlist</span>
-                </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#D96B27] text-[#0F2922] font-bold text-xs">
-                  {savedItems.length} Saved
-                </span>
-              </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Saved Places Slide-Over Drawer (Place Saver #17 integration) */}
+      {/* Saved Places Shortlist Drawer */}
       {savedDrawerOpen && (
-        <div className="fixed inset-0 z-70 flex justify-end bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-[#0F2922] text-[#FBF9F4] h-full border-l border-[#FBF9F4]/15 p-6 flex flex-col justify-between overflow-y-auto">
+        <div className="fixed inset-0 z-70 flex justify-end bg-black/65 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-[#162620] text-[#F4F0E8] h-full border-l border-[#B88B4A]/30 p-6 flex flex-col justify-between overflow-y-auto">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#FBF9F4]/12">
+              <div className="flex items-center justify-between pb-4 border-b border-[#F4F0E8]/14">
                 <div>
-                  <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#D96B27] font-semibold">
-                    Place Saver Shortlist
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#B88B4A]">
+                    Shortlist Folio
                   </span>
-                  <h3 className="font-serif-display text-2xl sm:text-3xl">Saved Himalayan Places ({savedItems.length})</h3>
+                  <h3 className="font-serif-display text-2xl sm:text-3xl">Saved Places ({savedItems.length})</h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSavedDrawerOpen(false)}
-                  className="min-w-[44px] min-h-[44px] rounded-lg bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/20 cursor-pointer flex items-center justify-center text-[#FBF9F4]"
-                  aria-label="Close saved shortlist drawer"
+                  aria-label="Close shortlist drawer"
+                  className="w-10 h-10 rounded-full border border-[#F4F0E8]/20 hover:border-[#B88B4A] flex items-center justify-center cursor-pointer"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
               {savedItems.length === 0 ? (
-                <div className="py-16 text-center text-[#EAE5DC]/70">
-                  <Bookmark className="w-10 h-10 mx-auto mb-3 text-[#D96B27]/70" />
-                  <p className="text-base font-medium">Your shortlist is empty.</p>
-                  <p className="text-sm mt-1">
-                    Tap the Bookmark icon on any destination, tour package, hotel, or vehicle to save it here.
-                  </p>
+                <div className="py-16 text-center text-[#F4F0E8]/70">
+                  <Bookmark className="w-9 h-9 mx-auto mb-3 text-[#B88B4A]" />
+                  <p className="font-serif-display text-xl">Your shortlist is empty.</p>
+                  <p className="text-xs mt-1">Bookmark destinations, circuits, or stays to build your quote.</p>
                 </div>
               ) : (
                 <div className="mt-4 space-y-3">
                   {savedItems.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-[#FBF9F4]/6 border border-[#FBF9F4]/12"
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="w-16 h-16 rounded-lg object-cover shrink-0"
-                      />
+                    <div key={item.id} className="flex items-center gap-3 p-3 rounded-xl bg-[#0E1318]/55 border border-[#F4F0E8]/12">
+                      <img src={item.image} alt={item.title} className="w-14 h-14 rounded-lg object-cover shrink-0" />
                       <div className="flex-1 min-w-0">
-                        <span className="text-xs font-mono-tech uppercase text-[#D96B27] font-semibold">
-                          {item.kind}
-                        </span>
-                        <Link
-                          to={item.slugOrLink}
-                          onClick={() => setSavedDrawerOpen(false)}
-                          className="block text-sm sm:text-base font-medium text-[#FBF9F4] truncate hover:text-[#D96B27]"
-                        >
+                        <span className="text-[10px] font-mono-tech uppercase text-[#B88B4A]">{item.kind}</span>
+                        <Link to={item.slugOrLink} onClick={() => setSavedDrawerOpen(false)} className="block text-sm font-medium truncate hover:text-[#B88B4A]">
                           {item.title}
                         </Link>
-                        <span className="text-xs sm:text-sm font-mono-tech text-[#EAE5DC]/85">{item.priceLabel}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => toggleSavedPlace(item)}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#EAE5DC]/50 hover:text-rose-400 cursor-pointer"
-                        title="Remove"
                         aria-label={`Remove ${item.title}`}
+                        className="w-9 h-9 flex items-center justify-center text-[#F4F0E8]/55 hover:text-[#C85A32] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1017,12 +775,12 @@ export const AtlasNavbar: React.FC = () => {
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#FBF9F4]/12 space-y-2.5">
+            <div className="pt-4 border-t border-[#F4F0E8]/14 space-y-2.5">
               {savedItems.length > 0 && (
                 <button
                   type="button"
                   onClick={handleExportSavedToWhatsApp}
-                  className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#D96B27] text-[#0F2922] font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] py-3 px-4 rounded-full bg-[#C85A32] text-[#FAF8F3] font-mono-tech text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Send Shortlist to WhatsApp Desk</span>
@@ -1031,15 +789,42 @@ export const AtlasNavbar: React.FC = () => {
               <Link
                 to="/planner"
                 onClick={() => setSavedDrawerOpen(false)}
-                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#FBF9F4]/10 hover:bg-[#FBF9F4]/15 text-[#FBF9F4] text-sm uppercase tracking-wider flex items-center justify-center gap-2 font-medium"
+                className="w-full min-h-[44px] py-3 px-4 rounded-full border border-[#B88B4A]/45 text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2"
               >
-                <Compass className="w-4 h-4 text-[#D96B27]" />
-                <span>Open Travel Studio &amp; Planner</span>
+                <Compass className="w-4 h-4 text-[#B88B4A]" />
+                <span>Open Mountain Desk Studio</span>
               </Link>
             </div>
           </div>
         </div>
       )}
+
+      {/* Mobile Bottom Quick-Bar (Antigravity 2 & Phase 1 Mobile Spec) */}
+      <nav
+        aria-label="Mobile Quick Navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0E1318]/94 backdrop-blur-xl border-t border-[#B88B4A]/28 px-2 py-1.5 grid grid-cols-4 gap-1 text-[#F4F0E8]"
+      >
+        <Link to="/destinations" className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider hover:text-[#B88B4A]">
+          <Map className="w-4 h-4 text-[#B88B4A]" />
+          <span>Explore</span>
+        </Link>
+        <Link to="/packages" className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider hover:text-[#B88B4A]">
+          <Compass className="w-4 h-4 text-[#B88B4A]" />
+          <span>Journeys</span>
+        </Link>
+        <Link to="/planner" className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider hover:text-[#B88B4A]">
+          <ShieldCheck className="w-4 h-4 text-[#B88B4A]" />
+          <span>Studio</span>
+        </Link>
+        <button
+          type="button"
+          onClick={() => openQuickEnquiry({ type: 'custom', title: 'Bespoke Himalayan Enquiry' })}
+          className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider text-[#C85A32] font-semibold cursor-pointer"
+        >
+          <Sparkles className="w-4 h-4" />
+          <span>Enquire</span>
+        </button>
+      </nav>
     </>
   );
 };

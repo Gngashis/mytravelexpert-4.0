@@ -205,15 +205,15 @@ export const PackagesIndexPage: React.FC = () => {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         <Breadcrumbs className="mb-5" />
         {/* Header */}
-        <div className="rounded-[28px] bg-gradient-to-br from-[#0F2922] via-[#14211D] to-[#0D7A6F] text-[#FBF9F4] p-8 sm:p-12 mb-10 relative overflow-hidden border border-[#0D7A6F]/35 shadow-xl">
+        <div className="rounded-[28px] bg-[#0E1318] text-[#F4F0E8] p-8 sm:p-12 mb-10 relative overflow-hidden border border-[#B88B4A]/30 shadow-xl">
           <div className="relative z-10 max-w-3xl">
-            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D96B27] block mb-3 font-semibold">
-              HIMALAYAN EXPEDITIONS · ALL 16 TOUR PACKAGES
+            <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B88B4A] block mb-3 font-semibold">
+              HIMALAYAN EXPEDITIONS · ALL 16 CURATED CIRCUITS
             </span>
-            <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[52px] leading-[1.06] tracking-tight mb-4 text-[#FBF9F4]">
-              Eastern Himalayas &amp; Bhutan Circuit Catalogue.
+            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[56px] font-light leading-[1.04] tracking-tight mb-4 text-[#F4F0E8]">
+              Eastern Himalayas &amp; Bhutan <em className="italic text-[#E9D7B7]">Circuit Catalogue.</em>
             </h1>
-            <p className="text-base sm:text-lg text-[#FBF9F4]/90 leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-[#F4F0E8]/80 leading-relaxed font-light">
               Every itinerary includes Bagdogra Airport (IXB) / NJP Railway Station pickup &amp; drop, partner stays,
               daily breakfast &amp; dinner (MAP), and dedicated mountain vehicles. Tailored quotations and private vehicle options confirmed by our Bagdogra desk.
             </p>

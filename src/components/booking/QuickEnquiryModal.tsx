@@ -243,24 +243,24 @@ export const QuickEnquiryModal: React.FC = () => {
         ref={modalRef}
         className="relative w-full max-w-2xl rounded-3xl bg-[#FFFDF7] text-[#153D35] border-2 border-[#00A99D]/30 shadow-[0_32px_90px_rgba(7,28,24,0.65)] overflow-hidden max-h-[92vh] flex flex-col"
       >
-        {/* Top vibrant Himalayan header */}
-        <div className="bg-gradient-to-r from-[#153D35] via-[#087F5B] to-[#00A99D] text-[#FFFDF7] px-5 sm:px-7 py-5 flex items-start justify-between gap-4">
+        {/* Top Cloudline & Cedar header */}
+        <div className="bg-[#162620] text-[#F4F0E8] px-5 sm:px-7 py-5 flex items-start justify-between gap-4 border-b border-[#B88B4A]/35">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFDF7]/15 text-[#F5B82E] font-mono-tech text-[10px] uppercase tracking-[0.2em] mb-2">
-              <Sparkles className="w-3.5 h-3.5" /> Bagdogra (IXB) Direct Trip Desk · Instant Enquiry
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E1318]/65 border border-[#B88B4A]/35 text-[#B88B4A] font-mono-tech text-[10px] uppercase tracking-[0.2em] mb-2">
+              <Sparkles className="w-3.5 h-3.5" /> Bagdogra (IXB) Mountain Desk · Bespoke Quotation
             </div>
-            <h2 id="quick-enquiry-title" className="font-serif-display text-2xl sm:text-3xl leading-tight text-[#FFFDF7]">
-              {payload.title ? `Book / Enquire: ${payload.title}` : 'Plan & Book Your Himalayan Journey'}
+            <h2 id="quick-enquiry-title" className="font-serif-display text-2xl sm:text-3xl font-light leading-tight text-[#F4F0E8]">
+              {payload.title ? `Enquire: ${payload.title}` : 'Plan Your Himalayan Journey'}
             </h2>
-            <p id="quick-enquiry-desc" className="text-xs sm:text-sm text-[#FFFDF7]/85 mt-1">
-              {payload.subtitle || 'Customise dates, travellers, and pickup hub — prepared for instant WhatsApp or call confirmation.'}
+            <p id="quick-enquiry-desc" className="text-xs sm:text-sm text-[#F4F0E8]/80 mt-1">
+              {payload.subtitle || 'Customise dates, travellers, and pickup hub — prepared for direct Bagdogra desk confirmation.'}
             </p>
           </div>
           <button
             type="button"
             onClick={closeModal}
             aria-label="Close booking modal"
-            className="w-11 h-11 rounded-full bg-[#FFFDF7]/15 hover:bg-[#FFFDF7]/25 flex items-center justify-center text-[#FFFDF7] transition shrink-0 cursor-pointer"
+            className="w-11 h-11 rounded-full bg-[#F4F0E8]/10 hover:bg-[#F4F0E8]/20 border border-[#F4F0E8]/15 flex items-center justify-center text-[#F4F0E8] transition shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

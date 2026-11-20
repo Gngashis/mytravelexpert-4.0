@@ -372,12 +372,12 @@ export const BusinessCommunicationWidget: React.FC = () => {
 
   return (
     <>
-      {/* Floating Action Button */}
-      <div className="fixed bottom-20 lg:bottom-4 right-3.5 lg:right-4 z-40 flex items-center gap-2 group">
+      {/* Floating Mountain Desk AI Concierge Trigger */}
+      <div className="fixed bottom-20 lg:bottom-5 right-4 lg:right-5 z-40 flex items-center gap-2 group">
         {!isOpen && (
-          <div className="hidden xl:group-hover:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F2922]/95 text-[#FBF9F4] text-xs font-mono-tech shadow-md border border-[#0D7A6F]/40 backdrop-blur-sm animate-fadeIn pointer-events-none">
-            <span className="w-2 h-2 rounded-full bg-[#D96B27] animate-pulse" />
-            <span>Bagdogra Desk Online</span>
+          <div className="hidden xl:group-hover:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0E1318]/92 text-[#F4F0E8] text-xs font-mono-tech shadow-lg border border-[#B88B4A]/45 backdrop-blur-md pointer-events-none">
+            <span className="w-2 h-2 rounded-full bg-[#C85A32] animate-pulse" />
+            <span>Mountain Desk AI Concierge</span>
           </div>
         )}
 
@@ -386,43 +386,43 @@ export const BusinessCommunicationWidget: React.FC = () => {
           onClick={toggleWidget}
           aria-label={isOpen ? 'Close communication desk' : 'Open MyTravelExpert communication desk'}
           aria-expanded={isOpen}
-          className="min-h-[48px] min-w-[48px] w-12 h-12 p-3 rounded-full bg-[#0F2922]/95 text-[#FBF9F4] shadow-xl border-2 border-[#0D7A6F] hover:bg-[#153D35] hover:scale-105 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
+          className="min-h-[52px] min-w-[52px] w-[52px] h-[52px] p-3 rounded-full bg-[#162620] text-[#F4F0E8] shadow-[0_14px_36px_rgba(14,19,24,0.45)] border border-[#B88B4A]/65 hover:border-[#C85A32] hover:scale-105 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
         >
           {isOpen ? (
-            <X className="w-5 h-5 text-[#FBF9F4]" />
+            <X className="w-5 h-5 text-[#F4F0E8]" />
           ) : (
             <div className="relative">
-              <MessageSquare className="w-5 h-5 text-[#D96B27] group-hover:text-[#FBF9F4] transition-colors" />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#D96B27] ring-2 ring-[#0F2922]" />
+              <MessageSquare className="w-5 h-5 text-[#B88B4A] group-hover:text-[#F4F0E8] transition-colors" />
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#C85A32] ring-2 ring-[#162620]" />
             </div>
           )}
         </button>
       </div>
 
-      {/* Slide-out Communication Desk Modal (Responsive: Fullscreen on mobile, anchored on desktop) */}
+      {/* Mountain Desk AI Concierge Drawer (Cloudline & Cedar) */}
       {isOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="MyTravelExpert Business Communication Desk"
-          className="fixed inset-0 sm:inset-auto sm:bottom-20 sm:right-5 z-50 w-full sm:w-[460px] max-w-full sm:max-w-[480px] h-full sm:h-[620px] sm:max-h-[84vh] bg-[#FBF9F4] sm:rounded-2xl shadow-2xl border border-[#0D7A6F]/30 flex flex-col overflow-hidden animate-slideUp font-sans"
+          className="fixed inset-0 sm:inset-auto sm:bottom-22 sm:right-5 z-50 w-full sm:w-[460px] max-w-full sm:max-w-[480px] h-full sm:h-[630px] sm:max-h-[84vh] bg-[#FAF8F3] sm:rounded-2xl shadow-[0_28px_80px_rgba(14,19,24,0.48)] border border-[#B88B4A]/40 flex flex-col overflow-hidden font-sans"
         >
           {/* Header */}
-          <header className="p-4 bg-[#0F2922] text-[#FBF9F4] border-b border-[#0D7A6F]/40 shrink-0">
+          <header className="p-4 bg-[#162620] text-[#F4F0E8] border-b border-[#B88B4A]/35 shrink-0">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-serif-display font-bold text-base sm:text-lg tracking-wide text-[#FBF9F4]">
-                    MyTravelExpert Desk
+                  <span className="font-serif-display font-medium text-lg sm:text-xl tracking-wide text-[#F4F0E8]">
+                    Mountain Desk Concierge
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono-tech bg-[#0D7A6F]/40 text-[#FBF9F4] border border-[#0D7A6F]/50">
-                    <Sparkles className="w-3 h-3 text-[#D96B27]" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech uppercase tracking-wider bg-[#0E1318]/70 text-[#B88B4A] border border-[#B88B4A]/40">
+                    <Sparkles className="w-3 h-3 text-[#C85A32]" />
                     AI Concierge
                   </span>
                 </div>
-                <p className="text-xs sm:text-[13px] text-[#FBF9F4]/80 flex items-center gap-1.5 font-mono-tech">
-                  <MapPin className="w-3.5 h-3.5 text-[#D96B27]" />
-                  Bagdogra Airport (IXB) Operations Desk
+                <p className="text-xs text-[#F4F0E8]/78 flex items-center gap-1.5 font-mono-tech">
+                  <MapPin className="w-3.5 h-3.5 text-[#B88B4A]" />
+                  Bagdogra (IXB) Operations Desk · Permit-Aware
                 </p>
               </div>
 
