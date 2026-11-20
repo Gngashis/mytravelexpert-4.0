@@ -42,7 +42,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
   const currentProgressRef = useRef(0);
   const lerpRafRef = useRef<number | null>(null);
 
-  // Check prefers-reduced-motion and responsive breakpoint
+  // Check prefers-reduced-motion, responsive breakpoint, and ensure parent overflow-x does not break position: sticky
   useEffect(() => {
     const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const syncMotion = () => setReducedMotion(mqMotion.matches);
@@ -53,9 +53,23 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
     checkMobile();
     window.addEventListener('resize', checkMobile, { passive: true });
 
+    // Non-destructively upgrade parent overflow-x from 'hidden' to 'clip' to preserve position: sticky
+    const stage = stageRef.current;
+    let revertedStyle = false;
+    if (stage && stage.parentElement) {
+      const computed = window.getComputedStyle(stage.parentElement);
+      if (computed.overflowX === 'hidden') {
+        stage.parentElement.style.overflowX = 'clip';
+        revertedStyle = true;
+      }
+    }
+
     return () => {
       mqMotion.removeEventListener('change', syncMotion);
       window.removeEventListener('resize', checkMobile);
+      if (revertedStyle && stage && stage.parentElement) {
+        stage.parentElement.style.overflowX = '';
+      }
     };
   }, []);
 
