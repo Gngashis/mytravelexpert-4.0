@@ -757,7 +757,30 @@ export const BusinessCommunicationWidget: React.FC = () => {
               </div>
 
               {/* Chat Input & Toolbar */}
-              <div className="p-3 bg-white border-t border-[#162620]/10 shrink-0 space-y-2">
+              <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#162620]/10 shrink-0 space-y-2">
+                {messages.length <= 2 && (
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
+                    {[
+                      '5-Day Sikkim & Nathula',
+                      'Darjeeling Sunrise Itinerary',
+                      'Zuluk Silk Route',
+                      'Bhutan SDF & Permit Rules',
+                      'Innova Crysta to Gangtok'
+                    ].map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => {
+                          setInputMessage(prompt);
+                          inputRef.current?.focus();
+                        }}
+                        className="px-2.5 py-1 rounded-full bg-[#FAF8F3] hover:bg-[#F4F0E8] border border-[#162620]/14 text-[#162620] whitespace-nowrap cursor-pointer transition font-mono text-[11px]"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <form onSubmit={handleSendMessage} className="flex items-center gap-2">
                   <input
                     ref={inputRef}

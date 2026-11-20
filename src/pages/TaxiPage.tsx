@@ -217,9 +217,9 @@ function getVehicleCategoryMeta(v: (typeof TAXIS)[0]) {
     return {
       icon: Bike,
       badgeText: 'Mountain 2-Wheeler',
-      badgeColor: 'bg-[#FF704F]/20 text-[#FF704F] border-[#FF704F]/40',
+      badgeColor: 'bg-[#C85A32]/15 text-[#C85A32] border-[#C85A32]/40',
       terrainTag: 'Solo Scenic Touring & Silk Route Loops',
-      cardGradient: 'from-[#2B1B17] via-[#38231C] to-[#1F130F]',
+      cardGradient: 'from-[#162620] via-[#1f362e] to-[#0E1318]',
       bookmarkImg: '/images/himalayas/zuluk.jpg'
     };
   }
@@ -227,9 +227,9 @@ function getVehicleCategoryMeta(v: (typeof TAXIS)[0]) {
     return {
       icon: Bus,
       badgeText: 'Group Coach / Van',
-      badgeColor: 'bg-[#00C4B4]/20 text-[#00C4B4] border-[#00C4B4]/40',
+      badgeColor: 'bg-[#B88B4A]/15 text-[#B88B4A] border-[#B88B4A]/40',
       terrainTag: 'Multi-Passenger Inter-State Corridor',
-      cardGradient: 'from-[#0A1F1C] via-[#0E2E2A] to-[#08211E]',
+      cardGradient: 'from-[#162620] via-[#1f362e] to-[#0E1318]',
       bookmarkImg: '/images/himalayas/suv_fleet.jpg'
     };
   }
@@ -238,9 +238,9 @@ function getVehicleCategoryMeta(v: (typeof TAXIS)[0]) {
     return {
       icon: ShieldCheck,
       badgeText: 'High-Altitude 4WD SUV',
-      badgeColor: 'bg-[#F5B82E]/20 text-[#F5B82E] border-[#F5B82E]/40',
+      badgeColor: 'bg-[#C85A32]/15 text-[#C85A32] border-[#C85A32]/40',
       terrainTag: 'Nathula / Zero Point High-Pass Ready',
-      cardGradient: 'from-[#14231E] via-[#1B3029] to-[#0F1E19]',
+      cardGradient: 'from-[#162620] via-[#1f362e] to-[#0E1318]',
       bookmarkImg: '/images/himalayas/suv_fleet.jpg'
     };
   }
@@ -248,18 +248,18 @@ function getVehicleCategoryMeta(v: (typeof TAXIS)[0]) {
     return {
       icon: Car,
       badgeText: 'Executive Mountain MUV',
-      badgeColor: 'bg-[#00A99D]/20 text-[#00C4B4] border-[#00A99D]/40',
+      badgeColor: 'bg-[#B88B4A]/15 text-[#B88B4A] border-[#B88B4A]/40',
       terrainTag: 'Family Hill Station Highway Cruiser',
-      cardGradient: 'from-[#0B2621] via-[#153D35] to-[#087F5B]',
+      cardGradient: 'from-[#162620] via-[#1f362e] to-[#0E1318]',
       bookmarkImg: '/images/himalayas/suv_fleet.jpg'
     };
   }
   return {
     icon: Car,
     badgeText: 'Mountain Hatchback / Crossover',
-    badgeColor: 'bg-[#C87D4B]/20 text-[#F5B82E] border-[#C87D4B]/40',
+    badgeColor: 'bg-[#162620]/10 text-[#162620] border-[#162620]/20',
     terrainTag: 'Bagdogra & Hill Town Transfers',
-    cardGradient: 'from-[#15232A] via-[#1D323C] to-[#111F26]',
+    cardGradient: 'from-[#162620] via-[#1f362e] to-[#0E1318]',
     bookmarkImg: '/images/himalayas/darjeeling.jpg'
   };
 }
@@ -879,7 +879,7 @@ export const TaxiPage: React.FC = () => {
                       id="taxi-vehicle-select"
                       value={activeVehicle.id}
                       onChange={(e) => setSelectedVehicleId(Number(e.target.value))}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-xs sm:text-sm font-mono-tech text-[#153D35] font-medium"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#162620]/14 text-xs sm:text-sm font-mono-tech text-[#162620] font-medium"
                     >
                       {TAXIS.map((v) => (
                         <option key={v.id} value={v.id}>
@@ -891,7 +891,7 @@ export const TaxiPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
-                      <label htmlFor="taxi-fullname-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
+                      <label htmlFor="taxi-fullname-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Full Name *
                       </label>
                       <input
@@ -901,11 +901,11 @@ export const TaxiPage: React.FC = () => {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-white border border-[#162620]/14 text-sm sm:text-base text-[#162620]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="taxi-email-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
+                      <label htmlFor="taxi-email-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Email *
                       </label>
                       <input
@@ -915,11 +915,11 @@ export const TaxiPage: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@email.com"
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-white border border-[#162620]/14 text-sm sm:text-base text-[#162620]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="taxi-phone-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#153D35] font-bold mb-1">
+                      <label htmlFor="taxi-phone-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Phone *
                       </label>
                       <input
@@ -1068,20 +1068,20 @@ export const TaxiPage: React.FC = () => {
                   <div
                     id="taxi-route-summary"
                     data-testid="route-summary"
-                    className="p-3.5 rounded-xl bg-[#E6F4EF] border border-[#00A99D]/30 space-y-1.5"
+                    className="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5 text-xs sm:text-sm font-mono-tech font-bold text-[#087F5B]">
-                        <Navigation className="w-4 h-4 text-[#00A99D]" />
+                      <div className="flex items-center gap-1.5 text-xs sm:text-sm font-mono-tech font-bold text-[#162620]">
+                        <Navigation className="w-4 h-4 text-[#C85A32]" />
                         {routeInfo.label}
                       </div>
                       {routeInfo.distanceKm !== null && (
-                        <span className="font-mono-tech text-xs font-bold text-[#087F5B] bg-[#FFFDF7] px-2.5 py-0.5 rounded-md border border-[#00A99D]/30">
+                        <span className="font-mono-tech text-xs font-bold text-[#C85A32] bg-white px-2.5 py-0.5 rounded-md border border-[#B88B4A]/30">
                           ~{routeInfo.distanceKm} KM · ~{routeInfo.estimatedDriveHours}h
                         </span>
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm text-[#153D35]/85 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#4E5A55] leading-relaxed">
                       {routeInfo.distanceKm !== null
                         ? `Route Distance: ~${routeInfo.distanceKm} KM (Est. drive ~${routeInfo.estimatedDriveHours} hrs) · Dedicated Mountain Chauffeur.`
                         : 'Custom route: distance and itinerary quote confirmed by Bagdogra operations desk.'}

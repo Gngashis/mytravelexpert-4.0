@@ -241,7 +241,7 @@ export const QuickEnquiryModal: React.FC = () => {
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-2xl rounded-3xl bg-[#FFFDF7] text-[#153D35] border-2 border-[#00A99D]/30 shadow-[0_32px_90px_rgba(7,28,24,0.65)] overflow-hidden max-h-[92vh] flex flex-col"
+        className="relative w-full max-w-2xl rounded-3xl bg-[#FAF8F3] text-[#162620] border-2 border-[#B88B4A]/30 shadow-[0_32px_90px_rgba(7,28,24,0.65)] overflow-hidden max-h-[92vh] flex flex-col"
       >
         {/* Top Cloudline & Cedar header */}
         <div className="bg-[#162620] text-[#F4F0E8] px-5 sm:px-7 py-5 flex items-start justify-between gap-4 border-b border-[#B88B4A]/35">
@@ -268,19 +268,19 @@ export const QuickEnquiryModal: React.FC = () => {
 
         {/* Selected context banner if opened from a specific card */}
         {payload.title && (
-          <div className="bg-[#E6F4EF] border-b border-[#00A99D]/25 px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#153D35]">
+          <div className="bg-[#F4F0E8] border-b border-[#B88B4A]/25 px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#162620]">
               {payload.type === 'taxi' ? (
-                <Car className="w-4 h-4 text-[#087F5B]" />
+                <Car className="w-4 h-4 text-[#C85A32]" />
               ) : payload.type === 'hotel' ? (
-                <Building2 className="w-4 h-4 text-[#087F5B]" />
+                <Building2 className="w-4 h-4 text-[#C85A32]" />
               ) : (
-                <Compass className="w-4 h-4 text-[#087F5B]" />
+                <Compass className="w-4 h-4 text-[#C85A32]" />
               )}
               <span className="font-semibold">{payload.title}</span>
             </div>
             {payload.priceLabel && (
-              <span className="px-3 py-1 rounded-full bg-[#FF704F] text-[#FFFDF7] font-mono-tech text-xs font-semibold">
+              <span className="px-3 py-1 rounded-full bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs font-semibold">
                 {payload.priceLabel}
               </span>
             )}
@@ -288,18 +288,18 @@ export const QuickEnquiryModal: React.FC = () => {
         )}
 
         {/* Step Indicator */}
-        <div className="px-5 sm:px-7 pt-4 pb-2 flex items-center justify-between border-b border-[#0F2922]/10 bg-[#FBF9F4]">
+        <div className="px-5 sm:px-7 pt-4 pb-2 flex items-center justify-between border-b border-[#162620]/10 bg-[#FAF8F3]">
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <button
               type="button"
               onClick={() => setStep(1)}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
                 step === 1
-                  ? 'bg-[#0D7A6F] text-[#FBF9F4] shadow-sm'
-                  : 'bg-[#F3EFE6] text-[#0F2922] hover:bg-[#0D7A6F]/20'
+                  ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
+                  : 'bg-[#F4F0E8] text-[#162620] hover:bg-[#162620]/10'
               }`}
             >
-              <span className="w-5 h-5 rounded-full bg-[#FBF9F4]/20 flex items-center justify-center font-mono-tech text-xs font-bold">1</span>
+              <span className="w-5 h-5 rounded-full bg-[#F4F0E8]/20 flex items-center justify-center font-mono-tech text-xs font-bold">1</span>
               Trip Parameters
             </button>
             <button
@@ -307,11 +307,11 @@ export const QuickEnquiryModal: React.FC = () => {
               onClick={() => setStep(2)}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
                 step === 2
-                  ? 'bg-[#D96B27] text-[#FBF9F4] shadow-sm'
-                  : 'bg-[#F3EFE6] text-[#0F2922] hover:bg-[#D96B27]/20'
+                  ? 'bg-[#C85A32] text-[#F4F0E8] shadow-sm'
+                  : 'bg-[#F4F0E8] text-[#162620] hover:bg-[#C85A32]/10'
               }`}
             >
-              <span className="w-5 h-5 rounded-full bg-[#FBF9F4]/20 flex items-center justify-center font-mono-tech text-xs font-bold">2</span>
+              <span className="w-5 h-5 rounded-full bg-[#F4F0E8]/20 flex items-center justify-center font-mono-tech text-xs font-bold">2</span>
               Traveller Details
             </button>
             {submitted && (
@@ -320,17 +320,17 @@ export const QuickEnquiryModal: React.FC = () => {
                 onClick={() => setStep(3)}
                 className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
                   step === 3
-                    ? 'bg-[#0F2922] text-[#FBF9F4] shadow-sm'
-                    : 'bg-[#F3EFE6] text-[#0F2922] hover:bg-[#0F2922]/20'
+                    ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
+                    : 'bg-[#F4F0E8] text-[#162620] hover:bg-[#162620]/10'
                 }`}
               >
-                <span className="w-5 h-5 rounded-full bg-[#D96B27] text-[#FBF9F4] flex items-center justify-center font-mono-tech text-xs font-bold">3</span>
+                <span className="w-5 h-5 rounded-full bg-[#C85A32] text-[#F4F0E8] flex items-center justify-center font-mono-tech text-xs font-bold">3</span>
                 Dispatch &amp; Confirm
               </button>
             )}
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono-tech text-[#0D7A6F] font-bold">
-            <ShieldCheck className="w-4 h-4 text-[#0D7A6F]" /> Zero Hidden Markups
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono-tech text-[#B88B4A] font-bold">
+            <ShieldCheck className="w-4 h-4 text-[#B88B4A]" /> Zero Hidden Markups
           </span>
         </div>
 
@@ -340,17 +340,17 @@ export const QuickEnquiryModal: React.FC = () => {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="quick-modal-dest" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label htmlFor="quick-modal-dest" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Destination / Circuit
                   </label>
                   <div className="relative">
-                    <MapPin className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <MapPin className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <select
                       id="quick-modal-dest"
                       aria-label="Destination or Circuit"
                       value={destination}
                       onChange={(e) => setDestination(e.target.value)}
-                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base font-medium text-[#153D35] focus:outline-none focus:border-[#00A99D]"
+                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620] focus:outline-none focus:border-[#C85A32]"
                     >
                       <option value="Sikkim & Darjeeling">Sikkim & Darjeeling Grand Circuit</option>
                       <option value="North Sikkim (Lachung & Lachen)">North Sikkim (Lachung, Yumthang & Gurudongmar)</option>
@@ -368,7 +368,7 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="quick-modal-pkg" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label htmlFor="quick-modal-pkg" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Pin to a Published Package – optional
                   </label>
                   <select
@@ -376,7 +376,7 @@ export const QuickEnquiryModal: React.FC = () => {
                     aria-label="Pin to a Published Package"
                     value={selectedPackageSlug}
                     onChange={(e) => setSelectedPackageSlug(e.target.value)}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base font-medium text-[#153D35] focus:outline-none focus:border-[#00A99D]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620] focus:outline-none focus:border-[#C85A32]"
                   >
                     <option value="">Custom / Tailor-Made Itinerary</option>
                     {PACKAGES.map((p) => (
@@ -390,24 +390,24 @@ export const QuickEnquiryModal: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label htmlFor="quick-modal-date" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label htmlFor="quick-modal-date" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Preferred Travel Date
                   </label>
                   <div className="relative">
-                    <Calendar className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Calendar className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="date"
                       id="quick-modal-date"
                       aria-label="Preferred Travel Date"
                       value={travelDate}
                       onChange={(e) => setTravelDate(e.target.value)}
-                      className="w-full min-h-[46px] pl-10 pr-3 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
+                      className="w-full min-h-[46px] pl-10 pr-3 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="quick-modal-duration" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label htmlFor="quick-modal-duration" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Duration
                   </label>
                   <select
@@ -415,7 +415,7 @@ export const QuickEnquiryModal: React.FC = () => {
                     aria-label="Duration"
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base font-medium text-[#153D35]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620]"
                   >
                     <option value="3 Days / 2 Nights">3 Days / 2 Nights</option>
                     <option value="4 Days / 3 Nights">4 Days / 3 Nights</option>
@@ -427,7 +427,7 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="quick-modal-hub" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label htmlFor="quick-modal-hub" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Arrival Gateway Hub
                   </label>
                   <select
@@ -435,7 +435,7 @@ export const QuickEnquiryModal: React.FC = () => {
                     aria-label="Arrival Gateway Hub"
                     value={pickupHub}
                     onChange={(e) => setPickupHub(e.target.value as any)}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base font-medium text-[#153D35]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620]"
                   >
                     <option value="Bagdogra Airport (IXB)">Bagdogra Airport (IXB)</option>
                     <option value="NJP Railway Station">NJP Railway Station</option>
@@ -447,24 +447,24 @@ export const QuickEnquiryModal: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Adults (12+ yrs)
                   </label>
-                  <div className="flex items-center justify-between rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 px-2 py-1 min-h-[46px]">
+                  <div className="flex items-center justify-between rounded-xl bg-white border border-[#B88B4A]/30 px-2 py-1 min-h-[46px]">
                     <button
                       type="button"
                       onClick={() => setAdults(Math.max(1, adults - 1))}
-                      className="w-9 h-9 rounded-lg bg-[#FFFDF7] border border-[#153D35]/15 text-[#153D35] font-bold cursor-pointer"
+                      className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#162620]/15 text-[#162620] font-bold cursor-pointer"
                     >
                       -
                     </button>
-                    <span className="font-mono-tech text-base font-bold text-[#153D35] flex items-center gap-1.5">
-                      <Users className="w-4 h-4 text-[#00A99D]" /> {adults}
+                    <span className="font-mono-tech text-base font-bold text-[#162620] flex items-center gap-1.5">
+                      <Users className="w-4 h-4 text-[#C85A32]" /> {adults}
                     </span>
                     <button
                       type="button"
                       onClick={() => setAdults(Math.min(24, adults + 1))}
-                      className="w-9 h-9 rounded-lg bg-[#FFFDF7] border border-[#153D35]/15 text-[#153D35] font-bold cursor-pointer"
+                      className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#162620]/15 text-[#162620] font-bold cursor-pointer"
                     >
                       +
                     </button>
@@ -472,22 +472,22 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Children
                   </label>
-                  <div className="flex items-center justify-between rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 px-2 py-1 min-h-[46px]">
+                  <div className="flex items-center justify-between rounded-xl bg-white border border-[#B88B4A]/30 px-2 py-1 min-h-[46px]">
                     <button
                       type="button"
                       onClick={() => setChildren(Math.max(0, children - 1))}
-                      className="w-9 h-9 rounded-lg bg-[#FFFDF7] border border-[#153D35]/15 text-[#153D35] font-bold cursor-pointer"
+                      className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#162620]/15 text-[#162620] font-bold cursor-pointer"
                     >
                       -
                     </button>
-                    <span className="font-mono-tech text-base font-bold text-[#153D35]">{children}</span>
+                    <span className="font-mono-tech text-base font-bold text-[#162620]">{children}</span>
                     <button
                       type="button"
                       onClick={() => setChildren(Math.min(12, children + 1))}
-                      className="w-9 h-9 rounded-lg bg-[#FFFDF7] border border-[#153D35]/15 text-[#153D35] font-bold cursor-pointer"
+                      className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#162620]/15 text-[#162620] font-bold cursor-pointer"
                     >
                       +
                     </button>
@@ -495,7 +495,7 @@ export const QuickEnquiryModal: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="quick-modal-stay" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label htmlFor="quick-modal-stay" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Stay Category
                   </label>
                   <select
@@ -503,7 +503,7 @@ export const QuickEnquiryModal: React.FC = () => {
                     aria-label="Stay Category"
                     value={hotelTier}
                     onChange={(e) => setHotelTier(e.target.value as any)}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base font-medium text-[#153D35]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620]"
                   >
                     <option value="Standard">Standard Mountain Stay</option>
                     <option value="Deluxe Partner">Deluxe Partner Hotel</option>
@@ -513,16 +513,16 @@ export const QuickEnquiryModal: React.FC = () => {
               </div>
 
               {selectedPkg && (
-                <div className="p-4 rounded-2xl bg-[#E6F4EF] border border-[#00A99D]/30 flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#B88B4A]/30 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-xs font-mono-tech uppercase tracking-wider text-[#087F5B] font-semibold">
+                    <div className="text-xs font-mono-tech uppercase tracking-wider text-[#162620] font-semibold">
                       Selected Circuit ({adults} Adults{children > 0 ? `, ${children} Children` : ''})
                     </div>
-                    <div className="text-base sm:text-lg font-bold text-[#153D35]">
+                    <div className="text-base sm:text-lg font-bold text-[#162620]">
                       {selectedPkg.name}
                     </div>
                   </div>
-                  <span className="text-xs sm:text-sm font-mono-tech px-3 py-1 rounded-full bg-[#0D7A6F]/20 text-[#087F5B] font-bold">
+                  <span className="text-xs sm:text-sm font-mono-tech px-3 py-1 rounded-full bg-[#162620]/10 text-[#162620] font-bold">
                     {selectedPkg.duration}
                   </span>
                 </div>
@@ -531,7 +531,7 @@ export const QuickEnquiryModal: React.FC = () => {
               <div className="flex items-center justify-between pt-2">
                 <a
                   href={`tel:${COMPANY_INFO.phone_primary}`}
-                  className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#087F5B] hover:text-[#00A99D]"
+                  className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#162620] hover:text-[#C85A32]"
                 >
                   <Phone className="w-4 h-4" /> Call Desk: {COMPANY_INFO.phone_display}
                 </a>
@@ -548,11 +548,11 @@ export const QuickEnquiryModal: React.FC = () => {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="quick-modal-name" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label htmlFor="quick-modal-name" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     Your Full Name *
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <User className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       id="quick-modal-name"
@@ -561,17 +561,17 @@ export const QuickEnquiryModal: React.FC = () => {
                       placeholder="e.g. Aarav Sen"
                       value={travellerName}
                       onChange={(e) => setTravellerName(e.target.value)}
-                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
+                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="quick-modal-phone" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                  <label htmlFor="quick-modal-phone" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                     WhatsApp / Mobile Number *
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Phone className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="tel"
                       id="quick-modal-phone"
@@ -585,14 +585,14 @@ export const QuickEnquiryModal: React.FC = () => {
                         setTravellerPhone(e.target.value);
                         if (validationError) setValidationError('');
                       }}
-                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
+                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="quick-modal-email" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                <label htmlFor="quick-modal-email" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                   Email Address (Optional — for PDF Itinerary Quote)
                 </label>
                 <input
@@ -607,22 +607,22 @@ export const QuickEnquiryModal: React.FC = () => {
                     setTravellerEmail(e.target.value);
                     if (validationError) setValidationError('');
                   }}
-                  className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
+                  className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                 />
               </div>
 
               {validationError && (
-                <div role="alert" className="p-3.5 rounded-xl bg-[#FFF3EE] border border-[#FF704F] text-sm font-medium text-[#153D35]">
+                <div role="alert" className="p-3.5 rounded-xl bg-[#FFF3EE] border border-[#C85A32] text-sm font-medium text-[#162620]">
                   {validationError}
                 </div>
               )}
 
               <div>
-                <label htmlFor="quick-modal-notes" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#153D35] mb-1.5">
+                <label htmlFor="quick-modal-notes" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
                   Special Requests / Permit or Room Notes
                 </label>
                 <div className="relative">
-                  <MessageSquare className="w-4 h-4 text-[#00A99D] absolute left-3.5 top-3.5 pointer-events-none" />
+                  <MessageSquare className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-3.5 pointer-events-none" />
                   <textarea
                     rows={3}
                     id="quick-modal-notes"
@@ -630,12 +630,12 @@ export const QuickEnquiryModal: React.FC = () => {
                     placeholder="Mention Nathula / Gurudongmar permit needs, child ages, senior citizen preferences, or specific vehicle requests..."
                     value={specialRequests}
                     onChange={(e) => setSpecialRequests(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F3FAF7] border border-[#00A99D]/30 text-sm sm:text-base text-[#153D35]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                   />
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#D96B27]/40 text-xs sm:text-sm text-[#0F2922] leading-relaxed">
+              <div className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#C85A32]/40 text-xs sm:text-sm text-[#162620] leading-relaxed">
                 <strong>Transparent Booking Process:</strong> Submitting formats your itinerary request for direct confirmation with our Bagdogra operations desk via WhatsApp (<span className="font-mono-tech font-semibold">{COMPANY_INFO.phone_display}</span>), direct call, or email. Per Terms &amp; Conditions §1–2, bookings are confirmed upon deposit/payment after permit &amp; room verification; applicable GST is added to final invoicing.
               </div>
 
@@ -660,7 +660,7 @@ export const QuickEnquiryModal: React.FC = () => {
                       href={buildWhatsAppUrl(buildEnquirySummary())}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-full bg-[#0D7A6F] text-white font-mono-tech text-xs uppercase tracking-wider font-bold hover:brightness-110 cursor-pointer inline-flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-full bg-[#162620] text-white font-mono-tech text-xs uppercase tracking-wider font-bold hover:brightness-110 cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       Connect via WhatsApp ({COMPANY_INFO.phone_display})
@@ -673,14 +673,14 @@ export const QuickEnquiryModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#0F2922]/20 text-xs sm:text-sm font-semibold text-[#0F2922] hover:bg-[#F3EFE6] cursor-pointer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#162620]/20 text-xs sm:text-sm font-semibold text-[#162620] hover:bg-[#F4F0E8] cursor-pointer"
                 >
                   ← Back to Trip Parameters
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn-himalayan-coral px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold disabled:opacity-50"
+                  className="cc-btn-vermilion px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold disabled:opacity-50"
                 >
                   {isSubmitting ? 'Registering with Bagdogra Desk...' : 'Stage & Dispatch Request'} <ArrowRight className="w-4 h-4" />
                 </button>
@@ -688,19 +688,19 @@ export const QuickEnquiryModal: React.FC = () => {
             </>
           ) : (
             <div className="space-y-5 py-2">
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F]/30 space-y-2.5">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#F4F0E8] border border-[#B88B4A]/30 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="px-3 py-1 rounded-full bg-[#0F2922] text-[#00A99D] font-mono-tech text-xs font-bold">
+                  <span className="px-3 py-1 rounded-full bg-[#162620] text-[#B88B4A] font-mono-tech text-xs font-bold">
                     Bagdogra Ledger Ref: #{draftId || 'READY'}
                   </span>
-                  <span className="font-mono-tech text-xs text-[#0D7A6F] font-semibold">
+                  <span className="font-mono-tech text-xs text-[#B88B4A] font-semibold">
                     Bagdogra Travel Desk · Verified
                   </span>
                 </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl text-[#0F2922]">
+                <h3 className="font-serif-display text-xl sm:text-2xl text-[#162620]">
                   Enquiry received — Reference #{draftId || 'READY'}
                 </h3>
-                <p className="text-sm sm:text-base text-[#14211D] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#162620] leading-relaxed">
                   Your enquiry has been durably recorded in our Bagdogra operations ledger (Ref: <strong>#{draftId}</strong>). Our trip coordinator will review hotel room allocations, vehicle permits, and seasonal logistics, then connect directly with you.
                 </p>
               </div>
@@ -708,14 +708,14 @@ export const QuickEnquiryModal: React.FC = () => {
               {/* Formatted Summary Box */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0F2922] font-bold">
+                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#162620] font-bold">
                     Compiled Itinerary Summary
                   </span>
-                  <span className="text-xs text-[#0D7A6F] font-mono-tech font-semibold">
+                  <span className="text-xs text-[#B88B4A] font-mono-tech font-semibold">
                     Ready to send or copy
                   </span>
                 </div>
-                <div className="p-4 rounded-xl bg-[#0F2922] text-[#FBF9F4] font-mono-tech text-xs sm:text-sm leading-relaxed max-h-44 overflow-y-auto whitespace-pre-wrap select-all border border-[#0D7A6F]/40 shadow-inner">
+                <div className="p-4 rounded-xl bg-[#162620] text-[#F4F0E8] font-mono-tech text-xs sm:text-sm leading-relaxed max-h-44 overflow-y-auto whitespace-pre-wrap select-all border border-[#B88B4A]/40 shadow-inner">
                   {buildEnquirySummary()}
                 </div>
               </div>
@@ -726,7 +726,7 @@ export const QuickEnquiryModal: React.FC = () => {
                   href={buildWhatsAppUrl(buildEnquirySummary())}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-himalayan-coral min-h-[48px] px-5 py-3 text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer font-bold"
+                  className="cc-btn-vermilion min-h-[48px] px-5 py-3 text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer font-bold"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Continue on WhatsApp</span>
@@ -740,16 +740,16 @@ export const QuickEnquiryModal: React.FC = () => {
                     setCopied(true);
                     setTimeout(() => setCopied(false), 3000);
                   }}
-                  className="min-h-[48px] px-5 py-3 rounded-full bg-[#F3EFE6] border-2 border-[#0F2922]/20 hover:border-[#0D7A6F] text-[#0F2922] font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="min-h-[48px] px-5 py-3 rounded-full bg-[#F4F0E8] border-2 border-[#162620]/20 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-[#0D7A6F]" />
-                      <span className="text-[#0D7A6F]">Copied to Clipboard!</span>
+                      <Check className="w-4 h-4 text-[#B88B4A]" />
+                      <span className="text-[#B88B4A]">Copied to Clipboard!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4 text-[#D96B27]" />
+                      <Copy className="w-4 h-4 text-[#C85A32]" />
                       <span>Copy Text to Clipboard</span>
                     </>
                   )}
@@ -757,22 +757,22 @@ export const QuickEnquiryModal: React.FC = () => {
 
                 <a
                   href={`tel:${COMPANY_INFO.phone}`}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FBF9F4] border border-[#0F2922]/20 hover:border-[#0D7A6F] text-[#0F2922] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FAF8F3] border border-[#162620]/20 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
                 >
-                  <PhoneCall className="w-4 h-4 text-[#0D7A6F]" />
+                  <PhoneCall className="w-4 h-4 text-[#B88B4A]" />
                   <span>Call Desk: {COMPANY_INFO.phone_display}</span>
                 </a>
 
                 <a
                   href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Himalayan Tour Enquiry - ' + destination)}&body=${encodeURIComponent(buildEnquirySummary())}`}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FBF9F4] border border-[#0F2922]/20 hover:border-[#0D7A6F] text-[#0F2922] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FAF8F3] border border-[#162620]/20 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
                 >
-                  <Mail className="w-4 h-4 text-[#D96B27]" />
+                  <Mail className="w-4 h-4 text-[#C85A32]" />
                   <span>Email Dispatch Desk</span>
                 </a>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#0F2922]/10">
+              <div className="flex items-center justify-between pt-3 border-t border-[#162620]/10">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
