@@ -880,7 +880,8 @@ export const HomePage: React.FC = () => {
                 17 Mountain Vehicles &amp; <em className="italic">Airport Transfers</em>
               </h2>
               <p className="text-sm sm:text-base text-[#4E5A55] mt-2 max-w-xl leading-relaxed">
-                Hill-experienced drivers from Bagdogra (IXB), NJP, Gangtok, Darjeeling, and Thimphu with 100% refund 24+ hours before pickup.
+                Hill-experienced drivers from Bagdogra (IXB), NJP, Gangtok, Darjeeling, and Thimphu. Taxi cancellations 24+ hours before scheduled pickup qualify for a 100% refund (&lt;24h and no-shows non-refundable;{' '}
+                <Link to="/terms" className="underline underline-offset-4 hover:text-[#C85A32]">see Terms</Link>).
               </p>
             </div>
 
@@ -933,8 +934,8 @@ export const HomePage: React.FC = () => {
                   <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/68 mt-1 block">Bhutan Fleet</span>
                 </div>
                 <div className="pl-3">
-                  <span className="font-serif-display text-2xl sm:text-3xl text-[#C85A32] block leading-none">100%</span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/68 mt-1 block">24h+ Cab Refund</span>
+                  <span className="font-serif-display text-2xl sm:text-3xl text-[#C85A32] block leading-none">24h+</span>
+                  <Link to="/terms" className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/75 hover:text-[#E9D7B7] underline underline-offset-4 mt-1 block">Taxi Refund (Terms)</Link>
                 </div>
               </div>
             </div>
@@ -1055,8 +1056,8 @@ export const HomePage: React.FC = () => {
                     desc: 'Nathula Pass (closed Mondays), Tsomgo Lake, North Sikkim PAP, Zuluk Silk Route, Bhutan Entry & SDF guidance, and Arunachal ILP.'
                   },
                   {
-                    title: '100% Cab Refund 24+ Hours Prior',
-                    desc: 'Cancel mountain taxi transfers 24+ hours before scheduled pickup for a 100% refund; packages carry 90% refund 15+ days prior.'
+                    title: 'Published Cancellation & Refund Rules',
+                    desc: 'Taxi bookings cancelled 24+ hours before scheduled pickup receive a 100% refund (<24h / no-shows non-refundable); packages carry 90% refund 15+ days prior and 50% at 7–14 days. Approved refunds process in 7–10 business days via original payment method.'
                   },
                   {
                     title: 'Direct Human Specialists',

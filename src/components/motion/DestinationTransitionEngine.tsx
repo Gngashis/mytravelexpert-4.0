@@ -32,7 +32,7 @@ export const CANONICAL_TRANSITION_DESTINATIONS: TransitionDestinationItem[] = [
     coordinates: '27.04° N, 88.26° E',
     transitFromIxb: '3.0 Hours via Kurseong Hill Loops',
     permitStatus: 'Standard Indian Transit (No PAP Required)',
-    imageUrl: '/images/himalayas/darjeeling_tea.jpg',
+    imageUrl: '/images/himalayas/darjeeling_tea_garden_view.jpg',
     narrative: 'Mist-wrapped single-estate tea slopes, heritage 1860s bungalows with cedar wood fireplaces, and panoramic sunrise silhouettes of Kanchenjunga across Tiger Hill.',
     badge: 'Heritage & Tea Estate',
     href: '/destinations/darjeeling',

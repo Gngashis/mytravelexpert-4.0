@@ -58,7 +58,7 @@ export const PlannerPage: React.FC = () => {
   const savedItems = getSavedPlaces();
 
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-24">
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-24 max-w-full overflow-x-clip">
       {/* SECTION 1: Cloudline & Cedar Luxury Atelier Hero */}
       <section className="relative min-h-[58vh] pt-28 pb-16 px-4 sm:px-8 bg-[#162620] text-[#FAF8F3] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0 overflow-hidden">
