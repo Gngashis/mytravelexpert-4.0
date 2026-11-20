@@ -148,6 +148,7 @@ export const AtlasNavbar: React.FC = () => {
   const [savedItems, setSavedItems] = useState<SavedPlaceItem[]>([]);
   const [scrolled, setScrolled] = useState(false);
   const [lightPolarity, setLightPolarity] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const [activePanel, setActivePanel] = useState<AtlasPanelId | null>(null);
   const [prevPanel, setPrevPanel] = useState<AtlasPanelId | null>(null);
@@ -212,6 +213,8 @@ export const AtlasNavbar: React.FC = () => {
   useEffect(() => {
     const syncPolarity = () => {
       const y = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setScrollProgress(Math.min(100, Math.max(0, (y / maxScroll) * 100)));
       setScrolled(y > 32);
       if (!isHomeRoute) {
         setLightPolarity(true);
@@ -608,6 +611,9 @@ export const AtlasNavbar: React.FC = () => {
             </Link>
           </div>
         </div>
+        {!drawerOpen && scrollProgress > 1 && (
+          <div aria-hidden="true" className="cc-scroll-progress" style={{ width: `${scrollProgress}%` }} />
+        )}
       </header>
 
       {/* Full-Screen Architectural Index Drawer */}
@@ -802,29 +808,44 @@ export const AtlasNavbar: React.FC = () => {
         </div>
       )}
 
-      {/* Mobile Bottom Quick-Bar (Antigravity 2 & Phase 1 Mobile Spec) */}
+      {/* Mobile Bottom Quick-Bar (Active Route Indicators + Safe-Area Inset) */}
       <nav
         aria-label="Mobile Quick Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0E1318]/94 backdrop-blur-xl border-t border-[#B88B4A]/28 px-2 py-1.5 grid grid-cols-4 gap-1 text-[#F4F0E8]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0E1318]/95 backdrop-blur-xl border-t border-[#B88B4A]/32 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1 text-[#F4F0E8]"
       >
-        <Link to="/destinations" className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider hover:text-[#B88B4A]">
+        <Link
+          to="/destinations"
+          className={`min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider transition-colors ${
+            location.pathname.startsWith('/destinations') ? 'bg-[#162620] text-[#E9D7B7] font-semibold' : 'hover:text-[#B88B4A]'
+          }`}
+        >
           <Map className="w-4 h-4 text-[#B88B4A]" />
           <span>Explore</span>
         </Link>
-        <Link to="/packages" className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider hover:text-[#B88B4A]">
+        <Link
+          to="/packages"
+          className={`min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider transition-colors ${
+            location.pathname.startsWith('/packages') ? 'bg-[#162620] text-[#E9D7B7] font-semibold' : 'hover:text-[#B88B4A]'
+          }`}
+        >
           <Compass className="w-4 h-4 text-[#B88B4A]" />
           <span>Journeys</span>
         </Link>
-        <Link to="/planner" className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider hover:text-[#B88B4A]">
+        <Link
+          to="/planner"
+          className={`min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider transition-colors ${
+            location.pathname.startsWith('/planner') ? 'bg-[#162620] text-[#E9D7B7] font-semibold' : 'hover:text-[#B88B4A]'
+          }`}
+        >
           <ShieldCheck className="w-4 h-4 text-[#B88B4A]" />
           <span>Studio</span>
         </Link>
         <button
           type="button"
           onClick={() => openQuickEnquiry({ type: 'custom', title: 'Bespoke Himalayan Enquiry' })}
-          className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider text-[#C85A32] font-semibold cursor-pointer"
+          className="min-h-[48px] rounded-xl bg-[#C85A32]/15 border border-[#C85A32]/35 flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-tech uppercase tracking-wider text-[#F4F0E8] font-semibold cursor-pointer"
         >
-          <Sparkles className="w-4 h-4" />
+          <Sparkles className="w-4 h-4 text-[#C85A32]" />
           <span>Enquire</span>
         </button>
       </nav>

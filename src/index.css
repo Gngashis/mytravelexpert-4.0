@@ -133,6 +133,38 @@ body {
   border-color: var(--hairline-dark);
 }
 
+/* Tactile parchment grain & editorial architectural accents */
+.cc-parchment-grain {
+  background-image: radial-gradient(rgba(22, 38, 32, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.cc-editorial-card {
+  position: relative;
+  transition: transform 0.45s var(--ease-out-expo), border-color 0.35s ease, box-shadow 0.45s var(--ease-out-expo);
+}
+.cc-editorial-card:hover {
+  transform: translateY(-3px);
+}
+
+.cc-index-numeral {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.cc-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-brass) 0%, var(--accent-vermilion) 100%);
+  transform-origin: left center;
+  transition: width 80ms linear;
+  pointer-events: none;
+}
+
 /* ============================================================================
    BUTTON & CONTROL SYSTEM (CLOUDLINE & CEDAR)
    ============================================================================ */

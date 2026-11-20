@@ -173,18 +173,40 @@ export const PackagesIndexPage: React.FC = () => {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
         <Breadcrumbs className="mb-5" />
 
-        {/* Cloudline & Cedar Editorial Masthead */}
-        <div className="rounded-[28px] bg-[#0E1318] text-[#F4F0E8] p-8 sm:p-14 mb-12 relative overflow-hidden border border-[#B88B4A]/30 shadow-2xl">
-          <div className="relative z-10 max-w-3xl">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B88B4A] block mb-3 font-semibold">
-              HIMALAYAN EXPEDITIONS · ALL 16 CURATED CIRCUITS
-            </span>
-            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[60px] font-light leading-[1.03] tracking-tight mb-4 text-[#F4F0E8]">
-              Eastern Himalayas &amp; Bhutan <em className="italic text-[#E9D7B7]">Circuit Catalogue.</em>
-            </h1>
-            <p className="text-base sm:text-lg text-[#F4F0E8]/80 leading-relaxed font-light">
-              Every circuit coordinates Bagdogra (IXB) / NJP transfers, verified partner stays, daily breakfast &amp; dinner (MAP), and dedicated hill vehicles—custom-quoted directly by our Bagdogra operations desk.
-            </p>
+        {/* Cloudline & Cedar Photographic Editorial Masthead */}
+        <div className="rounded-[28px] bg-[#0E1318] text-[#F4F0E8] p-8 sm:p-14 mb-12 relative overflow-hidden border border-[#B88B4A]/35 shadow-2xl">
+          <img
+            src="/images/himalayas/kanchenjunga_sunrise.jpg"
+            alt="Kanchenjunga dawn light across the Eastern Himalayas"
+            className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E1318]/95 via-[#0E1318]/80 to-[#0E1318]/55 pointer-events-none" />
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B88B4A] block mb-3 font-semibold">
+                HIMALAYAN EXPEDITIONS · ALL 16 CURATED CIRCUITS
+              </span>
+              <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[62px] font-light leading-[1.02] tracking-tight mb-4 text-[#F4F0E8]">
+                Eastern Himalayas &amp; Bhutan <em className="italic text-[#E9D7B7]">Circuit Catalogue.</em>
+              </h1>
+              <p className="text-base sm:text-lg text-[#F4F0E8]/82 leading-relaxed font-light max-w-2xl">
+                Every circuit coordinates Bagdogra (IXB) / NJP transfers, verified partner stays, daily breakfast &amp; dinner (MAP), and dedicated hill vehicles—custom-quoted directly by our Bagdogra operations desk.
+              </p>
+            </div>
+            <div className="lg:col-span-4 grid grid-cols-3 divide-x divide-[#F4F0E8]/16 border-t lg:border-t-0 lg:border-l border-[#F4F0E8]/16 pt-5 lg:pt-0 lg:pl-6">
+              <div className="pr-3">
+                <span className="font-serif-display text-3xl text-[#E9D7B7] block leading-none">16</span>
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/70 mt-1 block">Circuits</span>
+              </div>
+              <div className="px-3">
+                <span className="font-serif-display text-3xl text-[#E9D7B7] block leading-none">2–6N</span>
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/70 mt-1 block">Durations</span>
+              </div>
+              <div className="pl-3">
+                <span className="font-serif-display text-3xl text-[#C85A32] block leading-none">IXB</span>
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/70 mt-1 block">Direct Desk</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -734,9 +756,25 @@ export const PackageDetailPage: React.FC = () => {
                   Itinerary Chapters ({nightsCount} Overnight Stays)
                 </h2>
               </div>
-              <span className="font-mono-tech text-xs text-[#4E5A55] uppercase">
-                {pkg.days.length} Days · {nightsCount} Nights
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {pkg.days.map((d, dIdx) => (
+                  <button
+                    key={`jump-${d.day}-${dIdx}`}
+                    type="button"
+                    onClick={() => {
+                      setActiveDayIdx(dIdx);
+                      document.getElementById(`day-chapter-${d.day}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }}
+                    className={`min-h-[34px] px-2.5 py-1 rounded-full font-mono-tech text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+                      activeDayIdx === dIdx
+                        ? "bg-[#C85A32] text-[#FAF8F3] font-semibold"
+                        : "bg-[#FAF8F3] text-[#162620] border border-[#162620]/14 hover:border-[#B88B4A]"
+                    }`}
+                  >
+                    D{String(d.day).padStart(2, "0")}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="space-y-4">
@@ -746,6 +784,7 @@ export const PackageDetailPage: React.FC = () => {
                 const stopAlt = packageElevationStops[idx]?.elevation;
                 return (
                   <article
+                    id={`day-chapter-${day.day}`}
                     key={`${day.day}-${idx}`}
                     onClick={() => setActiveDayIdx(idx)}
                     className={`rounded-2xl p-6 sm:p-7 border transition-all cursor-pointer ${

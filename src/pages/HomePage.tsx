@@ -182,7 +182,7 @@ export const HomePage: React.FC = () => {
   });
 
   return (
-    <div className="bg-[#F4F0E8] text-[#162620] max-w-full overflow-x-clip">
+    <div className="bg-[#F4F0E8] cc-parchment-grain text-[#162620] max-w-full overflow-x-clip">
       {/* =====================================================================
           ACT 1: THE PASS APERTURE HERO (NOCTURNAL SLATE #0E1318)
          ===================================================================== */}
@@ -361,18 +361,17 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div id="home-destination-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+          <div id="home-destination-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 mt-10">
             {filteredDestinations.map((dest, idx) => {
               const imgMeta = getImageMeta(dest.image);
-              return (
-                <article
-                  key={dest.slug}
-                  className={`group rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 overflow-hidden flex-col justify-between hover:border-[#B88B4A] hover:shadow-xl transition-all duration-400 ${
-                    idx >= 6 && !showAllDestinations ? 'hidden md:flex' : 'flex'
-                  }`}
-                >
-                  <div>
-                    <div className="relative h-60 overflow-hidden bg-[#0E1318]">
+              const isLeadFeature = idx === 0 && filteredDestinations.length > 1;
+              if (isLeadFeature) {
+                return (
+                  <article
+                    key={dest.slug}
+                    className="cc-editorial-card group lg:col-span-2 rounded-3xl bg-[#0E1318] text-[#F4F0E8] border border-[#B88B4A]/32 overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-2xl"
+                  >
+                    <div className="md:col-span-7 relative min-h-[280px] md:min-h-[380px] overflow-hidden">
                       <img
                         src={dest.image}
                         alt={`${dest.name} — ${imgMeta.imageAlt}`}
@@ -382,20 +381,94 @@ export const HomePage: React.FC = () => {
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/90 via-[#0E1318]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-black/20" />
+                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0E1318]/80 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E9D7B7]">
+                        LEAD TERRITORY · {dest.state_region}
+                      </span>
+                      <span className="cc-index-numeral absolute bottom-3 left-5 text-6xl text-[#F4F0E8]/25 select-none">
+                        01
+                      </span>
+                    </div>
+                    <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                      <div>
+                        <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#B88B4A] block">
+                          {dest.altitude || "Eastern Himalayas"} · {dest.package_count > 0 ? `${dest.package_count} Circuits` : "Bespoke"}
+                        </span>
+                        <h3 className="font-serif-display text-3xl sm:text-4xl font-light text-[#F4F0E8] leading-[1.08] mt-2">
+                          {dest.name}
+                        </h3>
+                        <p className="text-sm text-[#F4F0E8]/78 mt-3 leading-relaxed font-light line-clamp-3">
+                          {dest.overview}
+                        </p>
+                        <ul className="mt-5 divide-y divide-[#F4F0E8]/10 border-y border-[#F4F0E8]/10">
+                          {dest.attractions.slice(0, 3).map((hl: string, i: number) => (
+                            <li key={i} className="py-2 flex items-center justify-between text-xs text-[#F4F0E8]/85">
+                              <span className="truncate pr-2">{hl}</span>
+                              <span className="font-mono-tech text-[10px] text-[#B88B4A]">0{i + 1}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="flex items-center gap-2.5 pt-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openQuickEnquiry({
+                              type: "destination",
+                              title: dest.name,
+                              subtitle: `${dest.state_region} · ${dest.altitude || "Himalayan Hub"}`,
+                              priceLabel: "Bespoke Quotation",
+                              defaultDestination: dest.name
+                            })
+                          }
+                          className="cc-btn-vermilion px-5 py-2.5 font-mono-tech text-[11px] uppercase cursor-pointer"
+                        >
+                          Enquire Hub
+                        </button>
+                        <Link
+                          to={`/destinations/${dest.slug}`}
+                          className="min-h-[44px] px-4 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-xs font-mono-tech uppercase text-[#F4F0E8] inline-flex items-center gap-1"
+                        >
+                          Dossier <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              }
+
+              return (
+                <article
+                  key={dest.slug}
+                  className={`cc-editorial-card group rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 overflow-hidden flex-col justify-between hover:border-[#B88B4A] hover:shadow-xl ${
+                    idx >= 6 && !showAllDestinations ? "hidden md:flex" : "flex"
+                  }`}
+                >
+                  <div>
+                    <div className="relative h-64 overflow-hidden bg-[#0E1318]">
+                      <img
+                        src={dest.image}
+                        alt={`${dest.name} — ${imgMeta.imageAlt}`}
+                        width={imgMeta.imageWidth}
+                        height={imgMeta.imageHeight}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/92 via-[#0E1318]/20 to-transparent" />
 
                       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
                         <span className="px-2.5 py-1 rounded-full bg-[#0E1318]/78 text-[#F4F0E8] font-mono-tech text-[11px] uppercase tracking-wider border border-[#F4F0E8]/15">
-                          {String(idx + 1).padStart(2, '0')} · {dest.state_region}
+                          {String(idx + 1).padStart(2, "0")} · {dest.state_region}
                         </span>
                         <span className="px-2.5 py-1 rounded-full bg-[#C85A32] text-[#FAF8F3] font-mono-tech text-[11px] font-semibold">
-                          {dest.package_count > 0 ? `${dest.package_count} ${dest.package_count === 1 ? 'Circuit' : 'Circuits'}` : 'Bespoke'}
+                          {dest.package_count > 0 ? `${dest.package_count} ${dest.package_count === 1 ? "Circuit" : "Circuits"}` : "Bespoke"}
                         </span>
                       </div>
 
                       <div className="absolute bottom-3.5 left-4 right-4 text-[#F4F0E8]">
                         <span className="font-mono-tech text-[11px] text-[#B88B4A] block">
-                          {dest.altitude || 'Eastern Himalayas'}
+                          {dest.altitude || "Eastern Himalayas"}
                         </span>
                         <h3 className="font-serif-display text-2xl leading-tight mt-0.5">{dest.name}</h3>
                       </div>
@@ -403,16 +476,9 @@ export const HomePage: React.FC = () => {
 
                     <div className="p-5">
                       <p className="text-sm text-[#4E5A55] line-clamp-2 leading-relaxed">{dest.overview}</p>
-                      <div className="flex flex-wrap gap-1.5 mt-4">
-                        {dest.attractions.slice(0, 3).map((hl: string, i: number) => (
-                          <span
-                            key={i}
-                            className="px-2.5 py-1 rounded-full bg-[#F4F0E8] border border-[#162620]/12 text-xs text-[#162620] truncate max-w-[200px]"
-                          >
-                            {hl}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="mt-3 pt-3 border-t border-[#162620]/10 text-xs font-mono-tech text-[#162620]/80 truncate">
+                        {dest.attractions.slice(0, 3).join(" · ")}
+                      </p>
                     </div>
                   </div>
 
@@ -426,10 +492,10 @@ export const HomePage: React.FC = () => {
                         type="button"
                         onClick={() =>
                           openQuickEnquiry({
-                            type: 'destination',
+                            type: "destination",
                             title: dest.name,
-                            subtitle: `${dest.state_region} · ${dest.altitude || 'Himalayan Hub'}`,
-                            priceLabel: 'Bespoke Quotation',
+                            subtitle: `${dest.state_region} · ${dest.altitude || "Himalayan Hub"}`,
+                            priceLabel: "Bespoke Quotation",
                             defaultDestination: dest.name
                           })
                         }
@@ -605,23 +671,111 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 mt-10">
             {HOTELS.map((hotel, idx) => {
               const saved = isPlaceSaved(`hotel-${hotel.slug}`);
               const hotelLoc = `${hotel.city}, ${hotel.state}`;
               const imgMeta = getImageMeta(hotel.exterior_image);
 
+              if (idx === 0) {
+                return (
+                  <article
+                    key={hotel.slug}
+                    className="cc-editorial-card group lg:col-span-3 rounded-3xl bg-[#0E1318]/78 border border-[#B88B4A]/35 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl"
+                  >
+                    <div className="lg:col-span-7 relative min-h-[280px] lg:min-h-[380px] overflow-hidden">
+                      <img
+                        src={hotel.exterior_image || "/images/himalayas/sikkim.jpg"}
+                        alt={`${hotel.name} in ${hotel.city}, ${hotel.state} — ${imgMeta.imageAlt}`}
+                        width={imgMeta.imageWidth}
+                        height={imgMeta.imageHeight}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0E1318]/75 hidden lg:block" />
+                      <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#0E1318]/82 backdrop-blur-md border border-[#B88B4A]/45 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E9D7B7]">
+                        FLAGSHIP SANCTUARY · {hotelLoc}
+                      </span>
+                    </div>
+                    <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between gap-6">
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#B88B4A]">
+                            01 / 06 · {hotel.category}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) =>
+                              handleBookmark(e, {
+                                id: `hotel-${hotel.slug}`,
+                                kind: "hotel",
+                                title: hotel.name,
+                                subtitle: hotelLoc,
+                                priceLabel: "Partner Stay",
+                                slugOrLink: `/hotels/${hotel.slug}`,
+                                image: hotel.exterior_image || "/images/himalayas/sikkim.jpg"
+                              })
+                            }
+                            aria-label={`Save ${hotel.name} to shortlist`}
+                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                              saved ? "bg-[#C85A32] text-[#FAF8F3]" : "bg-[#162620] text-[#F4F0E8] hover:bg-[#C85A32]"
+                            }`}
+                          >
+                            <Bookmark className="w-4 h-4 fill-current" />
+                          </button>
+                        </div>
+                        <h3 className="font-serif-display text-3xl sm:text-4xl font-light text-[#F4F0E8] leading-tight mt-3">
+                          {hotel.name}
+                        </h3>
+                        <p className="text-sm sm:text-base text-[#F4F0E8]/78 mt-3 leading-relaxed font-light">
+                          {hotel.description}
+                        </p>
+                        <div className="mt-5 pt-4 border-t border-[#F4F0E8]/12 flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono-tech text-[#E9D7B7]/85">
+                          {hotel.amenities.slice(0, 4).map((amenity, i) => (
+                            <span key={i}>• {amenity}</span>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-3 pt-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openQuickEnquiry({
+                              type: "hotel",
+                              title: hotel.name,
+                              subtitle: `${hotel.city}, ${hotel.state} · ${hotel.category}`,
+                              priceLabel: "Partner Stay",
+                              defaultDestination: hotel.city
+                            })
+                          }
+                          className="cc-btn-vermilion px-6 py-3 font-mono-tech text-xs uppercase cursor-pointer"
+                        >
+                          Request Stay
+                        </button>
+                        <Link
+                          to={`/hotels/${hotel.slug}`}
+                          className="min-h-[44px] px-4 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-xs font-mono-tech uppercase text-[#F4F0E8] inline-flex items-center gap-1.5"
+                        >
+                          Property Dossier <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              }
+
               return (
                 <article
                   key={hotel.slug}
-                  className={`group rounded-2xl bg-[#0E1318]/55 border border-[#F4F0E8]/14 overflow-hidden flex-col justify-between hover:border-[#B88B4A] transition-all ${
-                    idx >= 3 && !showAllHotels ? 'hidden md:flex' : 'flex'
+                  className={`cc-editorial-card group rounded-2xl bg-[#0E1318]/58 border border-[#F4F0E8]/14 overflow-hidden flex-col justify-between hover:border-[#B88B4A] ${
+                    idx >= 4 && !showAllHotels ? "hidden md:flex" : "flex"
                   }`}
                 >
                   <div>
                     <div className="relative h-56 overflow-hidden">
                       <img
-                        src={hotel.exterior_image || '/images/himalayas/sikkim.jpg'}
+                        src={hotel.exterior_image || "/images/himalayas/sikkim.jpg"}
                         alt={`${hotel.name} in ${hotel.city}, ${hotel.state} — ${imgMeta.imageAlt}`}
                         width={imgMeta.imageWidth}
                         height={imgMeta.imageHeight}
@@ -632,24 +786,24 @@ export const HomePage: React.FC = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/92 via-[#0E1318]/25 to-transparent" />
                       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
                         <span className="px-3 py-1 rounded-full bg-[#0E1318]/80 text-[#F4F0E8] font-mono-tech text-[11px] uppercase border border-[#B88B4A]/35">
-                          {hotelLoc}
+                          0{idx + 1} · {hotelLoc}
                         </span>
                         <button
                           type="button"
                           onClick={(e) =>
                             handleBookmark(e, {
                               id: `hotel-${hotel.slug}`,
-                              kind: 'hotel',
+                              kind: "hotel",
                               title: hotel.name,
                               subtitle: hotelLoc,
-                              priceLabel: 'Partner Stay',
+                              priceLabel: "Partner Stay",
                               slugOrLink: `/hotels/${hotel.slug}`,
-                              image: hotel.exterior_image || '/images/himalayas/sikkim.jpg'
+                              image: hotel.exterior_image || "/images/himalayas/sikkim.jpg"
                             })
                           }
                           aria-label={`Save ${hotel.name} to shortlist`}
                           className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                            saved ? 'bg-[#C85A32] text-[#FAF8F3]' : 'bg-[#0E1318]/80 text-[#F4F0E8] hover:bg-[#C85A32]'
+                            saved ? "bg-[#C85A32] text-[#FAF8F3]" : "bg-[#0E1318]/80 text-[#F4F0E8] hover:bg-[#C85A32]"
                           }`}
                         >
                           <Bookmark className="w-4 h-4 fill-current" />
@@ -664,16 +818,9 @@ export const HomePage: React.FC = () => {
                       <p className="text-sm text-[#F4F0E8]/78 line-clamp-2 leading-relaxed font-light">
                         {hotel.description}
                       </p>
-                      <div className="flex flex-wrap gap-1.5 mt-4">
-                        {hotel.amenities.slice(0, 3).map((amenity, i) => (
-                          <span
-                            key={i}
-                            className="px-2.5 py-1 rounded-full bg-[#F4F0E8]/10 border border-[#F4F0E8]/14 text-xs text-[#F4F0E8]"
-                          >
-                            {amenity}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="mt-3 pt-3 border-t border-[#F4F0E8]/10 text-xs font-mono-tech text-[#B88B4A] truncate">
+                        {hotel.amenities.slice(0, 3).join(" · ")}
+                      </p>
                     </div>
                   </div>
 
@@ -688,10 +835,10 @@ export const HomePage: React.FC = () => {
                       type="button"
                       onClick={() =>
                         openQuickEnquiry({
-                          type: 'hotel',
+                          type: "hotel",
                           title: hotel.name,
                           subtitle: `${hotel.city}, ${hotel.state} · ${hotel.category}`,
-                          priceLabel: 'Partner Stay',
+                          priceLabel: "Partner Stay",
                           defaultDestination: hotel.city
                         })
                       }
@@ -755,39 +902,92 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+          {/* Cinematic Bagdogra Fleet Hero Banner */}
+          <div className="mt-10 rounded-3xl overflow-hidden bg-[#0E1318] text-[#F4F0E8] border border-[#B88B4A]/30 grid grid-cols-1 lg:grid-cols-12 shadow-xl">
+            <div className="lg:col-span-5 relative min-h-[220px] overflow-hidden">
+              <img
+                src="/images/himalayas/suv_fleet.jpg"
+                alt="MyTravelExpert mountain SUV fleet on Eastern Himalayan highway"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0E1318]/80 hidden lg:block" />
+            </div>
+            <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+              <div>
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#B88B4A]">
+                  BAGDOGRA (IXB) · NJP · GANGTOK · THIMPHU DISPATCH
+                </span>
+                <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#F4F0E8] mt-1.5">
+                  Hill-Trained Chauffeurs &amp; High-Clearance Alpine Fleet
+                </h3>
+              </div>
+              <div className="grid grid-cols-3 divide-x divide-[#F4F0E8]/14 border-y border-[#F4F0E8]/14 py-3.5">
+                <div className="pr-3">
+                  <span className="font-serif-display text-2xl sm:text-3xl text-[#E9D7B7] block leading-none">12</span>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/68 mt-1 block">India Vehicles</span>
+                </div>
+                <div className="px-3">
+                  <span className="font-serif-display text-2xl sm:text-3xl text-[#E9D7B7] block leading-none">05</span>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/68 mt-1 block">Bhutan Fleet</span>
+                </div>
+                <div className="pl-3">
+                  <span className="font-serif-display text-2xl sm:text-3xl text-[#C85A32] block leading-none">100%</span>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/68 mt-1 block">24h+ Cab Refund</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
             {filteredTaxis.slice(0, 6).map((taxi, idx) => (
               <div
                 key={taxi.id}
-                className={`rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 p-6 flex-col justify-between hover:border-[#B88B4A] hover:shadow-lg transition-all ${
-                  idx >= 3 && !showAllTaxis ? 'hidden md:flex' : 'flex'
+                className={`cc-editorial-card rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 p-6 flex-col justify-between hover:border-[#B88B4A] hover:shadow-xl ${
+                  idx >= 3 && !showAllTaxis ? "hidden md:flex" : "flex"
                 }`}
               >
                 <div>
-                  <div className="flex items-start justify-between">
-                    <div className="w-11 h-11 rounded-full bg-[#F4F0E8] border border-[#162620]/14 flex items-center justify-center text-[#162620]">
-                      <Car className="w-5 h-5 text-[#B88B4A]" />
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-[#F4F0E8] font-mono-tech text-[11px] uppercase text-[#162620] border border-[#162620]/12">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#162620]/10">
+                    <span className="cc-index-numeral text-3xl text-[#B88B4A] leading-none">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#F4F0E8] font-mono-tech text-[10px] uppercase tracking-wider text-[#162620] border border-[#162620]/12">
                       {taxi.category_tag} · {taxi.region}
                     </span>
                   </div>
 
                   <div className="mt-4">
                     <h3 className="font-serif-display text-2xl text-[#162620] leading-tight">
-                      #{taxi.id} {taxi.name}
+                      {taxi.name}
                     </h3>
                     <p className="text-xs text-[#4E5A55] mt-1 font-mono-tech">
-                      {taxi.seats} Passengers · {taxi.bags} Bags · Hub: <strong>{taxi.hub}</strong>
+                      #{taxi.id} · {taxi.make} ({taxi.year})
                     </p>
                   </div>
 
-                  <p className="text-sm text-[#4E5A55] mt-3 leading-relaxed">
-                    {taxi.make} ({taxi.year}) · {taxi.features.slice(0, 3).join(' · ')}
+                  <div className="grid grid-cols-3 divide-x divide-[#162620]/12 border-y border-[#162620]/12 py-3 my-4 text-center">
+                    <div className="pr-2">
+                      <span className="font-mono-tech text-[10px] uppercase text-[#4E5A55] block">Seats</span>
+                      <span className="font-serif-display text-xl text-[#162620] font-medium">{taxi.seats}</span>
+                    </div>
+                    <div className="px-2">
+                      <span className="font-mono-tech text-[10px] uppercase text-[#4E5A55] block">Bags</span>
+                      <span className="font-serif-display text-xl text-[#162620] font-medium">{taxi.bags}</span>
+                    </div>
+                    <div className="pl-2">
+                      <span className="font-mono-tech text-[10px] uppercase text-[#4E5A55] block">Hub</span>
+                      <span className="font-mono-tech text-[11px] text-[#162620] font-semibold truncate block mt-1">{taxi.hub.split("/")[0].trim()}</span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#4E5A55] leading-relaxed">
+                    {taxi.features.slice(0, 3).join(" · ")}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#162620]/12 flex items-center justify-between">
+                <div className="mt-5 pt-4 border-t border-[#162620]/12 flex items-center justify-between">
                   <Link to="/taxi" className="font-mono-tech text-xs uppercase text-[#162620] hover:text-[#C85A32] font-semibold">
                     Route Planner →
                   </Link>
@@ -795,10 +995,10 @@ export const HomePage: React.FC = () => {
                     type="button"
                     onClick={() =>
                       openQuickEnquiry({
-                        type: 'taxi',
+                        type: "taxi",
                         title: `#${taxi.id} ${taxi.name} (${taxi.hub})`,
                         subtitle: `${taxi.seats} Seats · ${taxi.bags} Bags`,
-                        priceLabel: 'Chauffeured Mountain Cab'
+                        priceLabel: "Chauffeured Mountain Cab"
                       })
                     }
                     className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase font-semibold cursor-pointer"

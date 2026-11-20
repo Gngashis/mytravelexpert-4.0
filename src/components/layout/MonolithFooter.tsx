@@ -17,6 +17,26 @@ import { HorizonSeal } from '../brand/HorizonSeal';
 export const MonolithFooter: React.FC = () => {
   return (
     <footer className="relative bg-[#0E1318] text-[#F4F0E8] pt-24 pb-28 md:pb-16 overflow-hidden border-t border-[#B88B4A]/25">
+      {/* Subtle Topographic Elevation Contours & Architectural Wordmark Backdrop */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 420"
+        preserveAspectRatio="none"
+        className="absolute top-0 left-0 w-full h-[380px] opacity-[0.07] pointer-events-none select-none"
+      >
+        <path d="M0,340 Q260,180 540,260 T1080,190 T1440,290" fill="none" stroke="#B88B4A" strokeWidth="1.2" />
+        <path d="M0,300 Q300,130 620,210 T1120,140 T1440,240" fill="none" stroke="#B88B4A" strokeWidth="0.9" strokeDasharray="6 8" />
+        <path d="M0,255 Q340,85 680,175 T1180,95 T1440,195" fill="none" stroke="#F4F0E8" strokeWidth="0.7" />
+      </svg>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 top-12 flex justify-center overflow-hidden opacity-[0.035]"
+      >
+        <span className="font-serif-display text-[15vw] leading-none tracking-[0.18em] uppercase whitespace-nowrap text-[#F4F0E8]">
+          MYTRAVELEXPERT
+        </span>
+      </div>
+
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 relative z-10">
         {/* Top Editorial Crest & Conversion Invitation */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
