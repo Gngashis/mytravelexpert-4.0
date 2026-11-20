@@ -21,6 +21,11 @@ export const ALLOWED_ORIGINS: (string | RegExp)[] = [
   'http://localhost:5173',
   'http://127.0.0.1:4300',
   'http://127.0.0.1:5173',
+  // NEW primary project isolated local preview (Phase 2 worktree)
+  'http://localhost:4560',
+  'http://127.0.0.1:4560',
+  'http://localhost:4561',
+  'http://127.0.0.1:4561',
   /^https:\/\/my-travelexpert-[a-z0-9-]+-gngashis-projects\.vercel\.app$/,
   /^https:\/\/mytravelexpert-[a-z0-9-]+\.vercel\.app$/
 ];

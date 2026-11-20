@@ -56,7 +56,12 @@ const ALLOWED_ORIGINS = new Set([
   'https://www.mytravelexpert.me',
   'http://localhost:4300',
   'http://localhost:4301',
-  'http://localhost:5173'
+  'http://localhost:5173',
+  // NEW primary project isolated local preview (Phase 2 worktree)
+  'http://localhost:4560',
+  'http://127.0.0.1:4560',
+  'http://localhost:4561',
+  'http://127.0.0.1:4561'
 ]);
 
 function getCorsHeaders(origin?: string): Record<string, string> {
