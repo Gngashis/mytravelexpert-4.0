@@ -236,7 +236,9 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     } finally {
       console.error = origConsoleError;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Device-pixel-ratio management: Capped to 1.5 (1.0 on mobile) to eliminate fill-rate saturation and preserve battery
+    const isMobileScreen = typeof window !== 'undefined' && window.innerWidth < 768;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileScreen ? 1.0 : 1.5));
     renderer.setSize(width, height);
     rendererRef.current = renderer;
 
@@ -511,11 +513,31 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
     };
     window.addEventListener('resize', handleResize);
 
-    // 10. Animation Render Loop
+    // 10. Animation Render Loop with Demand-Based Suspension & Visibility Gating
     let animationFrameId: number;
+    let isSuspended = false;
+    let isLoopRunning = false;
     const clock = (THREE as any).Timer ? new (THREE as any).Timer() : new THREE.Clock();
 
+    const stopLoop = () => {
+      if (isLoopRunning) {
+        cancelAnimationFrame(animationFrameId);
+        isLoopRunning = false;
+      }
+    };
+
+    const startLoop = () => {
+      if (!isLoopRunning && !isSuspended && !document.hidden) {
+        isLoopRunning = true;
+        animate();
+      }
+    };
+
     const animate = () => {
+      if (isSuspended || document.hidden) {
+        isLoopRunning = false;
+        return;
+      }
       animationFrameId = requestAnimationFrame(animate);
       if ((clock as any).update) (clock as any).update();
       const delta = (clock as any).getDelta ? (clock as any).getDelta() : 0.016;
@@ -605,10 +627,51 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       renderer.render(scene, camera);
     };
 
-    animate();
+    // IntersectionObserver for offscreen suspension (0% idle GPU usage when scrolled out of view)
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        const isVisible = entry ? entry.isIntersecting : true;
+        isSuspended = !isVisible;
+        if (isVisible) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    visibilityObserver.observe(container);
+
+    // Tab visibility listener (pauses rendering when browser tab is inactive)
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (!isSuspended) {
+        startLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    // WebGL Context Loss & Restoration Listeners
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+    };
+    const handleContextRestored = () => {
+      startLoop();
+    };
+    canvas.addEventListener('webglcontextlost', handleContextLost);
+    canvas.addEventListener('webglcontextrestored', handleContextRestored);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      stopLoop();
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      canvas.removeEventListener('webglcontextlost', handleContextLost);
+      canvas.removeEventListener('webglcontextrestored', handleContextRestored);
       window.removeEventListener('resize', handleResize);
       if (globeGroupRef.current) {
         globeGroupRef.current.traverse((child) => {
