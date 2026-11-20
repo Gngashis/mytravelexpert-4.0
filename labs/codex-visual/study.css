@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #0e1318;
+}
+
+body {
+  margin: 0;
+}
+
+.codex-study {
+  min-height: 100vh;
+  color: #f4f0e8;
+  background: #0e1318;
+}
+
+.codex-study__masthead {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 5.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem clamp(1.25rem, 5.5vw, 6rem);
+  border-bottom: 1px solid rgb(244 240 232 / 0.12);
+  background: rgb(14 19 24 / 0.92);
+}
+
+.codex-study__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: #f4f0e8;
+  text-decoration: none;
+}
+
+.codex-study__seal {
+  width: 2.45rem;
+  height: 2.45rem;
+  color: #b88b4a;
+}
+
+.codex-study__seal svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 0.8;
+}
+
+.codex-study__brand strong,
+.codex-study__brand small {
+  display: block;
+}
+
+.codex-study__brand strong {
+  font: 500 0.92rem/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.19em;
+}
+
+.codex-study__brand small {
+  margin-top: 0.25rem;
+  color: rgb(244 240 232 / 0.55);
+  font: 400 0.53rem/1.2 "JetBrains Mono", monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.codex-study__edition,
+.codex-study__desk {
+  color: rgb(244 240 232 / 0.58);
+  font: 500 0.57rem/1.3 "JetBrains Mono", monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.codex-study__desk {
+  color: #d6b983;
+  text-decoration: none;
+}
+
+.codex-study__desk span {
+  margin-left: 0.45rem;
+  color: #c85a32;
+}
+
+.codex-study__footer {
+  display: flex;
+  min-height: 4.2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem clamp(1.25rem, 5.5vw, 6rem);
+  border-top: 1px solid rgb(244 240 232 / 0.12);
+  color: rgb(244 240 232 / 0.48);
+  font: 400 0.56rem/1.5 "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .codex-study__masthead {
+    min-height: 4.5rem;
+    padding-inline: 1rem;
+  }
+
+  .codex-study__edition {
+    display: none;
+  }
+
+  .codex-study__brand strong {
+    font-size: 0.76rem;
+  }
+
+  .codex-study__brand small {
+    font-size: 0.45rem;
+  }
+
+  .codex-study__footer {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 1rem;
+  }
+}
