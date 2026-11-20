@@ -575,13 +575,13 @@ export const PrivacyPage: React.FC = () => {
             We do not sell your personal information. Where needed to arrange a trip you have asked about, details may be shared with service providers such as partner hotels, drivers and the permit offices involved in your itinerary.
           </p>
 
-          <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">3. Security &amp; Your Privacy Rights</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">3. Security, Session Storage &amp; Your Privacy Rights</h2>
           <p>
-            This website does not run its own database of customer enquiries: details you enter are used to prepare a WhatsApp message (or email) that you choose to send, and drafts may be kept in your own browser storage until you clear it. Once you send us information, you may ask us to access, correct or delete it by contacting our Bagdogra desk at{' '}
+            When you submit an enquiry form, your trip request is registered with our Bagdogra operations desk endpoint so a coordinator can follow up, and a formatted summary is prepared for optional WhatsApp or email continuation. Active AI Concierge conversations are temporarily stored in your browser&apos;s <code className="font-mono text-xs bg-[#FAF8F3] px-1.5 py-0.5 rounded">sessionStorage</code> so your trip context persists while you browse; it clears automatically when you reset the chat or close the browser tab. Please do not enter passport numbers, Aadhaar numbers, or payment credentials inside the AI chat box. To access, correct, or delete enquiry details you have submitted, contact our Bagdogra desk at{' '}
             <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#B88B4A] underline font-semibold">
               {COMPANY_INFO.email}
             </a>{' '}
-            or calling <strong>{COMPANY_INFO.phone}</strong>.
+            or call <strong>{COMPANY_INFO.phone}</strong>.
           </p>
 
           <div className="pt-4 border-t border-[#162620]/10 flex flex-wrap gap-4 font-mono text-xs sm:text-sm uppercase">

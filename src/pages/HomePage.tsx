@@ -18,6 +18,7 @@ import {
 import {
   COMPANY_INFO,
   DESTINATIONS,
+  PACKAGES,
   HOTELS,
   TAXIS,
   MAGAZINE_ARTICLES,
@@ -29,6 +30,8 @@ import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { PassApertureHero } from '../components/motion/PassApertureHero';
 import { ElevationRibbon } from '../components/motion/ElevationRibbon';
+import { DestinationTransitionEngine } from '../components/motion/DestinationTransitionEngine';
+import { MomentumGallery } from '../components/motion/MomentumGallery';
 
 const EasternHimalayasMap = React.lazy(() =>
   import('../components/motionsites/EasternHimalayasMap').then((m) => ({ default: m.EasternHimalayasMap }))
@@ -158,7 +161,7 @@ export const HomePage: React.FC = () => {
   });
 
   return (
-    <div className="bg-[#F4F0E8] text-[#162620] max-w-full overflow-x-hidden">
+    <div className="bg-[#F4F0E8] text-[#162620] max-w-full overflow-x-clip">
       {/* =====================================================================
           ACT 1: THE PASS APERTURE HERO (NOCTURNAL SLATE #0E1318)
          ===================================================================== */}
@@ -288,9 +291,10 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Interactive SVG Elevation Ribbon */}
-          <div className="mt-12">
+          {/* Interactive SVG Elevation Ribbon + Zero-Flash Destination Transition Engine */}
+          <div className="mt-12 space-y-10">
             <ElevationRibbon />
+            <DestinationTransitionEngine />
           </div>
         </div>
       </section>
@@ -524,7 +528,23 @@ export const HomePage: React.FC = () => {
             <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
           </Link>
         </div>
-        <div id="curated-packages">
+        <div id="curated-packages" className="max-w-[1440px] mx-auto px-5 sm:px-10 pb-10 space-y-10">
+          <MomentumGallery
+            title="Featured Signature Circuits"
+            eyebrow="3D Momentum Carousel · Drag or Use Arrow Keys"
+            items={PACKAGES.slice(0, 6).map((pkg) => ({
+              id: pkg.slug,
+              title: pkg.name,
+              category: pkg.destination,
+              metricLabel: 'Duration',
+              metricValue: pkg.duration,
+              region: `${pkg.destination} · ${pkg.difficulty}`,
+              description: pkg.overview,
+              imageUrl: pkg.image,
+              href: `/packages/${pkg.slug}`,
+              price: 'Bespoke Quotation'
+            }))}
+          />
           <VellRunwayLookbook mode="circuits" />
         </div>
       </section>

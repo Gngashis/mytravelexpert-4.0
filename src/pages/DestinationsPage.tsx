@@ -530,10 +530,16 @@ export const DestinationDetailPage: React.FC = () => {
   }, [dest]);
 
   const territoryKey =
-    dest.country === 'Bhutan'
+    dest.country === 'Bhutan' || dest.state_region === 'Bhutan'
       ? 'Bhutan'
       : dest.state_region === 'Sikkim'
       ? 'Sikkim'
+      : dest.state_region === 'Arunachal Pradesh'
+      ? 'Arunachal Pradesh'
+      : dest.state_region === 'Assam'
+      ? 'Assam'
+      : dest.state_region === 'Meghalaya'
+      ? 'Meghalaya'
       : 'West Bengal';
 
   return (

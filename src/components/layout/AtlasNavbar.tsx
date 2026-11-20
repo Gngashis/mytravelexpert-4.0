@@ -16,6 +16,7 @@ import { COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
 import { getSavedPlaces, toggleSavedPlace, SavedPlaceItem } from '../../data/storage';
 import { HorizonSeal } from '../brand/HorizonSeal';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
+import { MagneticControl } from '../motion/MagneticControl';
 
 interface DrawerNavItem {
   index: string;
@@ -412,22 +413,24 @@ export const AtlasNavbar: React.FC = () => {
               <span>{savedItems.length}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() =>
-                openQuickEnquiry({
-                  type: 'custom',
-                  title: 'Plan a Bespoke Himalayan Journey',
-                  subtitle: 'Direct confirmation with our Bagdogra (IXB) desk',
-                  priceLabel: 'Bespoke Quotation'
-                })
-              }
-              className="min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
-            >
-              <span className="hidden sm:inline">Plan a Journey</span>
-              <span className="sm:hidden">Enquire</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            <MagneticControl maxDistance={6} strength={0.3}>
+              <button
+                type="button"
+                onClick={() =>
+                  openQuickEnquiry({
+                    type: 'custom',
+                    title: 'Plan a Bespoke Himalayan Journey',
+                    subtitle: 'Direct confirmation with our Bagdogra (IXB) desk',
+                    priceLabel: 'Bespoke Quotation'
+                  })
+                }
+                className="min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
+              >
+                <span className="hidden sm:inline">Plan a Journey</span>
+                <span className="sm:hidden">Enquire</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </MagneticControl>
           </div>
         </div>
 

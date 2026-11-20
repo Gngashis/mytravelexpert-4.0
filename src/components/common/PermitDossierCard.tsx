@@ -21,15 +21,29 @@ export const PermitDossierCard: React.FC<PermitDossierCardProps> = ({
     return false;
   });
 
+  if (territory === 'Arunachal Pradesh') {
+    return (
+      <div className={`p-6 rounded-2xl bg-[#FAF8F3] border border-[#C85A32]/30 shadow-sm ${className}`}>
+        <div className="flex items-center gap-2.5 text-[#162620]">
+          <ShieldCheck className="w-5 h-5 text-[#C85A32]" />
+          <h3 className="font-serif-display text-xl text-[#162620]">Mandatory Permit Required · Arunachal Pradesh</h3>
+        </div>
+        <p className="text-sm text-[#4E5A55] mt-2 leading-relaxed">
+          Entry to {destinationName} (Arunachal Pradesh) requires an official <strong>Inner Line Permit (ILP)</strong> for Indian nationals (issued via the Government of Arunachal Pradesh e-ILP portal) and a <strong>Protected Area Permit (PAP)</strong> for foreign nationals. Carry valid government photo ID and passport photos; our Bagdogra operations desk guides permit documentation prior to departure.
+        </p>
+      </div>
+    );
+  }
+
   if (applicableRules.length === 0) {
     return (
       <div className={`p-6 rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 shadow-sm ${className}`}>
         <div className="flex items-center gap-2.5 text-[#162620]">
           <ShieldCheck className="w-5 h-5 text-[#B88B4A]" />
-          <h3 className="font-serif-display text-xl text-[#162620]">Permit & Border Status</h3>
+          <h3 className="font-serif-display text-xl text-[#162620]">Permit &amp; Border Status</h3>
         </div>
         <p className="text-sm text-[#4E5A55] mt-2 leading-relaxed">
-          Standard domestic access applies for {destinationName}. No restricted military or inner-line permits are required for Indian or foreign nationals visiting this hub. A valid government photo ID is recommended for hotel check-ins.
+          Standard domestic access applies for {destinationName}. No restricted military or inner-line permits are required for standard tourist zones in this hub; a valid government photo ID is required for hotel check-ins and wildlife sanctuary entry.
         </p>
       </div>
     );
