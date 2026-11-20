@@ -1,7 +1,12 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Compass, Sparkles, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Compass, Sparkles, ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
+import {
+  isTactileSoundEnabled,
+  toggleTactileSound,
+  triggerTactileFeedback
+} from './TactileFeedback';
 
 export interface MoodJumpTarget {
   id: number;
@@ -36,11 +41,31 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [soundActive, setSoundActive] = useState(false);
 
   // Target and current progress for smooth lerping
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
   const lerpRafRef = useRef<number | null>(null);
+
+  // Sync tactile audio state
+  useEffect(() => {
+    setSoundActive(isTactileSoundEnabled());
+    const handleSoundChange = (e: Event) => {
+      const customEvent = e as CustomEvent<{ enabled: boolean }>;
+      setSoundActive(Boolean(customEvent.detail?.enabled));
+    };
+    window.addEventListener('mte-tactile-sound-change', handleSoundChange);
+    return () => window.removeEventListener('mte-tactile-sound-change', handleSoundChange);
+  }, []);
+
+  const handleToggleSound = () => {
+    const next = toggleTactileSound();
+    setSoundActive(next);
+    if (next) {
+      triggerTactileFeedback('chime', { volume: 0.08 });
+    }
+  };
 
   // Check prefers-reduced-motion, responsive breakpoint, and ensure parent overflow-x does not break position: sticky
   useEffect(() => {
@@ -53,23 +78,25 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
     checkMobile();
     window.addEventListener('resize', checkMobile, { passive: true });
 
-    // Non-destructively upgrade parent overflow-x from 'hidden' to 'clip' to preserve position: sticky
+    // Non-destructively upgrade ancestor overflow-x from 'hidden' to 'clip' to preserve position: sticky
     const stage = stageRef.current;
-    let revertedStyle = false;
-    if (stage && stage.parentElement) {
-      const computed = window.getComputedStyle(stage.parentElement);
+    const modifiedAncestors: HTMLElement[] = [];
+    let curr = stage?.parentElement;
+    while (curr && curr !== document.body && curr !== document.documentElement) {
+      const computed = window.getComputedStyle(curr);
       if (computed.overflowX === 'hidden') {
-        stage.parentElement.style.overflowX = 'clip';
-        revertedStyle = true;
+        curr.style.overflowX = 'clip';
+        modifiedAncestors.push(curr);
       }
+      curr = curr.parentElement;
     }
 
     return () => {
       mqMotion.removeEventListener('change', syncMotion);
       window.removeEventListener('resize', checkMobile);
-      if (revertedStyle && stage && stage.parentElement) {
-        stage.parentElement.style.overflowX = '';
-      }
+      modifiedAncestors.forEach(el => {
+        el.style.overflowX = '';
+      });
     };
   }, []);
 
@@ -261,6 +288,27 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
           Bagdogra (IXB) &amp; NJP Desk · 27.7025° N, 88.1475° E · Darjeeling · Sikkim · Bhutan
         </div>
 
+        {/* Tactile Audio Mode Toggle */}
+        <button
+          type="button"
+          onClick={handleToggleSound}
+          aria-label={soundActive ? "Mute tactile audio feedback" : "Enable tactile audio feedback"}
+          title={soundActive ? "Tactile Audio Active (Click to mute)" : "Enable luxury tactile audio feedback"}
+          className="absolute top-20 sm:top-24 right-4 sm:right-8 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0E1318]/85 border border-[#B88B4A]/40 backdrop-blur-md font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-[#B88B4A] hover:text-[#FAF8F3] hover:border-[#B88B4A] transition-all cursor-pointer shadow-lg select-none"
+        >
+          {soundActive ? (
+            <>
+              <Volume2 className="w-3.5 h-3.5 text-[#C85A32] animate-pulse" />
+              <span className="hidden sm:inline">Tactile Audio: On</span>
+            </>
+          ) : (
+            <>
+              <VolumeX className="w-3.5 h-3.5 text-[#B88B4A]/60" />
+              <span className="hidden sm:inline">Tactile Audio: Off</span>
+            </>
+          )}
+        </button>
+
         {/* Monumental Split Display Typography */}
         <div
           className="absolute inset-0 z-20 pointer-events-none flex flex-col md:flex-row items-center justify-between px-6 sm:px-10 lg:px-16 py-28 md:py-0 transition-opacity duration-200"
@@ -339,14 +387,15 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  triggerTactileFeedback('click');
                   openQuickEnquiry({
                     type: 'custom',
                     title: 'Bespoke Eastern Himalayan Journey',
                     subtitle: 'Tailored itinerary, permits & mountain vehicle quotation from Bagdogra (IXB) Desk',
                     priceLabel: 'Bespoke Quotation'
-                  })
-                }
+                  });
+                }}
                 className="cc-btn-vermilion px-6 py-3 text-xs sm:text-sm uppercase cursor-pointer shadow-xl hover:scale-105 active:scale-95 transition-all"
               >
                 <Sparkles className="w-4 h-4" />
@@ -356,6 +405,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
 
               <Link
                 to="/packages"
+                onClick={() => triggerTactileFeedback('click')}
                 className="min-h-[46px] px-6 py-3 rounded-full bg-[#0E1318]/80 hover:bg-[#162620] text-[#F4F0E8] border border-[#B88B4A]/45 font-mono-tech text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2 backdrop-blur-md transition-all hover:scale-105 active:scale-95"
               >
                 <span>Explore 16 Circuits</span>
@@ -369,6 +419,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
             <button
               type="button"
               onClick={() => {
+                triggerTactileFeedback('aperture');
                 const stage = stageRef.current;
                 if (stage) {
                   window.scrollTo({
@@ -404,6 +455,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
               key={m.id}
               type="button"
               onClick={() => {
+                triggerTactileFeedback('snap');
                 onSelectMood(idx);
                 document.getElementById('emotion-discovery')?.scrollIntoView({
                   behavior: reducedMotion ? 'auto' : 'smooth'

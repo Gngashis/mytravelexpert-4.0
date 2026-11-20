@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Mountain, MapPin, Clock, ShieldCheck, ArrowRight, ArrowLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { triggerTactileFeedback } from './TactileFeedback';
 
 export interface TransitionDestinationItem {
   id: string;
@@ -144,6 +145,8 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
   // Interruption-resilient transition trigger
   const goToDestination = useCallback((targetIndex: number) => {
     if (targetIndex === currentIndex || targetIndex < 0 || targetIndex >= destinations.length) return;
+
+    triggerTactileFeedback('click');
 
     // 1. Cancel pending transition if currently mid-flight
     if (transitionRafRef.current) {

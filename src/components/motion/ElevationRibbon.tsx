@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mountain } from 'lucide-react';
+import { triggerTactileFeedback } from './TactileFeedback';
 
 export interface ElevationStop {
   label: string;
@@ -109,7 +110,10 @@ export const ElevationRibbon: React.FC<ElevationRibbonProps> = ({
             return (
               <g
                 key={pt.label}
-                onClick={() => setActiveIdx(i)}
+                onClick={() => {
+                  triggerTactileFeedback('chime');
+                  setActiveIdx(i);
+                }}
                 className="cursor-pointer"
                 role="button"
                 tabIndex={0}
@@ -117,6 +121,7 @@ export const ElevationRibbon: React.FC<ElevationRibbonProps> = ({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
+                    triggerTactileFeedback('chime');
                     setActiveIdx(i);
                   }
                 }}

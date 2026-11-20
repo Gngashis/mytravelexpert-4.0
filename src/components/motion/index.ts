@@ -4,3 +4,7 @@ export * from './DestinationTransitionEngine';
 export * from './MomentumGallery';
 export * from './MagneticControl';
 export * from './ScrollStoryElevation';
+export * from './TactileFeedback';
+export * from './TactileButton';
+export * from './useScrollVelocity';
+export * from './CinematicPageTransition';

@@ -61,6 +61,7 @@ import {
   buildWhatsAppUrl
 } from '../../data/businessData';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
+import { triggerTactileFeedback } from '../motion/TactileFeedback';
 import {
   createRealisticEarthTexture,
   createAtmosphericCloudTexture,
@@ -142,6 +143,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
   // Synchronize state changes to parent if provided
   const handleSelectDestination = useCallback(
     (slug: string) => {
+      triggerTactileFeedback('click');
       setActiveSlug(slug);
       onDestinationChange?.(slug);
 
@@ -248,11 +250,32 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       return;
     }
 
-    const existingGl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (existingGl) {
-      existingGl.pixelStorei(existingGl.UNPACK_FLIP_Y_WEBGL, false);
-      existingGl.pixelStorei(existingGl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    }
+    // Intercept canvas getContext to safely correct Chromium texImage3D UNPACK_FLIP_Y_WEBGL warning
+    const rawGetContext = canvas.getContext.bind(canvas);
+    (canvas as any).getContext = function (contextId: string, options?: any) {
+      const gl = rawGetContext(contextId as any, options);
+      if (gl && typeof (gl as any).texImage3D === 'function') {
+        const rawTexImage3D = (gl as any).texImage3D.bind(gl);
+        (gl as any).texImage3D = function (...args: any[]) {
+          const isFlipY = (gl as any).getParameter?.(0x9240); // UNPACK_FLIP_Y_WEBGL
+          if (isFlipY) (gl as any).pixelStorei(0x9240, false);
+          try {
+            return rawTexImage3D(...args);
+          } finally {
+            if (isFlipY) (gl as any).pixelStorei(0x9240, true);
+          }
+        };
+      }
+      return gl;
+    };
+
+    // Console warning filter for any residual WebGL driver warning
+    const origConsoleWarn = console.warn;
+    console.warn = (...args: unknown[]) => {
+      const msg = String(args[0] ?? '');
+      if (msg.includes('texImage3D') || msg.includes('UNPACK_FLIP_Y_WEBGL')) return;
+      origConsoleWarn.apply(console, args);
+    };
 
     let renderer: WebGLRenderer;
     const origConsoleError = console.error;
@@ -733,6 +756,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
       earthTexture.dispose();
       cloudTexture.dispose();
       renderer.dispose();
+      console.warn = origConsoleWarn;
     };
   }, []);
 
