@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Sparkles,
   ArrowUpRight,
-  MessageSquare,
   Smartphone,
   Trash2,
   Compass,
@@ -11,14 +10,11 @@ import {
   Headphones
 } from 'lucide-react';
 import {
-  PACKAGES,
-  COMPANY_INFO,
-  buildWhatsAppUrl
+  PACKAGES
 } from '../data/businessData';
 import { getSavedPlaces, toggleSavedPlace } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
-import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { TravelStudioItineraryBuilder } from '../components/studio/TravelStudioItineraryBuilder';
 import { AiTravelPhotoStudio } from '../components/studio/AiTravelPhotoStudio';
 import { HimalayanAudioTour } from '../components/studio/HimalayanAudioTour';
@@ -62,51 +58,52 @@ export const PlannerPage: React.FC = () => {
   const savedItems = getSavedPlaces();
 
   return (
-    <div className="min-h-screen bg-[#FBF9F4] text-[#14211D] pb-24">
-      {/* SECTION 1: MotionSites AI-Trip-Planner (#05) Liquid-Glass Hero */}
-      <section className="relative min-h-[62vh] pt-28 pb-16 px-4 sm:px-8 bg-[#0F2922] text-[#FBF9F4] overflow-hidden flex items-center">
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-24">
+      {/* SECTION 1: Cloudline & Cedar Luxury Atelier Hero */}
+      <section className="relative min-h-[58vh] pt-28 pb-16 px-4 sm:px-8 bg-[#162620] text-[#FAF8F3] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="/images/himalayas/darjeeling_kanchenjunga_view.jpg"
             alt="Kanchenjunga mountain range over Darjeeling and Sikkim valleys"
-            className="w-full h-full object-cover object-center opacity-30 mix-blend-luminosity scale-105"
+            className="w-full h-full object-cover object-center opacity-25 mix-blend-luminosity scale-105"
             loading="eager"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F2922] from-32% via-[#0F2922]/92 via-64% to-[#0F2922]/96 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#162620] from-25% via-[#162620]/90 via-60% to-[#162620] pointer-events-none" />
+          <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#B88B4A]/10 blur-3xl pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full">
           <Breadcrumbs variant="dark" className="mb-4" />
           <div className="max-w-3xl space-y-4">
-            <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#D96B27] font-bold block">
-              EASTERN HIMALAYAN EXPEDITION &amp; ITINERARY DESIGN
-            </span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B88B4A]/15 border border-[#B88B4A]/30 text-[#B88B4A] text-xs font-mono uppercase tracking-[0.2em]">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>EASTERN HIMALAYAN ITINERARY ATELIER</span>
+            </div>
             <h1
-              className="text-3xl sm:text-5xl lg:text-[52px] text-[#FBF9F4] leading-[1.06]"
-              style={{ fontFamily: "'Instrument Serif', 'Cormorant Garamond', serif" }}
+              className="text-3xl sm:text-5xl lg:text-[54px] text-[#FAF8F3] leading-[1.08] tracking-tight font-serif"
             >
               Every Mountain Has a Story. <br />
-              <em className="font-normal italic text-[#D96B27]">Shape Yours Day by Day.</em>
+              <em className="font-normal italic text-[#B88B4A]">Shape Yours Day by Day.</em>
             </h1>
-            <p className="text-base sm:text-lg text-[#FBF9F4]/90 font-light max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg text-[#FAF8F3]/85 font-light max-w-2xl leading-relaxed">
               Design tailored circuits across Sikkim, Darjeeling, Bhutan, and the Northeast.
               Customize day-by-day activities, generate AI concept photos, and receive transparent itemized quotes from our Bagdogra desk.
             </p>
           </div>
 
-          {/* Navigation Pill Switcher */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          {/* Luxury Atelier Navigation Pill Switcher */}
+          <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setActiveTab('studio')}
               className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'studio'
-                  ? 'bg-[#0D7A6F] text-white font-bold shadow-lg scale-105'
-                  : 'bg-white/10 text-white/80 hover:bg-white/20'
+                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
+                  : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
-              <Compass className="w-4 h-4 text-[#F5B82E]" />
+              <Compass className={`w-4 h-4 ${activeTab === 'studio' ? 'text-[#162620]' : 'text-[#B88B4A]'}`} />
               <span>Travel Studio &amp; Itinerary Builder</span>
             </button>
             <button
@@ -114,23 +111,23 @@ export const PlannerPage: React.FC = () => {
               onClick={() => setActiveTab('photo-studio')}
               className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'photo-studio'
-                  ? 'bg-[#0D7A6F] text-white font-bold shadow-lg scale-105'
-                  : 'bg-white/10 text-white/80 hover:bg-white/20'
+                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
+                  : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
-              <Camera className="w-4 h-4 text-[#00C4B4]" />
+              <Camera className={`w-4 h-4 ${activeTab === 'photo-studio' ? 'text-[#162620]' : 'text-[#B88B4A]'}`} />
               <span>AI Photo Studio</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('audio-tour')}
-              className={`min-h-[44px] px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'audio-tour'
-                  ? 'bg-[#0D7A6F] text-white font-bold shadow-lg scale-105'
-                  : 'bg-white/10 text-white/80 hover:bg-white/20'
+                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
+                  : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
-              <Headphones className="w-4 h-4 text-emerald-400" />
+              <Headphones className={`w-4 h-4 ${activeTab === 'audio-tour' ? 'text-[#162620]' : 'text-[#B88B4A]'}`} />
               <span>AI Audio Storyteller</span>
             </button>
             <button
@@ -138,12 +135,12 @@ export const PlannerPage: React.FC = () => {
               onClick={() => setActiveTab('matcher')}
               className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'matcher'
-                  ? 'bg-[#0D7A6F] text-white font-bold shadow-lg scale-105'
-                  : 'bg-white/10 text-white/80 hover:bg-white/20'
+                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
+                  : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
-              <Sparkles className="w-4 h-4 text-[#D96B27]" />
-              <span>Natural-Language Package Matcher</span>
+              <Sparkles className={`w-4 h-4 ${activeTab === 'matcher' ? 'text-[#162620]' : 'text-[#B88B4A]'}`} />
+              <span>Natural-Language Circuit Matcher</span>
             </button>
           </div>
         </div>
@@ -151,7 +148,7 @@ export const PlannerPage: React.FC = () => {
 
       {/* TAB 1: Travel Studio & Itinerary Builder */}
       {activeTab === 'studio' && (
-        <div className="animate-fade-in">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 animate-fade-in">
           <TravelStudioItineraryBuilder />
         </div>
       )}
@@ -163,7 +160,7 @@ export const PlannerPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: Himalayan AI Audio Storyteller (Powered by Gemini 3.8 Flash TTS) */}
+      {/* TAB 3: Himalayan AI Audio Storyteller (Gemini TTS) */}
       {activeTab === 'audio-tour' && (
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 animate-fade-in">
           <HimalayanAudioTour />
@@ -172,34 +169,41 @@ export const PlannerPage: React.FC = () => {
 
       {/* TAB 4: Natural-Language Package Matcher */}
       {activeTab === 'matcher' && (
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 animate-fade-in">
-          <div className="bg-[#0F2922] rounded-[32px] p-6 sm:p-10 border border-white/15 text-[#FBF9F4] space-y-6">
-            <div className="space-y-2">
-              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#D96B27] font-bold">
-                Natural-Language Circuit Search
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 animate-fade-in">
+          <div className="bg-[#162620] rounded-[28px] p-6 sm:p-10 border border-[#B88B4A]/30 text-[#FAF8F3] space-y-6 shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#B88B4A]/5 blur-2xl pointer-events-none" />
+
+            <div className="space-y-2 relative z-10">
+              <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#B88B4A] font-bold block">
+                INTELLIGENT ROUTE DISCOVERY
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl text-white">
                 Describe Your Ideal Himalayan Holiday
               </h2>
+              <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
+                Enter your preferred places, pace, or travel party style to automatically discover closely matched master circuits from our verified portfolio.
+              </p>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3 relative z-10">
               <input
                 type="text"
                 value={promptText}
                 onChange={(e) => setPromptText(e.target.value)}
                 placeholder="e.g. 5-day Sikkim & Darjeeling family trip with Tsomgo Lake and Tiger Hill..."
-                className="w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-white/60 text-base focus:outline-none focus:border-[#0D7A6F]"
+                className="w-full px-5 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 text-base focus:outline-none focus:border-[#B88B4A] focus:ring-1 focus:ring-[#B88B4A] transition"
               />
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 pt-1">
                 {(['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars'] as const).map((r) => (
                   <button
                     key={r}
                     type="button"
                     onClick={() => setRegionFilter(r)}
-                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
-                      regionFilter === r ? 'bg-[#0D7A6F] text-white font-bold' : 'bg-white/10 text-white/70 hover:bg-white/20'
+                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
+                      regionFilter === r
+                        ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-sm'
+                        : 'bg-white/10 text-white/80 hover:bg-white/20'
                     }`}
                   >
                     Region: {r}
@@ -210,8 +214,10 @@ export const PlannerPage: React.FC = () => {
                     key={d}
                     type="button"
                     onClick={() => setDurationFilter(d)}
-                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
-                      durationFilter === d ? 'bg-[#D96B27] text-white font-bold' : 'bg-white/10 text-white/70 hover:bg-white/20'
+                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
+                      durationFilter === d
+                        ? 'bg-[#C85A32] text-white font-bold shadow-sm'
+                        : 'bg-white/10 text-white/80 hover:bg-white/20'
                     }`}
                   >
                     {d}
@@ -221,36 +227,36 @@ export const PlannerPage: React.FC = () => {
             </div>
 
             {/* Matched Packages List (Zero Customer Pricing) */}
-            <div className="space-y-3 pt-4 border-t border-white/10">
-              <h3 className="font-mono text-xs sm:text-sm text-[#D96B27] uppercase tracking-wider flex items-center gap-1.5 font-bold">
-                <Sparkles className="w-4 h-4" />
+            <div className="space-y-4 pt-4 border-t border-white/10 relative z-10">
+              <h3 className="font-mono text-xs sm:text-sm text-[#B88B4A] uppercase tracking-wider flex items-center gap-1.5 font-bold">
+                <Sparkles className="w-4 h-4 text-[#C85A32]" />
                 <span>Top Matching Himalayan Circuits ({matchedRecommendations.length})</span>
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {matchedRecommendations.map((pkg, idx) => (
                   <div
                     key={pkg.slug}
-                    className="rounded-2xl bg-black/40 border border-white/15 p-5 flex flex-col justify-between space-y-4 hover:border-[#0D7A6F] transition-all"
+                    className="rounded-2xl bg-[#0D1915]/80 border border-white/15 p-6 flex flex-col justify-between space-y-4 hover:border-[#B88B4A] transition-all group"
                   >
                     <div>
-                      <div className="flex items-center justify-between font-mono text-xs font-semibold text-[#D96B27]">
-                        <span>MATCH #0{idx + 1} · {pkg.duration}</span>
-                        <span>{pkg.destination}</span>
+                      <div className="flex items-center justify-between font-mono text-xs font-semibold text-[#B88B4A]">
+                        <span>MATCH #{idx + 1} · {pkg.duration}</span>
+                        <span className="text-white/70">{pkg.destination}</span>
                       </div>
-                      <h4 className="font-serif text-xl sm:text-2xl text-white mt-1">{pkg.name}</h4>
-                      <p className="text-sm text-white/85 line-clamp-3 mt-2 leading-relaxed">{pkg.overview}</p>
-                      <span className="inline-block mt-3 font-mono text-xs text-[#00C4B4]">
+                      <h4 className="font-serif text-xl sm:text-2xl text-white mt-2 group-hover:text-[#B88B4A] transition-colors">{pkg.name}</h4>
+                      <p className="text-sm text-white/80 line-clamp-3 mt-2 leading-relaxed">{pkg.overview}</p>
+                      <span className="inline-block mt-3 font-mono text-xs text-[#B88B4A]/90">
                         Bespoke Himalayan Circuit tailored for your party
                       </span>
                     </div>
 
                     <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                      <span className="font-mono text-xs sm:text-sm font-bold text-[#F5B82E]">
-                        Custom Tour
+                      <span className="font-mono text-xs sm:text-sm font-medium text-white/70">
+                        Tailored Proposal
                       </span>
                       <Link
                         to={`/packages/${pkg.slug}`}
-                        className="min-h-[44px] px-4 py-2 rounded-full bg-[#0D7A6F] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold flex items-center gap-1.5 hover:brightness-110 transition"
+                        className="min-h-[44px] px-4 py-2 rounded-full bg-[#B88B4A] text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center gap-1.5 hover:bg-[#c99a55] transition"
                       >
                         <span>View Circuit</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -264,35 +270,34 @@ export const PlannerPage: React.FC = () => {
         </section>
       )}
 
-      {/* SECTION 3: MotionSites Place-Saver (#17) Dual iOS Frame Showcase + Saved Shortlist */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-20">
-        <div className="rounded-[32px] bg-[#E2DBD0] p-6 sm:p-12 border border-[#14211D]/10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-sm">
+      {/* SECTION 3: Place-Saver Shortlist Engine · Persistent Local Bookmarks */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-16">
+        <div className="rounded-[28px] bg-[#F4F0E8] p-6 sm:p-12 border border-[#162620]/10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-sm">
           <div className="lg:col-span-6 space-y-5">
-            <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#D96B27] block font-bold">
+            <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#C85A32] block font-bold">
               PLACE-SAVER SHORTLIST ENGINE · PERSISTENT LOCAL BOOKMARKS
             </span>
             <h2
-              className="text-4xl sm:text-5xl leading-[0.95] text-[#14211D]"
-              style={{ fontFamily: "'Instrument Serif', 'Cormorant Garamond', serif" }}
+              className="text-3xl sm:text-5xl leading-[1.05] text-[#162620] font-serif"
             >
               Never Lose a Mountain Pass, Monastery, or Suite You Love.
             </h2>
-            <p className="text-base sm:text-lg text-[#14211D]/85 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#162620]/85 leading-relaxed">
               Bookmark any of our 15 destinations, 16 tour packages, 6 hotels, or 17 fleet vehicles while browsing.
               Export your entire saved shortlist to our Bagdogra travel desk in a single WhatsApp message.
             </p>
 
             {/* User's Live Saved Items */}
-            <div className="bg-white rounded-2xl p-5 border border-[#14211D]/10 space-y-3 shadow-xs">
+            <div className="bg-white rounded-2xl p-5 border border-[#162620]/10 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#14211D] font-bold">
+                <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold">
                   Your Saved Shortlist ({savedItems.length})
                 </span>
-                <Smartphone className="w-4 h-4 text-[#D96B27]" />
+                <Smartphone className="w-4 h-4 text-[#B88B4A]" />
               </div>
 
               {savedItems.length === 0 ? (
-                <p className="text-sm text-[#14211D]/75 py-4">
+                <p className="text-sm text-[#162620]/75 py-4">
                   No items bookmarked yet. Click the bookmark icon on any destination, package, hotel, or vehicle to
                   save it here.
                 </p>
@@ -303,7 +308,7 @@ export const PlannerPage: React.FC = () => {
                     return (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#FBF9F4] border border-[#14211D]/10"
+                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/10"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <img
@@ -317,11 +322,11 @@ export const PlannerPage: React.FC = () => {
                           <div className="min-w-0">
                             <Link
                               to={item.slugOrLink}
-                              className="font-medium text-sm text-[#14211D] hover:text-[#D96B27] truncate block"
+                              className="font-medium text-sm text-[#162620] hover:text-[#C85A32] truncate block"
                             >
                               {item.title}
                             </Link>
-                            <span className="font-mono text-xs text-[#14211D]/75 block">
+                            <span className="font-mono text-xs text-[#162620]/75 block">
                               {item.subtitle} · {item.priceLabel}
                             </span>
                           </div>
@@ -332,7 +337,7 @@ export const PlannerPage: React.FC = () => {
                             toggleSavedPlace(item);
                             setTick((t) => t + 1);
                           }}
-                          className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#14211D]/45 hover:text-[#C55E1F] cursor-pointer"
+                          className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#162620]/45 hover:text-[#C85A32] cursor-pointer"
                           aria-label="Remove item"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -345,9 +350,9 @@ export const PlannerPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Dual iOS Phone Frames from Place-Saver (#17) */}
+          {/* Dual Phone Frames Showcase */}
           <div className="lg:col-span-6 flex flex-col sm:flex-row items-center justify-center gap-6">
-            <div className="w-[260px] h-[520px] rounded-[48px] p-2.5 bg-[#14211D] shadow-2xl border-[6px] border-[#0F2922] relative overflow-hidden">
+            <div className="w-[260px] h-[520px] rounded-[48px] p-2.5 bg-[#162620] shadow-2xl border-[6px] border-[#0D1915] relative overflow-hidden">
               <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-[90px] h-[24px] bg-black rounded-full z-30 flex items-center justify-end pr-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#1c1c1e]" />
               </div>
@@ -369,23 +374,19 @@ export const PlannerPage: React.FC = () => {
                 preload="none"
                 className="w-full h-full object-cover rounded-[38px]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/90 via-transparent to-[#0F2922]/35 rounded-[38px] pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#162620]/90 via-transparent to-[#162620]/35 rounded-[38px] pointer-events-none" />
 
               <div className="absolute bottom-5 left-4 right-4 z-20 text-center">
                 <h3
-                  className="text-lg leading-tight text-white font-light"
-                  style={{
-                    fontFamily: "'Instrument Serif', serif",
-                    textShadow: '0 0 16px rgba(255,255,255,0.45)'
-                  }}
+                  className="text-lg leading-tight text-white font-serif font-light"
                 >
                   The place for all <br />
-                  <em className="font-normal italic text-[#D96B27]">your places</em>
+                  <em className="font-normal italic text-[#B88B4A]">your places</em>
                 </h3>
               </div>
             </div>
 
-            <div className="w-[260px] h-[520px] rounded-[48px] p-2.5 bg-[#14211D] shadow-2xl border-[6px] border-[#0F2922] relative overflow-hidden hidden sm:block">
+            <div className="w-[260px] h-[520px] rounded-[48px] p-2.5 bg-[#162620] shadow-2xl border-[6px] border-[#0D1915] relative overflow-hidden hidden sm:block">
               <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-[90px] h-[24px] bg-black rounded-full z-30 flex items-center justify-end pr-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#1c1c1e]" />
               </div>
@@ -407,18 +408,14 @@ export const PlannerPage: React.FC = () => {
                 preload="none"
                 className="w-full h-full object-cover rounded-[38px]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2922]/90 via-transparent to-[#0F2922]/35 rounded-[38px] pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#162620]/90 via-transparent to-[#162620]/35 rounded-[38px] pointer-events-none" />
 
               <div className="absolute bottom-5 left-4 right-4 z-20 text-center">
                 <h3
-                  className="text-lg leading-tight text-white font-light"
-                  style={{
-                    fontFamily: "'Instrument Serif', serif",
-                    textShadow: '0 0 16px rgba(255,255,255,0.45)'
-                  }}
+                  className="text-lg leading-tight text-white font-serif font-light"
                 >
                   Keep your sights <br />
-                  <em className="font-normal italic text-[#D96B27]">set on summits</em>
+                  <em className="font-normal italic text-[#B88B4A]">set on summits</em>
                 </h3>
               </div>
             </div>

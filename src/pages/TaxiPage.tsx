@@ -365,40 +365,40 @@ export const TaxiPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF9F4] text-[#14211D] pt-24 pb-24 max-w-full overflow-x-hidden">
+    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pt-24 pb-24 max-w-full overflow-x-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         <Breadcrumbs className="mb-5 pt-2" />
         {/* MotionSites Cross-Border (#15) Animated SVG Route Network Hero */}
-        <section className="rounded-[32px] bg-gradient-to-br from-[#0F2922] via-[#14211D] to-[#0D7A6F] text-[#FBF9F4] p-6 sm:p-10 mb-10 border border-[#0D7A6F]/30 relative overflow-hidden shadow-xl">
+        <section className="rounded-[32px] bg-gradient-to-br from-[#0F2922] via-[#14211D] to-[#0D7A6F] text-[#F4F0E8] p-6 sm:p-10 mb-10 border border-[#B88B4A]/30 relative overflow-hidden shadow-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-4">
-              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#D96B27] block font-semibold">
+              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#C85A32] block font-semibold">
                 CROSS-BORDER TRANSIT TELEMETRY · 17 FLEET VEHICLES
               </span>
-              <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#FBF9F4]">
+              <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#F4F0E8]">
                 Bagdogra (IXB), Sikkim, Darjeeling &amp; Bhutan Fleet.
               </h1>
-              <p className="text-base sm:text-lg text-[#FBF9F4]/90 leading-relaxed font-light">
+              <p className="text-base sm:text-lg text-[#F4F0E8]/90 leading-relaxed font-light">
                 From airport arrivals at Bagdogra (IXB) and NJP Railway Station to high-altitude 4WD passes (Nathula,
                 Zero Point, Zuluk 32-hairpins) and cross-border Thimphu transfers. Every vehicle is operated by hill-experienced
                 mountain drivers with a 100% full refund on cancellations made 24+ hours before pickup.
               </p>
               <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="p-3.5 rounded-2xl bg-[#FBF9F4]/10 border border-[#0D7A6F]/35">
-                  <span className="font-mono-tech text-2xl font-bold text-[#D96B27]">{indiaFleetCount}</span>
-                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#FBF9F4]/85 mt-0.5">
+                <div className="p-3.5 rounded-2xl bg-[#F4F0E8]/10 border border-[#B88B4A]/35">
+                  <span className="font-mono-tech text-2xl font-bold text-[#C85A32]">{indiaFleetCount}</span>
+                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#F4F0E8]/85 mt-0.5">
                     India Fleet (IXB / NJP / Sikkim)
                   </p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FBF9F4]/10 border border-[#0D7A6F]/35">
-                  <span className="font-mono-tech text-2xl font-bold text-[#0D7A6F]">{bhutanFleetCount}</span>
-                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#FBF9F4]/85 mt-0.5">
+                <div className="p-3.5 rounded-2xl bg-[#F4F0E8]/10 border border-[#B88B4A]/35">
+                  <span className="font-mono-tech text-2xl font-bold text-[#B88B4A]">{bhutanFleetCount}</span>
+                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#F4F0E8]/85 mt-0.5">
                     Thimphu (Bhutan) Fleet
                   </p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#FBF9F4]/10 border border-[#0D7A6F]/35">
-                  <span className="font-mono-tech text-2xl font-bold text-[#D96B27]">24h+</span>
-                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#FBF9F4]/85 mt-0.5">
+                <div className="p-3.5 rounded-2xl bg-[#F4F0E8]/10 border border-[#B88B4A]/35">
+                  <span className="font-mono-tech text-2xl font-bold text-[#C85A32]">24h+</span>
+                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#F4F0E8]/85 mt-0.5">
                     100% Cancellation Refund
                   </p>
                 </div>
@@ -406,18 +406,18 @@ export const TaxiPage: React.FC = () => {
             </div>
 
             {/* Extracted Cross-Border (#15) 4-Path SVG <animateMotion> Corridor Map */}
-            <div className="lg:col-span-6 bg-[#0F2922]/90 rounded-[24px] p-5 border border-[#0D7A6F]/35 max-w-full overflow-hidden">
+            <div className="lg:col-span-6 bg-[#162620]/90 rounded-[24px] p-5 border border-[#B88B4A]/35 max-w-full overflow-hidden">
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold">
+                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] font-bold">
                   CORRIDOR ROUTE MAP (ILLUSTRATIVE) · IXB / NJP → SIKKIM &amp; BHUTAN
                 </span>
-                <span className="font-mono-tech text-xs text-[#D96B27] flex items-center gap-1.5 font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-[#D96B27]" />
+                <span className="font-mono-tech text-xs text-[#C85A32] flex items-center gap-1.5 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-[#C85A32]" />
                   4 Primary Hill Corridors
                 </span>
               </div>
 
-              <svg viewBox="0 0 600 300" className="w-full h-auto rounded-xl bg-[#0F2922] border border-[#0D7A6F]/20" role="img" aria-label="Illustrative corridor map from Bagdogra and NJP to Darjeeling, Gangtok, Lachung, and Bhutan">
+              <svg viewBox="0 0 600 300" className="w-full h-auto rounded-xl bg-[#162620] border border-[#162620]/12" role="img" aria-label="Illustrative corridor map from Bagdogra and NJP to Darjeeling, Gangtok, Lachung, and Bhutan">
                 <defs>
                   <linearGradient id="routeStroke" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#D96B27" stopOpacity="0.45" />
@@ -520,24 +520,24 @@ export const TaxiPage: React.FC = () => {
 
         {/* MotionSites Cross-Border (#15) Section 2: Info Card with World Map & SVG Dynamic Routing */}
         <section
-          className="rounded-[32px] p-8 sm:p-14 mb-12 text-[#14211D] relative overflow-hidden shadow-xl border border-[#0D7A6F]/25"
+          className="rounded-[32px] p-8 sm:p-14 mb-12 text-[#162620] relative overflow-hidden shadow-xl border border-[#162620]/14"
           style={{
             background: 'linear-gradient(135deg, #F3EFE6 0%, #E2DBD0 48%, #F3EFE6 100%)'
           }}
         >
           <div className="relative z-10 max-w-xl mb-8">
-            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-[#0D7A6F] block mb-1 font-bold">
+            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-[#B88B4A] block mb-1 font-bold">
               CROSS-BORDER LOGISTICS &amp; TRANSIT
             </span>
-            <h2 className="font-serif-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-[#14211D] leading-[0.92]">
+            <h2 className="font-serif-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-[#162620] leading-[0.92]">
               MOUNTAIN CORRIDORS
             </h2>
-            <p className="text-lg sm:text-xl text-[#14211D] mt-2 font-medium">
+            <p className="text-lg sm:text-xl text-[#162620] mt-2 font-medium">
               High-clearance 4WD traction · Hill-certified mountain chauffeurs.
             </p>
           </div>
 
-          <div className="relative aspect-[435/220] sm:aspect-[435/190] w-full max-w-5xl mx-auto rounded-2xl overflow-hidden bg-white/45 backdrop-blur-sm border border-[#14211D]/15 my-4 shadow-lg">
+          <div className="relative aspect-[435/220] sm:aspect-[435/190] w-full max-w-5xl mx-auto rounded-2xl overflow-hidden bg-white/45 backdrop-blur-sm border border-[#162620]/14 my-4 shadow-lg">
             <img
               src="/media/cross-border/03_prompt_asset_b6d561167283e799453232309bd13dd78b2d1afa.png"
               alt="Regional transit network backdrop connecting Bagdogra, Sikkim, Darjeeling, and Bhutan"
@@ -603,26 +603,26 @@ export const TaxiPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#14211D]/20">
             <div>
-              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#14211D] block leading-none">
+              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#162620] block leading-none">
                 {indiaFleetCount} India · {bhutanFleetCount} Bhutan
               </span>
-              <p className="text-sm sm:text-base text-[#14211D] font-medium mt-1 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#162620] font-medium mt-1 leading-relaxed">
                 17 mountain vehicles across Bagdogra (IXB), Siliguri, Darjeeling, Gangtok &amp; Thimphu
               </p>
             </div>
             <div>
-              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#14211D] block leading-none">
+              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#162620] block leading-none">
                 14,140 FT
               </span>
-              <p className="text-sm sm:text-base text-[#14211D] font-medium mt-1 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#162620] font-medium mt-1 leading-relaxed">
                 Highest motorable pass corridors · Nathula, Zero Point &amp; Zuluk Loops
               </p>
             </div>
             <div>
-              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#14211D] block leading-none">
+              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#162620] block leading-none">
                 100%
               </span>
-              <p className="text-sm sm:text-base text-[#14211D] font-medium mt-1 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#162620] font-medium mt-1 leading-relaxed">
                 Full cancellation refund · For notices 24+ hours before dispatch
               </p>
             </div>
@@ -636,13 +636,13 @@ export const TaxiPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left 7 Columns: All 17 Fleet Vehicles */}
           <div className="lg:col-span-7 space-y-6">
-            <h2 className="font-serif-display text-3xl sm:text-4xl text-[#14211D]">All 17 Mountain Fleet Vehicles</h2>
-            <div className="bg-[#F3EFE6] rounded-2xl p-5 border border-[#0D7A6F]/25 space-y-4">
+            <h2 className="font-serif-display text-3xl sm:text-4xl text-[#162620]">All 17 Mountain Fleet Vehicles</h2>
+            <div className="bg-[#FAF8F3] rounded-2xl p-5 border border-[#162620]/14 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D]/85 font-semibold">
+                <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620]/85 font-semibold">
                   Filter by Seating Category:
                 </span>
-                <span className="font-mono-tech text-xs sm:text-sm font-bold text-[#0D7A6F]">
+                <span className="font-mono-tech text-xs sm:text-sm font-bold text-[#B88B4A]">
                   Showing {filteredTaxis.length} of {TAXIS.length} Vehicles ({indiaFleetCount} India · {bhutanFleetCount} Bhutan)
                 </span>
               </div>
@@ -654,16 +654,16 @@ export const TaxiPage: React.FC = () => {
                     onClick={() => setSelectedCategory(cat)}
                     className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs sm:text-sm font-semibold transition cursor-pointer ${
                       selectedCategory === cat
-                        ? 'bg-[#0D7A6F] text-[#FBF9F4] font-bold shadow-sm'
-                        : 'bg-[#FBF9F4] text-[#14211D] border border-[#0D7A6F]/20 hover:bg-[#F3EFE6]'
+                        ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
+                        : 'bg-[#F4F0E8] text-[#162620] border border-[#162620]/12 hover:bg-[#FAF8F3]'
                     }`}
                   >
                     {cat}
                   </button>
                 ))}
               </div>
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0D7A6F]/15">
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#14211D]/80 font-semibold">Operating Hub:</span>
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#162620]/10">
+                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#162620]/80 font-semibold">Operating Hub:</span>
                 {hubs.map((h) => (
                   <button
                     key={h}
@@ -671,8 +671,8 @@ export const TaxiPage: React.FC = () => {
                     onClick={() => setSelectedHub(h)}
                     className={`min-h-[44px] px-3.5 py-2 rounded-xl font-mono-tech text-xs sm:text-sm font-semibold transition cursor-pointer ${
                       selectedHub === h
-                        ? 'bg-[#D96B27] text-[#FBF9F4] font-bold'
-                        : 'bg-[#FBF9F4] text-[#14211D]/80 border border-[#0D7A6F]/20 hover:bg-[#F3EFE6]'
+                        ? 'bg-[#C85A32] text-[#F4F0E8] font-bold'
+                        : 'bg-[#F4F0E8] text-[#162620]/80 border border-[#162620]/12 hover:bg-[#FAF8F3]'
                     }`}
                   >
                     {h}
@@ -694,16 +694,16 @@ export const TaxiPage: React.FC = () => {
                     key={v.id}
                     data-vehicle-card={v.id}
                     onClick={() => setSelectedVehicleId(v.id)}
-                    className={`rounded-[24px] bg-[#FBF9F4] border-2 transition-all cursor-pointer flex flex-col justify-between overflow-hidden ${
+                    className={`rounded-[24px] bg-[#F4F0E8] border-2 transition-all cursor-pointer flex flex-col justify-between overflow-hidden ${
                       isSelected
                         ? 'border-[#0D7A6F] ring-4 ring-[#0D7A6F]/20 shadow-xl'
-                        : 'border-[#14211D]/12 hover:border-[#0D7A6F]/50 hover:shadow-md'
+                        : 'border-[#162620]/14 hover:border-[#0D7A6F]/50 hover:shadow-md'
                     }`}
                   >
                     <div>
-                      <div className={`relative p-5 bg-gradient-to-br ${meta.cardGradient} text-[#FBF9F4] flex flex-col justify-between overflow-hidden`}>
+                      <div className={`relative p-5 bg-gradient-to-br ${meta.cardGradient} text-[#F4F0E8] flex flex-col justify-between overflow-hidden`}>
                         <div className="flex items-center justify-between gap-2 mb-3 pr-12">
-                          <span className="px-2.5 py-1 rounded-md bg-[#FBF9F4]/15 backdrop-blur-md text-[#FBF9F4] font-mono-tech text-xs uppercase tracking-wider font-medium">
+                          <span className="px-2.5 py-1 rounded-md bg-[#F4F0E8]/15 backdrop-blur-md text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider font-medium">
                             #{v.id} · {v.hub}
                           </span>
                           <span className={`px-2.5 py-0.5 rounded-full border font-mono-tech text-xs uppercase font-semibold ${meta.badgeColor}`}>
@@ -713,18 +713,18 @@ export const TaxiPage: React.FC = () => {
 
                         <div className="py-2 flex items-center justify-between gap-4">
                           <div>
-                            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold block">
+                            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] font-bold block">
                               {v.make} · {v.year}
                             </span>
-                            <h3 className="font-serif-display text-2xl text-[#FBF9F4] font-medium tracking-tight mt-0.5">
+                            <h3 className="font-serif-display text-2xl text-[#F4F0E8] font-medium tracking-tight mt-0.5">
                               {v.name}
                             </h3>
-                            <span className="text-xs sm:text-[13px] font-mono-tech text-[#D96B27] mt-1 block font-medium">
+                            <span className="text-xs sm:text-[13px] font-mono-tech text-[#C85A32] mt-1 block font-medium">
                               {meta.terrainTag} · {v.region === 'Bhutan' ? 'Thimphu Hub' : 'India Fleet'}
                             </span>
                           </div>
-                          <div className="w-12 h-12 rounded-xl bg-[#FBF9F4]/10 border border-[#0D7A6F]/40 flex items-center justify-center shrink-0">
-                            <CategoryIcon className="w-6 h-6 text-[#D96B27]" />
+                          <div className="w-12 h-12 rounded-xl bg-[#F4F0E8]/10 border border-[#0D7A6F]/40 flex items-center justify-center shrink-0">
+                            <CategoryIcon className="w-6 h-6 text-[#C85A32]" />
                           </div>
                         </div>
 
@@ -744,7 +744,7 @@ export const TaxiPage: React.FC = () => {
                             setTick((t) => t + 1);
                           }}
                           className={`absolute top-4 right-4 w-11 h-11 rounded-full flex items-center justify-center transition cursor-pointer ${
-                            saved ? 'bg-[#D96B27] text-[#FBF9F4]' : 'bg-[#FBF9F4]/15 text-[#FBF9F4] hover:bg-[#FBF9F4]/25'
+                            saved ? 'bg-[#C85A32] text-[#F4F0E8]' : 'bg-[#F4F0E8]/15 text-[#F4F0E8] hover:bg-[#F4F0E8]/25'
                           }`}
                           aria-label="Save vehicle"
                         >
@@ -753,17 +753,17 @@ export const TaxiPage: React.FC = () => {
                       </div>
 
                       <div className="p-5 space-y-3">
-                        <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#14211D] font-mono-tech font-medium">
+                        <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#162620] font-mono-tech font-medium">
                           <span className="inline-flex items-center gap-1">
-                            <Users className="w-4 h-4 text-[#0D7A6F]" />
+                            <Users className="w-4 h-4 text-[#B88B4A]" />
                             {v.seats} Seats
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            <Briefcase className="w-4 h-4 text-[#D96B27]" />
+                            <Briefcase className="w-4 h-4 text-[#C85A32]" />
                             {v.bags} Bags
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            <Wind className="w-4 h-4 text-[#0D7A6F]" />
+                            <Wind className="w-4 h-4 text-[#B88B4A]" />
                             {v.ac ? 'AC' : 'Non-AC'}
                           </span>
                         </div>
@@ -772,7 +772,7 @@ export const TaxiPage: React.FC = () => {
                           {v.features.map((f) => (
                             <span
                               key={f}
-                              className="px-2.5 py-1 rounded-md bg-[#F3EFE6] border border-[#0D7A6F]/20 text-xs sm:text-[13px] text-[#14211D]"
+                              className="px-2.5 py-1 rounded-md bg-[#FAF8F3] border border-[#162620]/12 text-xs sm:text-[13px] text-[#162620]"
                             >
                               {f}
                             </span>
@@ -781,13 +781,13 @@ export const TaxiPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="px-5 py-3.5 bg-[#F3EFE6] border-t border-[#0D7A6F]/20 flex items-center justify-between gap-2">
+                    <div className="px-5 py-3.5 bg-[#FAF8F3] border-t border-[#162620]/12 flex items-center justify-between gap-2">
                       <div>
-                        <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold block">Mountain Cab</span>
-                        <span className="font-mono-tech text-sm sm:text-base font-bold text-[#14211D]">
+                        <span className="font-mono-tech text-xs uppercase text-[#B88B4A] font-bold block">Mountain Cab</span>
+                        <span className="font-mono-tech text-sm sm:text-base font-bold text-[#162620]">
                           Verified Fleet Dispatch
                         </span>
-                        <span className="font-mono-tech text-xs text-[#14211D]/75 block">
+                        <span className="font-mono-tech text-xs text-[#162620]/75 block">
                           Custom route quote on request
                         </span>
                       </div>
@@ -803,7 +803,7 @@ export const TaxiPage: React.FC = () => {
                               priceLabel: 'Verified Fleet Dispatch'
                             });
                           }}
-                          className="min-h-[44px] px-4 py-2 rounded-full bg-[#D96B27] text-[#FBF9F4] font-mono-tech text-xs sm:text-sm uppercase font-bold hover:brightness-110 transition cursor-pointer"
+                          className="min-h-[44px] px-4 py-2 rounded-full bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs sm:text-sm uppercase font-bold hover:brightness-110 transition cursor-pointer"
                         >
                           Quick Quote
                         </button>
@@ -817,34 +817,34 @@ export const TaxiPage: React.FC = () => {
 
           {/* Right 5 Columns: Taxi Booking Form & Live Fare Calculator */}
           <div className="lg:col-span-5">
-            <div className="sticky top-28 bg-[#FBF9F4] rounded-[28px] p-6 sm:p-8 border-2 border-[#0D7A6F]/30 shadow-xl space-y-5">
+            <div className="sticky top-28 bg-[#F4F0E8] rounded-[28px] p-6 sm:p-8 border-2 border-[#B88B4A]/30 shadow-xl space-y-5">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold block">
+                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] font-bold block">
                     TAXI DISPATCH &amp; ROUTE PLANNER
                   </span>
                   <span className={`px-2.5 py-0.5 rounded-full border font-mono-tech text-xs uppercase font-bold ${activeMeta.badgeColor}`}>
                     {activeMeta.badgeText}
                   </span>
                 </div>
-                <h2 className="font-serif-display text-2xl sm:text-3xl mt-1 text-[#14211D]">
+                <h2 className="font-serif-display text-2xl sm:text-3xl mt-1 text-[#162620]">
                   #{activeVehicle.id} {activeVehicle.name} ({activeVehicle.make} {activeVehicle.year})
                 </h2>
-                <p className="text-sm text-[#14211D]/80 mt-1 leading-relaxed">
+                <p className="text-sm text-[#162620]/80 mt-1 leading-relaxed">
                   Stationed Hub: <strong>{activeVehicle.hub}</strong> ({activeVehicle.region}) · {activeVehicle.seats} Seats ·{' '}
                   {activeVehicle.bags} Bags · {activeVehicle.ac ? 'Climate Controlled AC' : 'Hill Spec Non-AC'} ·{' '}
-                  <span className="text-[#0D7A6F] font-semibold">{activeMeta.terrainTag}</span>
+                  <span className="text-[#B88B4A] font-semibold">{activeMeta.terrainTag}</span>
                 </p>
               </div>
 
               {submittedTaxiBooking ? (
                 <div className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#0D7A6F]">
-                    <div className="flex items-center gap-2 text-[#0D7A6F] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
+                  <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#0D7A6F]">
+                    <div className="flex items-center gap-2 text-[#B88B4A] font-mono-tech text-xs sm:text-sm uppercase font-bold mb-1">
                       <ShieldCheck className="w-4 h-4" />
                       Enquiry received — Reference #{submittedTaxiBooking.id}
                     </div>
-                    <p className="text-sm text-[#14211D] leading-relaxed">
+                    <p className="text-sm text-[#162620] leading-relaxed">
                       Your transfer request for <strong>{activeVehicle.name}</strong> from <strong>{pickupLocation}</strong>{' '}
                       to <strong>{dropDestination}</strong> is safely logged in our Bagdogra dispatch records.
                       Connect with our operations desk on WhatsApp for live vehicle confirmation and driver roster details.
@@ -929,13 +929,13 @@ export const TaxiPage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX"
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 text-sm sm:text-base text-[#14211D]"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5 pt-1">
-                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] block font-bold">
+                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] block font-bold">
                       Quick Mountain Corridor Presets (Updates Both Pickup &amp; Drop):
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -953,7 +953,7 @@ export const TaxiPage: React.FC = () => {
                             setPickupLocation(c.pickup);
                             setDropDestination(c.drop);
                           }}
-                          className="min-h-[44px] px-3 py-2 rounded-xl bg-[#F3EFE6] hover:bg-[#0D7A6F] hover:text-[#FBF9F4] text-xs sm:text-sm font-mono-tech font-semibold text-[#14211D] border border-[#0D7A6F]/25 transition-colors cursor-pointer"
+                          className="min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF8F3] hover:bg-[#162620] hover:text-[#F4F0E8] text-xs sm:text-sm font-mono-tech font-semibold text-[#162620] border border-[#162620]/14 transition-colors cursor-pointer"
                         >
                           {c.label}
                         </button>
@@ -963,14 +963,14 @@ export const TaxiPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="pickup-location-select" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] font-bold mb-1">
+                      <label htmlFor="pickup-location-select" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Pickup Location *
                       </label>
                       <select
                         id="pickup-location-select"
                         value={pickupLocation}
                         onChange={(e) => handlePickupChange(e.target.value)}
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 text-xs sm:text-sm text-[#14211D] font-medium"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-xs sm:text-sm text-[#162620] font-medium"
                       >
                         {PUBLISHED_HUBS.map((hub) => (
                           <option key={hub} value={hub}>
@@ -980,14 +980,14 @@ export const TaxiPage: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="drop-destination-select" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] font-bold mb-1">
+                      <label htmlFor="drop-destination-select" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Drop Destination *
                       </label>
                       <select
                         id="drop-destination-select"
                         value={dropDestination}
                         onChange={(e) => handleDropChange(e.target.value)}
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 text-xs sm:text-sm text-[#14211D] font-medium"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-xs sm:text-sm text-[#162620] font-medium"
                       >
                         {PUBLISHED_HUBS.map((hub) => (
                           <option key={hub} value={hub}>
@@ -1000,7 +1000,7 @@ export const TaxiPage: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="taxi-pickup-date-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] font-bold mb-1">
+                      <label htmlFor="taxi-pickup-date-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Pickup Date *
                       </label>
                       <input
@@ -1009,11 +1009,11 @@ export const TaxiPage: React.FC = () => {
                         required
                         value={pickupDate}
                         onChange={(e) => setPickupDate(e.target.value)}
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 text-sm sm:text-base text-[#14211D]"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="taxi-pickup-time-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] font-bold mb-1">
+                      <label htmlFor="taxi-pickup-time-input" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Pickup Time *
                       </label>
                       <input
@@ -1022,14 +1022,14 @@ export const TaxiPage: React.FC = () => {
                         required
                         value={pickupTime}
                         onChange={(e) => setPickupTime(e.target.value)}
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 text-sm sm:text-base text-[#14211D]"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="taxi-passengers-input" className="block font-mono-tech text-xs uppercase tracking-wider text-[#14211D] font-bold mb-1">
+                      <label htmlFor="taxi-passengers-input" className="block font-mono-tech text-xs uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Passengers (Max {activeVehicle.seats})
                       </label>
                       <input
@@ -1042,11 +1042,11 @@ export const TaxiPage: React.FC = () => {
                         onChange={(e) =>
                           setPassengers(Math.max(1, Math.min(activeVehicle.seats, parseInt(e.target.value, 10) || 1)))
                         }
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 text-sm sm:text-base font-mono-tech text-[#14211D] font-medium"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-sm sm:text-base font-mono-tech text-[#162620] font-medium"
                       />
                     </div>
                     <div>
-                      <label htmlFor="taxi-luggage-input" className="block font-mono-tech text-xs uppercase tracking-wider text-[#14211D] font-bold mb-1">
+                      <label htmlFor="taxi-luggage-input" className="block font-mono-tech text-xs uppercase tracking-wider text-[#162620] font-bold mb-1">
                         Luggage (Max {activeVehicle.bags})
                       </label>
                       <input
@@ -1059,7 +1059,7 @@ export const TaxiPage: React.FC = () => {
                         onChange={(e) =>
                           setLuggageBags(Math.max(0, Math.min(activeVehicle.bags, parseInt(e.target.value, 10) || 0)))
                         }
-                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 text-sm sm:text-base font-mono-tech text-[#14211D] font-medium"
+                        className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-sm sm:text-base font-mono-tech text-[#162620] font-medium"
                       />
                     </div>
                   </div>
@@ -1098,7 +1098,7 @@ export const TaxiPage: React.FC = () => {
                   )}
 
                   <div>
-                    <label htmlFor="taxi-flight-route-notes" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#14211D] font-bold mb-1">
+                    <label htmlFor="taxi-flight-route-notes" className="block font-mono-tech text-xs sm:text-sm uppercase tracking-wider text-[#162620] font-bold mb-1">
                       Flight / Train Number or Custom Route Details
                     </label>
                     <input
@@ -1108,14 +1108,14 @@ export const TaxiPage: React.FC = () => {
                       value={routeNotes}
                       onChange={(e) => setRouteNotes(e.target.value)}
                       placeholder="Specify flight IXB / NJP train arrival or multi-stop sightseeing plan..."
-                      className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#F3EFE6] border border-[#0D7A6F]/30 text-sm sm:text-base text-[#14211D]"
+                      className="w-full min-h-[46px] px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
                     />
                   </div>
 
                   {/* Hub Mismatch Advisory */}
                   {isVehicleMismatched && (
-                    <div className="p-3.5 rounded-2xl bg-[#FFF3EE] border border-[#D96B27] text-[#14211D] text-xs sm:text-sm space-y-1">
-                      <div className="flex items-center gap-1.5 text-[#D96B27] font-mono-tech font-bold text-xs uppercase">
+                    <div className="p-3.5 rounded-2xl bg-[#FFF3EE] border border-[#D96B27] text-[#162620] text-xs sm:text-sm space-y-1">
+                      <div className="flex items-center gap-1.5 text-[#C85A32] font-mono-tech font-bold text-xs uppercase">
                         <Info className="w-4 h-4" />
                         <span>Regional Hub Restriction (Thimphu Bhutan Fleet)</span>
                       </div>
@@ -1126,36 +1126,36 @@ export const TaxiPage: React.FC = () => {
                   )}
 
                   {/* Fleet Specification Box */}
-                  <div className="p-4 rounded-2xl bg-[#0F2922] text-[#FBF9F4] space-y-2.5 border border-[#0D7A6F]/40">
+                  <div className="p-4 rounded-2xl bg-[#162620] text-[#F4F0E8] space-y-2.5 border border-[#0D7A6F]/40">
                     <div className="flex items-center justify-between text-xs sm:text-sm font-mono-tech">
-                      <span className="text-[#FBF9F4]/75">Fleet Category</span>
-                      <span className="font-bold text-[#D96B27]">{activeVehicle.make} {activeVehicle.year}</span>
+                      <span className="text-[#F4F0E8]/75">Fleet Category</span>
+                      <span className="font-bold text-[#C85A32]">{activeVehicle.make} {activeVehicle.year}</span>
                     </div>
                     <div className="flex items-center justify-between text-xs sm:text-sm font-mono-tech">
-                      <span className="text-[#FBF9F4]/75">Seating &amp; Capacity</span>
-                      <span className="text-[#0D7A6F]">{activeVehicle.seats} Seats · {activeVehicle.bags} Bags · {activeVehicle.ac ? 'AC' : 'Non-AC'}</span>
+                      <span className="text-[#F4F0E8]/75">Seating &amp; Capacity</span>
+                      <span className="text-[#B88B4A]">{activeVehicle.seats} Seats · {activeVehicle.bags} Bags · {activeVehicle.ac ? 'AC' : 'Non-AC'}</span>
                     </div>
                     <div className="flex items-center justify-between text-xs sm:text-sm font-mono-tech">
-                      <span className="text-[#FBF9F4]/75">Corridor Transit</span>
-                      <span className="text-[#FBF9F4]">{routeInfo.label}</span>
+                      <span className="text-[#F4F0E8]/75">Corridor Transit</span>
+                      <span className="text-[#F4F0E8]">{routeInfo.label}</span>
                     </div>
 
                     <div className="pt-2 border-t border-[#FBF9F4]/15 flex items-center justify-between gap-2">
-                      <span className="font-mono-tech text-xs uppercase tracking-wider text-[#0D7A6F] font-bold">
+                      <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] font-bold">
                         Dispatch Status
                       </span>
-                      <span className="font-mono-tech text-lg sm:text-xl font-bold text-[#FBF9F4] text-right">
+                      <span className="font-mono-tech text-lg sm:text-xl font-bold text-[#F4F0E8] text-right">
                         Route Quote on Request
                       </span>
                     </div>
-                    <p className="text-xs text-[#FBF9F4]/75 leading-relaxed pt-1 flex items-start gap-1.5 border-t border-[#FBF9F4]/10 mt-1">
-                      <Info className="w-4 h-4 text-[#D96B27] shrink-0 mt-0.5" />
+                    <p className="text-xs text-[#F4F0E8]/75 leading-relaxed pt-1 flex items-start gap-1.5 border-t border-[#FBF9F4]/10 mt-1">
+                      <Info className="w-4 h-4 text-[#C85A32] shrink-0 mt-0.5" />
                       <span>{routeInfo.notes}</span>
                     </p>
                   </div>
 
                   {taxiBookingError && (
-                    <div role="alert" className="p-3.5 rounded-xl bg-[#FFF1F0] border border-[#D9383A] text-xs sm:text-sm font-medium text-[#14211D]">
+                    <div role="alert" className="p-3.5 rounded-xl bg-[#FFF1F0] border border-[#D9383A] text-xs sm:text-sm font-medium text-[#162620]">
                       <div className="font-bold text-[#D9383A] mb-1">Transfer Request Incomplete</div>
                       <p>{taxiBookingError}</p>
                     </div>
@@ -1166,7 +1166,7 @@ export const TaxiPage: React.FC = () => {
                     disabled={isVehicleMismatched || isSubmitting}
                     className={`w-full min-h-[48px] py-3.5 px-6 rounded-full transition-all font-mono-tech text-xs sm:text-sm uppercase tracking-widest font-bold shadow-lg flex items-center justify-center gap-2 ${
                       isVehicleMismatched || isSubmitting
-                        ? 'bg-[#14211D]/20 text-[#14211D]/45 cursor-not-allowed'
+                        ? 'bg-[#162620]/20 text-[#162620]/45 cursor-not-allowed'
                         : 'btn-himalayan-coral cursor-pointer'
                     }`}
                   >
@@ -1187,93 +1187,93 @@ export const TaxiPage: React.FC = () => {
 
         {/* Real-World Mountain Transit Warnings & Operational Realities */}
         <section className="pt-14 pb-2" aria-labelledby="mountain-transit-advisory-title">
-          <div className="rounded-3xl bg-[#0F2922] text-[#FBF9F4] p-6 sm:p-10 border border-[#0D7A6F]/30 shadow-2xl relative overflow-hidden">
+          <div className="rounded-3xl bg-[#162620] text-[#F4F0E8] p-6 sm:p-10 border border-[#B88B4A]/30 shadow-2xl relative overflow-hidden">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#FBF9F4]/15">
               <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D96B27]/20 border border-[#D96B27]/40 text-[#D96B27] font-mono-tech text-xs uppercase tracking-wider font-semibold mb-2">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C85A32]/20 border border-[#D96B27]/40 text-[#C85A32] font-mono-tech text-xs uppercase tracking-wider font-semibold mb-2">
                   <AlertTriangle className="w-3.5 h-3.5" /> High-Altitude Safety &amp; Corridor Protocols
                 </span>
-                <h2 id="mountain-transit-advisory-title" className="font-serif-display text-2xl sm:text-4xl text-[#FBF9F4] leading-tight">
+                <h2 id="mountain-transit-advisory-title" className="font-serif-display text-2xl sm:text-4xl text-[#F4F0E8] leading-tight">
                   Real-World Mountain Transit Realities
                 </h2>
-                <p className="text-xs sm:text-sm text-[#FBF9F4]/80 mt-1 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#F4F0E8]/80 mt-1 max-w-2xl leading-relaxed">
                   Himalayan travel differs fundamentally from plains highway driving. Our Bagdogra operations desk enforces these mandatory safety buffers across all chauffeured fleet transfers.
                 </p>
               </div>
-              <span className="font-mono-tech text-xs text-[#0D7A6F] bg-[#FBF9F4]/10 px-3.5 py-1.5 rounded-full self-start md:self-auto font-semibold">
+              <span className="font-mono-tech text-xs text-[#B88B4A] bg-[#F4F0E8]/10 px-3.5 py-1.5 rounded-full self-start md:self-auto font-semibold">
                 Updated Daily from BRO &amp; Sikkim Police Telemetry
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-8">
               {/* Card 1: Monsoon NH10 Landslide Protocol */}
-              <div className="p-5 rounded-2xl bg-[#14211D] border border-[#0D7A6F]/30 flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-[#162620] border border-[#B88B4A]/30 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#D96B27]/15 text-[#D96B27] flex items-center justify-center mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#C85A32]/15 text-[#C85A32] flex items-center justify-center mb-3">
                     <Compass className="w-5 h-5" />
                   </div>
-                  <h3 className="font-serif-display text-lg text-[#FBF9F4] font-bold mb-1.5">
+                  <h3 className="font-serif-display text-lg text-[#F4F0E8] font-bold mb-1.5">
                     Monsoon NH10 Landslide Protocols
                   </h3>
-                  <p className="text-xs text-[#FBF9F4]/80 leading-relaxed">
+                  <p className="text-xs text-[#F4F0E8]/80 leading-relaxed">
                     National Highway 10 along the Teesta gorge is susceptible to monsoon debris slips (June–September). During closures, our drivers automatically detour via alternate corridors (Lava–Algarah or Mongsong), adding <strong>2.5 to 4 hours</strong>. Plan buffer time accordingly.
                   </p>
                 </div>
-                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#D96B27]">
+                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#C85A32]">
                   Corridor: Siliguri ↔ Gangtok (Teesta)
                 </div>
               </div>
 
               {/* Card 2: Airport Buffer */}
-              <div className="p-5 rounded-2xl bg-[#14211D] border border-[#0D7A6F]/30 flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-[#162620] border border-[#B88B4A]/30 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#0D7A6F]/20 text-[#0D7A6F] flex items-center justify-center mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#162620]/20 text-[#B88B4A] flex items-center justify-center mb-3">
                     <Clock className="w-5 h-5" />
                   </div>
-                  <h3 className="font-serif-display text-lg text-[#FBF9F4] font-bold mb-1.5">
+                  <h3 className="font-serif-display text-lg text-[#F4F0E8] font-bold mb-1.5">
                     90-Min Bagdogra (IXB) Buffer
                   </h3>
-                  <p className="text-xs text-[#FBF9F4]/80 leading-relaxed">
+                  <p className="text-xs text-[#F4F0E8]/80 leading-relaxed">
                     For outbound flights from Bagdogra Airport (IXB), always depart hill stations (Gangtok, Pelling, Darjeeling) at least <strong>5.5 to 6.5 hours</strong> before departure. Airport entry queues and Siliguri junction bottlenecks require arrival at IXB 90 minutes before domestic boarding.
                   </p>
                 </div>
-                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#0D7A6F]">
+                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#B88B4A]">
                   Mandatory Return Flight Departure Rule
                 </div>
               </div>
 
               {/* Card 3: Bhutan Cross-Border Handover */}
-              <div className="p-5 rounded-2xl bg-[#14211D] border border-[#0D7A6F]/30 flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-[#162620] border border-[#B88B4A]/30 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#D96B27]/15 text-[#D96B27] flex items-center justify-center mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#C85A32]/15 text-[#C85A32] flex items-center justify-center mb-3">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
-                  <h3 className="font-serif-display text-lg text-[#FBF9F4] font-bold mb-1.5">
+                  <h3 className="font-serif-display text-lg text-[#F4F0E8] font-bold mb-1.5">
                     Bhutan Border Vehicle Transfer
                   </h3>
-                  <p className="text-xs text-[#FBF9F4]/80 leading-relaxed">
+                  <p className="text-xs text-[#F4F0E8]/80 leading-relaxed">
                     Per Royal Government of Bhutan transit regulations, Indian commercial cabs (WB/SK plates) cannot operate inland circuits past Phuentsholing/Jaigaon. All Bhutan journeys involve a seamless handover at the border to our licensed Bhutanese tourist vehicles (BP plates) with certified guides.
                   </p>
                 </div>
-                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#D96B27]">
+                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#C85A32]">
                   Phuentsholing Border Roster Protocol
                 </div>
               </div>
 
               {/* Card 4: North Sikkim Checkpoint Cutoffs */}
-              <div className="p-5 rounded-2xl bg-[#14211D] border border-[#0D7A6F]/30 flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-[#162620] border border-[#B88B4A]/30 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#0D7A6F]/20 text-[#0D7A6F] flex items-center justify-center mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#162620]/20 text-[#B88B4A] flex items-center justify-center mb-3">
                     <AlertTriangle className="w-5 h-5" />
                   </div>
-                  <h3 className="font-serif-display text-lg text-[#FBF9F4] font-bold mb-1.5">
+                  <h3 className="font-serif-display text-lg text-[#F4F0E8] font-bold mb-1.5">
                     Checkpoint Cutoffs &amp; 4WD Rule
                   </h3>
-                  <p className="text-xs text-[#FBF9F4]/80 leading-relaxed">
+                  <p className="text-xs text-[#F4F0E8]/80 leading-relaxed">
                     North Sikkim military checkpoints (Chungthang/Mangan) close for upward tourist movement after <strong>2:00 PM</strong> for safety. High-altitude sectors (Nathula at 14,140 ft, Gurudongmar at 17,800 ft) are operated exclusively with 4WD or heavy-duty hill-rated vehicles (Innova, Scorpio, Bolero).
                   </p>
                 </div>
-                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#0D7A6F]">
+                <div className="pt-4 mt-4 border-t border-[#FBF9F4]/10 text-[11px] font-mono-tech text-[#B88B4A]">
                   Army Checkpoint &amp; Pass Safety
                 </div>
               </div>
@@ -1283,33 +1283,33 @@ export const TaxiPage: React.FC = () => {
 
         {/* Connected Packages, Hotels, Destinations & Planner Links */}
         <section className="pt-16">
-          <div className="rounded-3xl bg-[#F3EFE6] border-2 border-[#0D7A6F]/25 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link to="/packages" className="p-4 rounded-2xl bg-[#FBF9F4] border border-[#0D7A6F]/20 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
+          <div className="rounded-3xl bg-[#FAF8F3] border-2 border-[#162620]/14 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Link to="/packages" className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#162620]/12 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
               <div>
-                <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold">16 Tour Circuits</span>
-                <h3 className="font-serif-display text-xl text-[#14211D] mt-1">All-Inclusive Tour Packages</h3>
-                <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 leading-relaxed">Packages with dedicated mountain vehicle, stays, and MAP meals included.</p>
+                <span className="font-mono-tech text-xs uppercase text-[#B88B4A] font-bold">16 Tour Circuits</span>
+                <h3 className="font-serif-display text-xl text-[#162620] mt-1">All-Inclusive Tour Packages</h3>
+                <p className="text-xs sm:text-sm text-[#162620]/80 mt-1 leading-relaxed">Packages with dedicated mountain vehicle, stays, and MAP meals included.</p>
               </div>
             </Link>
-            <Link to="/destinations" className="p-4 rounded-2xl bg-[#FBF9F4] border border-[#0D7A6F]/20 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
+            <Link to="/destinations" className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#162620]/12 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
               <div>
-                <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold">15 Destinations</span>
-                <h3 className="font-serif-display text-xl text-[#14211D] mt-1">Himalayan Route Guides</h3>
-                <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 leading-relaxed">Check distances, altitudes, and permit guidelines for Sikkim, Darjeeling &amp; Bhutan.</p>
+                <span className="font-mono-tech text-xs uppercase text-[#B88B4A] font-bold">15 Destinations</span>
+                <h3 className="font-serif-display text-xl text-[#162620] mt-1">Himalayan Route Guides</h3>
+                <p className="text-xs sm:text-sm text-[#162620]/80 mt-1 leading-relaxed">Check distances, altitudes, and permit guidelines for Sikkim, Darjeeling &amp; Bhutan.</p>
               </div>
             </Link>
-            <Link to="/hotels" className="p-4 rounded-2xl bg-[#FBF9F4] border border-[#0D7A6F]/20 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
+            <Link to="/hotels" className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#162620]/12 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
               <div>
-                <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold">6 Partner Properties</span>
-                <h3 className="font-serif-display text-xl text-[#14211D] mt-1">Sikkim &amp; Darjeeling Stays</h3>
-                <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 leading-relaxed">Pair your airport cab transfer with hotels in Gangtok, Darjeeling, Pelling &amp; Namchi.</p>
+                <span className="font-mono-tech text-xs uppercase text-[#B88B4A] font-bold">6 Partner Properties</span>
+                <h3 className="font-serif-display text-xl text-[#162620] mt-1">Sikkim &amp; Darjeeling Stays</h3>
+                <p className="text-xs sm:text-sm text-[#162620]/80 mt-1 leading-relaxed">Pair your airport cab transfer with hotels in Gangtok, Darjeeling, Pelling &amp; Namchi.</p>
               </div>
             </Link>
-            <Link to="/contact" className="p-4 rounded-2xl bg-[#FBF9F4] border border-[#0D7A6F]/20 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
+            <Link to="/contact" className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#162620]/12 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
               <div>
-                <span className="font-mono-tech text-xs uppercase text-[#0D7A6F] font-bold">Direct Dispatch</span>
-                <h3 className="font-serif-display text-xl text-[#14211D] mt-1">Contact Bagdogra Desk</h3>
-                <p className="text-xs sm:text-sm text-[#14211D]/80 mt-1 leading-relaxed">Share your IXB flight or NJP train arrival details for pickup coordination.</p>
+                <span className="font-mono-tech text-xs uppercase text-[#B88B4A] font-bold">Direct Dispatch</span>
+                <h3 className="font-serif-display text-xl text-[#162620] mt-1">Contact Bagdogra Desk</h3>
+                <p className="text-xs sm:text-sm text-[#162620]/80 mt-1 leading-relaxed">Share your IXB flight or NJP train arrival details for pickup coordination.</p>
               </div>
             </Link>
           </div>

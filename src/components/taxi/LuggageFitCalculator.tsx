@@ -89,16 +89,16 @@ export const LuggageFitCalculator: React.FC = () => {
   }, [passengers, largeBags, terrain]);
 
   return (
-    <div className="rounded-3xl bg-[#0F2922] text-[#FBF9F4] p-6 sm:p-8 border border-[#0D7A6F]/30 shadow-2xl my-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#FBF9F4]/15">
+    <div className="rounded-3xl bg-[#162620] text-[#F4F0E8] p-6 sm:p-8 border border-[#B88B4A]/30 shadow-xl my-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/15">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D7A6F]/20 text-[#D96B27] font-mono-tech text-xs uppercase tracking-wider mb-2 font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B88B4A] font-mono-tech text-xs uppercase tracking-wider mb-2 font-bold">
             <Car className="w-3.5 h-3.5" /> Fleet Capacity &amp; Luggage Fit Guide
           </div>
-          <h3 className="font-serif-display text-2xl sm:text-3xl text-[#FBF9F4]">
+          <h3 className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8]">
             Find the Right Vehicle for Your Mountain Circuit
           </h3>
-          <p className="text-sm text-[#FBF9F4]/80 mt-1 max-w-xl">
+          <p className="text-sm text-[#F4F0E8]/80 mt-1 max-w-xl">
             Mountain roads require balancing passenger comfort, bag weight, and steep gradient clearance. Select your group size below for an instant recommendation.
           </p>
         </div>
@@ -108,152 +108,153 @@ export const LuggageFitCalculator: React.FC = () => {
         {/* Controls */}
         <div className="space-y-5 lg:col-span-1">
           <div>
-            <label className="block text-xs uppercase font-mono-tech tracking-wider text-[#D96B27] mb-2 font-bold">
-              1. Passenger Count: <span className="text-[#FBF9F4] text-sm">{passengers} Travellers</span>
+            <label className="block text-xs uppercase font-mono-tech text-[#B88B4A] tracking-wider mb-2">
+              Number of Passengers: <span className="text-[#F4F0E8] font-bold text-sm ml-1">{passengers} Adults/Kids</span>
             </label>
-            <div className="flex items-center gap-2">
-              {[1, 2, 4, 6, 8, 12].map((num) => (
-                <button
-                  key={num}
-                  type="button"
-                  onClick={() => setPassengers(num)}
-                  className={`min-h-[40px] flex-1 rounded-lg font-mono-tech text-xs font-bold transition-all cursor-pointer ${
-                    passengers === num
-                      ? 'bg-[#D96B27] text-[#0F2922] shadow-md'
-                      : 'bg-[#FBF9F4]/10 text-[#FBF9F4] hover:bg-[#FBF9F4]/20'
-                  }`}
-                >
-                  {num}{num === 12 ? '+' : ''}
-                </button>
-              ))}
+            <input
+              type="range"
+              min={1}
+              max={14}
+              value={passengers}
+              onChange={(e) => setPassengers(Number(e.target.value))}
+              className="w-full accent-[#C85A32] cursor-pointer"
+            />
+            <div className="flex justify-between text-[11px] font-mono-tech text-[#F4F0E8]/60 mt-1">
+              <span>1</span>
+              <span>4 (Family)</span>
+              <span>7 (MUV)</span>
+              <span>14 (Coach)</span>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs uppercase font-mono-tech tracking-wider text-[#D96B27] mb-2 font-bold">
-              2. Large Luggage / Suitcases: <span className="text-[#FBF9F4] text-sm">{largeBags} Bags</span>
+            <label className="block text-xs uppercase font-mono-tech text-[#B88B4A] tracking-wider mb-2">
+              Large Suitcases (Check-in 24"+): <span className="text-[#F4F0E8] font-bold text-sm ml-1">{largeBags} Bags</span>
             </label>
-            <div className="flex items-center gap-2">
-              {[1, 2, 3, 4, 6].map((num) => (
-                <button
-                  key={num}
-                  type="button"
-                  onClick={() => setLargeBags(num)}
-                  className={`min-h-[40px] flex-1 rounded-lg font-mono-tech text-xs font-bold transition-all cursor-pointer ${
-                    largeBags === num
-                      ? 'bg-[#D96B27] text-[#0F2922] shadow-md'
-                      : 'bg-[#FBF9F4]/10 text-[#FBF9F4] hover:bg-[#FBF9F4]/20'
-                  }`}
-                >
-                  {num}{num === 6 ? '+' : ''}
-                </button>
-              ))}
+            <input
+              type="range"
+              min={0}
+              max={12}
+              value={largeBags}
+              onChange={(e) => setLargeBags(Number(e.target.value))}
+              className="w-full accent-[#C85A32] cursor-pointer"
+            />
+            <div className="flex justify-between text-[11px] font-mono-tech text-[#F4F0E8]/60 mt-1">
+              <span>0 (Light)</span>
+              <span>4 (Standard)</span>
+              <span>8</span>
+              <span>12 (Heavy)</span>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs uppercase font-mono-tech tracking-wider text-[#D96B27] mb-2 font-bold">
-              3. Circuit Terrain
+            <label className="block text-xs uppercase font-mono-tech text-[#B88B4A] tracking-wider mb-2">
+              Intended Mountain Route:
             </label>
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => setTerrain('standard')}
-                className={`p-2 rounded-lg text-[11px] font-mono-tech uppercase font-bold text-center transition-all cursor-pointer ${
+                className={`p-2.5 rounded-xl border text-xs font-mono-tech uppercase transition cursor-pointer text-center ${
                   terrain === 'standard'
-                    ? 'bg-[#0D7A6F] text-[#FBF9F4]'
-                    : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#FBF9F4]/20'
+                    ? 'bg-[#C85A32] text-white border-[#C85A32] font-bold'
+                    : 'bg-white/10 text-[#F4F0E8]/80 border-white/15 hover:border-white/40'
                 }`}
               >
-                Paved Hills (Darjeeling)
+                Paved (Darj/Gangtok)
               </button>
               <button
                 type="button"
                 onClick={() => setTerrain('rugged')}
-                className={`p-2 rounded-lg text-[11px] font-mono-tech uppercase font-bold text-center transition-all cursor-pointer ${
+                className={`p-2.5 rounded-xl border text-xs font-mono-tech uppercase transition cursor-pointer text-center ${
                   terrain === 'rugged'
-                    ? 'bg-[#0D7A6F] text-[#FBF9F4]'
-                    : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#FBF9F4]/20'
+                    ? 'bg-[#C85A32] text-white border-[#C85A32] font-bold'
+                    : 'bg-white/10 text-[#F4F0E8]/80 border-white/15 hover:border-white/40'
                 }`}
               >
-                North Sikkim (Gurudongmar)
+                High Pass (N.Sikkim)
               </button>
               <button
                 type="button"
                 onClick={() => setTerrain('bhutan')}
-                className={`p-2 rounded-lg text-[11px] font-mono-tech uppercase font-bold text-center transition-all cursor-pointer ${
+                className={`p-2.5 rounded-xl border text-xs font-mono-tech uppercase transition cursor-pointer text-center ${
                   terrain === 'bhutan'
-                    ? 'bg-[#0D7A6F] text-[#FBF9F4]'
-                    : 'bg-[#FBF9F4]/10 text-[#FBF9F4]/80 hover:bg-[#FBF9F4]/20'
+                    ? 'bg-[#C85A32] text-white border-[#C85A32] font-bold'
+                    : 'bg-white/10 text-[#F4F0E8]/80 border-white/15 hover:border-white/40'
                 }`}
               >
-                Royal Bhutan (Overland)
+                Bhutan Cross-Border
               </button>
             </div>
           </div>
         </div>
 
-        {/* Recommended Vehicle Card */}
-        <div className="lg:col-span-2 rounded-2xl bg-[#0A1D18] p-5 sm:p-7 border border-[#0D7A6F]/40 flex flex-col justify-between">
+        {/* Dynamic Recommendation Card */}
+        <div className="lg:col-span-2 bg-[#FAF8F3] text-[#162620] rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-lg">
           <div>
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-              <span className="px-3 py-1 rounded-full bg-[#D96B27]/20 border border-[#D96B27]/40 text-[#D96B27] font-mono-tech text-xs font-bold uppercase tracking-wider">
-                Recommended Match
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#C85A32] font-bold">
+                OPTIMAL FLEET MATCH
               </span>
-              <span className="text-xs font-mono-tech text-[#FBF9F4]/70">
-                Ground Clearance: {recommendedVehicle.groundClearance}
+              <span className="px-3 py-1 rounded-full bg-[#162620] text-[#F4F0E8] font-mono-tech text-xs font-semibold">
+                {recommendedVehicle.category}
               </span>
             </div>
 
-            <h4 className="font-serif-display text-xl sm:text-2xl text-[#FBF9F4] font-bold">
+            <h4 className="font-serif-display text-2xl sm:text-3xl text-[#162620]">
               {recommendedVehicle.name}
             </h4>
-            <p className="text-xs sm:text-sm text-[#D96B27] font-medium mt-0.5">
+            <p className="text-xs sm:text-sm text-[#4E5A55] font-light mt-1">
               {recommendedVehicle.tagline}
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 p-3.5 rounded-xl bg-[#0F2922]/80 border border-[#FBF9F4]/10 text-xs font-mono-tech">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 p-4 rounded-xl bg-[#F4F0E8] border border-[#162620]/10 text-xs font-mono-tech">
               <div>
-                <span className="text-[#FBF9F4]/60 block text-[10px] uppercase">Passenger Seats</span>
-                <span className="text-base font-bold text-[#FBF9F4]">{recommendedVehicle.maxPassengers} Seats</span>
+                <span className="text-[#4E5A55] block">PASSENGERS</span>
+                <span className="font-bold text-[#162620] text-sm">Up to {recommendedVehicle.maxPassengers} Pax</span>
               </div>
               <div>
-                <span className="text-[#FBF9F4]/60 block text-[10px] uppercase">Luggage Capacity</span>
-                <span className="text-base font-bold text-[#FBF9F4]">{recommendedVehicle.maxLargeBags} Large + {recommendedVehicle.maxCabinBags} Cabin</span>
+                <span className="text-[#4E5A55] block">LUGGAGE CAPACITY</span>
+                <span className="font-bold text-[#162620] text-sm">{recommendedVehicle.maxLargeBags} Large + {recommendedVehicle.maxCabinBags} Cabin</span>
               </div>
-              <div className="col-span-2 sm:col-span-1">
-                <span className="text-[#FBF9F4]/60 block text-[10px] uppercase">Terrain Suitability</span>
-                <span className="text-xs font-semibold text-[#0D7A6F] block truncate">{recommendedVehicle.terrainSuitability}</span>
+              <div>
+                <span className="text-[#4E5A55] block">GROUND CLEARANCE</span>
+                <span className="font-bold text-[#162620] text-sm">{recommendedVehicle.groundClearance}</span>
               </div>
             </div>
 
-            <div className="space-y-1.5 mb-5">
-              {recommendedVehicle.features.map((feat, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-xs text-[#FBF9F4]/85">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>{feat}</span>
-                </div>
-              ))}
+            <div className="space-y-1.5 text-xs text-[#162620]/85">
+              <p className="font-mono-tech font-semibold text-[#162620]">Key Mountain Capabilities:</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {recommendedVehicle.features.map((f, i) => (
+                  <div key={i} className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#B88B4A] shrink-0" />
+                    <span>{f}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#FBF9F4]/10">
-            <span className="text-xs font-mono-tech text-[#FBF9F4]/70">
-              * Rates verified without hidden mountain surcharges.
-            </span>
+          <div className="pt-5 mt-5 border-t border-[#162620]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="text-xs text-[#4E5A55]">
+              <span className="font-mono-tech font-semibold text-[#162620]">Terrain Fit:</span> {recommendedVehicle.terrainSuitability}
+            </div>
+
             <button
               type="button"
-              onClick={() => {
+              onClick={() =>
                 openQuickEnquiry({
                   type: 'taxi',
-                  title: `Mountain Cab Hire: ${recommendedVehicle.name}`,
-                  notes: `Recommended vehicle for ${passengers} passengers & ${largeBags} suitcases (${terrain} terrain).`
-                });
-              }}
-              className="btn-himalayan-coral min-h-[44px] px-5 py-2.5 text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center gap-2 cursor-pointer shadow-md"
+                  title: recommendedVehicle.name,
+                  subtitle: `${recommendedVehicle.category} · ${passengers} Passengers · ${largeBags} Bags`,
+                  priceLabel: 'Chauffeured Transfer'
+                })
+              }
+              className="min-h-[42px] px-5 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition flex items-center gap-2 cursor-pointer shrink-0"
             >
-              <span>Enquire for This Vehicle</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Quote This Vehicle</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
