@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { Vector3, QuadraticBezierCurve3 } from 'three';
 import { DESTINATIONS, PACKAGES, DestinationItem, TourPackage } from '../../data/businessData';
 
 /**
@@ -368,13 +368,13 @@ export const TRAVEL_ARCS: TravelArc[] = [
 /**
  * Maps latitude/longitude in degrees to 3D Cartesian coordinates on a sphere of radius R
  */
-export function latLonToVector3(lat: number, lon: number, radius: number): THREE.Vector3 {
+export function latLonToVector3(lat: number, lon: number, radius: number): Vector3 {
   const phi = (90 - lat) * (Math.PI / 180);
   const theta = (lon + 180) * (Math.PI / 180);
   const x = -(radius * Math.sin(phi) * Math.cos(theta));
   const z = radius * Math.sin(phi) * Math.sin(theta);
   const y = radius * Math.cos(phi);
-  return new THREE.Vector3(x, y, z);
+  return new Vector3(x, y, z);
 }
 
 /**
@@ -387,7 +387,7 @@ export function create3DCurve(
   endLon: number,
   radius: number,
   altitudeRatio: number = 0.2
-): THREE.Vector3[] {
+): Vector3[] {
   const p1 = latLonToVector3(startLat, startLon, radius);
   const p2 = latLonToVector3(endLat, endLon, radius);
 
@@ -397,7 +397,7 @@ export function create3DCurve(
   const maxAltitude = radius + distance * altitudeRatio;
   mid.normalize().multiplyScalar(maxAltitude);
 
-  const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+  const curve = new QuadraticBezierCurve3(p1, mid, p2);
   return curve.getPoints(45);
 }
 

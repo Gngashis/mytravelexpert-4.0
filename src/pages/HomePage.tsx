@@ -1,4 +1,4 @@
-import React, { useState, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -96,6 +96,28 @@ export const HomePage: React.FC = () => {
   const [activeMoodIdx, setActiveMoodIdx] = useState(0);
   const [mistSweeping, setMistSweeping] = useState(false);
   const [interactiveMapTab, setInteractiveMapTab] = useState<'atlas' | 'globe'>('atlas');
+  const [atlasSectionVisible, setAtlasSectionVisible] = useState(false);
+  const atlasSectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const node = atlasSectionRef.current;
+    if (!node || atlasSectionVisible) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setAtlasSectionVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setAtlasSectionVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '350px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [atlasSectionVisible]);
   const [taxiFilter, setTaxiFilter] = useState<string>('All');
   const [destFilter, setDestFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars' | 'Northeast'>('All');
   const [showAllDestinations, setShowAllDestinations] = useState(false);
@@ -454,7 +476,7 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           ACT 4: 3D HIMALAYAN ROUTE ATLAS (NOCTURNAL SLATE #0E1318)
          ===================================================================== */}
-      <section id="himalayan-route-atlas" className="scroll-mt-24 py-20 sm:py-28 bg-[#0E1318] text-[#F4F0E8] border-b border-[#B88B4A]/20">
+      <section ref={atlasSectionRef} id="himalayan-route-atlas" className="scroll-mt-24 py-20 sm:py-28 bg-[#0E1318] text-[#F4F0E8] border-b border-[#B88B4A]/20">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
@@ -473,7 +495,10 @@ export const HomePage: React.FC = () => {
             <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#162620] border border-[#B88B4A]/30 self-start md:self-auto">
               <button
                 type="button"
-                onClick={() => setInteractiveMapTab('atlas')}
+                onClick={() => {
+                  setAtlasSectionVisible(true);
+                  setInteractiveMapTab('atlas');
+                }}
                 className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer transition-colors ${
                   interactiveMapTab === 'atlas' ? 'bg-[#C85A32] text-[#FAF8F3]' : 'text-[#F4F0E8]/75 hover:text-[#F4F0E8]'
                 }`}
@@ -483,7 +508,10 @@ export const HomePage: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setInteractiveMapTab('globe')}
+                onClick={() => {
+                  setAtlasSectionVisible(true);
+                  setInteractiveMapTab('globe');
+                }}
                 className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer transition-colors ${
                   interactiveMapTab === 'globe' ? 'bg-[#C85A32] text-[#FAF8F3]' : 'text-[#F4F0E8]/75 hover:text-[#F4F0E8]'
                 }`}
@@ -495,16 +523,23 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="rounded-3xl overflow-hidden border border-[#B88B4A]/25 bg-[#162620]/50 p-4 sm:p-6 min-h-[480px]">
-            <Suspense
-              fallback={
-                <div className="h-[480px] flex flex-col items-center justify-center text-[#F4F0E8]/70 font-mono-tech text-xs gap-3">
-                  <div className="w-8 h-8 rounded-full border-2 border-[#B88B4A] border-t-transparent animate-spin" />
-                  <span>Loading Eastern Himalayan Telemetry…</span>
-                </div>
-              }
-            >
-              {interactiveMapTab === 'atlas' ? <EasternHimalayasMap /> : <HimalayanGatewayGlobe />}
-            </Suspense>
+            {atlasSectionVisible ? (
+              <Suspense
+                fallback={
+                  <div className="h-[480px] flex flex-col items-center justify-center text-[#F4F0E8]/70 font-mono-tech text-xs gap-3">
+                    <div className="w-8 h-8 rounded-full border-2 border-[#B88B4A] border-t-transparent animate-spin" />
+                    <span>Loading Eastern Himalayan Telemetry…</span>
+                  </div>
+                }
+              >
+                {interactiveMapTab === 'atlas' ? <EasternHimalayasMap /> : <HimalayanGatewayGlobe />}
+              </Suspense>
+            ) : (
+              <div className="h-[480px] flex flex-col items-center justify-center text-[#F4F0E8]/70 font-mono-tech text-xs gap-3">
+                <GlobeIcon className="w-8 h-8 text-[#B88B4A] opacity-75" />
+                <span>Scroll or select a view to activate the 3D Himalayan Route Atlas</span>
+              </div>
+            )}
           </div>
         </div>
       </section>

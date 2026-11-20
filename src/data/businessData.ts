@@ -283,24 +283,6 @@ const DESTINATION_VISUALS: Record<
       { id: '03', title: 'Nathang Valley & Kupup Lake', metric: '13,000 ft · Elephant Lake', x: 75, y: 28, description: 'High-altitude Tibetan plateau meadow and glacial lake near Old Baba Mandir.' }
     ]
   },
-  'zuluk-silk-route-advanture-amp-himalayan-views': {
-    image: '/images/himalayas/zuluk.jpg',
-    video: '',
-    overview:
-      'Zuluk is a beautiful offbeat destination in East Sikkim, famous for its winding mountain roads, peaceful valleys, dense forests, and spectacular Himalayan views. Located at a high altitude, Zuluk offers tourists a unique experience away from crowded hill stations, with beautiful landscapes, traditional villages, and breathtaking viewpoints. It is especially popular among nature lovers, photographers, adventure seekers, and travellers looking for an offbeat Himalayan experience.',
-    why_visit: [
-      '32-hairpin-bend Old Silk Route switchbacks',
-      'Thambi View Point (11,200 ft) Kanchenjunga sunrise',
-      'Nathang Valley, Lungthung & Elephant-shaped Kupup Lake',
-      'Authentic East Sikkim high-altitude homestay hospitality'
-    ],
-    coordinates: { lat: 27.2519, lon: 88.7764, label: '27.25°N · 88.77°E · 9,400–13,500 FT' },
-    blueprint_hotspots: [
-      { id: '01', title: 'Zuluk 32 Hairpin Loops', metric: '9,400 ft → 11,200 ft', x: 30, y: 60, description: 'Iconic engineering ascent of 32 consecutive switchbacks climbing out of Zuluk village.' },
-      { id: '02', title: 'Thambi View Point & Lungthung', metric: '11,200 ft – 11,500 ft', x: 52, y: 40, description: 'Premier eastern sunrise vantage point facing the full Kanchenjunga massif.' },
-      { id: '03', title: 'Nathang Valley & Kupup Lake', metric: '13,000 ft · Elephant Lake', x: 75, y: 28, description: 'High-altitude Tibetan plateau meadow and glacial lake near Old Baba Mandir.' }
-    ]
-  },
   'dooars-the-gateway-to-wildlife': {
     image: '/images/himalayas/dooars.jpg',
     video: '/media/wild-pill-hero/03_prompt_asset_175fbbcd-e50a-480c-bab2-ca16d4678322.mp4',

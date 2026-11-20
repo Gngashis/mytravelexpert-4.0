@@ -181,37 +181,37 @@ export const AiTravelPhotoStudio: React.FC = () => {
       className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-20"
     >
       {/* Authenticity & Separation Disclosure Header */}
-      <div className="rounded-[32px] bg-[#0B2621] text-[#FFFDF7] p-6 sm:p-10 border-2 border-[#00A99D]/35 shadow-xl space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#FFFDF7]/15">
+      <div className="rounded-[32px] bg-[#0E1318] text-[#F4F0E8] p-6 sm:p-10 border-2 border-[#B88B4A]/35 shadow-xl space-y-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#F4F0E8]/15">
           <div className="space-y-2.5 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[#D96B27] text-white font-mono text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <span className="px-3 py-1 rounded-full bg-[#C85A32] text-white font-mono text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 AI TRAVEL CONCEPT ART STUDIO · ILLUSTRATIVE ONLY
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#00C4B4] font-mono text-[10px] uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#B88B4A] font-mono text-[10px] uppercase tracking-wider">
                 Strictly Separated From Verified Photographs
               </span>
             </div>
             <h2
               id="ai-photo-studio-heading"
-              className="font-serif text-3xl sm:text-5xl text-[#FFFDF7] leading-tight"
+              className="font-serif text-3xl sm:text-5xl text-[#F4F0E8] leading-tight"
             >
               Visualize Himalayan Moods, Seasons &amp; Art Styles
             </h2>
-            <p className="text-sm sm:text-base text-[#FFFDF7]/85 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#F4F0E8]/85 leading-relaxed">
               Generate destination-specific travel concept illustrations across all 15 Eastern Himalayan, Bhutan &amp; Northeast hubs.
               Every generated visual carries a permanent <strong>AI-Generated Concept Art</strong> disclosure badge and is
               quarantined from our authentic partner hotel, vehicle, and destination photograph galleries.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#0F2922] border border-[#00A99D]/40 max-w-sm space-y-1.5 shrink-0">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#F5B82E] font-bold">
-              <ShieldCheck className="w-4 h-4 text-[#00C4B4] shrink-0" />
+          <div className="p-4 rounded-2xl bg-[#162620] border border-[#B88B4A]/40 max-w-sm space-y-1.5 shrink-0">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-wider text-[#E9D7B7] font-bold">
+              <ShieldCheck className="w-4 h-4 text-[#B88B4A] shrink-0" />
               <span>Zero-Fabrication Guarantee</span>
             </div>
-            <p className="text-xs sm:text-sm text-[#FFFDF7]/80 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#F4F0E8]/80 leading-relaxed">
               We never present AI art as real hotel rooms, guest photos, or attraction documentation. Compare any concept
               side-by-side with our verified reference photography below.
             </p>
@@ -221,12 +221,12 @@ export const AiTravelPhotoStudio: React.FC = () => {
         {/* Main Studio Grid: Left 5 Cols Controls, Right 7 Cols Preview & Telemetry */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left 5 Columns: Destination, Style, Composition, Aspect Ratio & Prompt Controls */}
-          <div className="lg:col-span-5 bg-[#0F2922] rounded-3xl p-5 sm:p-6 border border-white/12 space-y-5">
+          <div className="lg:col-span-5 bg-[#162620] rounded-3xl p-5 sm:p-6 border border-white/12 space-y-5">
             {/* 1. Destination Selector */}
             <div>
               <label
                 htmlFor="studio-destination-select"
-                className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-[#00C4B4] mb-2 font-bold"
+                className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] mb-2 font-bold"
               >
                 1. Destination Hub (15 Verified Locations)
               </label>
@@ -234,7 +234,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                 id="studio-destination-select"
                 value={selectedDestSlug}
                 onChange={(e) => setSelectedDestSlug(e.target.value)}
-                className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#0B221C] border border-white/20 text-sm sm:text-base text-[#FFFDF7] font-medium focus:outline-none focus:border-[#D96B27]"
+                className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#0E1318] border border-white/20 text-sm sm:text-base text-[#F4F0E8] font-medium focus:outline-none focus:border-[#C85A32]"
               >
                 {DESTINATIONS.map((d) => (
                   <option key={d.slug} value={d.slug}>
@@ -242,7 +242,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#FFFDF7]/70">
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#F4F0E8]/70">
                 <span>Coords: {selectedDestination.coordinates.label}</span>
                 <span>Best Season: {selectedDestination.best_time || 'Mar–Jun, Oct–Dec'}</span>
               </div>
@@ -250,7 +250,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
 
             {/* 2. Visual Style Selector */}
             <div>
-              <span className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-[#00C4B4] mb-2 font-bold">
+              <span className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] mb-2 font-bold">
                 2. Visual Aesthetic &amp; Palette ({STUDIO_STYLES.length} Styles)
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -264,8 +264,8 @@ export const AiTravelPhotoStudio: React.FC = () => {
                       aria-pressed={active}
                       className={`p-2.5 rounded-xl border text-left transition cursor-pointer flex items-center gap-2.5 min-h-[48px] ${
                         active
-                          ? 'bg-[#D96B27]/20 border-[#D96B27] text-white shadow-sm'
-                          : 'bg-[#0B221C]/70 border-white/10 text-white/75 hover:border-white/25'
+                          ? 'bg-[#C85A32]/20 border-[#C85A32] text-white shadow-sm'
+                          : 'bg-[#0E1318]/70 border-white/10 text-white/75 hover:border-white/25'
                       }`}
                     >
                       <span className="flex items-center -space-x-1 shrink-0">
@@ -289,7 +289,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
 
             {/* 3. Composition Framing */}
             <div>
-              <span className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-[#00C4B4] mb-2 font-bold">
+              <span className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] mb-2 font-bold">
                 3. Camera Framing &amp; Composition
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -303,8 +303,8 @@ export const AiTravelPhotoStudio: React.FC = () => {
                       aria-pressed={active}
                       className={`p-2.5 rounded-xl border text-left transition cursor-pointer min-h-[48px] ${
                         active
-                          ? 'bg-[#00A99D]/25 border-[#00C4B4] text-white'
-                          : 'bg-[#0B221C]/70 border-white/10 text-white/75 hover:border-white/25'
+                          ? 'bg-[#B88B4A]/25 border-[#B88B4A] text-white'
+                          : 'bg-[#0E1318]/70 border-white/10 text-white/75 hover:border-white/25'
                       }`}
                     >
                       <span className="block text-xs sm:text-sm font-semibold">{comp.label}</span>
@@ -317,7 +317,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
 
             {/* 4. Aspect Ratio Selector */}
             <div>
-              <span className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-[#00C4B4] mb-2 font-bold">
+              <span className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] mb-2 font-bold">
                 4. Aspect Ratio &amp; Output Dimensions
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -331,8 +331,8 @@ export const AiTravelPhotoStudio: React.FC = () => {
                       aria-pressed={active}
                       className={`px-2.5 py-2 rounded-xl border text-center transition cursor-pointer min-h-[44px] ${
                         active
-                          ? 'bg-white text-[#0F2922] border-white font-bold'
-                          : 'bg-[#0B221C]/70 border-white/10 text-white/75 hover:border-white/25'
+                          ? 'bg-white text-[#162620] border-white font-bold'
+                          : 'bg-[#0E1318]/70 border-white/10 text-white/75 hover:border-white/25'
                       }`}
                     >
                       <span className="block font-mono text-xs sm:text-sm">{ratio.id}</span>
@@ -348,7 +348,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
               <div className="flex items-center justify-between mb-1.5">
                 <label
                   htmlFor="studio-custom-prompt"
-                  className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#00C4B4] font-bold"
+                  className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] font-bold"
                 >
                   5. Scene Atmosphere Note (Optional)
                 </label>
@@ -361,7 +361,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                 value={customPrompt}
                 onChange={(e) => setCustomPrompt(e.target.value)}
                 placeholder="Describe lighting, weather, or regional motifs (e.g., rhododendron blooms, prayer flags, golden sunrise)..."
-                className="w-full p-3 rounded-xl bg-[#0B221C] border border-white/20 text-sm sm:text-base text-white focus:outline-none focus:border-[#D96B27]"
+                className="w-full p-3 rounded-xl bg-[#0E1318] border border-white/20 text-sm sm:text-base text-white focus:outline-none focus:border-[#C85A32]"
               />
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {SCENE_SUGGESTION_CHIPS.map((chip, idx) => (
@@ -383,7 +383,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                 type="button"
                 disabled={isLoading}
                 onClick={() => handleGenerate()}
-                className="flex-1 min-h-[48px] py-3 px-5 rounded-full bg-[#D96B27] hover:bg-[#e57a35] disabled:opacity-60 text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-lg"
+                className="flex-1 min-h-[48px] py-3 px-5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] disabled:opacity-60 text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-lg"
               >
                 <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
                 <span>{isLoading ? 'Synthesizing Concept…' : 'Generate AI Travel Concept'}</span>
@@ -394,7 +394,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
           {/* Right 7 Columns: Live Preview Stage, Loading/Error States, Side-by-Side Comparison & Export */}
           <div className="lg:col-span-7 space-y-5">
             {/* View Mode Toggle Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0F2922] p-3.5 rounded-2xl border border-white/12">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#162620] p-3.5 rounded-2xl border border-white/12">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -402,7 +402,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                   aria-pressed={comparisonMode === 'concept-only'}
                   className={`min-h-[44px] px-3.5 py-1.5 rounded-xl font-mono text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition ${
                     comparisonMode === 'concept-only'
-                      ? 'bg-[#D96B27] text-white font-bold'
+                      ? 'bg-[#C85A32] text-white font-bold'
                       : 'bg-white/8 text-white/75 hover:bg-white/15'
                   }`}
                 >
@@ -415,7 +415,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                   aria-pressed={comparisonMode === 'side-by-side'}
                   className={`min-h-[44px] px-3.5 py-1.5 rounded-xl font-mono text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition ${
                     comparisonMode === 'side-by-side'
-                      ? 'bg-[#00A99D] text-white font-bold'
+                      ? 'bg-[#B88B4A] text-white font-bold'
                       : 'bg-white/8 text-white/75 hover:bg-white/15'
                   }`}
                 >
@@ -425,7 +425,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
               </div>
 
               {generatedResult && optimizedBundle && (
-                <div className="flex items-center gap-2 font-mono text-xs text-[#00C4B4] font-medium">
+                <div className="flex items-center gap-2 font-mono text-xs text-[#B88B4A] font-medium">
                   <Layers className="w-3.5 h-3.5" />
                   <span>
                     WebP: {formatKB(optimizedBundle.webpSizeBytes)} · {generatedResult.dimensions.width}×
@@ -439,7 +439,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
             {errorMessage && (
               <div
                 role="alert"
-                className="p-5 rounded-2xl bg-[#3B1812] border-2 border-[#FF704F] text-[#FFFDF7] space-y-3"
+                className="p-5 rounded-2xl bg-[#3B1812] border-2 border-[#FF704F] text-[#F4F0E8] space-y-3"
               >
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="w-5 h-5 text-[#FF704F] shrink-0 mt-0.5" />
@@ -447,7 +447,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                     <span className="font-mono text-xs uppercase tracking-wider text-[#FF704F] font-bold block">
                       Generation Stopped · Guardrail or Validation Notice
                     </span>
-                    <p className="text-xs sm:text-sm text-[#FFFDF7]/90 leading-relaxed">{errorMessage}</p>
+                    <p className="text-xs sm:text-sm text-[#F4F0E8]/90 leading-relaxed">{errorMessage}</p>
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -473,19 +473,19 @@ export const AiTravelPhotoStudio: React.FC = () => {
             )}
 
             {/* Preview Stage */}
-            <div className="relative rounded-3xl overflow-hidden bg-[#071714] border-2 border-[#00A99D]/30 min-h-[380px] flex flex-col justify-between">
+            <div className="relative rounded-3xl overflow-hidden bg-[#0E1318] border-2 border-[#B88B4A]/30 min-h-[380px] flex flex-col justify-between">
               {/* Loading Overlay */}
               {isLoading && (
                 <div
                   role="status"
                   aria-live="polite"
-                  className="absolute inset-0 z-30 bg-[#0B2621]/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center space-y-4"
+                  className="absolute inset-0 z-30 bg-[#0E1318]/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center space-y-4"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-[#D96B27]/20 border border-[#D96B27] flex items-center justify-center">
-                    <Sparkles className="w-6 h-6 text-[#D96B27] animate-pulse" />
+                  <div className="w-12 h-12 rounded-2xl bg-[#C85A32]/20 border border-[#C85A32] flex items-center justify-center">
+                    <Sparkles className="w-6 h-6 text-[#C85A32] animate-pulse" />
                   </div>
                   <div className="space-y-1 max-w-md">
-                    <p className="font-mono text-xs uppercase tracking-widest text-[#F5B82E] font-bold">
+                    <p className="font-mono text-xs uppercase tracking-widest text-[#E9D7B7] font-bold">
                       AI Travel Concept Engine Active
                     </p>
                     <p className="font-serif text-2xl text-white">{loadingStage}</p>
@@ -516,9 +516,9 @@ export const AiTravelPhotoStudio: React.FC = () => {
                   }
                 >
                   {/* Column 1: AI-Generated Concept Artwork */}
-                  <div className="relative rounded-2xl overflow-hidden border border-[#D96B27]/50 bg-[#0B221C] w-full">
+                  <div className="relative rounded-2xl overflow-hidden border border-[#C85A32]/50 bg-[#0E1318] w-full">
                     <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5">
-                      <span className="px-3 py-1 rounded-full bg-[#0F2922]/95 border border-[#D96B27] text-[#F5B82E] font-mono text-xs font-bold uppercase tracking-wider shadow">
+                      <span className="px-3 py-1 rounded-full bg-[#162620]/95 border border-[#C85A32] text-[#E9D7B7] font-mono text-xs font-bold uppercase tracking-wider shadow">
                         AI-GENERATED CONCEPT ART · ILLUSTRATIVE ONLY
                       </span>
                     </div>
@@ -535,9 +535,9 @@ export const AiTravelPhotoStudio: React.FC = () => {
 
                   {/* Column 2: Verified Authentic Reference Photo (when in side-by-side mode) */}
                   {comparisonMode === 'side-by-side' && (
-                    <div className="relative rounded-2xl overflow-hidden border border-[#00C4B4]/60 bg-[#0B221C] w-full flex flex-col justify-between">
+                    <div className="relative rounded-2xl overflow-hidden border border-[#B88B4A]/60 bg-[#0E1318] w-full flex flex-col justify-between">
                       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5">
-                        <span className="px-3 py-1 rounded-full bg-[#087F5B] border border-[#00C4B4] text-white font-mono text-xs font-bold uppercase tracking-wider shadow flex items-center gap-1">
+                        <span className="px-3 py-1 rounded-full bg-[#162620] border border-[#B88B4A] text-white font-mono text-xs font-bold uppercase tracking-wider shadow flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           VERIFIED REAL PHOTOGRAPH · {generatedResult.destination.shortName.toUpperCase()}
                         </span>
@@ -551,9 +551,9 @@ export const AiTravelPhotoStudio: React.FC = () => {
                         decoding="async"
                         className="w-full h-full max-h-[440px] object-cover block"
                       />
-                      <div className="p-3.5 bg-[#0F2922] border-t border-white/10 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                      <div className="p-3.5 bg-[#162620] border-t border-white/10 flex items-center justify-between gap-2 text-xs sm:text-sm">
                         <div>
-                          <span className="font-mono text-xs text-[#00C4B4] uppercase block font-semibold">
+                          <span className="font-mono text-xs text-[#B88B4A] uppercase block font-semibold">
                             Published Destination Reference
                           </span>
                           <span className="text-white/85 text-xs sm:text-sm">{refImgMeta.imageAlt}</span>
@@ -572,9 +572,9 @@ export const AiTravelPhotoStudio: React.FC = () => {
 
               {/* Bottom Telemetry & Action Bar */}
               {generatedResult && (
-                <div className="p-4 sm:p-5 bg-[#0F2922] border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-4 sm:p-5 bg-[#162620] border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#F5B82E] font-medium">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#E9D7B7] font-medium">
                       <span>ID: {generatedResult.id}</span>
                       <span>·</span>
                       <span>{generatedResult.destination.region}</span>
@@ -593,14 +593,14 @@ export const AiTravelPhotoStudio: React.FC = () => {
                       onClick={handleSaveToConceptGallery}
                       className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold flex items-center gap-1.5 cursor-pointer transition"
                     >
-                      <Bookmark className="w-3.5 h-3.5 text-[#F5B82E]" />
+                      <Bookmark className="w-3.5 h-3.5 text-[#E9D7B7]" />
                       <span>{justSavedToast ? 'Saved to Concept Board!' : 'Save Concept'}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleDownloadImage('webp')}
-                      className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#00A99D] hover:bg-[#00C4B4] text-[#0B2621] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition"
+                      className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#B88B4A] hover:bg-[#B88B4A] text-[#0E1318] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>
@@ -622,15 +622,15 @@ export const AiTravelPhotoStudio: React.FC = () => {
             </div>
 
             {/* Dedicated AI Concept Board (Strictly Isolated from Verified Place-Saver Shortlist) */}
-            <div className="rounded-2xl bg-[#0F2922] p-5 border border-white/12 space-y-3">
+            <div className="rounded-2xl bg-[#162620] p-5 border border-white/12 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4 text-[#D96B27]" />
+                  <ImageIcon className="w-4 h-4 text-[#C85A32]" />
                   <h3 className="font-mono text-xs uppercase tracking-wider text-white font-bold">
                     Saved AI Concept Moodboard ({savedConcepts.length}/15)
                   </h3>
                 </div>
-                <span className="font-mono text-[10px] text-[#00C4B4] uppercase">
+                <span className="font-mono text-[10px] text-[#B88B4A] uppercase">
                   Isolated Storage (`mte_ai_concepts_v1`) · Never Mixed With Real Photos
                 </span>
               </div>
@@ -645,7 +645,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                   {savedConcepts.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-xl bg-[#0B221C] border border-white/12 overflow-hidden flex flex-col justify-between"
+                      className="rounded-xl bg-[#0E1318] border border-white/12 overflow-hidden flex flex-col justify-between"
                     >
                       <div className="relative h-28 bg-black/40">
                         <img
@@ -657,7 +657,7 @@ export const AiTravelPhotoStudio: React.FC = () => {
                           decoding="async"
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0F2922]/90 border border-[#D96B27]/60 font-mono text-[9px] text-[#F5B82E] uppercase font-bold">
+                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#162620]/90 border border-[#C85A32]/60 font-mono text-[9px] text-[#E9D7B7] uppercase font-bold">
                           AI Concept · {item.aspectRatio}
                         </span>
                       </div>

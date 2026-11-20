@@ -86,8 +86,8 @@ export const DESTINATION_PRESETS: Record<string, DestinationPreset> = {
     motif: 'kurseong-tea',
     authenticReferencePhoto: '/images/himalayas/kurseong.jpg'
   },
-  'zuluk-silk-route-advanture-amp-himalayan-views': {
-    slug: 'zuluk-silk-route-advanture-amp-himalayan-views',
+  'zuluk-silk-route-adventure-himalayan-views': {
+    slug: 'zuluk-silk-route-adventure-himalayan-views',
     name: 'Zuluk — Old Silk Route & 32 Hairpin Bends',
     shortName: 'Zuluk Silk Route',
     region: 'Sikkim',
@@ -927,8 +927,12 @@ export async function generateTravelConceptArt(
   payload: GenerationRequestPayload
 ): Promise<{ status: number; body: GenerationResponsePayload | { ok: false; error: string; code: string } }> {
   const reqStart = Date.now();
+  const normalizedDestSlug =
+    payload.destinationSlug === 'zuluk-silk-route-advanture-amp-himalayan-views'
+      ? 'zuluk-silk-route-adventure-himalayan-views'
+      : payload.destinationSlug;
   const dest =
-    DESTINATION_PRESETS[payload.destinationSlug] ||
+    DESTINATION_PRESETS[normalizedDestSlug] ||
     DESTINATION_PRESETS['darjeeling-queen-of-the-himalayas'];
 
   // Handle authentic destination photo requests directly

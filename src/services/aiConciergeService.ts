@@ -81,7 +81,7 @@ const DESTINATION_DIRECTORY = [
     archivePhoto: '/images/himalayas/lachung.jpg'
   },
   {
-    slug: 'zuluk-silk-route-advanture-amp-himalayan-views',
+    slug: 'zuluk-silk-route-adventure-himalayan-views',
     name: 'Zuluk & Old Silk Route (32 Hairpins)',
     aliases: ['zuluk', 'silk route', 'thambi', 'nathang', 'kupup', 'elephant lake', 'hairpin', 'hairpins'],
     archivePhoto: '/images/himalayas/zuluk.jpg'

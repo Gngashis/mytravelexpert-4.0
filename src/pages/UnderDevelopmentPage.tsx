@@ -1,5 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
+import {
+  Vector3,
+  Scene,
+  FogExp2,
+  PerspectiveCamera,
+  WebGLRenderer,
+  Group,
+  SphereGeometry,
+  MeshBasicMaterial,
+  Mesh,
+  BufferGeometry,
+  BufferAttribute,
+  PointsMaterial,
+  Points,
+  RingGeometry,
+  DoubleSide,
+  QuadraticBezierCurve3,
+  LineBasicMaterial,
+  Line
+} from 'three';
 import {
   Compass,
   Sparkles,
@@ -32,10 +51,10 @@ const NODES = [
   { name: 'Tawang Monastery', lat: 27.5861, lon: 91.8594, type: 'SANCTUARY', tag: '3,048m ELEV' }
 ];
 
-function latLonToVec3(lat: number, lon: number, radius: number): THREE.Vector3 {
+function latLonToVec3(lat: number, lon: number, radius: number): Vector3 {
   const phi = (90 - lat) * (Math.PI / 180);
   const theta = (lon + 180) * (Math.PI / 180);
-  return new THREE.Vector3(
+  return new Vector3(
     -radius * Math.sin(phi) * Math.cos(theta),
     radius * Math.cos(phi),
     radius * Math.sin(phi) * Math.sin(theta)
@@ -89,21 +108,27 @@ export const UnderDevelopmentPage: React.FC = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x060d0b, 0.0028);
+    const scene = new Scene();
+    scene.fog = new FogExp2(0x060d0b, 0.0028);
 
-    const camera = new THREE.PerspectiveCamera(45, (canvas.clientWidth || 800) / (canvas.clientHeight || 600), 0.1, 1000);
+    const camera = new PerspectiveCamera(45, (canvas.clientWidth || 800) / (canvas.clientHeight || 600), 0.1, 1000);
     camera.position.set(0, 30, 240);
 
-    let renderer: THREE.WebGLRenderer | null = null;
+    const existingGl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (existingGl) {
+      existingGl.pixelStorei(existingGl.UNPACK_FLIP_Y_WEBGL, false);
+      existingGl.pixelStorei(existingGl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    }
+
+    let renderer: WebGLRenderer | null = null;
     const origConsoleError = console.error;
     try {
       console.error = (...args: unknown[]) => {
         const msg = String(args[0] ?? '');
-        if (msg.includes('THREE.WebGLRenderer')) return;
+        if (msg.includes('WebGLRenderer')) return;
         origConsoleError.apply(console, args);
       };
-      renderer = new THREE.WebGLRenderer({
+      renderer = new WebGLRenderer({
         canvas,
         alpha: true,
         antialias: true,
@@ -119,28 +144,28 @@ export const UnderDevelopmentPage: React.FC = () => {
     }
 
     const globeRadius = 78;
-    const globeGroup = new THREE.Group();
+    const globeGroup = new Group();
     scene.add(globeGroup);
 
     // 1. Dark Technical Wireframe Sphere
-    const sphereGeo = new THREE.SphereGeometry(globeRadius, 48, 48);
-    const wireMat = new THREE.MeshBasicMaterial({
+    const sphereGeo = new SphereGeometry(globeRadius, 48, 48);
+    const wireMat = new MeshBasicMaterial({
       color: 0x0f3b32,
       wireframe: true,
       transparent: true,
       opacity: 0.18
     });
-    const wireSphere = new THREE.Mesh(sphereGeo, wireMat);
+    const wireSphere = new Mesh(sphereGeo, wireMat);
     globeGroup.add(wireSphere);
 
     // 2. Translucent Inner Core
-    const coreGeo = new THREE.SphereGeometry(globeRadius * 0.985, 36, 36);
-    const coreMat = new THREE.MeshBasicMaterial({
+    const coreGeo = new SphereGeometry(globeRadius * 0.985, 36, 36);
+    const coreMat = new MeshBasicMaterial({
       color: 0x051310,
       transparent: true,
       opacity: 0.85
     });
-    const coreSphere = new THREE.Mesh(coreGeo, coreMat);
+    const coreSphere = new Mesh(coreGeo, coreMat);
     globeGroup.add(coreSphere);
 
     // 3. Dot Matrix Field on Sphere Surface
@@ -156,65 +181,65 @@ export const UnderDevelopmentPage: React.FC = () => {
       dotPositions[i * 3 + 1] = y;
       dotPositions[i * 3 + 2] = z;
     }
-    const dotGeo = new THREE.BufferGeometry();
-    dotGeo.setAttribute('position', new THREE.BufferAttribute(dotPositions, 3));
-    const dotMat = new THREE.PointsMaterial({
+    const dotGeo = new BufferGeometry();
+    dotGeo.setAttribute('position', new BufferAttribute(dotPositions, 3));
+    const dotMat = new PointsMaterial({
       color: 0x14a38f,
       size: 1.6,
       transparent: true,
       opacity: 0.55
     });
-    const dotMesh = new THREE.Points(dotGeo, dotMat);
+    const dotMesh = new Points(dotGeo, dotMat);
     globeGroup.add(dotMesh);
 
     // 4. Glowing Equatorial Rings
-    const ringGeo = new THREE.RingGeometry(globeRadius * 1.15, globeRadius * 1.158, 64);
-    const ringMat = new THREE.MeshBasicMaterial({
+    const ringGeo = new RingGeometry(globeRadius * 1.15, globeRadius * 1.158, 64);
+    const ringMat = new MeshBasicMaterial({
       color: 0x0d7a6f,
-      side: THREE.DoubleSide,
+      side: DoubleSide,
       transparent: true,
       opacity: 0.35
     });
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    const ringMesh = new Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = Math.PI * 0.42;
     globeGroup.add(ringMesh);
 
-    const outerRingGeo = new THREE.RingGeometry(globeRadius * 1.28, globeRadius * 1.285, 64);
-    const outerRingMat = new THREE.MeshBasicMaterial({
+    const outerRingGeo = new RingGeometry(globeRadius * 1.28, globeRadius * 1.285, 64);
+    const outerRingMat = new MeshBasicMaterial({
       color: 0xd96b27,
-      side: THREE.DoubleSide,
+      side: DoubleSide,
       transparent: true,
       opacity: 0.22
     });
-    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+    const outerRing = new Mesh(outerRingGeo, outerRingMat);
     outerRing.rotation.x = Math.PI * 0.48;
     outerRing.rotation.y = Math.PI * 0.12;
     globeGroup.add(outerRing);
 
     // 5. Himalayan Network Nodes & Animated Connecting Arcs
     const nodeCoords = NODES.map((n) => latLonToVec3(n.lat, n.lon, globeRadius * 1.006));
-    const nodesGroup = new THREE.Group();
+    const nodesGroup = new Group();
     globeGroup.add(nodesGroup);
 
     nodeCoords.forEach((pos, idx) => {
       // Station beacon marker
-      const markerGeo = new THREE.SphereGeometry(1.4, 12, 12);
-      const markerMat = new THREE.MeshBasicMaterial({
+      const markerGeo = new SphereGeometry(1.4, 12, 12);
+      const markerMat = new MeshBasicMaterial({
         color: idx === 0 ? 0xd96b27 : 0x14a38f
       });
-      const marker = new THREE.Mesh(markerGeo, markerMat);
+      const marker = new Mesh(markerGeo, markerMat);
       marker.position.copy(pos);
       nodesGroup.add(marker);
 
       // Pulsing corona halo
-      const haloGeo = new THREE.RingGeometry(2.0, 3.2, 16);
-      const haloMat = new THREE.MeshBasicMaterial({
+      const haloGeo = new RingGeometry(2.0, 3.2, 16);
+      const haloMat = new MeshBasicMaterial({
         color: idx === 0 ? 0xd96b27 : 0x0d7a6f,
-        side: THREE.DoubleSide,
+        side: DoubleSide,
         transparent: true,
         opacity: 0.6
       });
-      const halo = new THREE.Mesh(haloGeo, haloMat);
+      const halo = new Mesh(haloGeo, haloMat);
       halo.position.copy(pos.clone().multiplyScalar(1.002));
       halo.lookAt(pos.clone().multiplyScalar(2));
       nodesGroup.add(halo);
@@ -222,8 +247,8 @@ export const UnderDevelopmentPage: React.FC = () => {
 
     // Spline data arcs radiating between nodes
     const hubPos = nodeCoords[0]; // Bagdogra Gateway
-    const arcCurves: THREE.Vector3[][] = [];
-    const arcsGroup = new THREE.Group();
+    const arcCurves: Vector3[][] = [];
+    const arcsGroup = new Group();
     globeGroup.add(arcsGroup);
 
     nodeCoords.slice(1).forEach((targetPos) => {
@@ -232,28 +257,28 @@ export const UnderDevelopmentPage: React.FC = () => {
       const alt = dist * 0.35 + 8;
       mid.normalize().multiplyScalar(globeRadius + alt);
 
-      const curve = new THREE.QuadraticBezierCurve3(hubPos, mid, targetPos);
+      const curve = new QuadraticBezierCurve3(hubPos, mid, targetPos);
       const points = curve.getPoints(36);
       arcCurves.push(points);
 
-      const curveGeo = new THREE.BufferGeometry().setFromPoints(points);
-      const curveMat = new THREE.LineBasicMaterial({
+      const curveGeo = new BufferGeometry().setFromPoints(points);
+      const curveMat = new LineBasicMaterial({
         color: 0x0d7a6f,
         transparent: true,
         opacity: 0.45
       });
-      const line = new THREE.Line(curveGeo, curveMat);
+      const line = new Line(curveGeo, curveMat);
       arcsGroup.add(line);
     });
 
     // Traveling Data Packets on Arcs
     const packetCount = arcCurves.length;
-    const packetGeo = new THREE.SphereGeometry(1.2, 8, 8);
-    const packetMat = new THREE.MeshBasicMaterial({ color: 0xffa459 });
-    const packetMeshes: THREE.Mesh[] = [];
+    const packetGeo = new SphereGeometry(1.2, 8, 8);
+    const packetMat = new MeshBasicMaterial({ color: 0xffa459 });
+    const packetMeshes: Mesh[] = [];
 
     for (let i = 0; i < packetCount; i++) {
-      const pMesh = new THREE.Mesh(packetGeo, packetMat);
+      const pMesh = new Mesh(packetGeo, packetMat);
       arcsGroup.add(pMesh);
       packetMeshes.push(pMesh);
     }
@@ -270,24 +295,24 @@ export const UnderDevelopmentPage: React.FC = () => {
       particlePositions[i + 1] = (Math.random() - 0.5) * 450;
       particlePositions[i + 2] = (Math.random() - 0.5) * 450;
     }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-    const particleMat = new THREE.PointsMaterial({
+    const particleGeo = new BufferGeometry();
+    particleGeo.setAttribute('position', new BufferAttribute(particlePositions, 3));
+    const particleMat = new PointsMaterial({
       color: 0x1f6655,
       size: 1.2,
       transparent: true,
       opacity: 0.4
     });
-    const particleCloud = new THREE.Points(particleGeo, particleMat);
+    const particleCloud = new Points(particleGeo, particleMat);
     scene.add(particleCloud);
 
     // Animation Loop
     let reqId: number;
-    let clock = new THREE.Clock();
+    const startTimeMs = performance.now();
 
     const animate = () => {
       reqId = requestAnimationFrame(animate);
-      const elapsedTime = clock.getElapsedTime();
+      const elapsedTime = (performance.now() - startTimeMs) * 0.001;
 
       // Gentle planetary rotation
       globeGroup.rotation.y += 0.0016;

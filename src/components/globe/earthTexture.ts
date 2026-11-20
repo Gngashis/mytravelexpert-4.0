@@ -1,4 +1,13 @@
-import * as THREE from 'three';
+import {
+  CanvasTexture,
+  RepeatWrapping,
+  ClampToEdgeWrapping,
+  LinearMipmapLinearFilter,
+  LinearFilter,
+  SRGBColorSpace,
+  TextureLoader,
+  type Texture
+} from 'three';
 
 /**
  * Google Earth-Style Photorealistic Earth Texture Generator
@@ -117,7 +126,7 @@ const ALPINE_GLACIERS = [
 /**
  * Generates an immediate Google Earth-style photorealistic canvas texture
  */
-export function createRealisticEarthTexture(): THREE.CanvasTexture {
+export function createRealisticEarthTexture(): CanvasTexture {
   const width = 2048;
   const height = 1024;
   const canvas = document.createElement('canvas');
@@ -211,13 +220,13 @@ export function createRealisticEarthTexture(): THREE.CanvasTexture {
     ctx.fill();
   });
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
+  const texture = new CanvasTexture(canvas);
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = ClampToEdgeWrapping;
   texture.generateMipmaps = true;
-  texture.minFilter = THREE.LinearMipmapLinearFilter;
-  texture.magFilter = THREE.LinearFilter;
-  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = LinearMipmapLinearFilter;
+  texture.magFilter = LinearFilter;
+  texture.colorSpace = SRGBColorSpace;
   return texture;
 }
 
@@ -226,9 +235,9 @@ export function createRealisticEarthTexture(): THREE.CanvasTexture {
  * to upgrade the Earth material to true Google Earth satellite fidelity.
  */
 export function loadGoogleEarthSatelliteTextures(
-  onLoaded: (colorMap: THREE.Texture, bumpMap?: THREE.Texture) => void
+  onLoaded: (colorMap: Texture, bumpMap?: Texture) => void
 ): void {
-  const loader = new THREE.TextureLoader();
+  const loader = new TextureLoader();
   loader.setCrossOrigin('anonymous');
 
   const satelliteUrl = 'https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg';
@@ -237,7 +246,7 @@ export function loadGoogleEarthSatelliteTextures(
   loader.load(
     satelliteUrl,
     (colorTex) => {
-      colorTex.colorSpace = THREE.SRGBColorSpace;
+      colorTex.colorSpace = SRGBColorSpace;
       colorTex.anisotropy = 4;
       loader.load(
         topologyUrl,
@@ -260,7 +269,7 @@ export function loadGoogleEarthSatelliteTextures(
 /**
  * Natural wispy white cloud layer texture
  */
-export function createAtmosphericCloudTexture(): THREE.CanvasTexture {
+export function createAtmosphericCloudTexture(): CanvasTexture {
   const width = 1024;
   const height = 512;
   const canvas = document.createElement('canvas');
@@ -290,8 +299,8 @@ export function createAtmosphericCloudTexture(): THREE.CanvasTexture {
     ctx.fill();
   }
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
+  const texture = new CanvasTexture(canvas);
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = ClampToEdgeWrapping;
   return texture;
 }
