@@ -36,7 +36,7 @@ export const CANONICAL_TRANSITION_DESTINATIONS: TransitionDestinationItem[] = [
     imageUrl: '/images/himalayas/darjeeling_tea_garden_view.jpg',
     narrative: 'Mist-wrapped single-estate tea slopes, heritage 1860s bungalows with cedar wood fireplaces, and panoramic sunrise silhouettes of Kanchenjunga across Tiger Hill.',
     badge: 'Heritage & Tea Estate',
-    href: '/destinations/darjeeling',
+    href: '/destinations/darjeeling-queen-of-the-himalayas',
     palette: { base: '#162620', glow: '#263d33', accent: '#B88B4A' }
   },
   {
@@ -47,59 +47,58 @@ export const CANONICAL_TRANSITION_DESTINATIONS: TransitionDestinationItem[] = [
     altitudeMeters: 1650,
     coordinates: '27.33° N, 88.61° E',
     transitFromIxb: '4.0 Hours via Melli Border Corridor',
-    permitStatus: 'Inner Line Permit (Free at Rangpo Checkpost)',
-    imageUrl: '/images/himalayas/gangtok_ridge.jpg',
-    narrative: 'Cascading Buddhist monasteries adorned with prayer flags, bustling pedestrian bazaars, and strategic gateway logistics to high glacial passes.',
+    permitStatus: 'PAP for Nathula / Tsomgo; RAP for Foreign Nationals',
+    imageUrl: '/images/himalayas/gangtok.jpg',
+    narrative: 'Cascading Buddhist monasteries adorned with prayer flags, pedestrian MG Marg promenades, and strategic gateway logistics to high glacial passes.',
     badge: 'Capital & Monastery Hub',
-    href: '/destinations/gangtok',
+    href: '/destinations/gangtok-nathula-lachung-lachen-pelling-zuluk',
     palette: { base: '#1a2933', glow: '#283e4e', accent: '#C85A32' }
   },
   {
-    id: 'lachen-yumthang',
-    name: 'Lachen & Yumthang Valley',
+    id: 'lachung-yumthang',
+    name: 'Lachung & Yumthang Valley',
     subtitle: 'Alpine Conifer Gorges & Wild Rhododendron Sanctuaries',
     region: 'North Sikkim',
-    altitudeMeters: 2750,
-    coordinates: '27.72° N, 88.55° E',
+    altitudeMeters: 2700,
+    coordinates: '27.69° N, 88.74° E',
     transitFromIxb: '6.5 Hours via Chungthang Confluence',
     permitStatus: 'Protected Area Permit (PAP Desk Clearance Required)',
-    imageUrl: '/images/himalayas/lachen_valley.jpg',
-    narrative: 'High alpine river gorges lined with ancient pine homes, geothermal sulfur springs, and gateway 4x4 tracks ascending toward the Tibetan frontier.',
-    badge: 'High Alpine Gorge',
-    href: '/destinations/north-sikkim',
-    palette: { base: '#1c2229', glow: '#2d3844', accent: '#4FD1C5' }
+    imageUrl: '/images/himalayas/lachung.jpg',
+    narrative: 'High alpine river gorges lined with timber mountain homes, geothermal sulfur springs, and spring rhododendron meadows leading toward Zero Point.',
+    badge: 'Valley of Flowers',
+    href: '/destinations/lachung-valley-of-flowers',
+    palette: { base: '#1c2229', glow: '#2d3844', accent: '#B88B4A' }
   },
   {
     id: 'gurudongmar',
-    name: 'Gurudongmar Glacial Sanctuary',
+    name: 'Lachen & Gurudongmar Lake',
     subtitle: 'Turquoise Sacred Waters at the Roof of the Plateau',
     region: 'North Sikkim Trans-Himalaya',
     altitudeMeters: 5430,
     coordinates: '28.02° N, 88.71° E',
     transitFromIxb: 'Overnight Halt at Lachen + 3.5h High 4x4',
     permitStatus: 'Strict Military PAP (Indian Nationals Only)',
-    imageUrl: '/images/himalayas/gurudongmar_lake.jpg',
-    narrative: 'One of the highest freshwater lakes on Earth, surrounded by razor-sharp glaciated summits. Half the turquoise water remains unfrozen in sub-zero alpine conditions.',
+    imageUrl: '/images/himalayas/lachen.jpg',
+    narrative: 'One of the highest sacred lakes in India, surrounded by glaciated peaks. Travellers acclimatize overnight in Lachen before the early-morning plateau ascent.',
     badge: 'High-Altitude Sanctuary',
-    href: '/packages/gurudongmar-north-sikkim',
+    href: '/packages/gangtok-lachung-lachen',
     palette: { base: '#0E1318', glow: '#1d2e3b', accent: '#B88B4A' }
   },
   {
     id: 'punakha',
-    name: 'Punakha Dzong & Valley',
+    name: 'Punakha Dzong & Bhutan',
     subtitle: 'Palace of Great Happiness at Sacred River Confluence',
     region: 'Kingdom of Bhutan',
     altitudeMeters: 1242,
     coordinates: '27.58° N, 89.86° E',
-    transitFromIxb: 'Bagdogra → Phuentsholing Desk → 6h Scenic Valley Drive',
-    permitStatus: 'Bhutan Visa & Daily Sustainable Development Fee (SDF)',
-    imageUrl: '/images/himalayas/bhutan_dzong.jpg',
-    narrative: 'Magnificent 17th-century fortress flanked by blooming purple jacaranda blossoms at the confluence of the Pho Chhu and Mo Chhu rivers.',
+    transitFromIxb: 'Bagdogra → Phuentsholing Desk → Scenic Valley Drive',
+    permitStatus: 'Bhutan Permit/Visa & Daily SDF (Official Rates Thru 31 Aug 2027)',
+    imageUrl: '/images/himalayas/punakha.jpg',
+    narrative: 'Magnificent 17th-century fortress flanked by jacaranda blossoms at the confluence of the Pho Chhu and Mo Chhu rivers along our Thimphu–Paro–Punakha circuit.',
     badge: 'Royal Bhutan Fortress',
-    href: '/packages/bhutan-glory-circuit',
+    href: '/packages/bhutan-phuentsholing-thimphu-paro-5n-6d',
     palette: { base: '#241a15', glow: '#3f2c22', accent: '#C85A32' }
-  }
-];
+  }];
 
 interface DestinationTransitionEngineProps {
   destinations?: TransitionDestinationItem[];
@@ -261,7 +260,7 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
       {/* Top Destination Selector Strip */}
       <div className="p-4 sm:p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-[#162620]/70 backdrop-blur-md">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#C85A32] animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-[#C85A32] motion-safe:animate-ping" />
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#B88B4A] font-semibold">
             Destination Switcher
           </span>
@@ -278,7 +277,7 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
               key={dest.id}
               type="button"
               onClick={() => goToDestination(idx)}
-              className={`min-h-[36px] px-3 sm:px-4 py-1.5 rounded-full text-xs font-mono-tech transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`min-h-[44px] px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono-tech transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 currentIndex === idx
                   ? 'bg-[#B88B4A] text-[#0E1318] font-bold shadow-md scale-105'
                   : 'bg-black/30 text-[#F4F0E8]/70 hover:text-white border border-white/10 hover:border-[#B88B4A]/50'
@@ -315,7 +314,7 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
               <img
                 src={outgoing.imageUrl}
                 alt={outgoing.name}
-                className="w-full h-full object-cover object-center"
+                width={1800} height={1200} decoding="async" className="w-full h-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-black/40" />
             </div>
@@ -336,7 +335,7 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
             <img
               src={current.imageUrl}
               alt={current.name}
-              className="w-full h-full object-cover object-center"
+              width={1800} height={1200} decoding="async" className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-black/40" />
           </div>
@@ -416,7 +415,7 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
               <button
                 type="button"
                 onClick={() => goToDestination((currentIndex - 1 + destinations.length) % destinations.length)}
-                className="p-2.5 rounded-full bg-black/40 hover:bg-[#162620] border border-white/15 text-[#F4F0E8] transition-all hover:border-[#B88B4A] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/40 hover:bg-[#162620] border border-white/15 text-[#F4F0E8] transition-all hover:border-[#B88B4A] cursor-pointer"
                 aria-label="Previous Destination"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -424,7 +423,7 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
               <button
                 type="button"
                 onClick={() => goToDestination((currentIndex + 1) % destinations.length)}
-                className="p-2.5 rounded-full bg-black/40 hover:bg-[#162620] border border-white/15 text-[#F4F0E8] transition-all hover:border-[#B88B4A] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/40 hover:bg-[#162620] border border-white/15 text-[#F4F0E8] transition-all hover:border-[#B88B4A] cursor-pointer"
                 aria-label="Next Destination"
               >
                 <ArrowRight className="w-4 h-4" />
