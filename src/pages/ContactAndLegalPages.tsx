@@ -31,6 +31,7 @@ export const ContactPage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [hpField, setHpField] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [contactError, setContactError] = useState('');
   const [submittedRecord, setSubmittedRecord] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
@@ -41,7 +42,18 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName || !email || !message) return;
+    if (!fullName.trim() || !email.trim() || !message.trim()) return;
+    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.trim())) {
+      setContactError('Please enter a valid email address (e.g., name@domain.com).');
+      return;
+    }
+    if (phone.trim()) {
+      const digits = phone.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 15) {
+        setContactError('Please enter a valid 10 to 15 digit phone number, or leave it blank.');
+        return;
+      }
+    }
     setSubmitting(true);
     setContactError('');
 
@@ -53,8 +65,9 @@ export const ContactPage: React.FC = () => {
       phone: phone.trim() || 'Not provided',
       enquiryType: 'general',
       itemTitle: combinedSubject,
-      specialRequests: `Services: ${selectedChips.join(' | ')} | Message: ${message.trim()}`
-    })
+      specialRequests: `Services: ${selectedChips.join(' | ')} | Message: ${message.trim()}`,
+      ...(hpField ? { honeypot: hpField } : {})
+    } as Parameters<typeof submitEnquiry>[0])
       .then((res) => {
         setSubmitting(false);
         if (res.ok && res.serverAccepted) {
@@ -176,6 +189,17 @@ export const ContactPage: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  type="text"
+                  name="hp_field"
+                  id="contact-hp-field"
+                  value={hpField}
+                  onChange={(e) => setHpField(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div>
                   <label className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-white/80 font-bold mb-2">
                     Select Services You Need (Interactive Multi-Select Chips)
@@ -283,11 +307,26 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 {contactError && (
-                  <div role="alert" className="p-4 rounded-xl bg-red-900/30 border border-red-500/50 text-white text-xs sm:text-sm">
-                    <div className="font-bold text-red-400 mb-1">Enquiry Registration Incomplete</div>
+                  <div role="alert" className="p-4 rounded-xl bg-red-900/30 border border-red-500/50 text-white text-xs sm:text-sm space-y-2.5">
+                    <div className="font-bold text-red-400">Enquiry Registration Incomplete</div>
                     <p>{contactError}</p>
+                    <a
+                      href={buildWhatsAppUrl(`Hello MyTravelExpert! My name is ${fullName || "Traveller"}. ${message}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[#B88B4A] hover:underline font-bold"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>Or message our Bagdogra Desk directly on WhatsApp ({COMPANY_INFO.phone}) →</span>
+                    </a>
                   </div>
                 )}
+                <p className="text-xs text-white/65 leading-relaxed">
+                  By sending this enquiry, you agree to our{" "}
+                  <Link to="/privacy" className="text-[#B88B4A] underline">Privacy Policy</Link> and{" "}
+                  <Link to="/terms" className="text-[#B88B4A] underline">Terms &amp; Cancellation Rules</Link>.
+                  Enquiries are logged with our Bagdogra desk for bespoke quotation only; no payment is collected online.
+                </p>
 
                 <button
                   type="submit"
