@@ -532,7 +532,7 @@ function sendConciergeMessageFallback(
     ];
   } else if (lower.includes('permit') || lower.includes('nathula') || lower.includes('pass')) {
     reply =
-      'Permit Guidelines:\n• Sikkim ILP: Free for Indian citizens; simple checkpost endorsement for foreign nationals.\n• Nathula Pass: Strictly for Indian citizens with Voter ID/Passport + 2 photos, coordinated 24-48 hrs in advance (closed Mon & Tue).\n• Bhutan SDF: Entry permits and SDF handled prior to transit.';
+      'Permit Guidelines:\n• Sikkim ILP: Indian citizens do not need an ILP for Gangtok/Pelling/South Sikkim (Protected Area Permits apply to North Sikkim, Tsomgo & Nathula); foreign nationals require a free Inner Line Permit (ILP).\n• Nathula Pass: Strictly for Indian citizens with Voter ID/Passport + 2 photos, coordinated 24-48 hrs in advance (closed on Mondays; open Tuesday through Sunday, subject to weather and Army clearance).\n• Bhutan SDF: Nationality-dependent Sustainable Development Fee (SDF) and entry permit/visa requirements apply and are coordinated prior to transit.';
     actions = [
       {
         label: 'Coordinate Permits on WhatsApp',
