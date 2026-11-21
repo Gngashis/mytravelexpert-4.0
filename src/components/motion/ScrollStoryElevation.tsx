@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mountain, Wind, Thermometer, Compass, ShieldCheck, ChevronRight, Check } from 'lucide-react';
+import { triggerTactileFeedback } from './TactileFeedback';
 
 export interface ScrollElevationWaypoint {
   id: string;
@@ -177,7 +178,10 @@ export const ScrollStoryElevation: React.FC<ScrollStoryElevationProps> = ({
             return (
               <g
                 key={pt.id}
-                onClick={() => setActiveIdx(i)}
+                onClick={() => {
+                  triggerTactileFeedback('chime');
+                  setActiveIdx(i);
+                }}
                 className="cursor-pointer group"
                 role="button"
                 tabIndex={0}
@@ -185,6 +189,7 @@ export const ScrollStoryElevation: React.FC<ScrollStoryElevationProps> = ({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
+                    triggerTactileFeedback('chime');
                     setActiveIdx(i);
                   }
                 }}

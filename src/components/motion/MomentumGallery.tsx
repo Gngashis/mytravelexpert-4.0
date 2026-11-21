@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mountain, Sparkles, Compass } from 'lucide-react';
+import { triggerTactileFeedback } from './TactileFeedback';
 
 export interface MomentumGalleryItem {
   id: string;
@@ -60,7 +61,10 @@ export const MomentumGallery: React.FC<MomentumGalleryProps> = ({
     mq.addEventListener('change', sync);
 
     const checkTouch = () => {
-      setIsTouchDevice(window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
+      const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+      const isFine = window.matchMedia('(pointer: fine)').matches;
+      const isSmallScreen = window.innerWidth < 768;
+      setIsTouchDevice(isSmallScreen || (isCoarse && !isFine));
     };
     checkTouch();
     window.addEventListener('resize', checkTouch, { passive: true });
@@ -73,7 +77,12 @@ export const MomentumGallery: React.FC<MomentumGalleryProps> = ({
 
   const goToSlide = useCallback((index: number) => {
     const bounded = Math.max(0, Math.min(items.length - 1, index));
-    setActiveIndex(bounded);
+    setActiveIndex(prev => {
+      if (prev !== bounded) {
+        triggerTactileFeedback('snap');
+      }
+      return bounded;
+    });
     setDragOffset(0);
   }, [items.length]);
 
