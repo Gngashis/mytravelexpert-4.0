@@ -32,12 +32,34 @@ export const BRAND = 'MyTravelExpert';
  * Uses VITE_SITE_URL or SITE_URL environment variable when set; defaults to the configured canonical domain.
  * Never outputs localhost or 127.0.0.1 preview URLs.
  */
-const envSiteUrl =
+const configuredSiteUrl =
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_SITE_URL) ||
   (typeof globalThis !== 'undefined' && (globalThis as any).process?.env?.SITE_URL) ||
   'https://mytravelexpert.me';
 
-export const BASE_URL = String(envSiteUrl).replace(/\/$/, '');
+function getPublicBaseUrl(value: unknown): string {
+  try {
+    const url = new URL(String(value));
+    const host = url.hostname.toLowerCase();
+    const isPrivateHost =
+      host === 'localhost' ||
+      host.endsWith('.localhost') ||
+      host.endsWith('.local') ||
+      host === '::1' ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+    if (url.protocol !== 'https:' || isPrivateHost || !host.includes('.') || url.username || url.password) {
+      return 'https://mytravelexpert.me';
+    }
+    return url.origin;
+  } catch {
+    return 'https://mytravelexpert.me';
+  }
+}
+
+export const BASE_URL = getPublicBaseUrl(configuredSiteUrl);
 export const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
 
 /** Verified pixel dimensions of local public image assets */
@@ -432,7 +454,7 @@ const DESTINATION_META_DESCRIPTIONS: Record<string, { title: string; description
       'Explore Assam with one-horned rhino safaris in Kaziranga National Park, Kamakhya Temple in Guwahati & Brahmaputra river cruises. Custom circuits available.'
   },
   'meghalaya-shillong-cherrapunji': {
-    title: 'Meghalaya Travel Guide — Shillong, Cherrapunji & Living Bridges | MyTravelExpert',
+    title: 'Meghalaya Guide — Shillong, Cherrapunji & Root Bridges | MyTravelExpert',
     description:
       'Visit Meghalaya for the double-decker living root bridges, Nohkalikai Falls, Mawlynnong clean village & crystal Dawki river. Enquire for custom packages.'
   },
@@ -594,7 +616,7 @@ export function resolveDynamicMeta(pathname: string): RouteMeta | null {
   // 1. Packages Detail
   const pkgMatch = pathname.match(/^\/packages\/([^/]+)/);
   if (pkgMatch) {
-    const raw = slugify(decodeURIComponent(pkgMatch[1]));
+    const raw = slugify(decodePathSegment(pkgMatch[1]));
     const pkg = PACKAGES.find((p) => p.slug.toLowerCase() === raw);
     if (pkg) {
       const nights = pkg.days.filter((d) => d.stay).length;
@@ -617,7 +639,7 @@ export function resolveDynamicMeta(pathname: string): RouteMeta | null {
   // 2. Destinations Detail
   const destMatch = pathname.match(/^\/destinations\/([^/]+)/);
   if (destMatch) {
-    const s = slugify(decodeURIComponent(destMatch[1]));
+    const s = slugify(decodePathSegment(destMatch[1]));
     const dest = DESTINATIONS.find((d) => d.slug.toLowerCase() === s);
     if (dest) {
       const custom = DESTINATION_META_DESCRIPTIONS[dest.slug];
@@ -639,7 +661,7 @@ export function resolveDynamicMeta(pathname: string): RouteMeta | null {
   // 3. Hotels Detail
   const hotelMatch = pathname.match(/^\/hotels\/([^/]+)/);
   if (hotelMatch) {
-    const hotel = findHotelByAnySlug(hotelMatch[1]);
+    const hotel = findHotelSafely(hotelMatch[1]);
     if (hotel) {
       const custom = HOTEL_META_DESCRIPTIONS[hotel.slug];
       return {
@@ -662,7 +684,7 @@ export function resolveDynamicMeta(pathname: string): RouteMeta | null {
   // 4. Magazine Detail
   const magMatch = pathname.match(/^\/magazine\/([^/]+)/);
   if (magMatch) {
-    const slug = slugify(decodeURIComponent(magMatch[1]));
+    const slug = slugify(decodePathSegment(magMatch[1]));
     const art = MAGAZINE_ARTICLES.find((a) => slugify(a.slug) === slug);
     if (art) {
       const custom = MAGAZINE_META_DESCRIPTIONS[art.slug];
@@ -685,7 +707,8 @@ export function resolveDynamicMeta(pathname: string): RouteMeta | null {
 
 /** Pure (DOM-free) resolver shared by the runtime <Seo/> component and the build-time prerenderer. */
 export function resolveRouteMeta(pathname: string): RouteMeta {
-  const clean = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname || '/';
+  const rawPath = String(pathname || '/').split('?')[0].split('#')[0];
+  const clean = rawPath.replace(/\/+$/, '') || '/';
   const dyn = resolveDynamicMeta(clean);
   if (dyn) return dyn;
   const st = STATIC_ROUTES.find((r) => r.match.test(clean));
@@ -693,26 +716,43 @@ export function resolveRouteMeta(pathname: string): RouteMeta {
 }
 
 export function canonicalFor(pathname: string): string {
-  if (pathname === '/' || pathname === '') return `${BASE_URL}/`;
-  const clean = pathname.split('?')[0].split('#')[0].replace(/\/$/, '');
+  const rawPath = String(pathname || '/').split('?')[0].split('#')[0];
+  const clean = (rawPath.startsWith('/') ? rawPath : `/${rawPath}`).replace(/\/+$/, '') || '/';
+  if (clean === '/') return `${BASE_URL}/`;
   if (clean.startsWith('/destinations/')) {
     const sub = clean.slice('/destinations/'.length);
-    return `${BASE_URL}/destinations/${slugify(decodeURIComponent(sub))}`;
+    return `${BASE_URL}/destinations/${slugify(decodePathSegment(sub))}`;
   }
   if (clean.startsWith('/packages/')) {
     const sub = clean.slice('/packages/'.length);
-    return `${BASE_URL}/packages/${slugify(decodeURIComponent(sub))}`;
+    return `${BASE_URL}/packages/${slugify(decodePathSegment(sub))}`;
   }
   if (clean.startsWith('/hotels/')) {
     const sub = clean.slice('/hotels/'.length);
-    const matched = findHotelByAnySlug(sub);
-    return `${BASE_URL}/hotels/${matched ? matched.slug : slugify(decodeURIComponent(sub))}`;
+    const matched = findHotelSafely(sub);
+    return `${BASE_URL}/hotels/${matched ? matched.slug : slugify(decodePathSegment(sub))}`;
   }
   if (clean.startsWith('/magazine/')) {
     const sub = clean.slice('/magazine/'.length);
-    return `${BASE_URL}/magazine/${slugify(decodeURIComponent(sub))}`;
+    return `${BASE_URL}/magazine/${slugify(decodePathSegment(sub))}`;
   }
-  return `${BASE_URL}${clean}`;
+  return `${BASE_URL}${clean.toLowerCase()}`;
+}
+
+function decodePathSegment(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+function findHotelSafely(value: string) {
+  try {
+    return findHotelByAnySlug(value);
+  } catch {
+    return undefined;
+  }
 }
 
 function buildBreadcrumbJsonLd(breadcrumbs: BreadcrumbEntry[]) {
@@ -749,7 +789,6 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     description: COMPANY_INFO.footer_promise,
     telephone: COMPANY_INFO.phone,
     email: COMPANY_INFO.email,
-    priceRange: 'Bespoke Private Circuits',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Bhujiapani, M.E.S. Colony, P.O. & P.S. Bagdogra',
@@ -816,7 +855,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
   // 1. Package Detail -> TouristTrip + Offer (without real-time availability claim) + BreadcrumbList
   const pkgMatch = clean.match(/^\/packages\/([^/]+)/);
   if (pkgMatch) {
-    const slug = slugify(decodeURIComponent(pkgMatch[1]));
+    const slug = slugify(decodePathSegment(pkgMatch[1]));
     const pkg = PACKAGES.find((p) => p.slug.toLowerCase() === slug);
     if (pkg) {
       return {
@@ -853,7 +892,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
   // 2. Destination Detail -> TouristDestination + BreadcrumbList
   const destMatch = clean.match(/^\/destinations\/([^/]+)/);
   if (destMatch) {
-    const s = slugify(decodeURIComponent(destMatch[1]));
+    const s = slugify(decodePathSegment(destMatch[1]));
     const dest = DESTINATIONS.find((d) => d.slug.toLowerCase() === s);
     if (dest) {
       return {
@@ -887,7 +926,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
   // 3. Hotel Detail -> Hotel (honest representative image caption, no fabricated ratings/reviews) + BreadcrumbList
   const hotelMatch = clean.match(/^\/hotels\/([^/]+)/);
   if (hotelMatch) {
-    const hotel = findHotelByAnySlug(hotelMatch[1]);
+    const hotel = findHotelSafely(hotelMatch[1]);
     if (hotel) {
       return {
         '@context': 'https://schema.org',
@@ -904,7 +943,6 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
               url: ogImage,
               caption: hotel.image_caption
             },
-            priceRange: 'Partner Stay',
             address: {
               '@type': 'PostalAddress',
               ...(hotel.address ? { streetAddress: hotel.address } : {}),
@@ -927,7 +965,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
   // 4. Magazine Detail -> Article + BreadcrumbList
   const magMatch = clean.match(/^\/magazine\/([^/]+)/);
   if (magMatch) {
-    const slug = slugify(decodeURIComponent(magMatch[1]));
+    const slug = slugify(decodePathSegment(magMatch[1]));
     const art = MAGAZINE_ARTICLES.find((a) => slugify(a.slug) === slug);
     if (art) {
       return {
@@ -940,8 +978,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
             headline: art.title,
             description: art.subtitle,
             image: ogImage,
-            datePublished: '2026-08-15',
-            dateModified: '2026-08-21',
+            ...(toIsoDate(art.published) ? { datePublished: toIsoDate(art.published) } : {}),
             author: {
               '@type': 'Organization',
               name: art.author,
@@ -1030,11 +1067,21 @@ export function listAllRoutes(): string[] {
     '/privacy',
     '/under-development'
   ];
-  return [
+  return [...new Set([
     ...staticPaths,
     ...DESTINATIONS.map((d) => `/destinations/${d.slug}`),
     ...PACKAGES.map((p) => `/packages/${p.slug}`),
     ...HOTELS.map((h) => `/hotels/${h.slug}`),
     ...MAGAZINE_ARTICLES.map((m) => `/magazine/${m.slug}`)
-  ];
+  ])];
+}
+
+/** Indexable route paths only. Non-indexable routes remain available to prerendering. */
+export function listIndexableRoutes(): string[] {
+  return listAllRoutes().filter((route) => !resolveRouteMeta(route).noindex);
+}
+
+function toIsoDate(value: string): string | null {
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString().slice(0, 10);
 }
