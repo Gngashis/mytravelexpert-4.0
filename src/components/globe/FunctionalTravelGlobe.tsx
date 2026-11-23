@@ -70,6 +70,7 @@ import {
   create3DCurve,
   getLinkedPackages
 } from './globeData';
+import { AtlasElevationHorizon } from './AtlasElevationHorizon';
 import './livingAtlas.css';
 
 const GLOBE_RADIUS = 85;
@@ -124,6 +125,7 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
   const previousPointerPosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const pointerVelocityRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const targetQuaternionRef = useRef<Quaternion | null>(null);
+  const targetCameraZRef = useRef<number>(200);
   const slerpProgressRef = useRef<number>(1);
   const touchPinchDistRef = useRef<number>(0);
   const reducedMotionRef = useRef<boolean>(false);
@@ -588,6 +590,13 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
         cloudsMeshRef.current.rotation.y += 0.0004;
       }
 
+      if (cameraRef.current) {
+        const diffZ = targetCameraZRef.current - cameraRef.current.position.z;
+        if (Math.abs(diffZ) > 0.05) {
+          cameraRef.current.position.z += reducedMotionRef.current ? diffZ : diffZ * 0.14;
+        }
+      }
+
       if (targetQuaternionRef.current && globeGroupRef.current) {
         slerpProgressRef.current = Math.min(1, slerpProgressRef.current + delta * 2.6);
         globeGroupRef.current.quaternion.slerp(targetQuaternionRef.current, 0.11);
@@ -825,31 +834,27 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
 
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
-    if (!cameraRef.current) return;
-    const currentZ = cameraRef.current.position.z;
-    const nextZ = Math.max(145, Math.min(280, currentZ + e.deltaY * 0.15));
-    cameraRef.current.position.z = nextZ;
+    const nextZ = Math.max(145, Math.min(280, targetCameraZRef.current + e.deltaY * 0.15));
+    targetCameraZRef.current = nextZ;
     setZoomLevel(+(200 / nextZ).toFixed(2));
   };
 
   const handleResetView = () => {
     handleSelectDestination('gangtok-nathula-lachung-lachen-pelling-zuluk');
-    if (cameraRef.current) {
-      cameraRef.current.position.z = 200;
-      setZoomLevel(1);
-    }
+    targetCameraZRef.current = 200;
+    setZoomLevel(1);
   };
 
   const handleZoomIn = () => {
-    if (!cameraRef.current) return;
-    cameraRef.current.position.z = Math.max(145, cameraRef.current.position.z - 20);
-    setZoomLevel(+(200 / cameraRef.current.position.z).toFixed(2));
+    const nextZ = Math.max(145, targetCameraZRef.current - 22);
+    targetCameraZRef.current = nextZ;
+    setZoomLevel(+(200 / nextZ).toFixed(2));
   };
 
   const handleZoomOut = () => {
-    if (!cameraRef.current) return;
-    cameraRef.current.position.z = Math.min(280, cameraRef.current.position.z + 20);
-    setZoomLevel(+(200 / cameraRef.current.position.z).toFixed(2));
+    const nextZ = Math.min(280, targetCameraZRef.current + 22);
+    targetCameraZRef.current = nextZ;
+    setZoomLevel(+(200 / nextZ).toFixed(2));
   };
 
   const atmosphereGradient =
@@ -1059,6 +1064,25 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
                   })}
                 </div>
 
+                {/* Subtle Desktop Hover Preview Card */}
+                {hoveredMarker && hoveredMarker.slug !== activeDest.slug && (
+                  <div className="hidden sm:flex items-center gap-3 absolute top-3.5 right-3.5 z-30 p-2.5 pr-4 rounded-2xl bg-[#080C0E]/92 backdrop-blur-md border border-[#B88B4A]/45 shadow-2xl pointer-events-none max-w-[260px]">
+                    <img
+                      src={hoveredMarker.image}
+                      alt={hoveredMarker.shortName}
+                      className="w-11 h-11 rounded-xl object-cover shrink-0 border border-[#FAF8F3]/15"
+                    />
+                    <div className="min-w-0">
+                      <span className="font-mono-tech text-[9.5px] uppercase tracking-wider text-[#B88B4A] block truncate">
+                        {hoveredMarker.altitude}
+                      </span>
+                      <span className="font-serif-display text-base text-[#FAF8F3] leading-tight block truncate">
+                        {hoveredMarker.shortName}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
                 {/* Minimal Bottom Legend */}
                 <div className="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-[#080C0E]/84 backdrop-blur-md border border-[#FAF8F3]/12 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-tech text-[#FAF8F3]/75 pointer-events-none">
                   <span className="inline-flex items-center gap-1.5 text-[#E9D7B7]">
@@ -1072,8 +1096,15 @@ export const FunctionalTravelGlobe: React.FC<FunctionalTravelGlobeProps> = ({
               </div>
             </div>
 
-            {/* 15-Territory Architectural Quick-Select Matrix */}
-            <div className="rounded-2xl bg-[#0E1318] border border-[#FAF8F3]/12 p-4">
+            {/* Orbital-to-Summit Elevation Horizon & Native-Touch Mobile Story Rail */}
+            <AtlasElevationHorizon
+              activeDest={activeDest}
+              visibleDestinations={visibleDestinations}
+              onSelect={handleSelectDestination}
+            />
+
+            {/* 15-Territory Architectural Quick-Select Matrix (Desktop & Tablet) */}
+            <div className="hidden md:block rounded-2xl bg-[#0E1318] border border-[#FAF8F3]/12 p-4">
               <div className="flex items-center justify-between mb-3 font-mono-tech text-[10px] uppercase tracking-[0.18em]">
                 <span className="text-[#B88B4A]">
                   {visibleDestinations.length} {regionFilter === 'All' ? 'Himalayan Territories' : `${regionFilter} Territories`}
