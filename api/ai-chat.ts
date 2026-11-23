@@ -844,8 +844,57 @@ function generateLocalContextualResponse(
 ): { message: string; suggestedActions: ChatResponse['suggestedActions']; tripContext: ChatResponse['tripContext'] } {
   const lastUserMsg = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
   const lower = lastUserMsg.toLowerCase();
-  const retrieved = retrieveVerifiedKnowledge(lastUserMsg);
+  const priorUserContext = messages.filter((m) => m.role === 'user').slice(0, -1).map((m) => m.content).join(' ');
+  const conversationContext = `${priorUserContext} ${lastUserMsg}`.trim();
+  const contextLower = conversationContext.toLowerCase();
+  const retrieved = retrieveVerifiedKnowledge(conversationContext);
   const primaryDest = retrieved.matchedDestinations[0]?.name || context?.destination || 'Sikkim & Darjeeling';
+  const profile = detectTravelerProfile(conversationContext);
+  const hasExistingItinerary = messages.some((m) =>
+    m.role === 'assistant' && /(?:itinerary|day\s*1|[2-7]n\/[3-8]d)/i.test(m.content)
+  );
+  const followUpDuration = lastUserMsg.match(/\b(?:make it|change it to|extend (?:it )?to|for)\s*(\d+)\s*days?\b/i);
+  const requestedDays = followUpDuration ? Number(followUpDuration[1]) : undefined;
+  const itineraryIntent =
+    /\b(?:plan|itinerary|circuit)\b/i.test(lastUserMsg) ||
+    /\btrip\b/i.test(lastUserMsg) && /\b\d+\s*(?:days?|nights?)\b/i.test(lastUserMsg);
+  const greetingOnly = /^(?:hi|hello|hey|namaste|good morning|good afternoon|good evening)[!.?\s]*$/i.test(lastUserMsg.trim());
+
+  const actions = (destination: string) => [
+    { label: 'Customize in Travel Studio', actionType: 'planner' as const },
+    {
+      label: 'Chat on WhatsApp',
+      actionType: 'whatsapp' as const,
+      message: `Hello MyTravelExpert! Please help me plan a ${destination} journey.`
+    },
+    {
+      label: 'Send Email Enquiry',
+      actionType: 'email' as const,
+      message: `Please help me review a ${destination} travel enquiry.`
+    }
+  ];
+
+  if (greetingOnly) {
+    return {
+      message: 'Namaste! I’m Aria, your MyTravelExpert mountain-desk concierge. I can help with journeys across Sikkim, Darjeeling, Bhutan and the Northeast. What are you hoping to explore?',
+      suggestedActions: actions('Himalayan'),
+      tripContext: { destination: context?.destination }
+    };
+  }
+
+  // Reject an infeasible day trip before generic itinerary or greeting fallbacks.
+  if (
+    /gurudongmar/i.test(lastUserMsg) &&
+    /day trip|same day|one day|in a day/i.test(lastUserMsg) &&
+    /bagdogra|gangtok|from/i.test(lastUserMsg)
+  ) {
+    return {
+      message:
+        '**No—Gurudongmar Lake is not a feasible day trip from Bagdogra.** The journey to North Sikkim involves long mountain-road transfers, then a further high-altitude drive from Lachen; attempting it in one day would be unsafe and unrealistic. Plan a multi-night North Sikkim circuit with acclimatization instead. Access depends on permits, weather and current road conditions, so confirm before travel.',
+      suggestedActions: actions('North Sikkim'),
+      tripContext: { destination: 'North Sikkim' }
+    };
+  }
 
   if (
     lower.includes('price') ||
@@ -883,7 +932,8 @@ function generateLocalContextualResponse(
         `• **Sikkim Inner Line Permit (ILP):** Free for Indian nationals; foreign nationals require valid passport and Indian visa with checkpost endorsement (facilitated by our chauffeurs at Rangpo / Melli).\n` +
         `• **Nathula Pass Border (4,310 m):** Strictly restricted to Indian citizens. Requires valid Voter ID/Passport and 2 passport photos, applied 24–48 hours prior at Gangtok tourism desk (closed Mon & Tue).\n` +
         `• **North Sikkim (Lachung / Gurudongmar / Lachen):** Protected area permit arranged by our Bagdogra desk 24 hours prior.\n` +
-        `• **Bhutan Sustainable Development Fee (SDF):** Entry permit and visa facilitation managed end-to-end via Phuentsholing or Paro.`,
+        `• **Bhutan Sustainable Development Fee (SDF):** Entry permit and visa facilitation managed end-to-end via Phuentsholing or Paro.\n\n` +
+        `Permit rules, operating days and clearances can change; eligibility and current access must be reconfirmed with the Bagdogra desk before travel.`,
       suggestedActions: [
         {
           label: 'Permit Guidance on WhatsApp',
@@ -899,7 +949,6 @@ function generateLocalContextualResponse(
     };
   }
 
-  const profile = detectTravelerProfile(lastUserMsg);
   if (profile.hasSeniors && (lower.includes('north sikkim') || lower.includes('gurudongmar') || lower.includes('lachen') || lower.includes('lachung'))) {
     const itinerary = SENIOR_SAFE_NORTH_SIKKIM_ITINERARY;
     const daysList = itinerary.days.map((d) => `• **Day ${d.day}:** ${d.title} — ${d.summary}`).join('\n');
@@ -928,21 +977,38 @@ function generateLocalContextualResponse(
     };
   }
 
+  if (profile.hasSeniors || profile.hasMedicalConstraints) {
+    return {
+      message:
+        'For senior travelers, plan shorter sightseeing days, include rest after long mountain transfers, and avoid stacking high-altitude excursions. A lower-floor room can be requested in advance, but the stay and access details need confirmation. High-altitude suitability is individual: please discuss the route with your physician, and confirm permits, road access and current conditions with our Bagdogra desk. Which places and dates are you considering?',
+      suggestedActions: actions(primaryDest),
+      tripContext: { destination: context?.destination || primaryDest, travellers: context?.travellerCount }
+    };
+  }
+
   if (
     lower.includes('hotel') ||
     lower.includes('stay') ||
     lower.includes('resort') ||
     lower.includes('accommodation')
   ) {
-    const hotelList = VERIFIED_HOTELS.map(
+    const requestedHotelAreas = ['gangtok', 'darjeeling', 'pelling'].filter((place) => lower.includes(place));
+    const relevantHotels = requestedHotelAreas.length
+      ? VERIFIED_HOTELS.filter((hotel) =>
+          requestedHotelAreas.some((place) =>
+            `${hotel.name} ${hotel.location}`.toLowerCase().includes(place)
+          )
+        )
+      : VERIFIED_HOTELS;
+    const hotelList = relevantHotels.map(
       (h) => `• **${h.name}** (${h.location}) — ${h.category}. Features: ${h.features.join(', ')}.`
     ).join('\n');
 
     return {
       message:
-        `Verified MyTravelExpert Partner Hotels & Resorts (Room walk-through inspection videos provided via WhatsApp):\n\n` +
+        `Verified MyTravelExpert partner stays${requestedHotelAreas.length ? ` in ${requestedHotelAreas.map((place) => place[0].toUpperCase() + place.slice(1)).join(' and ')}` : ''} (the desk can share room walk-through videos):\n\n` +
         `${hotelList}\n\n` +
-        `*Note: For independent luxury landmark properties like The Elgin Nor-Khill, The Elgin Darjeeling, Windamere Hotel, or MAYFAIR Himalayan Spa Resort, our Bagdogra desk can facilitate independent bookings upon request. All our partner hotels offer dedicated desk coordination and ground-floor room priority for seniors upon advance request.*`,
+        `*Room layout, step-free access and lower-floor options vary by property; ask the Bagdogra desk to confirm your specific needs, dates and availability before booking. Independent landmark properties can be discussed separately and are not presented here as contracted partners.*`,
       suggestedActions: [
         {
           label: 'Request Room Videos on WhatsApp',
@@ -958,10 +1024,88 @@ function generateLocalContextualResponse(
     };
   }
 
+  if (requestedDays && hasExistingItinerary) {
+    const isSikkimDarjeeling = /sikkim/.test(contextLower) && /darjeeling/.test(contextLower);
+    const days = requestedDays;
+    const nightLabel = `${Math.max(0, days - 1)}N/${days}D`;
+    const title = isSikkimDarjeeling ? `${nightLabel} Sikkim & Darjeeling Journey` : `${nightLabel} ${primaryDest} Journey`;
+    const dailyPlan = isSikkimDarjeeling && days === 7
+      ? [
+          'Bagdogra (IXB) / NJP → Gangtok; allow a relaxed transfer and evening to rest.',
+          'Gangtok town and culture at an unhurried pace.',
+          'Tsomgo Lake excursion, subject to permits, weather and road clearance; Nathula is optional and permit-dependent.',
+          'Gangtok → Darjeeling via the Peshok route; allow for mountain-road conditions.',
+          'Darjeeling: Tiger Hill sunrise if conditions permit, followed by local heritage sights.',
+          'Darjeeling at leisure with a flexible tea-estate or town visit.',
+          'Darjeeling → Bagdogra (IXB) / NJP for departure; allow a suitable flight buffer.'
+        ]
+      : Array.from({ length: days }, (_, index) =>
+          index === 0
+            ? `Arrive at Bagdogra (IXB) / NJP and transfer to ${primaryDest}; keep the evening flexible.`
+            : index === days - 1
+              ? `Transfer from ${primaryDest} to Bagdogra (IXB) / NJP for departure; confirm road conditions and allow a flight buffer.`
+              : `Explore ${primaryDest} at a measured pace; confirm any restricted-area permits and current access before setting out.`
+        );
+    return {
+      message:
+        `**${title}**\n\n` +
+        `Updated to ${days} calendar days (${days - 1} nights). The earlier Sikkim and Darjeeling focus is retained${isSikkimDarjeeling ? '' : ' where practical'}; please confirm the final overnight distribution with the desk.\n\n` +
+        dailyPlan.map((line, index) => `• **Day ${index + 1}:** ${line}`).join('\n') +
+        `\n\nThis is a planning draft, not a permit, road-status or availability confirmation. Mountain routes and restricted-area access can change; check with the Bagdogra desk before booking.`,
+      suggestedActions: actions(isSikkimDarjeeling ? 'Sikkim and Darjeeling' : primaryDest),
+      tripContext: { destination: isSikkimDarjeeling ? 'Sikkim & Darjeeling' : primaryDest, durationDays: days }
+    };
+  }
+
   if (
-    (lower.includes('plan') && (lower.includes('night') || lower.includes('day') || lower.includes('trip') || lower.includes('itinerary'))) ||
+    itineraryIntent ||
     lower.includes('itinerary')
   ) {
+    const compactDuration = lastUserMsg.match(/\b(\d+)\s*n\s*\/\s*(\d+)\s*d\b/i);
+    const durationMatch = lastUserMsg.match(/\b(\d+)\s*(nights?|days?)\b/i);
+    const explicitDuration = compactDuration
+      ? Number(compactDuration[2])
+      : durationMatch
+        ? Number(durationMatch[1])
+        : undefined;
+    const explicitIsNights = compactDuration
+      ? false
+      : durationMatch?.[2].toLowerCase().startsWith('night');
+    const dayCount = explicitDuration ? (explicitIsNights ? explicitDuration + 1 : explicitDuration) : 6;
+    if (dayCount === 7 && /sikkim/.test(contextLower) && /darjeeling/.test(contextLower)) {
+      const plan = [
+        'Bagdogra (IXB) / NJP → Gangtok; allow a relaxed transfer and evening to rest.',
+        'Gangtok town and culture at an unhurried pace.',
+        'Tsomgo Lake excursion, subject to permits, weather and road clearance; Nathula is optional and permit-dependent.',
+        'Gangtok → Darjeeling via the Peshok route; allow for mountain-road conditions.',
+        'Darjeeling: Tiger Hill sunrise if conditions permit, followed by local heritage sights.',
+        'Darjeeling at leisure with a flexible tea-estate or town visit.',
+        'Darjeeling → Bagdogra (IXB) / NJP for departure; allow a suitable flight buffer.'
+      ];
+      return {
+        message: `**6N/7D Sikkim & Darjeeling Journey**\n\n*Bagdogra → Gangtok → Darjeeling → Bagdogra; six overnight stays to be confirmed with the desk.*\n\n${plan.map((line, index) => `• **Day ${index + 1}:** ${line}`).join('\n')}\n\nThis is a planning draft. Nathula access requires a permit and is not guaranteed; road conditions, opening days and current availability must be checked before travel.`,
+        suggestedActions: actions('Sikkim and Darjeeling'),
+        tripContext: { destination: 'Sikkim & Darjeeling', durationDays: 7 }
+      };
+    }
+    if (dayCount !== 6) {
+      const dayLines = Array.from({ length: dayCount }, (_, index) =>
+        index === 0
+          ? `Arrive at Bagdogra (IXB) / NJP and transfer to ${primaryDest}; keep the evening unhurried.`
+          : index === dayCount - 1
+            ? `Return to Bagdogra (IXB) / NJP for departure; confirm road conditions and allow a suitable flight buffer.`
+            : `Explore ${primaryDest} at a measured pace. Any restricted-area excursion remains subject to permits, weather and current road access.`
+      );
+      return {
+        message:
+          `**${dayCount - 1}N/${dayCount}D ${primaryDest} Journey**\n\n` +
+          `A preliminary ${dayCount}-day outline (${dayCount - 1} nights); overnight locations and transfers should be agreed with the desk before booking.\n\n` +
+          dayLines.map((line, index) => `• **Day ${index + 1}:** ${line}`).join('\n') +
+          `\n\nThis is an itinerary draft, not a permit or availability confirmation.`,
+        suggestedActions: actions(primaryDest),
+        tripContext: { destination: primaryDest, durationDays: dayCount }
+      };
+    }
     return {
       message:
         `**5N/6D Sikkim & Darjeeling Classic**\n\n` +
@@ -984,6 +1128,17 @@ function generateLocalContextualResponse(
         }
       ],
       tripContext: { destination: 'Sikkim & Darjeeling', durationDays: 6 }
+    };
+  }
+
+  if (
+    /gangtok/.test(lower) ||
+    /tell me about|what is .*like|about .*sikkim|about .*darjeeling/.test(lower)
+  ) {
+    return {
+      message: 'Gangtok is Sikkim’s capital, known for its hillside setting, MG Marg promenade and monasteries such as Enchey and Rumtek. Tsomgo Lake and Nathula are popular high-altitude excursions, but access is permit-, weather- and road-dependent. Allow time to acclimatize and confirm current conditions before travelling.',
+      suggestedActions: actions('Gangtok'),
+      tripContext: { destination: 'Sikkim' }
     };
   }
 

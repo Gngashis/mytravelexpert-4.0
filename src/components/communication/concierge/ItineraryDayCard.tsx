@@ -61,6 +61,7 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
               onClick={() => setIsSelfExpanded(!isSelfExpanded)}
               className="text-[#0D7A6F] hover:text-[#095950] p-1 shrink-0 cursor-pointer"
               aria-label="Toggle day detail"
+              aria-expanded={isExpanded}
             >
               <ChevronUp className="w-4 h-4" />
             </button>
@@ -117,10 +118,11 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
         /* ------------------------------------------------------------- */
         <div className="p-2.5 sm:p-3 flex items-start gap-3">
           {/* 84x84 Left Thumbnail */}
-          <div
+          <button
+            type="button"
             onClick={() => setIsSelfExpanded(true)}
-            className="relative w-[84px] h-[84px] sm:w-[92px] sm:h-[92px] rounded-lg overflow-hidden shrink-0 bg-slate-900 cursor-pointer group shadow-xs"
-            title="Click to view full photo and details"
+            className="relative w-[84px] h-[84px] sm:w-[92px] sm:h-[92px] rounded-lg overflow-hidden shrink-0 bg-slate-900 cursor-pointer group shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A]"
+            aria-label={`Expand Day ${day.day}: ${day.title}`}
           >
             <img
               src={day.photoUrl}
@@ -129,30 +131,32 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
             />
             {/* Day Number Badge */}
-            <div className="absolute top-1 left-1 bg-[#0F2922]/90 backdrop-blur-xs text-[#FBF9F4] text-[9.5px] font-bold font-mono-tech px-1.5 py-0.2 rounded-full border border-white/20">
+            <span className="absolute top-1 left-1 bg-[#0F2922]/90 backdrop-blur-xs text-[#FBF9F4] text-[9.5px] font-bold font-mono-tech px-1.5 py-0.2 rounded-full border border-white/20">
               D{day.day}
-            </div>
+            </span>
 
             {/* Hover Zoom Icon */}
-            <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+            <span className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
               <ZoomIn className="w-4 h-4 drop-shadow" />
-            </div>
-          </div>
+            </span>
+          </button>
 
           {/* Right Text Column */}
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-1.5 mb-1">
-              <h4
+              <button
+                type="button"
                 onClick={() => setIsSelfExpanded(true)}
-                className="font-serif-display font-bold text-[13.5px] sm:text-[14.5px] text-[#0F2922] leading-snug truncate cursor-pointer hover:text-[#0D7A6F] transition"
+                className="text-left font-serif-display font-bold text-[13.5px] sm:text-[14.5px] text-[#0F2922] leading-snug truncate cursor-pointer hover:text-[#0D7A6F] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A]"
               >
                 Day {day.day}: {day.title.replace(/^Day\s*\d+\s*[:–—–-]\s*/i, '')}
-              </h4>
+              </button>
               <button
                 type="button"
                 onClick={() => setIsSelfExpanded(true)}
                 className="text-[#0D7A6F] hover:text-[#095950] p-0.5 shrink-0 cursor-pointer"
                 title="Expand day details"
+                aria-expanded={isExpanded}
               >
                 <ChevronDown className="w-4 h-4" />
               </button>

@@ -12,7 +12,7 @@ import {
 } from '../src/services/conciergeDomainValidator.ts';
 
 // Configurable environment
-const ARTIFACT_DIR = process.env.ARTIFACT_DIR || '/Volumes/AI/ApplicationData/Antigravity2/Home/.gemini/antigravity/brain/fa2d2054-dd94-4181-bb22-e975b6cb013e';
+const ARTIFACT_DIR = process.env.ARTIFACT_DIR || path.resolve(process.cwd(), 'artifacts');
 try {
   fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
 } catch {
@@ -52,6 +52,31 @@ async function isPortOpen(port) {
       resolve(false);
     });
   });
+}
+
+async function getAvailablePort() {
+  const server = http.createServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const port = server.address().port;
+  await new Promise((resolve) => server.close(resolve));
+  return port;
+}
+
+async function waitForDebugEndpoint(port, timeoutMs = 10000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const ready = await new Promise((resolve) => {
+      const req = http.get({ host: '127.0.0.1', port, path: '/json/version', timeout: 500 }, (res) => {
+        res.resume();
+        resolve(res.statusCode === 200);
+      });
+      req.on('error', () => resolve(false));
+      req.on('timeout', () => { req.destroy(); resolve(false); });
+    });
+    if (ready) return true;
+    await sleep(100);
+  }
+  return false;
 }
 
 async function runRegressionSuite() {
@@ -490,12 +515,13 @@ async function runRegressionSuite() {
     let ws = null;
     try {
       console.log(`[BROWSER SETUP] Launching headless Chrome targeting ${webTargetUrl}...`);
-      const ephemeralCdpPort = 9222 + Math.floor(Math.random() * 500);
-      tmpProfile = `/tmp/mte-qa-chrome-${Date.now()}`;
+      const ephemeralCdpPort = await getAvailablePort();
+      tmpProfile = path.join(process.env.TMPDIR || '/private/var/folders/7y/wknls4j96xn1pmkfr3vq5mp80000gn/T/opencode', `mte-qa-chrome-${Date.now()}`);
       fs.mkdirSync(tmpProfile, { recursive: true });
 
       chromeProc = spawn(chromePath, [
         '--headless=new',
+        '--no-sandbox',
         `--remote-debugging-port=${ephemeralCdpPort}`,
         '--disable-gpu',
         '--no-first-run',
@@ -503,7 +529,9 @@ async function runRegressionSuite() {
         `--user-data-dir=${tmpProfile}`
       ], { stdio: 'ignore' });
 
-      await sleep(1500);
+      if (!(await waitForDebugEndpoint(ephemeralCdpPort))) {
+        throw new Error(`Headless Chrome did not expose its DevTools endpoint on ${ephemeralCdpPort}`);
+      }
 
       // Connect to CDP
       const cdpGet = (p) =>
@@ -553,6 +581,7 @@ async function runRegressionSuite() {
 
       await send('Page.enable');
       await send('Runtime.enable');
+      await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
       console.log(`[BROWSER SETUP] Navigating to ${webTargetUrl}...`);
       await send('Page.navigate', { url: webTargetUrl });
       await sleep(3500);
@@ -563,55 +592,119 @@ async function runRegressionSuite() {
         return r.result?.value;
       }
 
-      // Open Concierge dialog
-      await evalPage(`
-        (function() {
-          const btn = document.querySelector('button[aria-label="Open MyTravelExpert communication desk"]');
-          if (btn) btn.click();
-        })()
-      `);
-      await sleep(1500);
+      async function waitForPage(code, predicate, timeoutMs = 15000) {
+        const started = Date.now();
+        while (Date.now() - started < timeoutMs) {
+          const value = await evalPage(code);
+          if (predicate(value)) return value;
+          await sleep(250);
+        }
+        return await evalPage(code);
+      }
+      async function typeAndSend(text) {
+        await evalPage(`(function() {
+          const input = document.querySelector('#concierge-message');
+          if (!input) return false;
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+          input.focus();
+          setter.call(input, ${JSON.stringify(text)});
+          input._valueTracker?.setValue('');
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          return true;
+        })()`);
+        await waitForPage(`!document.querySelector('button[aria-label="Send message"]')?.disabled`, Boolean);
+        await evalPage(`document.querySelector('button[aria-label="Send message"]')?.click()`);
+      }
 
-      // Send a message and wait for it
-      await evalPage(`
-        (function() {
-          const input = document.querySelector('input[placeholder*="Ask about Sikkim"]');
-          if (input) {
-            const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-            nativeSetter.call(input, "Plan 5 nights 6 days Sikkim and Darjeeling");
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            document.querySelector('button[aria-label="Send message"]')?.click();
-          }
-        })()
-      `);
-      await sleep(3500);
+      // Open Concierge dialog and ensure the current UI is mounted.
+      await evalPage(`document.querySelector('button[aria-label="Open MyTravelExpert communication desk"]')?.click()`);
+      const dialogReady = await waitForPage(`!!document.querySelector('[role="dialog"] #concierge-message')`, Boolean);
+      if (!dialogReady) throw new Error('Concierge dialog did not open');
+
+      // Use Chromium's real keyboard input path so React receives the same events as a traveler.
+      const assistantMessagesBeforePlan = await evalPage(`document.querySelectorAll('[role="log"] .mte-concierge-message').length`);
+      await typeAndSend('Plan 5 nights 6 days Sikkim and Darjeeling');
+      const firstAnswer = await waitForPage(
+        `({count: document.querySelectorAll('[role="log"] .mte-concierge-message').length, text: document.querySelector('[role="log"]')?.innerText || ''})`,
+        (state) => state.count > assistantMessagesBeforePlan + 1 && /Day 6:|5N\/6D|6N\/7D/.test(state.text)
+      );
+      await waitForPage(`!document.querySelector('[role="status"]')`, Boolean);
+      await waitForPage(`(function() {
+        const log = document.querySelector('[role="log"]');
+        return !!log && log.scrollHeight - log.scrollTop - log.clientHeight < 4;
+      })()`, Boolean);
 
       // Test 14: Safe Markdown Rendering in DOM
       const mdState = await evalPage(`
         (function() {
-          const bubbles = Array.from(document.querySelectorAll('div[role="dialog"] div.rounded-2xl'));
-          const last = bubbles[bubbles.length - 1];
-          const text = last ? last.innerText : '';
+          const log = document.querySelector('[role="log"]');
+          const messages = Array.from(log?.querySelectorAll('.mte-concierge-message') || []);
+          const last = messages[messages.length - 1];
+          const bubble = last?.querySelector(':scope > div');
+          const text = bubble ? bubble.innerText : '';
           const rawChars = text.includes('###') || text.includes('**') || text.includes('---');
-          const strongs = last?.querySelectorAll('strong').length || 0;
-          return { rawChars, strongs, snippet: text.slice(0, 100).replace(/\\n/g, ' ') };
+          const strongs = bubble?.querySelectorAll('strong').length || 0;
+          return { rawChars, strongs, hasAnswer: text.length > 30, snippet: text.slice(0, 100).replace(/\\n/g, ' ') };
         })()
       `);
-      record(14, 'Safe Markdown Rendering in DOM', !mdState.rawChars, `Raw symbols present: ${mdState.rawChars}, <strong> count: ${mdState.strongs}`);
+      record(14, 'Safe Markdown Rendering in DOM', !mdState.rawChars && mdState.hasAnswer && firstAnswer.count > assistantMessagesBeforePlan + 1 && mdState.strongs > 0, `Raw symbols present: ${mdState.rawChars}, formatted emphasis nodes: ${mdState.strongs}, answer rendered: ${mdState.hasAnswer}`);
 
       // Test 15: Smart Scrolling
       const scrollState = await evalPage(`
         (function() {
-          const container = document.querySelector('div[role="dialog"] .overflow-y-auto');
+          const container = document.querySelector('[role="log"]');
           if (!container) return { ok: false, reason: 'No scroll container' };
-          const initialScrollTop = container.scrollTop;
-          container.scrollTop = Math.max(0, container.scrollTop - 50);
-          const newScrollTop = container.scrollTop;
-          const userScrolledUp = newScrollTop <= initialScrollTop;
-          return { ok: true, userScrolledUp, initialScrollTop, newScrollTop };
+          const hasOverflow = container.scrollHeight > container.clientHeight;
+          const rect = container.getBoundingClientRect();
+          return {
+            ok: hasOverflow,
+            hasOverflow,
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+            before: container.scrollTop
+          };
         })()
       `);
-      record(15, 'Smart Scrolling Position Retention', scrollState.ok && scrollState.userScrolledUp, `Scroll verified: ${scrollState.userScrolledUp} (${scrollState.initialScrollTop} -> ${scrollState.newScrollTop})`);
+      if (scrollState.ok) {
+        await send('Input.dispatchMouseEvent', {
+          type: 'mouseWheel',
+          x: scrollState.x,
+          y: scrollState.y,
+          deltaX: 0,
+          deltaY: -Math.max(200, Math.floor(scrollState.before || 0) + 200)
+        });
+      }
+      let userScrollPosition = 0;
+      let stableSamples = 0;
+      let previousScrollPosition = await evalPage(`document.querySelector('[role="log"]')?.scrollTop || 0`);
+      const scrollSettleDeadline = Date.now() + 3000;
+      while (Date.now() < scrollSettleDeadline && stableSamples < 3) {
+        await sleep(100);
+        userScrollPosition = await evalPage(`document.querySelector('[role="log"]')?.scrollTop || 0`);
+        if (Math.abs(userScrollPosition - previousScrollPosition) < 1) stableSamples++;
+        else stableSamples = 0;
+        previousScrollPosition = userScrollPosition;
+      }
+      const userWasReadingHistory = await evalPage(`(function() {
+        const container = document.querySelector('[role="log"]');
+        return !!container && container.scrollHeight - container.scrollTop - container.clientHeight > 120;
+      })()`);
+      const messageCountBefore = await evalPage(`document.querySelectorAll('[role="log"] .mte-concierge-message').length`);
+      await typeAndSend('Tell me briefly about Gangtok');
+      await waitForPage(
+        `({count: document.querySelectorAll('[role="log"] .mte-concierge-message').length, text: document.querySelector('[role="log"]')?.innerText || ''})`,
+        (state) => state.count > messageCountBefore && /Gangtok is Sikkim/i.test(state.text)
+      );
+      const retainedScroll = await evalPage(`(function() {
+         const container = document.querySelector('[role="log"]');
+         return {
+           top: container?.scrollTop,
+           max: container ? container.scrollHeight - container.clientHeight : 0,
+           overflow: !!container && container.scrollHeight > container.clientHeight
+         };
+       })()`);
+      const stayedWithHistory = Math.abs(retainedScroll.top - userScrollPosition) <= 80;
+      record(15, 'Smart Scrolling Position Retention', scrollState.ok && stableSamples >= 3 && userWasReadingHistory && retainedScroll.overflow && stayedWithHistory && retainedScroll.top < retainedScroll.max - 120, `Before ${scrollState.before}px; user scroll ${userScrollPosition}px; retained at ${retainedScroll.top}px (max ${retainedScroll.max}px); settled: ${stableSamples >= 3}; away from bottom: ${userWasReadingHistory}`);
 
       // Test 16: Mobile Layout (390x844 iPhone Viewport)
       await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
@@ -619,23 +712,30 @@ async function runRegressionSuite() {
 
       const mobileLayout = await evalPage(`
         (function() {
-          const dialog = document.querySelector('div[role="dialog"]');
+          const dialog = document.querySelector('[role="dialog"]');
           const w = dialog ? dialog.clientWidth : 0;
           const h = dialog ? dialog.clientHeight : 0;
+          const rect = dialog?.getBoundingClientRect();
+          const sendButton = dialog?.querySelector('button[aria-label="Send message"]');
+          const sendRect = sendButton?.getBoundingClientRect();
+          const topLayerIsDialog = Boolean(rect && document.elementFromPoint(rect.left + rect.width / 2, rect.top + 10)?.closest('[role="dialog"]'));
           return {
             dialogWidth: w,
             dialogHeight: h,
-            isFullWidthMobile: w >= 360 && w <= 390
+            sendTarget: sendRect ? { width: sendRect.width, height: sendRect.height } : null,
+            topLayerIsDialog,
+            isFullWidthMobile: w >= 360 && w <= 390 && topLayerIsDialog && sendRect?.width >= 44 && sendRect?.height >= 44
           };
         })()
       `);
-      record(16, 'Mobile Viewport Layout & Touch Targets', mobileLayout.isFullWidthMobile, `Width: ${mobileLayout.dialogWidth}px (Expected ~390px), FullWidth: ${mobileLayout.isFullWidthMobile}`);
+      record(16, 'Mobile Viewport Layout & Touch Targets', mobileLayout.isFullWidthMobile, `Width: ${mobileLayout.dialogWidth}px (Expected ~390px), send target: ${mobileLayout.sendTarget?.width}×${mobileLayout.sendTarget?.height}px, modal above navigation: ${mobileLayout.topLayerIsDialog}`);
 
       // Capture screenshots
       const mobileShot = await send('Page.captureScreenshot', { format: 'png' });
       safeWriteArtifact('regression_mobile_20.png', Buffer.from(mobileShot.data, 'base64'));
 
       await send('Emulation.clearDeviceMetricsOverride');
+      await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
       await sleep(500);
       const deskShot = await send('Page.captureScreenshot', { format: 'png' });
       safeWriteArtifact('regression_desktop_20.png', Buffer.from(deskShot.data, 'base64'));
