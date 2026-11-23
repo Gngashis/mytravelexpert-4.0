@@ -37,7 +37,7 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
   };
 
   return (
-    <div className="mte-concierge-itinerary my-3 overflow-hidden rounded-2xl border border-[#B88B4A]/30 bg-[#FAF8F3] font-sans text-[#162620] shadow-[0_18px_50px_rgba(22,38,32,.13)]">
+    <div className="mte-concierge-itinerary my-4 overflow-hidden rounded-[24px] border border-[#B88B4A]/25 bg-[#F8F4EC] font-sans text-[#162620] shadow-[0_22px_60px_rgba(22,38,32,.14)]">
       {/* 1. Header with Badges, Title, Route & Toggle */}
       <ItineraryHeaderBadge
         title={data.title}
@@ -49,7 +49,7 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
       />
 
       {/* 2. Responsive SVG Route & Elevation Map */}
-      <div className="px-3">
+      <div className="px-3.5">
         <ItinerarySchematicMap
           waypoints={data.waypoints}
           routeSummary={data.routeSummary}
@@ -59,7 +59,7 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
 
       {/* 3. Clinical Altitude / Senior Safety Notice (If Present) */}
       {data.advisory && (
-        <div className="mx-3 my-2 p-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-900 text-[11.5px] leading-relaxed">
+        <div className="mx-3.5 my-3 p-3 rounded-2xl border border-amber-500/25 bg-amber-500/[.08] text-amber-900 text-[11.5px] leading-relaxed">
           <div className="flex items-center gap-1.5 font-bold mb-1 text-amber-950 font-mono-tech">
             <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
             <span>Senior High-Altitude Safety Advisory</span>
@@ -74,7 +74,7 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
       )}
 
       {/* 4. Day-by-Day Cards List */}
-      <div className="p-3 space-y-2">
+      <div className="p-3.5 space-y-2.5">
         <div className="flex items-center justify-between text-xs font-mono-tech text-[#0F2922]/70 px-1 mb-1">
           <span className="font-bold uppercase tracking-wider text-[#0D7A6F]">
             Day-Wise Visual Itinerary
@@ -92,12 +92,12 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
       </div>
 
       {/* 5. Sticky/Anchored Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#162620]/10 bg-white p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#162620]/[.08] bg-white/80 p-3.5">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handleStudioClick}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#162620] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#23483b] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#162620] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#23483b] cursor-pointer"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Open in Travel Studio</span>
@@ -115,7 +115,7 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
         <button
           type="button"
           onClick={handleWhatsAppClick}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#B88B4A] px-3.5 py-1.5 text-xs font-bold text-[#162620] transition hover:bg-[#c99a55] shadow-xs cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#E9D7B7] px-3.5 py-2 text-xs font-bold text-[#162620] transition hover:bg-[#d9bd8c] shadow-xs cursor-pointer"
         >
           <MessageSquare className="w-3.5 h-3.5 text-emerald-200" />
           <span>Enquire on WhatsApp</span>

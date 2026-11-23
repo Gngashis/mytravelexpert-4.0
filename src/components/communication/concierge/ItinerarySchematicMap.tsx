@@ -75,7 +75,7 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
   }, '');
 
   return (
-    <div className="my-2.5 overflow-hidden rounded-xl border border-[#B88B4A]/25 bg-[#10231d] text-[#FAF8F3] shadow-inner">
+    <div className="my-3 overflow-hidden rounded-[18px] border border-[#B88B4A]/25 bg-[#10231d] text-[#FAF8F3] shadow-inner">
       {/* Top Banner */}
       <div className="flex items-center justify-between border-b border-[#B88B4A]/20 bg-[#0b1915] px-3 py-1.5 text-[10px] font-mono-tech">
         <div className="flex items-center gap-1.5 text-[#e5ca98]">
