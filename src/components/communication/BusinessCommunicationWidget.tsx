@@ -1072,16 +1072,16 @@ export const BusinessCommunicationWidget: React.FC = () => {
                     <ShieldCheck className="w-3.5 h-3.5 text-[#B88B4A]" />
                     Bespoke Desk · Zero-Price Policy
                   </span>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1">
                     <a
                       href="/contact"
-                      className="text-[#162620] hover:text-[#C85A32] hover:underline font-semibold"
+                      className="min-h-[44px] px-2.5 py-2 inline-flex items-center text-[#162620] hover:text-[#C85A32] hover:bg-black/5 rounded-lg font-semibold transition"
                     >
                       Contact Form
                     </a>
                     <a
                       href={`/planner?ctx=${encodeItineraryContext(currentTripContext)}`}
-                      className="text-[#B88B4A] hover:underline inline-flex items-center gap-1 font-semibold"
+                      className="min-h-[44px] px-2.5 py-2 inline-flex items-center text-[#B88B4A] hover:bg-black/5 rounded-lg gap-1 font-semibold transition"
                     >
                       Studio <ExternalLink className="w-3 h-3" />
                     </a>
