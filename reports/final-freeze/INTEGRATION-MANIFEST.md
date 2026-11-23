@@ -45,7 +45,7 @@ The source worktrees also contain other uncommitted material: `p6-qoder-media` r
 - `bun scripts/test-itinerary-extractor.ts`: PASS.
 - `bun scripts/verify-business-communication.ts`: PASS.
 - `bun scripts/media/verify-media-visuals.ts`: PASS, zero broken paths.
-- `bun scripts/test-concierge-regression-18.mjs`: PASS 20/20, 0 failed/skipped, against isolated Vite preview on port 4564; artifact JSON is preserved outside the repository at `/private/var/folders/7y/wknls4j96xn1pmkfr3vq5mp80000gn/T/opencode/final-integration-artifacts/regression_20_report.json`.
+- `bun scripts/test-concierge-regression-18.mjs`: an earlier integration run reported 20/20; latest reconciliation reruns are 19/20 against isolated Vite (smart-scroll position-retention case fails) and 18/20 against the static preview (the two browser chat cases that require API responses fail). Current evidence and API limitation are recorded in `FINAL-STATUS.md`; do not treat the earlier 20/20 as current status.
 - Production static route smoke test: 52/52 sitemap URLs returned HTTP 200.
 - Browser desktop screenshot at 1440×1000 and mobile device emulation at 390×844 are in `reports/final-freeze/evidence/`.
 - Browser-loaded `/`, `/destinations`, `/packages`, `/about`, `/magazine`; expected route headings appeared and no console errors were recorded in those captures.

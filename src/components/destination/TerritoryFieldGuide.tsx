@@ -278,12 +278,12 @@ export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'viewpoint' | 'monastery' | 'nature' | 'heritage'>('all');
   const [selectedLandmarks, setSelectedLandmarks] = useState<string[]>([]);
 
-      // Use planning cues only; local schedules must be reconfirmed before travel.
+  // Use planning cues only; local schedules must be reconfirmed before travel.
   const richLandmarks: LandmarkData[] = useMemo(() => {
     return attractions.map((att) => {
       const lower = att.toLowerCase();
 
-      // Check verified knowledge base first
+      // Check landmark guidance catalog first
       for (const [key, data] of Object.entries(KNOWN_LANDMARK_GUIDANCE)) {
         if (lower.includes(key)) {
           return {
