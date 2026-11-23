@@ -650,12 +650,29 @@ async function runRegressionSuite() {
           const container = document.querySelector('[role="log"]');
           if (!container) return { ok: false, reason: 'No scroll container' };
           const hasOverflow = container.scrollHeight > container.clientHeight;
-          container.scrollTop = 0;
-          container.dispatchEvent(new Event('scroll', { bubbles: true }));
-          const pinnedPosition = container.scrollTop;
-          return { ok: hasOverflow, hasOverflow, pinnedPosition };
+          const rect = container.getBoundingClientRect();
+          return {
+            ok: hasOverflow,
+            hasOverflow,
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+            before: container.scrollTop
+          };
         })()
       `);
+      if (scrollState.ok) {
+        await send('Input.dispatchMouseEvent', {
+          type: 'mouseWheel',
+          x: scrollState.x,
+          y: scrollState.y,
+          deltaX: 0,
+          deltaY: -Math.max(200, Math.floor(scrollState.before || 0) + 200)
+        });
+      }
+      const userScrollPosition = await waitForPage(
+        `document.querySelector('[role="log"]')?.scrollTop || 0`,
+        (top) => top < scrollState.before - 20 || (scrollState.before < 20 && top < 20)
+      );
       const messageCountBefore = await evalPage(`document.querySelectorAll('[role="log"] .mte-concierge-message').length`);
       await typeAndSend('Tell me briefly about Gangtok');
       await waitForPage(
@@ -664,9 +681,14 @@ async function runRegressionSuite() {
       );
        const retainedScroll = await evalPage(`(function() {
          const container = document.querySelector('[role="log"]');
-         return { top: container?.scrollTop, overflow: !!container && container.scrollHeight > container.clientHeight };
+         return {
+           top: container?.scrollTop,
+           max: container ? container.scrollHeight - container.clientHeight : 0,
+           overflow: !!container && container.scrollHeight > container.clientHeight
+         };
        })()`);
-      record(15, 'Smart Scrolling Position Retention', scrollState.ok && retainedScroll.overflow && Number.isFinite(retainedScroll.top) && retainedScroll.top <= 4, `Scroll retained near user position: ${retainedScroll.top}px; overflow: ${retainedScroll.overflow}`);
+      const stayedWithHistory = Math.abs(retainedScroll.top - userScrollPosition) <= 80;
+      record(15, 'Smart Scrolling Position Retention', scrollState.ok && retainedScroll.overflow && stayedWithHistory && retainedScroll.top < retainedScroll.max - 120, `User scroll ${userScrollPosition}px; retained at ${retainedScroll.top}px (max ${retainedScroll.max}px)`);
 
       // Test 16: Mobile Layout (390x844 iPhone Viewport)
       await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
