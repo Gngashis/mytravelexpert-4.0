@@ -15,6 +15,7 @@ import {
 import { COMPANY_INFO, VERIFIED_POLICIES, buildWhatsAppUrl } from '../data/businessData';
 import { submitEnquiry } from '../services/enquiryService';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
+import { HimalayanManifestoPage } from '../components/brand-story/HimalayanManifestoPage';
 
 const SERVICE_CHIPS = [
   'Himalayan Tour Package (16 Circuits)',
@@ -375,138 +376,7 @@ export const ContactPage: React.FC = () => {
   );
 };
 
-export const AboutPage: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-28 pb-24 overflow-x-hidden max-w-full">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-12">
-        <Breadcrumbs />
-        
-        {/* Editorial Hero */}
-        <div className="rounded-[32px] bg-[#162620] text-[#FAF8F3] p-8 sm:p-14 border border-[#B88B4A]/30 relative overflow-hidden shadow-2xl">
-          <div className="absolute inset-0 z-0">
-            <img
-              src="/images/himalayas/kanchenjunga_sunrise.jpg"
-              alt="Golden dawn light across the snow-covered Mount Kanchenjunga massif"
-              width={1376}
-              height={768}
-              className="w-full h-full object-cover opacity-25 mix-blend-luminosity scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#162620] via-[#162620]/75 to-[#162620]/40" />
-            <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#B88B4A]/10 blur-3xl pointer-events-none" />
-          </div>
-
-          <div className="relative z-10 max-w-3xl space-y-4">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#B88B4A] text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-xs">
-              OUR STORY &amp; FIELD OPERATIONS · BAGDOGRA HEADQUARTERS
-            </span>
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-white">
-              About MyTravelExpert — Bagdogra (IXB) Himalayan Travel Desk
-            </h1>
-            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
-              Operating directly from our office near Bagdogra Airport (IXB) and New Jalpaiguri (NJP), MyTravelExpert coordinates mountain itineraries across Darjeeling, Sikkim, the Dooars foothills, Zuluk Old Silk Route, and Bhutan.
-            </p>
-          </div>
-        </div>
-
-        {/* 4 Pillars of Operations */}
-        <div className="space-y-6">
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#162620]">How Our Bagdogra Desk Operates</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white rounded-2xl p-6 border border-[#162620]/10 space-y-3 shadow-xs">
-              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] font-bold block">01 · Direct Permits</span>
-              <h3 className="font-serif text-2xl text-[#162620]">In-House Pass Coordination</h3>
-              <p className="text-sm sm:text-base text-[#162620]/80 leading-relaxed">
-                We assist with Inner Line Permits (ILP) and protected area clearances for Nathula Pass, Tsomgo Lake, Gurudongmar Lake, Zuluk, and Bhutan entry.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 border border-[#162620]/10 space-y-3 shadow-xs">
-              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] font-bold block">02 · Mountain Fleet</span>
-              <h3 className="font-serif text-2xl text-[#162620]">17 Hill Vehicles</h3>
-              <p className="text-sm sm:text-base text-[#162620]/80 leading-relaxed">
-                Our fleet includes Toyota Innova Crysta, Fortuner, HiAce, Mahindra Xylo, and Tempo Travellers operated by hill-experienced mountain drivers.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 border border-[#162620]/10 space-y-3 shadow-xs">
-              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] font-bold block">03 · Partner Stays</span>
-              <h3 className="font-serif text-2xl text-[#162620]">6 Partner Properties</h3>
-              <p className="text-sm sm:text-base text-[#162620]/80 leading-relaxed">
-                Partner hotels and mountain resorts across Gangtok, Darjeeling, Pelling, and Namchi with verified room amenities and EP/CP/MAP meal plans.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 border border-[#162620]/10 space-y-3 shadow-xs">
-              <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] font-bold block">04 · Clear Policies</span>
-              <h3 className="font-serif text-2xl text-[#162620]">Published Refund Rules</h3>
-              <p className="text-sm sm:text-base text-[#162620]/80 leading-relaxed">
-                90% refund on tour packages cancelled 15+ days prior, and 100% full refund on taxi bookings cancelled 24+ hours before scheduled pickup.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Operational Facts & Bagdogra Hub Details */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#162620] text-[#FAF8F3] rounded-[28px] p-8 sm:p-12 border border-[#B88B4A]/30 shadow-xl">
-          <div className="lg:col-span-7 space-y-4">
-            <span className="font-mono text-xs sm:text-sm uppercase tracking-wider text-[#B88B4A] font-bold">
-              CORPORATE LOCATION &amp; OPERATIONS
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white">
-              At the Crossroads of North Bengal, Sikkim &amp; Bhutan
-            </h2>
-            <p className="text-base sm:text-lg text-white/85 leading-relaxed">
-              Bagdogra is the primary gateway to the Eastern Himalayas. Located near Bagdogra Airport (IXB) and Siliguri / NJP Railway Station, our dispatch desk coordinates arrival pickups, seasonal weather advisories, and mountain road transfers across the region.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-4 text-xs sm:text-sm font-mono text-[#B88B4A] font-medium">
-              <span>📍 {COMPANY_INFO.address}</span>
-              <span>📞 {COMPANY_INFO.phone}</span>
-              <span>✉️ {COMPANY_INFO.email}</span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            {COMPANY_INFO.published_stats.map((st) => (
-              <div key={st.label} className="bg-white/5 rounded-2xl p-5 border border-white/10">
-                <span className="font-mono text-2xl sm:text-3xl font-bold text-[#B88B4A]">{st.value}</span>
-                <div className="font-serif text-base sm:text-lg text-white mt-1">{st.label}</div>
-                <div className="text-xs sm:text-sm text-white/70 mt-0.5">{st.detail}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Action Row */}
-        <div className="flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8 rounded-2xl bg-white border border-[#162620]/10 shadow-xs">
-          <div>
-            <h3 className="font-serif text-xl sm:text-2xl text-[#162620]">Ready to plan your Eastern Himalayan journey?</h3>
-            <p className="text-sm text-[#162620]/75">Explore our 16 fixed itineraries or talk directly with our Bagdogra desk.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/packages"
-              className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#162620] text-white font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold hover:bg-[#B88B4A] hover:text-[#162620] transition-colors inline-flex items-center"
-            >
-              Browse 16 Packages
-            </Link>
-            <Link
-              to="/destinations"
-              className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#162620]/20 text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-medium hover:bg-[#162620] hover:text-white transition-colors inline-flex items-center"
-            >
-              15 Destinations
-            </Link>
-            <Link
-              to="/contact"
-              className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#162620]/20 text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-medium hover:bg-[#162620] hover:text-white transition-colors inline-flex items-center"
-            >
-              Contact Desk
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+export const AboutPage: React.FC = () => <HimalayanManifestoPage />;
 
 export const TermsPage: React.FC = () => {
   return (

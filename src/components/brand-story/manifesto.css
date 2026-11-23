@@ -1,0 +1,106 @@
+/* ============================================================================
+   WAVE 9B — HIMALAYAN MANIFESTO & CINEMATIC BRAND STORY (SCOPED .hm-*)
+   Zero global overrides; strictly scoped to the /about brand-story experience.
+   ============================================================================ */
+
+.hm-page {
+  background-color: #080C0E;
+  color: #FAF8F3;
+  overflow-x: clip;
+}
+
+.hm-grain {
+  position: relative;
+}
+
+.hm-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(250, 248, 243, 0.7) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+}
+
+.hm-hairline-dark {
+  border-color: rgba(250, 248, 243, 0.14);
+}
+
+.hm-hairline-light {
+  border-color: rgba(22, 38, 32, 0.14);
+}
+
+.hm-reticle {
+  position: relative;
+}
+
+.hm-reticle::before,
+.hm-reticle::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 10;
+  border-color: rgba(233, 215, 183, 0.55);
+}
+
+.hm-reticle::before {
+  top: 14px;
+  left: 14px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.hm-reticle::after {
+  bottom: 14px;
+  right: 14px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+@keyframes hmThreadPulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 0.35;
+  }
+}
+
+.hm-thread-drop {
+  animation: hmThreadPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hm-plate-img {
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hm-folio-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease;
+  opacity: 0;
+}
+
+.hm-folio-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hm-folio-panel > div {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-thread-drop {
+    animation: none !important;
+  }
+  .hm-plate-img,
+  .hm-folio-panel {
+    transition: none !important;
+  }
+}
