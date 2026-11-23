@@ -12,7 +12,7 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
   const isExpanded = isExpandedMode || isSelfExpanded;
 
   return (
-    <div className="rounded-xl border border-[#162620]/10 bg-white shadow-xs overflow-hidden transition-all duration-300 hover:border-[#B88B4A]/45 hover:shadow-[0_10px_28px_rgba(22,38,32,.09)]">
+    <div className="rounded-[18px] border border-[#162620]/[.08] bg-white/90 shadow-xs overflow-hidden transition-all duration-300 hover:border-[#B88B4A]/40 hover:shadow-[0_12px_32px_rgba(22,38,32,.09)]">
       {/* ------------------------------------------------------------- */}
       {/* 1. EXPANDED VIEW: Prominent 16:9 Hero Photograph & Deep Info  */}
       {/* ------------------------------------------------------------- */}
@@ -121,7 +121,7 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
           <button
             type="button"
             onClick={() => setIsSelfExpanded(true)}
-            className="relative w-[84px] h-[84px] sm:w-[92px] sm:h-[92px] rounded-lg overflow-hidden shrink-0 bg-slate-900 cursor-pointer group shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A]"
+            className="relative w-[84px] h-[84px] sm:w-[96px] sm:h-[96px] rounded-[14px] overflow-hidden shrink-0 bg-slate-900 cursor-pointer group shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A]"
             aria-label={`Expand Day ${day.day}: ${day.title}`}
           >
             <img

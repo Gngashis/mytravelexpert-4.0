@@ -1,0 +1,142 @@
+.aria-trigger {
+  isolation: isolate;
+}
+
+.aria-trigger::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  z-index: -1;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 215, 183, .35);
+  animation: aria-breathe 3.8s ease-in-out infinite;
+}
+
+.aria-trigger-mark {
+  background: radial-gradient(circle at 32% 28%, #e9d7b7 0 8%, #b88b4a 9% 22%, #17382d 54%, #0a1713 100%);
+}
+
+.aria-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  z-index: 40;
+  background-image: radial-gradient(rgba(255,255,255,.9) .55px, transparent .55px);
+  background-size: 17px 17px;
+  mix-blend-mode: overlay;
+}
+
+.aria-ambient {
+  background:
+    radial-gradient(circle at 75% -5%, rgba(184,139,74,.16), transparent 34%),
+    radial-gradient(circle at -10% 70%, rgba(37,79,64,.10), transparent 38%),
+    #f5f0e7;
+}
+
+.aria-header-contour path {
+  stroke-dasharray: 5 8;
+  animation: aria-contour 18s linear infinite;
+}
+
+.aria-avatar {
+  box-shadow: 0 0 0 1px rgba(184,139,74,.35), 0 8px 24px rgba(8,20,16,.22);
+  background: linear-gradient(145deg, #284f40, #0c1c17 72%);
+}
+
+.aria-welcome {
+  background:
+    linear-gradient(145deg, rgba(12,28,23,.96), rgba(23,55,44,.94)),
+    #10231d;
+  box-shadow: 0 24px 65px rgba(11,27,22,.20);
+}
+
+.aria-welcome-image {
+  mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
+}
+
+.aria-message-assistant {
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 12px 38px rgba(22,38,32,.07);
+}
+
+.aria-message-user {
+  background: linear-gradient(140deg, #285343, #112a22);
+  box-shadow: 0 14px 34px rgba(17,42,34,.18);
+}
+
+.aria-composer-wrap {
+  box-shadow: 0 -14px 44px rgba(30,48,40,.08);
+}
+
+.aria-composer {
+  box-shadow: inset 0 0 0 1px rgba(22,38,32,.10), 0 12px 32px rgba(17,39,31,.08);
+}
+
+.aria-composer:focus-within {
+  box-shadow: inset 0 0 0 1px rgba(184,139,74,.8), 0 14px 38px rgba(17,39,31,.12), 0 0 0 4px rgba(184,139,74,.10);
+}
+
+.aria-path-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  pointer-events: none;
+}
+
+.aria-path-card:hover img {
+  transform: scale(1.045);
+}
+
+.aria-typing-dot {
+  animation: aria-dot 1.25s ease-in-out infinite;
+}
+
+.aria-typing-dot:nth-child(2) { animation-delay: .16s; }
+.aria-typing-dot:nth-child(3) { animation-delay: .32s; }
+
+@keyframes aria-breathe {
+  0%,100% { transform: scale(.94); opacity: .35; }
+  50% { transform: scale(1.08); opacity: .8; }
+}
+
+@keyframes aria-contour {
+  to { stroke-dashoffset: -130; }
+}
+
+@keyframes aria-dot {
+  0%, 65%, 100% { transform: translateY(0); opacity: .35; }
+  32% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes aria-enter {
+  from { opacity: 0; transform: translate3d(20px,24px,0) scale(.965); clip-path: inset(60% 0 0 65% round 36px); }
+  to { opacity: 1; transform: none; clip-path: inset(0 round 28px); }
+}
+
+@keyframes aria-message {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.mte-concierge-dialog { animation: aria-enter .55s cubic-bezier(.16,1,.3,1) both; }
+.mte-concierge-message { animation: aria-message .36s cubic-bezier(.16,1,.3,1) both; }
+
+@media (max-width: 639px) {
+  .mte-concierge-dialog { animation-duration: .42s; clip-path: none !important; }
+  .aria-welcome { min-height: 310px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aria-trigger::before,
+  .aria-header-contour path,
+  .aria-typing-dot,
+  .mte-concierge-dialog,
+  .mte-concierge-message {
+    animation: none !important;
+  }
+  .aria-path-card img { transition: none !important; }
+}

@@ -19,7 +19,7 @@ export const ItineraryHeaderBadge: React.FC<ItineraryHeaderBadgeProps> = ({
   onToggleExpand
 }) => {
   return (
-    <div className="rounded-xl border border-[#B88B4A]/35 bg-gradient-to-br from-[#10231d] via-[#18342a] to-[#0c1915] p-3.5 text-[#FAF8F3] shadow-md">
+    <div className="relative overflow-hidden rounded-b-[22px] border-b border-[#B88B4A]/25 bg-gradient-to-br from-[#10231d] via-[#18342a] to-[#0c1915] p-4 text-[#FAF8F3] shadow-md">
       {/* Top Badges */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -44,7 +44,7 @@ export const ItineraryHeaderBadge: React.FC<ItineraryHeaderBadgeProps> = ({
       </div>
 
       {/* Main Title */}
-      <h3 className="mb-1.5 font-serif-display text-base font-medium leading-snug tracking-tight text-[#FAF8F3] sm:text-lg">
+      <h3 className="mb-2 font-serif-display text-xl font-normal leading-tight tracking-[-.015em] text-[#FAF8F3] sm:text-2xl">
         {title}
       </h3>
 
