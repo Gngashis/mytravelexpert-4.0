@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clock, Mountain, MapPin, BookOpen, Compass, ShieldCheck } from 'lucide-react';
 import { MagazineArticle } from '../../data/businessData';
 import { getImageMeta } from '../../seo/routeMeta';
+import { triggerTactileFeedback } from '../motion/TactileFeedback';
 
 interface DispatchBroadsideCardProps {
   article: MagazineArticle;
@@ -19,7 +20,7 @@ export const DispatchBroadsideCard: React.FC<DispatchBroadsideCardProps> = ({
   const numeralPlate = index !== undefined ? String(index + 1).padStart(2, '0') : null;
 
   return (
-    <article className="group bg-[#FAF8F3] rounded-[28px] p-6 border border-[#162620]/14 hover:border-[#B88B4A]/60 hover:shadow-2xl transition-all duration-500 flex flex-col justify-between space-y-6">
+    <article className="group bg-[#FAF8F3] rounded-[28px] p-6 border border-[#162620]/14 hover:border-[#B88B4A]/60 hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between space-y-6">
       <div className="space-y-4">
         {/* Photo Viewport */}
         <div className="relative aspect-16/10 rounded-2xl overflow-hidden bg-[#162620] shadow-inner">
@@ -68,7 +69,10 @@ export const DispatchBroadsideCard: React.FC<DispatchBroadsideCardProps> = ({
             <span className="text-[#C85A32] font-semibold">{article.author}</span>
           </div>
 
-          <Link to={`/magazine/${article.slug}`}>
+          <Link
+            to={`/magazine/${article.slug}`}
+            onClick={() => triggerTactileFeedback('switch')}
+          >
             <h3 className="font-serif-display text-2xl leading-snug text-[#162620] group-hover:text-[#C85A32] transition-colors">
               {article.title}
             </h3>
@@ -100,7 +104,8 @@ export const DispatchBroadsideCard: React.FC<DispatchBroadsideCardProps> = ({
         </span>
         <Link
           to={`/magazine/${article.slug}`}
-          className="text-[#C85A32] inline-flex items-center gap-1 font-bold group-hover:translate-x-0.5 transition-transform"
+          onClick={() => triggerTactileFeedback('switch')}
+          className="cc-tactile-press text-[#C85A32] inline-flex items-center gap-1 font-bold group-hover:translate-x-0.5 transition-transform"
         >
           <span>Read Dispatch</span>
           <ArrowUpRight className="w-3.5 h-3.5" />

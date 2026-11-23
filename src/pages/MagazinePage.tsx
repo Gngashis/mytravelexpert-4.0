@@ -13,6 +13,7 @@ import {
   Compass,
   Sparkles,
   ArrowLeft,
+  ArrowUp,
   Share2,
   Radio,
   ShieldCheck,
@@ -27,6 +28,7 @@ import { NotFoundPage } from './NotFoundPage';
 import { DispatchBroadsideCard } from '../components/magazine/DispatchBroadsideCard';
 import { EditorialFieldDesk } from '../components/magazine/EditorialFieldDesk';
 import { DispatchArticleBody } from '../components/magazine/DispatchArticleBody';
+import { triggerTactileFeedback } from '../components/motion/TactileFeedback';
 
 export const MagazineIndexPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -64,7 +66,10 @@ export const MagazineIndexPage: React.FC = () => {
             <button
               key={cat}
               type="button"
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => {
+                setSelectedCategory(cat);
+                triggerTactileFeedback('switch');
+              }}
               className={`cc-tactile-press min-h-[42px] px-5 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center gap-2 ${
                 selectedCategory === cat
                   ? 'bg-[#C85A32] text-[#FAF8F3] border border-[#C85A32] shadow-md'
@@ -86,11 +91,11 @@ export const MagazineIndexPage: React.FC = () => {
         {/* Featured Full-Width Editorial Hero Dispatch */}
         {featuredArticle && (
           <div className="rounded-[32px] bg-[#162620] text-[#F4F0E8] p-6 sm:p-10 border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
-            <div className="lg:col-span-7 relative h-[360px] sm:h-[460px] rounded-2xl overflow-hidden border border-white/15 shadow-inner">
+            <div className="lg:col-span-7 relative h-[360px] sm:h-[460px] rounded-2xl overflow-hidden border border-white/15 shadow-inner group">
               <FadingVideo
                 src={featuredArticle.video}
                 poster={featuredArticle.image}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
@@ -119,7 +124,10 @@ export const MagazineIndexPage: React.FC = () => {
                 <span className="text-[#E9D7B7]">Field Report by {featuredArticle.author}</span>
               </div>
 
-              <Link to={`/magazine/${featuredArticle.slug}`}>
+              <Link
+                to={`/magazine/${featuredArticle.slug}`}
+                onClick={() => triggerTactileFeedback('switch')}
+              >
                 <h2 className="font-serif-display text-3xl sm:text-4xl text-[#F4F0E8] hover:text-[#B88B4A] transition-colors leading-snug">
                   {featuredArticle.title}
                 </h2>
@@ -137,6 +145,7 @@ export const MagazineIndexPage: React.FC = () => {
               <div className="pt-2">
                 <Link
                   to={`/magazine/${featuredArticle.slug}`}
+                  onClick={() => triggerTactileFeedback('switch')}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-widest font-bold transition-all shadow-md cc-tactile-press"
                 >
                   <span>Read Full Dispatch</span>
@@ -253,11 +262,22 @@ export const MagazineDetailPage: React.FC = () => {
 
   const currentPlate = String(articleIndex + 1).padStart(2, '0');
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    triggerTactileFeedback('press');
+  };
+
+  const scrollToBlueprints = () => {
+    const el = document.getElementById('journey-blueprints');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    triggerTactileFeedback('press');
+  };
+
   return (
     <div className="min-h-screen bg-[#F4F0E8] cc-parchment-grain text-[#162620] pb-24">
-      {/* Pinned Reading Progress Hairline */}
+      {/* Pinned Reading Progress Hairline with Metallic Gold Gradient */}
       <div
-        className="fixed top-0 left-0 right-0 h-1.5 bg-[#C85A32] z-50 transition-all duration-150"
+        className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#C85A32] via-[#E9D7B7] to-[#B88B4A] z-50 transition-all duration-150"
         style={{ width: `${readingProgress}%` }}
         role="progressbar"
         aria-valuenow={Math.round(readingProgress)}
@@ -265,6 +285,28 @@ export const MagazineDetailPage: React.FC = () => {
         aria-valuemax={100}
         aria-label="Reading progress"
       />
+
+      {/* Floating Reading Progress Status Pill */}
+      {readingProgress > 5 && (
+        <div className="fixed top-3 right-4 z-40 px-3 py-1 rounded-full bg-[#162620]/85 backdrop-blur-md text-[#E9D7B7] font-mono-tech text-[10px] sm:text-[11px] border border-white/10 shadow-lg pointer-events-none flex items-center gap-1.5 animate-in fade-in duration-200">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C85A32] animate-pulse" />
+          <span>{Math.round(readingProgress)}% READ · DISPATCH NO. {currentPlate}</span>
+        </div>
+      )}
+
+      {/* Mobile Ergonomic Floating Actions */}
+      {readingProgress > 15 && (
+        <div className="sm:hidden fixed bottom-6 right-4 z-40 flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="w-10 h-10 rounded-full bg-[#162620]/90 text-[#FAF8F3] border border-white/15 backdrop-blur-md flex items-center justify-center shadow-xl active:scale-95"
+          >
+            <ArrowUp className="w-4 h-4 text-[#B88B4A]" />
+          </button>
+        </div>
+      )}
 
       {/* Article Cinematic Aperture Hero */}
       <section data-header-theme="dark" className="relative min-h-[65vh] pt-28 pb-16 px-4 sm:px-8 bg-[#080C0E] text-[#F4F0E8] flex items-end overflow-hidden">
@@ -333,6 +375,7 @@ export const MagazineDetailPage: React.FC = () => {
             {prevArticle && (
               <Link
                 to={`/magazine/${prevArticle.slug}`}
+                onClick={() => triggerTactileFeedback('switch')}
                 className="group p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 hover:border-[#B88B4A] hover:shadow-lg transition-all flex items-center gap-4"
               >
                 <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-[#162620]">
@@ -362,6 +405,7 @@ export const MagazineDetailPage: React.FC = () => {
             {nextArticle && (
               <Link
                 to={`/magazine/${nextArticle.slug}`}
+                onClick={() => triggerTactileFeedback('switch')}
                 className="group p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 hover:border-[#B88B4A] hover:shadow-lg transition-all flex items-center gap-4"
               >
                 <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-[#162620]">
@@ -393,6 +437,7 @@ export const MagazineDetailPage: React.FC = () => {
         <div className="pt-8 text-center border-t border-[#162620]/12">
           <Link
             to="/magazine"
+            onClick={() => triggerTactileFeedback('switch')}
             className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-widest text-[#162620] hover:text-[#C85A32] font-bold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />

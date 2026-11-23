@@ -15,7 +15,9 @@ import {
   Mountain,
   SlidersHorizontal,
   Compass,
-  PhoneCall
+  PhoneCall,
+  Camera,
+  Maximize2
 } from 'lucide-react';
 import { HOTELS, COMPANY_INFO, buildWhatsAppUrl, slugify, HotelProperty } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
@@ -30,6 +32,8 @@ import { SanctuaryCard } from '../components/hotels/SanctuaryCard';
 import { SanctuarySpecsMatrix } from '../components/hotels/SanctuarySpecsMatrix';
 import { SanctuaryBookingForm } from '../components/hotels/SanctuaryBookingForm';
 import { SanctuaryDetailMonograph } from '../components/hotels/SanctuaryDetailMonograph';
+import { SanctuaryGalleryModal } from '../components/hotels/SanctuaryGalleryModal';
+import { triggerTactileFeedback } from '../components/motion/TactileFeedback';
 
 // HotelsPage delegates resilient lead capture directly to submitEnquiry(payload)
 export const handleDeskSanctuaryEnquiry = (payload: Parameters<typeof submitEnquiry>[0]) => submitEnquiry(payload);
@@ -68,6 +72,7 @@ const SanctuaryIndexView: React.FC = () => {
   const [viewMode, setViewMode] = useState<'exterior' | 'suite'>('exterior');
   const [selectedCity, setSelectedCity] = useState<string>('All');
   const [selectedAltitudeBand, setSelectedAltitudeBand] = useState<string>('All');
+  const [isSpotlightGalleryOpen, setIsSpotlightGalleryOpen] = useState(false);
   const [, setTick] = useState(0);
 
   const activeHotel = HOTELS[activeIndex] || HOTELS[0];
@@ -83,8 +88,10 @@ const SanctuaryIndexView: React.FC = () => {
       }
       if (e.key === 'ArrowLeft') {
         setActiveIndex((prev) => (prev - 1 + HOTELS.length) % HOTELS.length);
+        triggerTactileFeedback('switch');
       } else if (e.key === 'ArrowRight') {
         setActiveIndex((prev) => (prev + 1) % HOTELS.length);
+        triggerTactileFeedback('switch');
       }
     };
     window.addEventListener('keydown', onKey);
@@ -133,7 +140,10 @@ const SanctuaryIndexView: React.FC = () => {
             <button
               key={c.value}
               type="button"
-              onClick={() => setSelectedCity(c.value)}
+              onClick={() => {
+                setSelectedCity(c.value);
+                triggerTactileFeedback('switch');
+              }}
               className={`cc-tactile-press min-h-[40px] px-4 py-1.5 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center gap-1.5 ${
                 selectedCity === c.value
                   ? 'bg-[#C85A32] text-white border border-[#C85A32] shadow-sm'
@@ -191,292 +201,217 @@ const SanctuaryIndexView: React.FC = () => {
             </p>
           </div>
 
-          {/* Perspective Viewport Toggle */}
-          <div className="inline-flex items-center p-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/14 self-start shadow-sm">
+          {/* Perspective Viewport Toggle & Fullscreen Action */}
+          <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+            <div className="inline-flex items-center p-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/14 shadow-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  setViewMode('exterior');
+                  triggerTactileFeedback('switch');
+                }}
+                className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+                  viewMode === 'exterior'
+                    ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
+                    : 'text-[#4E5A55] hover:text-[#162620]'
+                }`}
+              >
+                01 · Panoramic Vista
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setViewMode('suite');
+                  triggerTactileFeedback('switch');
+                }}
+                className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+                  viewMode === 'suite'
+                    ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
+                    : 'text-[#4E5A55] hover:text-[#162620]'
+                }`}
+              >
+                02 · Living Suite
+              </button>
+            </div>
+
             <button
               type="button"
-              onClick={() => setViewMode('exterior')}
-              className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
-                viewMode === 'exterior'
-                  ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
-                  : 'text-[#4E5A55] hover:text-[#162620]'
-              }`}
+              aria-label="Open spotlight visual archive"
+              onClick={() => {
+                setIsSpotlightGalleryOpen(true);
+                triggerTactileFeedback('press');
+              }}
+              className="cc-tactile-press min-h-[40px] px-4 py-2 rounded-full bg-[#FAF8F3] hover:bg-[#162620] hover:text-white border border-[#162620]/14 text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
             >
-              01 · Panoramic Vista
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('suite')}
-              className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
-                viewMode === 'suite'
-                  ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
-                  : 'text-[#4E5A55] hover:text-[#162620]'
-              }`}
-            >
-              02 · Living Suite
+              <Maximize2 className="w-3.5 h-3.5 text-[#B88B4A]" />
+              <span className="hidden sm:inline">Gallery (4 Views)</span>
             </button>
           </div>
         </div>
 
-        {/* 2-Column Split: Showcase Frame on Left, Telemetry & Actions on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Viewport Photo Frame (7 cols) */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="relative h-[400px] sm:h-[500px] rounded-[32px] overflow-hidden bg-[#0E1318] border border-[#162620]/14 shadow-2xl">
-              <img
-                src={currentDisplayImage}
-                alt={`${activeHotel.name} — ${currentImgMeta.imageAlt}`}
-                width={currentImgMeta.imageWidth}
-                height={currentImgMeta.imageHeight}
-                className="w-full h-full object-cover transition-all duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080C0E]/90 via-[#080C0E]/20 to-transparent pointer-events-none" />
+        {/* Main Cinematic Aperture Viewport */}
+        <div className="rounded-[32px] overflow-hidden bg-[#080C0E] border border-[#162620]/14 relative shadow-2xl">
+          <div
+            onClick={() => {
+              setIsSpotlightGalleryOpen(true);
+              triggerTactileFeedback('press');
+            }}
+            className="relative h-[400px] sm:h-[540px] overflow-hidden group cursor-pointer"
+          >
+            <img
+              src={currentDisplayImage}
+              alt={`${activeHotel.name} - ${activeHotel.image_caption}`}
+              width={currentImgMeta.imageWidth}
+              height={currentImgMeta.imageHeight}
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            {/* Ambient Vignette & Gradient */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080C0E]/95 via-[#080C0E]/30 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#080C0E]/50 via-transparent to-transparent pointer-events-none" />
 
-              {/* Plaque on bottom */}
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3 pointer-events-none">
-                <div className="bg-[#162620]/95 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/15 max-w-md pointer-events-auto shadow-lg">
-                  <span className="font-mono-tech text-[10px] uppercase font-bold text-[#B88B4A] block mb-0.5 tracking-wider">
-                    {viewMode === 'suite' ? 'Interior Living Suite' : 'Exterior Facade & Mountain Ridge Horizon'}
-                  </span>
-                  <p className="text-xs sm:text-[13px] text-[#F4F0E8] leading-snug line-clamp-2 font-light">
-                    {activeHotel.image_caption}
-                  </p>
-                </div>
-
-                {/* Keyboard Indicator */}
-                <span className="hidden sm:inline-block px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white/80 font-mono-tech text-[11px] pointer-events-auto border border-white/10 shadow-sm">
-                  ← → Keys Navigate
-                </span>
-              </div>
+            {/* Click to expand hint */}
+            <div className="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[#E9D7B7] font-mono-tech text-xs flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+              <Camera className="w-3.5 h-3.5 text-[#B88B4A]" />
+              <span>Tap to Open Gallery</span>
             </div>
 
-            {/* Carousel Navigation Strip & Filmstrip */}
-            <div className="p-3 sm:p-4 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
-              <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex((prev) => (prev - 1 + HOTELS.length) % HOTELS.length)}
-                  className="w-10 h-10 rounded-xl bg-white border border-[#162620]/14 hover:bg-[#162620] hover:text-[#F4F0E8] transition flex items-center justify-center cursor-pointer shadow-sm"
-                  aria-label="Previous Sanctuary"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex((prev) => (prev + 1) % HOTELS.length)}
-                  className="w-10 h-10 rounded-xl bg-white border border-[#162620]/14 hover:bg-[#162620] hover:text-[#F4F0E8] transition flex items-center justify-center cursor-pointer shadow-sm"
-                  aria-label="Next Sanctuary"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-                <div className="flex items-center gap-1.5 ml-2">
-                  {HOTELS.map((h, i) => (
-                    <button
-                      key={h.slug}
-                      type="button"
-                      onClick={() => setActiveIndex(i)}
-                      className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                        i === activeIndex
-                          ? 'w-8 bg-[#C85A32]'
-                          : 'w-2.5 bg-[#162620]/20 hover:bg-[#162620]/40'
-                      }`}
-                      aria-label={`Select sanctuary ${i + 1}: ${h.name}`}
-                    />
-                  ))}
+            {/* Floating Telemetry Strip in Hero */}
+            <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-none">
+              <div className="max-w-xl space-y-2 pointer-events-auto">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#B88B4A] text-[#162620] font-mono-tech text-xs uppercase tracking-wider font-bold shadow-md">
+                    {activeTelemetry.altitudeBandLabel}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-mono-tech text-xs border border-white/10">
+                    {activeHotel.category}
+                  </span>
                 </div>
+                <p className="text-xs sm:text-sm text-[#F4F0E8]/90 drop-shadow-md leading-relaxed font-light">
+                  {activeHotel.image_caption}
+                </p>
               </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-                <button
-                  type="button"
-                  onClick={() => {
-                    toggleSavedPlace({
-                      id: `hotel-${activeHotel.slug}`,
-                      kind: 'hotel',
-                      title: activeHotel.name,
-                      subtitle: `${activeHotel.city}, ${activeHotel.state}`,
-                      priceLabel: 'Partner Sanctuary Stay',
-                      slugOrLink: `/hotels/${activeHotel.slug}`,
-                      image: activeHotel.exterior_image
-                    });
-                    setTick((t) => t + 1);
-                  }}
-                  className={`min-h-[40px] px-4 py-1.5 rounded-full border transition-all cursor-pointer font-mono-tech text-xs uppercase tracking-wider flex items-center gap-1.5 ${
-                    isPlaceSaved(`hotel-${activeHotel.slug}`)
-                      ? 'bg-[#C85A32] text-white border-[#C85A32]'
-                      : 'bg-white text-[#162620] border-[#162620]/14 hover:border-[#162620]/40'
-                  }`}
-                >
-                  <Bookmark className="w-3.5 h-3.5 fill-current" />
-                  <span>{isPlaceSaved(`hotel-${activeHotel.slug}`) ? 'Saved' : 'Save'}</span>
-                </button>
-
+              <div className="flex items-center gap-3 pointer-events-auto">
                 <Link
                   to={`/hotels/${activeHotel.slug}`}
-                  className="min-h-[40px] px-4 py-1.5 rounded-full bg-[#162620] hover:bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider font-bold transition flex items-center gap-1 shadow-sm"
+                  className="cc-tactile-press inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-md"
                 >
-                  <span>Monograph</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>Read Monograph</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Right: Architectural Dossier & Quick Actions (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-7 rounded-[32px] bg-[#FAF8F3] border border-[#162620]/12 space-y-5 shadow-sm">
-              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#C85A32] font-bold block mb-1">
-                PROPERTY OVERVIEW · {activeTelemetry.altitudeBandLabel}
-              </span>
-              <h3 className="font-serif-display text-2xl sm:text-3xl text-[#162620] leading-tight">
-                {activeHotel.name}
-              </h3>
-              <p className="text-sm text-[#4E5A55] leading-relaxed font-light">
-                {activeHotel.description}
-              </p>
-
-              {/* Telemetry Grid */}
-              <div className="grid grid-cols-2 gap-2.5 pt-1 font-mono-tech text-xs">
-                <div className="p-3 rounded-xl bg-white border border-[#162620]/10">
-                  <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Mountain View</span>
-                  <p className="truncate text-[#162620]">{activeTelemetry.mountainVista}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-white border border-[#162620]/10">
-                  <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Elevation</span>
-                  <p className="truncate text-[#162620]">{activeTelemetry.altitudeDisplay}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-white border border-[#162620]/10">
-                  <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Heating</span>
-                  <p className="truncate text-[#162620]">{activeTelemetry.heatingSystem.split('&')[0]}</p>
-                </div>
-                <div className="p-3 rounded-xl bg-white border border-[#162620]/10">
-                  <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Cuisine</span>
-                  <p className="truncate text-[#162620]">{activeTelemetry.culinaryTradition.split('&')[0]}</p>
-                </div>
-              </div>
-
-              {/* Room Tiers */}
-              {activeHotel.room_types && activeHotel.room_types.length > 0 && (
-                <div className="pt-2">
-                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#162620] font-semibold block mb-2">
-                    Room Categories Available
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeHotel.room_types.map((rt) => (
-                      <span
-                        key={rt}
-                        className="px-3 py-1 rounded-lg bg-white border border-[#162620]/10 text-xs font-mono-tech text-[#162620]"
-                      >
-                        {rt}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Action */}
-              <div className="pt-4 border-t border-[#162620]/10 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const formEl = document.getElementById('hotel-booking-form');
-                    formEl?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#162620] hover:bg-[#C85A32] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer"
-                >
-                  Reserve This Sanctuary
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    openQuickEnquiry({
-                      type: 'hotel',
-                      title: activeHotel.name,
-                      subtitle: `${activeHotel.city}, ${activeHotel.state} · ${activeTelemetry.altitudeDisplay}`,
-                      priceLabel: 'Partner Sanctuary Stay'
-                    })
-                  }
-                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white border border-[#162620]/14 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs uppercase tracking-wider font-semibold transition cursor-pointer"
-                >
-                  Instant Quote
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: All 6 Partner Sanctuaries Grid & Reservation Desk */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-16">
-        {/* Filter Controls Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#162620]/14">
-          <div>
-            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-semibold block mb-1">
-              CONTRACTED HIMALAYAN HOSPITALITY
-            </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl text-[#162620]">
-              The Sanctuary Collection ({filteredHotels.length})
-            </h2>
-          </div>
-
-          {/* Altitude Band & City Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            {altitudeBands.map((band) => (
-              <button
-                key={band.id}
-                type="button"
-                onClick={() => setSelectedAltitudeBand(band.id)}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-full font-mono-tech text-xs font-semibold transition cursor-pointer ${
-                  selectedAltitudeBand === band.id
-                    ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
-                    : 'bg-[#FAF8F3] border border-[#162620]/14 text-[#162620] hover:border-[#162620]/40'
-                }`}
-              >
-                {band.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* 2-Column Split: Cards Grid (7 cols) + Sticky Direct Desk Reservation Form (5 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Sanctuary Cards Grid */}
-          <div className="lg:col-span-7 space-y-6">
-            <div id="hotel-cards-grid" className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {filteredHotels.map((hotel, idx) => {
-                const isSelected = hotel.slug === activeHotel.slug;
-                const origIdx = HOTELS.findIndex((x) => x.slug === hotel.slug);
+          {/* Scrubber Navigation Carousel */}
+          <div className="p-4 sm:p-6 bg-[#162620] border-t border-white/10 flex items-center justify-between gap-4 overflow-x-auto">
+            <div className="flex items-center gap-3">
+              {HOTELS.map((hotel, idx) => {
+                const isActive = idx === activeIndex;
+                const hTelem = getSanctuaryTelemetry(hotel.slug);
                 return (
-                  <SanctuaryCard
+                  <button
                     key={hotel.slug}
-                    hotel={hotel}
-                    isSelected={isSelected}
-                    onSelect={() => setActiveIndex(origIdx >= 0 ? origIdx : idx)}
-                    index={idx}
-                  />
+                    type="button"
+                    onClick={() => {
+                      setActiveIndex(idx);
+                      triggerTactileFeedback('switch');
+                    }}
+                    className={`cc-tactile-press text-left px-4 py-2.5 rounded-2xl transition-all cursor-pointer shrink-0 border ${
+                      isActive
+                        ? 'bg-white/15 border-[#B88B4A] text-white shadow-md ring-1 ring-[#B88B4A]/50'
+                        : 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <span className="text-[10px] font-mono-tech uppercase text-[#B88B4A] block font-bold">
+                      0{idx + 1} · {hotel.city}
+                    </span>
+                    <span className="font-serif-display text-sm truncate block max-w-[140px] text-white">
+                      {hotel.name}
+                    </span>
+                    <span className="text-[10px] font-mono-tech text-white/50 block">
+                      {hTelem.altitudeDisplay}
+                    </span>
+                  </button>
                 );
               })}
             </div>
-          </div>
 
-          {/* Right: Direct Desk Reservation Form */}
-          <div id="hotel-booking-form" className="lg:col-span-5 sticky top-28">
-            <SanctuaryBookingForm
-              activeHotel={activeHotel}
-              onSelectHotel={(slug) => {
-                const idx = HOTELS.findIndex((h) => h.slug === slug);
-                if (idx >= 0) setActiveIndex(idx);
-              }}
-            />
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveIndex((prev) => (prev - 1 + HOTELS.length) % HOTELS.length);
+                  triggerTactileFeedback('switch');
+                }}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C85A32] text-white flex items-center justify-center transition-all cursor-pointer"
+                aria-label="Previous property"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveIndex((prev) => (prev + 1) % HOTELS.length);
+                  triggerTactileFeedback('switch');
+                }}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C85A32] text-white flex items-center justify-center transition-all cursor-pointer"
+                aria-label="Next property"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: Sanctuary Specifications & Winter Resilience Matrix */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-16">
+      {/* SECTION 2: Curated 2-Column Property Grid */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#162620]/12">
+          <div>
+            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-semibold block mb-1">
+              SANCTUARY PORTFOLIO ({filteredHotels.length})
+            </span>
+            <h2 className="font-serif-display text-2xl sm:text-3xl text-[#162620]">
+              Partner Properties in {selectedCity === 'All' ? 'Sikkim & Darjeeling' : selectedCity}
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs font-mono-tech text-[#4E5A55]">
+            <Compass className="w-4 h-4 text-[#B88B4A]" />
+            <span>Interactive Multi-Perspective Explorer</span>
+          </div>
+        </div>
+
+        {/* 2-Column Responsive Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {filteredHotels.map((hotel, idx) => (
+            <SanctuaryCard
+              key={hotel.slug}
+              hotel={hotel}
+              index={idx}
+              isSelected={activeHotel.slug === hotel.slug}
+              onSelect={() => {
+                const targetIdx = HOTELS.findIndex((h) => h.slug === hotel.slug);
+                if (targetIdx >= 0) setActiveIndex(targetIdx);
+              }}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 3: Comparative Specifications & Quality Disclosures Matrix */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-20">
         <SanctuarySpecsMatrix />
       </section>
+
+      {/* Fullscreen Spotlight Gallery Modal */}
+      <SanctuaryGalleryModal
+        isOpen={isSpotlightGalleryOpen}
+        onClose={() => setIsSpotlightGalleryOpen(false)}
+        hotel={activeHotel}
+        initialIndex={viewMode === 'exterior' ? 0 : 1}
+      />
     </div>
   );
 };

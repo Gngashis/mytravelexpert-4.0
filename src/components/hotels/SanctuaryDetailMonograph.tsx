@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -18,7 +18,8 @@ import {
   Camera,
   Share2,
   PhoneCall,
-  MessageSquare
+  MessageSquare,
+  Maximize2
 } from 'lucide-react';
 import { HotelProperty, HOTELS, DESTINATIONS, PACKAGES } from '../../data/businessData';
 import { getImageMeta } from '../../seo/routeMeta';
@@ -27,6 +28,8 @@ import { Breadcrumbs } from '../seo/Breadcrumbs';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { getSanctuaryTelemetry, SanctuaryTelemetry } from './sanctuaryData';
 import { SanctuaryBookingForm } from './SanctuaryBookingForm';
+import { SanctuaryGalleryModal } from './SanctuaryGalleryModal';
+import { triggerTactileFeedback } from '../motion/TactileFeedback';
 
 interface SanctuaryDetailMonographProps {
   hotel: HotelProperty;
@@ -40,6 +43,11 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
     hotel.room_types?.[0] || 'Deluxe Room'
   );
   const [isSaved, setIsSaved] = useState(() => isPlaceSaved(`hotel-${hotel.slug}`));
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [selectionNotice, setSelectionNotice] = useState<string | null>(null);
+
+  const formRef = useRef<HTMLDivElement>(null);
 
   const currentDisplayImg = activePhoto === 'suite' ? hotel.suite_image : hotel.exterior_image;
   const currentImgMeta = getImageMeta(currentDisplayImg);
@@ -55,6 +63,28 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
       image: hotel.exterior_image
     });
     setIsSaved(isPlaceSaved(`hotel-${hotel.slug}`));
+    triggerTactileFeedback('press');
+  };
+
+  const handleRoomSelect = (tier: string) => {
+    setSelectedRoomType(tier);
+    triggerTactileFeedback('switch');
+    setSelectionNotice(`Pre-selected: ${tier}`);
+    setTimeout(() => setSelectionNotice(null), 3000);
+
+    // Scroll to form smoothly on mobile
+    if (window.innerWidth < 1024) {
+      const formEl = document.getElementById('hotel-booking-form');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  const openGalleryAt = (idx: number) => {
+    setGalleryIndex(idx);
+    setIsGalleryOpen(true);
+    triggerTactileFeedback('press');
   };
 
   // Find related destination if available
@@ -172,43 +202,71 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
               </h2>
             </div>
 
-            {/* Toggle Switcher */}
-            <div className="inline-flex items-center p-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/14 shadow-sm">
+            {/* Toggle Switcher & Fullscreen Action */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center p-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/14 shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActivePhoto('exterior');
+                    triggerTactileFeedback('switch');
+                  }}
+                  className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+                    activePhoto === 'exterior'
+                      ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
+                      : 'text-[#4E5A55] hover:text-[#162620]'
+                  }`}
+                >
+                  01 · Horizon Vista
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActivePhoto('suite');
+                    triggerTactileFeedback('switch');
+                  }}
+                  className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+                    activePhoto === 'suite'
+                      ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
+                      : 'text-[#4E5A55] hover:text-[#162620]'
+                  }`}
+                >
+                  02 · Suite Sanctuary
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setActivePhoto('exterior')}
-                className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
-                  activePhoto === 'exterior'
-                    ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
-                    : 'text-[#4E5A55] hover:text-[#162620]'
-                }`}
+                aria-label="Open fullscreen visual archive"
+                onClick={() => openGalleryAt(activePhoto === 'exterior' ? 0 : 1)}
+                className="cc-tactile-press min-h-[40px] px-4 py-2 rounded-full bg-[#FAF8F3] hover:bg-[#162620] hover:text-[#F4F0E8] border border-[#162620]/14 text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
               >
-                01 · Horizon Vista
-              </button>
-              <button
-                type="button"
-                onClick={() => setActivePhoto('suite')}
-                className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
-                  activePhoto === 'suite'
-                    ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
-                    : 'text-[#4E5A55] hover:text-[#162620]'
-                }`}
-              >
-                02 · Suite Sanctuary
+                <Maximize2 className="w-3.5 h-3.5 text-[#B88B4A]" />
+                <span className="hidden sm:inline">Fullscreen Gallery (4 Views)</span>
+                <span className="sm:hidden">Gallery</span>
               </button>
             </div>
           </div>
 
           {/* Large Panoramic Viewport */}
-          <div className="relative h-[420px] sm:h-[560px] rounded-[32px] overflow-hidden bg-[#080C0E] border border-[#162620]/14 shadow-2xl">
+          <div
+            onClick={() => openGalleryAt(activePhoto === 'exterior' ? 0 : 1)}
+            className="group relative h-[420px] sm:h-[560px] rounded-[32px] overflow-hidden bg-[#080C0E] border border-[#162620]/14 shadow-2xl cursor-pointer"
+          >
             <img
               src={currentDisplayImg}
               alt={`${hotel.name} — ${activePhoto === 'suite' ? 'Suite Interior Ambiance' : 'Exterior Mountain Ridge Setting'}`}
               width={currentImgMeta.imageWidth}
               height={currentImgMeta.imageHeight}
-              className="w-full h-full object-cover transition-all duration-700 ease-out"
+              className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#080C0E]/90 via-[#080C0E]/20 to-transparent pointer-events-none" />
+
+            {/* Click to Expand Floating Hint */}
+            <div className="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[#E9D7B7] font-mono-tech text-xs flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
+              <Camera className="w-3.5 h-3.5 text-[#B88B4A]" />
+              <span>Tap to Open Gallery</span>
+            </div>
 
             {/* Floating Image Metadata Plaque */}
             <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-none">
@@ -224,14 +282,15 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
               <div className="flex items-center gap-2 pointer-events-auto">
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={(e) => {
+                    e.stopPropagation();
                     openQuickEnquiry({
                       type: 'hotel',
                       title: hotel.name,
                       subtitle: `${hotel.city}, ${hotel.state} · ${telemetry.altitudeDisplay}`,
                       priceLabel: 'Partner Sanctuary Stay'
-                    })
-                  }
+                    });
+                  }}
                   className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-md cursor-pointer flex items-center gap-2"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -283,9 +342,16 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
                   </h3>
                 </div>
                 <span className="font-mono-tech text-xs text-[#4E5A55]">
-                  Select for Enquiry Form
+                  Select for Booking Consultation
                 </span>
               </div>
+
+              {selectionNotice && (
+                <div className="p-3 rounded-xl bg-[#162620] text-[#E9D7B7] text-xs font-mono-tech flex items-center gap-2 border border-[#B88B4A]/40 animate-in fade-in duration-200">
+                  <CheckCircle2 className="w-4 h-4 text-[#B88B4A]" />
+                  <span>{selectionNotice} — Form synchronized below.</span>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {telemetry.roomHighlights.map((rh) => {
@@ -293,11 +359,11 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
                   return (
                     <div
                       key={rh.tier}
-                      onClick={() => setSelectedRoomType(rh.tier)}
+                      onClick={() => handleRoomSelect(rh.tier)}
                       className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
                         isSelected
-                          ? 'bg-[#162620] text-[#F4F0E8] border-[#162620] shadow-md ring-2 ring-[#B88B4A]/40'
-                          : 'bg-white text-[#162620] border-[#162620]/12 hover:border-[#B88B4A]'
+                          ? 'bg-[#162620] text-[#F4F0E8] border-[#162620] shadow-md ring-2 ring-[#B88B4A]/50'
+                          : 'bg-white text-[#162620] border-[#162620]/12 hover:border-[#B88B4A] hover:shadow-md'
                       }`}
                     >
                       <div>
@@ -315,9 +381,9 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
                       </div>
 
                       <div className={`pt-3 border-t text-xs font-mono-tech flex items-center justify-between ${isSelected ? 'border-white/15 text-[#B88B4A]' : 'border-[#162620]/10 text-[#162620]'}`}>
-                        <span className="flex items-center gap-1">
+                        <span className="flex items-center gap-1.5">
                           <BedDouble className="w-3.5 h-3.5" />
-                          <span>{isSelected ? 'Active Selection' : 'Select Tier'}</span>
+                          <span>{isSelected ? 'Selected Tier' : 'Enquire for This Suite'}</span>
                         </span>
                         <CheckCircle2 className={`w-4 h-4 ${isSelected ? 'opacity-100 text-[#B88B4A]' : 'opacity-20'}`} />
                       </div>
@@ -371,7 +437,7 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
           </div>
 
           {/* Right Column: Direct Desk Reservation Form (5 cols) */}
-          <div id="hotel-booking-form" className="lg:col-span-5 sticky top-28 space-y-6">
+          <div id="hotel-booking-form" ref={formRef} className="lg:col-span-5 sticky top-28 space-y-6">
             <SanctuaryBookingForm
               activeHotel={hotel}
               selectedRoomType={selectedRoomType}
@@ -531,6 +597,14 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
           <ArrowUpRight className="w-3.5 h-3.5" />
         </button>
       </div>
+
+      {/* Fullscreen Photographic Gallery Modal */}
+      <SanctuaryGalleryModal
+        isOpen={isGalleryOpen}
+        onClose={() => setIsGalleryOpen(false)}
+        hotel={hotel}
+        initialIndex={galleryIndex}
+      />
     </div>
   );
 };

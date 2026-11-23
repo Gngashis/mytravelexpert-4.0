@@ -14,7 +14,7 @@
  *    - Safely pauses on document visibility change and cleans up AudioContext on window unload.
  */
 
-export type TactileSoundType = 'click' | 'thud' | 'snap' | 'aperture' | 'chime';
+export type TactileSoundType = 'click' | 'thud' | 'snap' | 'aperture' | 'chime' | 'press' | 'switch';
 
 interface TactileOptions {
   volume?: number;
@@ -142,6 +142,7 @@ export function playTactileSound(type: TactileSoundType = 'click', options: Tact
         break;
       }
 
+      case 'press':
       case 'thud': {
         // Damped low-frequency press feedback
         const osc = ctx.createOscillator();
@@ -158,6 +159,7 @@ export function playTactileSound(type: TactileSoundType = 'click', options: Tact
         break;
       }
 
+      case 'switch':
       case 'snap': {
         // Crisp carousel card snap with micro noise transient
         const osc = ctx.createOscillator();
@@ -219,7 +221,7 @@ export function playTactileSound(type: TactileSoundType = 'click', options: Tact
  */
 export function triggerTactileFeedback(type: TactileSoundType = 'click', options: TactileOptions = {}): void {
   if (!options.skipHaptic) {
-    const duration = type === 'thud' ? 12 : type === 'snap' ? 6 : 8;
+    const duration = (type === 'thud' || type === 'press') ? 12 : (type === 'snap' || type === 'switch') ? 6 : 8;
     triggerHaptic(duration);
   }
   playTactileSound(type, options);
