@@ -60,7 +60,7 @@ export const PlannerPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-24 max-w-full overflow-x-clip">
       {/* SECTION 1: Cloudline & Cedar Luxury Atelier Hero */}
-      <section className="relative min-h-[58vh] pt-28 pb-16 px-4 sm:px-8 bg-[#162620] text-[#FAF8F3] overflow-hidden flex items-center">
+      <section className="relative min-h-0 pt-20 pb-9 px-4 sm:px-8 lg:min-h-[58vh] lg:pt-28 lg:pb-16 bg-[#162620] text-[#FAF8F3] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="/images/himalayas/darjeeling_kanchenjunga_view.jpg"
@@ -75,7 +75,7 @@ export const PlannerPage: React.FC = () => {
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full">
           <Breadcrumbs variant="dark" className="mb-4" />
-          <div className="max-w-3xl space-y-4">
+          <div className="max-w-3xl space-y-3 sm:space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B88B4A]/15 border border-[#B88B4A]/30 text-[#B88B4A] text-xs font-mono uppercase tracking-[0.2em]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>EASTERN HIMALAYAN ITINERARY ATELIER</span>
@@ -93,54 +93,58 @@ export const PlannerPage: React.FC = () => {
           </div>
 
           {/* Luxury Atelier Navigation Pill Switcher */}
-          <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="mt-6 grid w-full max-w-3xl grid-cols-2 gap-2 sm:mt-8 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:gap-3">
             <button
               type="button"
+              aria-pressed={activeTab === 'studio'}
               onClick={() => setActiveTab('studio')}
-              className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+              className={`col-span-2 min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:col-auto sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                 activeTab === 'studio'
                   ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
                   : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
               <Compass className={`w-4 h-4 ${activeTab === 'studio' ? 'text-[#162620]' : 'text-[#B88B4A]'}`} />
-              <span>Travel Studio &amp; Itinerary Builder</span>
+              <span className="min-w-0 leading-tight">Travel Studio &amp; Itinerary Builder</span>
             </button>
             <button
               type="button"
+              aria-pressed={activeTab === 'photo-studio'}
               onClick={() => setActiveTab('photo-studio')}
-              className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                 activeTab === 'photo-studio'
                   ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
                   : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
               <Camera className={`w-4 h-4 ${activeTab === 'photo-studio' ? 'text-[#162620]' : 'text-[#B88B4A]'}`} />
-              <span>AI Photo Studio</span>
+              <span className="min-w-0 leading-tight">AI Photo Studio</span>
             </button>
             <button
               type="button"
+              aria-pressed={activeTab === 'audio-tour'}
               onClick={() => setActiveTab('audio-tour')}
-              className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                 activeTab === 'audio-tour'
                   ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
                   : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
               <Headphones className={`w-4 h-4 ${activeTab === 'audio-tour' ? 'text-[#162620]' : 'text-[#B88B4A]'}`} />
-              <span>AI Audio Storyteller</span>
+              <span className="min-w-0 leading-tight">AI Audio Storyteller</span>
             </button>
             <button
               type="button"
+              aria-pressed={activeTab === 'matcher'}
               onClick={() => setActiveTab('matcher')}
-              className={`min-h-[46px] px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                 activeTab === 'matcher'
                   ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
                   : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
               <Sparkles className={`w-4 h-4 ${activeTab === 'matcher' ? 'text-[#162620]' : 'text-[#B88B4A]'}`} />
-              <span>Natural-Language Circuit Matcher</span>
+              <span className="min-w-0 leading-tight">Natural-Language Circuit Matcher</span>
             </button>
           </div>
         </div>

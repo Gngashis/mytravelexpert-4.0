@@ -23,6 +23,7 @@ import {
 import { PACKAGES, HOTELS, TAXIS, COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
 import { getSavedPlaces } from '../../data/storage';
 import { decodeItineraryContext } from '../../services/aiConciergeService';
+import { matchAuthenticDestinationPhoto } from '../../services/conciergeItineraryExtractor';
 import { HimalayanAudioTour } from './HimalayanAudioTour';
 
 export type ItineraryDay = {
@@ -53,6 +54,38 @@ export type SavedItinerary = {
 };
 
 const STORAGE_KEY = 'mte_itineraries_v3';
+const DEFAULT_PACKAGE =
+  PACKAGES.find((item) => item.slug === 'darjeeling-sikkim-via-pelling') || PACKAGES[0];
+
+function matchPackageToDestination(destination: string) {
+  const normalized = destination.toLowerCase();
+  const matches = (item: (typeof PACKAGES)[number], terms: RegExp) =>
+    terms.test(`${item.name} ${item.destination} ${item.slug}`);
+  if (/bhutan|paro|thimphu|punakha/.test(normalized)) return PACKAGES.find((item) => matches(item, /bhutan/));
+  if (/dooars|gorumara|jaldapara/.test(normalized)) return PACKAGES.find((item) => matches(item, /dooars/));
+  if (/zuluk|silk route/.test(normalized)) return PACKAGES.find((item) => matches(item, /zuluk|silk-route/));
+  if (/north sikkim|lachung|lachen|yumthang|gurudongmar/.test(normalized)) {
+    return PACKAGES.find((item) => matches(item, /gangtok-lachung-lachen|lachung-yumthang/));
+  }
+  if (/darjeeling/.test(normalized) && !/sikkim/.test(normalized)) {
+    return PACKAGES.find((item) => item.slug === 'darjeeling-sikkim-via-pelling') ||
+      PACKAGES.find((item) => matches(item, /darjeeling/));
+  }
+  if (/sikkim|gangtok|darjeeling/.test(normalized)) return DEFAULT_PACKAGE;
+  return undefined;
+}
+
+function normalizeDestinationChoice(destination: string): string {
+  const normalized = destination.toLowerCase();
+  if (/bhutan|paro|thimphu|punakha/.test(normalized)) return 'Bhutan Heritage Circuit';
+  if (/dooars|gorumara|jaldapara/.test(normalized)) return 'Dooars Wildlife & Tea Safari';
+  if (/zuluk|silk route/.test(normalized)) return 'Old Silk Route & Zuluk';
+  if (/north sikkim|lachung|lachen|yumthang|gurudongmar/.test(normalized)) return 'North Sikkim Expedition';
+  if (/meghalaya|assam/.test(normalized)) return 'Meghalaya & Assam Circuit';
+  if (/arunachal|tawang/.test(normalized)) return 'Arunachal Tawang Odyssey';
+  if (/darjeeling|sikkim|gangtok/.test(normalized)) return 'Sikkim & Darjeeling';
+  return destination;
+}
 
 const loadItineraries = (): SavedItinerary[] => {
   try {
@@ -72,21 +105,17 @@ const saveItineraries = (items: SavedItinerary[]) => {
   }
 };
 
-const buildDaysFromPackage = (pkgSlug: string, travellers: number, prompt: string): ItineraryDay[] => {
+const buildDaysFromPackage = (pkgSlug: string, travellers: number): ItineraryDay[] => {
   const pkg = PACKAGES.find((item) => item.slug === pkgSlug) || PACKAGES[0];
-  const promptHint = prompt.toLowerCase();
-  return pkg.days.map((day, index) => ({
+  return pkg.days.map((day) => ({
     dayNumber: day.day,
     title: day.title,
     destination: day.stops_text || day.title,
     activities: day.bullets.slice(0, 4),
     verifiedNotes: day.note || day.description,
-    aiSuggestions: [
-      promptHint.includes('family') ? 'Keep pacing relaxed with a scenic lunch stop.' : 'Balance viewpoint photography with mountain road breaks.',
-      index === 0 ? 'Start with hotel check-in and an orientation walk on the local promenade.' : 'Use late afternoon for local handicrafts and tea tasting.'
-    ],
-    hotel: day.stay || 'Verified partner mountain stay (MAP Plan)',
-    transport: travellers > 4 ? 'Dedicated Innova Crysta / Tempo' : 'Private SUV transfer (Scorpio/Innova)',
+    aiSuggestions: [],
+    hotel: day.stay || 'Stay preference to confirm with the operations desk',
+    transport: travellers > 4 ? 'Suggested larger vehicle category · confirm with desk' : 'Suggested private SUV category · confirm with desk',
     estimatedCost: 0
   }));
 };
@@ -97,13 +126,13 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
 
   const [promptText, setPromptText] = useState('5-day Sikkim & Darjeeling family trip with Tsomgo Lake, Nathula & Tiger Hill');
   const [destinationChoice, setDestinationChoice] = useState('Sikkim & Darjeeling');
-  const [selectedPkgSlug, setSelectedPkgSlug] = useState<string>(PACKAGES[8].slug);
+  const [selectedPkgSlug, setSelectedPkgSlug] = useState<string>(DEFAULT_PACKAGE.slug);
   const [travellerCount, setTravellerCount] = useState<number>(2);
   const [extraHotelSlug, setExtraHotelSlug] = useState<string>('none');
   const [extraHotelNights, setExtraHotelNights] = useState<number>(1);
   const [extraTaxiId, setExtraTaxiId] = useState<number>(0);
   const [draftTitle, setDraftTitle] = useState('');
-  const [itineraryDays, setItineraryDays] = useState<ItineraryDay[]>(() => buildDaysFromPackage(PACKAGES[8].slug, 2, ''));
+  const [itineraryDays, setItineraryDays] = useState<ItineraryDay[]>(() => buildDaysFromPackage(DEFAULT_PACKAGE.slug, 2));
   const [savedItineraries, setSavedItineraries] = useState<SavedItinerary[]>(loadItineraries());
   const [activeItineraryId, setActiveItineraryId] = useState<string | null>(null);
 
@@ -120,8 +149,15 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
       const decoded = decodeItineraryContext(ctxParam);
       if (decoded) {
         if (decoded.destination) {
-          setDestinationChoice(decoded.destination);
-          setPromptText(`${decoded.durationDays || 5}-day bespoke itinerary for ${decoded.destination}`);
+          const destinationChoice = normalizeDestinationChoice(decoded.destination);
+          const matchingPackage = matchPackageToDestination(decoded.destination);
+          const prompt = `${decoded.durationDays || 5}-day bespoke itinerary for ${decoded.destination}`;
+          setDestinationChoice(destinationChoice);
+          setPromptText(prompt);
+          if (matchingPackage) {
+            setSelectedPkgSlug(matchingPackage.slug);
+            setItineraryDays(buildDaysFromPackage(matchingPackage.slug, decoded.travellers || travellerCount));
+          }
         }
         if (decoded.travellers) {
           setTravellerCount(decoded.travellers);
@@ -174,14 +210,14 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
 
           setItineraryDays(mapped);
           if (data.itinerary.title) setDraftTitle(data.itinerary.title);
-          setAiStatusMessage('✨ Bespoke itinerary generated with verified road sequencing & zero-price compliance.');
+          setAiStatusMessage('AI itinerary draft created. Please confirm permits, road conditions and availability with the Bagdogra desk.');
           return;
         }
       }
       throw new Error('AI Gateway did not return a valid itinerary');
     } catch {
-      setAiStatusMessage('⚡ Offline fallback applied: Switched to verified Himalayan master blueprint.');
-      setItineraryDays(buildDaysFromPackage(selectedPkgSlug, safeTravellers, promptText));
+      setAiStatusMessage('Offline draft loaded from the selected package. Please confirm route details with the Bagdogra desk.');
+      setItineraryDays(buildDaysFromPackage(selectedPkgSlug, safeTravellers));
     } finally {
       setIsGenerating(false);
     }
@@ -216,16 +252,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
       }
       throw new Error('Fallback to local regeneration');
     } catch {
-      const fallbackActivities = [
-        'Scenic morning viewpoint excursion with mountain photography',
-        'Guided monastery or tea estate cultural walk with local tea tasting',
-        'Evening stroll through the mountain bazaar and traditional craft shops'
-      ];
-      updateDay(dayIdx, {
-        activities: fallbackActivities,
-        aiSuggestions: ['Updated with authentic local sightseeing recommendations.']
-      });
-      setAiStatusMessage(`✨ Refreshed Day ${dayIdx + 1} with regional sightseeing recommendations.`);
+      setAiStatusMessage(`AI could not refresh Day ${dayIdx + 1}. Your existing day has been kept unchanged.`);
     } finally {
       setGeneratingDayIdx(null);
     }
@@ -358,7 +385,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
   const savedItems = getSavedPlaces();
 
   return (
-    <div className="space-y-8 font-sans print:m-0 print:p-0">
+    <div className="space-y-6 sm:space-y-8 font-sans print:m-0 print:p-0">
       {/* Print Stylesheet Hooked Dynamically */}
       <style>{`
         @media print {
@@ -384,18 +411,18 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
       `}</style>
 
       {/* Top Banner & AI Engine Controls */}
-      <div className="rounded-[28px] border border-[#162620]/10 bg-white p-6 sm:p-8 shadow-sm no-print">
+      <div className="rounded-[28px] border border-[#162620]/10 bg-white p-5 sm:p-8 shadow-[0_16px_50px_rgba(22,38,32,.08)] no-print">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#162620]/10">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-[#B88B4A]/10 text-[#B88B4A] border border-[#B88B4A]/25 mb-2 font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
-              Multi-Model AI Travel Planner &amp; Route Sequencer
+              THE MOUNTAIN DESK · JOURNEY ATELIER
             </div>
             <h2 className="font-serif text-2xl lg:text-3xl text-[#162620]">
-              Himalayan Studio Itinerary Builder
+              Shape the journey, one day at a time.
             </h2>
             <p className="text-sm sm:text-base text-[#162620]/80 mt-1 max-w-2xl leading-relaxed">
-              Geographically sequenced circuits across Darjeeling, Sikkim, Bhutan, and Northeast India. Zero guesswork, verified road transit times, and official desk quotation handoff.
+              Start with an AI-assisted draft, then refine each stop. Route conditions, permits, stays and availability are confirmed by our Bagdogra desk.
             </p>
           </div>
 
@@ -535,7 +562,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             <div className="flex items-center justify-between gap-3">
               <div className="space-y-1">
                 <span className="text-xs sm:text-sm uppercase tracking-widest font-mono text-[#C85A32] font-bold">
-                  MyTravelExpert Operations Blueprint
+                  Your working journey draft
                 </span>
                 <input
                   type="text"
@@ -549,7 +576,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-[#162620]/75 font-mono">
-              Circuit: {destinationChoice} · Official desk inquiry reference: MTE-DESK-IXB
+              Circuit: {destinationChoice} · Draft only · No booking or availability confirmed
             </p>
           </div>
 
@@ -558,7 +585,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             {itineraryDays.map((day, idx) => (
               <article
                 key={`day-${day.dayNumber}-${idx}`}
-                className="rounded-2xl border border-[#162620]/10 bg-white p-5 shadow-sm transition hover:shadow-md space-y-4"
+                className="group rounded-2xl border border-[#162620]/10 bg-white p-4 sm:p-5 shadow-[0_8px_28px_rgba(22,38,32,.045)] transition duration-300 hover:border-[#B88B4A]/35 hover:shadow-[0_16px_36px_rgba(22,38,32,.09)] space-y-4"
               >
                 {/* Day Header */}
                 <div className="flex items-center justify-between gap-2 border-b border-[#162620]/10 pb-3">
@@ -614,6 +641,29 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                     )}
                   </div>
                 </div>
+
+                {/* Authentic destination photography from the existing regional archive mapping. */}
+                {(() => {
+                  const photo = matchAuthenticDestinationPhoto(
+                    `${day.destination} ${day.title} ${day.activities.join(' ')}`,
+                    day.dayNumber
+                  );
+                  return (
+                    <div className="flex items-stretch gap-3 rounded-xl border border-[#162620]/[.08] bg-[#f7f4ed] overflow-hidden">
+                      <img
+                        src={photo.url}
+                        alt={photo.alt}
+                        loading="lazy"
+                        className="w-[104px] sm:w-[132px] min-h-[86px] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="min-w-0 flex flex-col justify-center py-2.5 pr-3">
+                        <span className="font-mono text-[9px] uppercase tracking-[.18em] text-[#a27b40]">Day {String(day.dayNumber).padStart(2, '0')} · Journey stop</span>
+                        <p className="mt-1 font-serif text-base sm:text-lg leading-tight text-[#162620] truncate">{day.destination}</p>
+                        <p className="mt-1 text-[11px] leading-snug text-[#162620]/65 line-clamp-2">{photo.caption} · Regional archive</p>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Day Details Grid */}
                 <div className="grid gap-3 sm:grid-cols-2 text-sm">
@@ -708,7 +758,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
           <div className="p-4 rounded-xl border border-[#162620]/20 text-xs sm:text-sm text-[#162620]/85 space-y-1 leading-relaxed">
             <strong className="block text-[#162620]">MyTravelExpert Official Bagdogra Operations Desk</strong>
             <p>Direct Coordination: WhatsApp +91 8001247778 · Email: infomytravelexpert4306@gmail.com</p>
-            <p>All tour package and mountain vehicle quotes are personalized with transparent terms and verified room photos.</p>
+            <p>Trip details, permit needs, availability and any quotation are confirmed by the Bagdogra desk before booking.</p>
           </div>
         </section>
 
@@ -721,8 +771,8 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <span className="text-xs sm:text-sm text-white/75">Journey Status</span>
-              <h3 className="text-2xl font-serif text-white">Bespoke Blueprint Ready</h3>
+              <span className="text-xs sm:text-sm text-white/75">Next step</span>
+              <h3 className="text-2xl font-serif text-white">Ready for desk review</h3>
             </div>
 
             <div className="grid gap-2.5 text-xs sm:text-sm text-white/90 font-mono border-y border-white/10 py-3.5">
@@ -739,13 +789,13 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 <span className="text-white font-bold">{destinationChoice}</span>
               </div>
               <div className="flex justify-between">
-                <span>Fleet Category:</span>
-                <span className="text-white font-bold">{safeTravellers > 4 ? 'Dedicated Innova Crysta' : 'Dedicated Private SUV'}</span>
+                <span>Vehicle preference:</span>
+                <span className="text-white font-bold">{safeTravellers > 4 ? 'Larger vehicle category' : 'Private SUV category'} · confirm</span>
               </div>
             </div>
 
             <p className="text-sm text-white/85 leading-relaxed">
-              In accordance with our verified operational standards, zero prices are displayed online. Connect with our Bagdogra desk for an official itemized quotation including verified hotel room photos.
+              This editable draft is not a booking or availability check. Connect with our Bagdogra desk to confirm current routes, permits, stays, vehicle options and an official quotation.
             </p>
 
             <div className="grid gap-2.5 sm:grid-cols-2">

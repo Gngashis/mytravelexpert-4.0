@@ -77,9 +77,9 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
       <div className="px-3 py-1.5 bg-[#0A1D18] border-b border-[#0D7A6F]/30 flex items-center justify-between text-[10px] font-mono-tech">
         <div className="flex items-center gap-1.5 text-emerald-300">
           <Compass className="w-3.5 h-3.5 text-[#D96B27] animate-spin-slow" />
-          <span className="font-bold tracking-wider uppercase">Schematic Elevation & Route Map</span>
+          <span className="font-bold tracking-wider uppercase">Journey Route Schematic</span>
         </div>
-        <span className="text-[#FBF9F4]/60 text-[9px]">Verified Coordinates</span>
+        <span className="text-[#FBF9F4]/60 text-[9px]">Indicative · not turn-by-turn</span>
       </div>
 
       {/* SVG Map Canvas */}
@@ -87,7 +87,8 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto max-h-[145px] block select-none"
-          aria-label="Schematic Route Overview"
+          role="img"
+          aria-label={`Indicative route schematic: ${routeSummary || uniquePoints.map((point) => point.name).join(' to ')}`}
         >
           <defs>
             {/* Glow Filter */}
@@ -107,19 +108,6 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
           <line x1="20" y1="35" x2="360" y2="35" stroke="#0D7A6F" strokeOpacity="0.15" strokeDasharray="3 3" />
           <line x1="20" y1="70" x2="360" y2="70" stroke="#0D7A6F" strokeOpacity="0.15" strokeDasharray="3 3" />
           <line x1="20" y1="105" x2="360" y2="105" stroke="#0D7A6F" strokeOpacity="0.15" strokeDasharray="3 3" />
-
-          {/* Stylized Teesta River Corridor Indicator */}
-          <path
-            d="M 230 15 Q 215 50 205 85 T 195 130"
-            fill="none"
-            stroke="#38BDF8"
-            strokeWidth="1.5"
-            strokeOpacity="0.3"
-            strokeDasharray="4 2"
-          />
-          <text x="228" y="130" fill="#38BDF8" fillOpacity="0.4" fontSize="8" fontFamily="monospace">
-            Teesta Corridor
-          </text>
 
           {/* Route Path (Animated / Glowing) */}
           <path
