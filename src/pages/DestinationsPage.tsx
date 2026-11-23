@@ -686,7 +686,7 @@ export const DestinationDetailPage: React.FC = () => {
                           {pkg.duration} · {pkg.group_size}
                         </span>
                         <span className="absolute bottom-3 left-3.5 text-white/90 font-mono-tech text-[11px] uppercase tracking-wider">
-                          {pkg.difficulty} · MAP Plan Included
+                          {pkg.difficulty} · Staged Meal Inclusions
                         </span>
                       </div>
                       <div className="p-6 sm:p-7 space-y-3">

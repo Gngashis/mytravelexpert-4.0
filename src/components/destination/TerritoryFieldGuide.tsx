@@ -128,6 +128,132 @@ const KNOWN_VERIFIED_LANDMARKS: Record<string, {
     altitudeLabel: '3,100 m (10,170 ft)',
     bestHour: 'Morning 07:00 – 10:30',
     guidance: 'Panoramic pass with 108 Druk Wangyal chortens offering clear sightlines across the snow-capped Eastern Himalayas.'
+  },
+  'kamakhya': {
+    category: 'heritage',
+    altitudeLabel: '150 m · Nilachal Hill',
+    bestHour: 'Daily 05:30 – 13:00, 14:30 – 17:30',
+    guidance: 'Ancient Shakti Peetha sanctuary atop Nilachal Hill overlooking the Brahmaputra. Modest attire observed.'
+  },
+  'kaziranga': {
+    category: 'nature',
+    altitudeLabel: '65 m · Floodplain Basin',
+    bestHour: 'Safaris: 05:00–07:00 & 14:00–16:30',
+    guidance: 'UNESCO World Heritage home of the Indian one-horned rhinoceros. Open Nov 1 – Apr 30; closed during monsoon flooding.'
+  },
+  'living root': {
+    category: 'nature',
+    altitudeLabel: '700 m – 1,400 m',
+    bestHour: 'Daylight 07:00 – 16:00',
+    guidance: 'Bio-engineering marvel crafted by Khasi indigenous communities from Ficus elastica roots. Sturdy footwear required.'
+  },
+  'nohkalikai': {
+    category: 'nature',
+    altitudeLabel: '1,220 m (4,000 ft)',
+    bestHour: 'Daylight 08:30 – 16:30',
+    guidance: 'India\'s tallest plunge waterfall (~340 m drop). Mid-morning viewing optimal before gorge mist gathers.'
+  },
+  'umiam': {
+    category: 'nature',
+    altitudeLabel: '1,000 m (3,280 ft)',
+    bestHour: 'Daily 09:00 – 17:00',
+    guidance: 'Scenic mountain reservoir surrounded by Khasi pine slopes. Regulated water sports and quiet perimeter trails.'
+  },
+  'tawang': {
+    category: 'monastery',
+    altitudeLabel: '3,048 m (10,000 ft)',
+    bestHour: 'Daily 07:00 – 17:00',
+    guidance: 'Historic Galden Namgey Lhatse founded 1681; prominent Tibetan Buddhist monastery. Morning assembly prayers at dawn.'
+  },
+  'sela pass': {
+    category: 'viewpoint',
+    altitudeLabel: '4,170 m (13,700 ft)',
+    bestHour: 'Morning Transit 07:00 – 12:00',
+    guidance: 'High-altitude motorable pass with sacred alpine lake. Early morning crossing advised before afternoon fog and ice.'
+  },
+  'buddha park': {
+    category: 'heritage',
+    altitudeLabel: '2,133 m (7,000 ft)',
+    bestHour: 'Daily 09:00 – 18:00',
+    guidance: 'Tathagata Tsal featuring the 130-foot consecrated statue of Shakyamuni Buddha framed by southern Sikkim ridges.'
+  },
+  'pemayangtse': {
+    category: 'monastery',
+    altitudeLabel: '2,088 m (6,850 ft)',
+    bestHour: 'Daily 08:00 – 17:00',
+    guidance: 'Historic Nyingma monastery founded 1705, housing the renowned seven-tiered wooden Sangdokpalri model.'
+  },
+  'rabdentse': {
+    category: 'heritage',
+    altitudeLabel: '2,150 m (7,053 ft)',
+    bestHour: 'Daily 08:00 – 17:00',
+    guidance: 'Archeological ruins of Sikkim\'s second royal capital with stone chortens and scenic Kanchenjunga view ridge.'
+  },
+  'khecheopalri': {
+    category: 'nature',
+    altitudeLabel: '1,829 m (6,000 ft)',
+    bestHour: 'Daylight 06:00 – 18:00',
+    guidance: 'Sacred wish-fulfilling lake revered by both Buddhists and Hindus. Silence and respectful circumambulation requested.'
+  },
+  'deolo': {
+    category: 'viewpoint',
+    altitudeLabel: '1,704 m (5,590 ft)',
+    bestHour: 'Daily 06:00 – 18:00',
+    guidance: 'Highest summit in Kalimpong town offering 360-degree vistas over Relli Valley, Teesta River, and snow peaks.'
+  },
+  'thambi': {
+    category: 'viewpoint',
+    altitudeLabel: '3,400 m (11,200 ft)',
+    bestHour: 'Dawn 05:00 – 07:30',
+    guidance: 'Famous vantage point overlooking the 32 hairpin loops of the historic Old Silk Route. Cold wind gear essential.'
+  },
+  'nathang': {
+    category: 'nature',
+    altitudeLabel: '4,100 m (13,500 ft)',
+    bestHour: 'Daylight Transit 08:00 – 14:00',
+    guidance: 'High-altitude Tibetan-style plateau settlement with sub-zero winter temperatures. Staging stop along the Silk Route.'
+  },
+  'kupup': {
+    category: 'nature',
+    altitudeLabel: '3,990 m (13,090 ft)',
+    bestHour: 'Morning 08:30 – 12:30',
+    guidance: 'High glacial Elephant Lake near Jelep La pass. Military clearance and restricted area permits required.'
+  },
+  'jaldapara': {
+    category: 'nature',
+    altitudeLabel: '120 m · Foothill Terai',
+    bestHour: 'Safaris: 05:30–07:30 & 14:30–16:30',
+    guidance: 'Sub-Himalayan grassland sanctuary home to the one-horned rhino. Season opens Oct 16 to Jun 15 (monsoon closure).'
+  },
+  'gorumara': {
+    category: 'nature',
+    altitudeLabel: '100 m · Dooars Plain',
+    bestHour: 'Watchtowers: 06:00–07:30 & 14:00–15:30',
+    guidance: 'Riverine forest and rhino watchtowers along the Murti River. Open Oct 16 to Jun 15 (closed during monsoon).'
+  },
+  'mirik lake': {
+    category: 'nature',
+    altitudeLabel: '1,495 m (4,905 ft)',
+    bestHour: 'Daily 08:00 – 17:00',
+    guidance: 'Sumendu Lake framed by cryptomeria pine hills and tea estates. 3.5 km perimeter walking trail and footbridge.'
+  },
+  'dow hill': {
+    category: 'heritage',
+    altitudeLabel: '1,458 m (4,783 ft)',
+    bestHour: 'Daylight 08:00 – 16:30',
+    guidance: 'Historic Kurseong pine ridge with colonial heritage institutions and viewpoints facing the southern plains.'
+  },
+  'buddha dordenma': {
+    category: 'heritage',
+    altitudeLabel: '2,500 m (8,200 ft)',
+    bestHour: 'Daily 09:00 – 17:00',
+    guidance: 'Colossal 169-foot bronze Shakyamuni Buddha statue overlooking Thimphu Valley from Kuenselphodrang ridge.'
+  },
+  'tashichho': {
+    category: 'monastery',
+    altitudeLabel: '2,320 m (7,610 ft)',
+    bestHour: 'Mon–Fri 17:00–18:00, Sat–Sun 09:00–17:00',
+    guidance: 'Fortress monastery housing the throne room of the King of Bhutan and the Central Monastic Body. Formal attire required.'
   }
 };
 
