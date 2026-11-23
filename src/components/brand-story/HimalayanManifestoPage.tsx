@@ -17,23 +17,24 @@ import { triggerTactileFeedback } from '../../utils/tactileFeedback';
 import { ManifestoOpening } from './ManifestoOpening';
 import { ScrollManifestoSequence } from './ScrollManifestoSequence';
 import { RegionalAtlasNarrative } from './RegionalAtlasNarrative';
+import { ManifestoClosing } from './ManifestoClosing';
 import './manifesto.css';
 
 /**
- * Wave 9B — Himalayan Brand Story & Manifesto (/about).
- * Replaces the conventional agency About page with a five-act documentary monograph
- * strictly grounded in verified Bagdogra (IXB) operational facts and published policies.
+ * Wave 11 — Extraordinary Cinematic Himalayan Brand Story & Manifesto (/about).
+ * Five-act documentary monograph strictly grounded in verified Bagdogra (IXB)
+ * operational facts and published policies.
  */
 export const HimalayanManifestoPage: React.FC = () => {
   return (
     <div className="hm-page min-h-screen">
-      {/* ACT I: Film-Title Sequence Opening */}
+      {/* ACT I: Dramatic Cinematic Opening with Interactive Light Studies */}
       <ManifestoOpening />
 
-      {/* ACT II: Scroll-Directed Altitude Manifesto (4-Chapter Sticky Monograph) */}
+      {/* ACT II: Scroll-Driven Altitude Manifesto (4-Chapter Sticky Monograph) */}
       <ScrollManifestoSequence />
 
-      {/* ACT III: Five Corridors We Know By Heart (Interactive Editorial Folio) */}
+      {/* ACT III: Five Corridors We Know By Heart (Spatial Folio & Ascent Contours) */}
       <RegionalAtlasNarrative />
 
       {/* ACT IV: Ground Truth & Radical Transparency (Strictly Verified Operational Facts) */}
@@ -49,14 +50,14 @@ export const HimalayanManifestoPage: React.FC = () => {
                 Ground Truth · Bagdogra Operations Office
               </span>
               <h2 className="font-serif-display text-4xl sm:text-5xl font-light text-[#162620] leading-[1.05]">
-                At the crossroads of <em className="italic">North Bengal, Sikkim &amp; Bhutan.</em>
+                At the crossroads of <em className="italic">North Bengal, Sikkim & Bhutan.</em>
               </h2>
               <p className="text-base sm:text-lg text-[#4E5A55] leading-relaxed font-light">
                 Every route we coordinate passes through our home gateway near Bagdogra Airport (IXB) and New Jalpaiguri (NJP). Rather than operating as a distant call center, our local team oversees arrival dispatches, mountain road advisories, partner hotel inspections, and permit filings directly.
               </p>
 
               {/* Verified Published Ledger (Zero Fabricated Biographies or Claims) */}
-              <div className="pt-4 border-t border-[#162620]/14 grid grid-cols-2 gap-6">
+              <div className="pt-6 border-t border-[#162620]/14 grid grid-cols-2 gap-6">
                 {COMPANY_INFO.published_stats.map((st) => (
                   <div key={st.label} className="space-y-1">
                     <span className="font-serif-display text-4xl sm:text-5xl font-light text-[#162620] block leading-none">
@@ -81,7 +82,7 @@ export const HimalayanManifestoPage: React.FC = () => {
                     {COMPANY_INFO.office_label}
                   </span>
                   <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#FAF8F3] mt-1">
-                    Bagdogra (IXB) &amp; NJP Desk
+                    Bagdogra (IXB) & NJP Desk
                   </h3>
                 </div>
                 <span className="font-mono-tech text-xs text-[#E9D7B7] px-3 py-1 rounded-full border border-[#B88B4A]/35">
@@ -118,10 +119,10 @@ export const HimalayanManifestoPage: React.FC = () => {
               <div className="p-4 sm:p-5 rounded-2xl bg-[#080C0E]/65 border border-[#FAF8F3]/12 space-y-2.5 text-xs sm:text-sm text-[#FAF8F3]/80">
                 <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#E9D7B7]">
                   <ShieldCheck className="w-4 h-4 text-[#B88B4A]" />
-                  <span>Published Cancellation &amp; Privacy Standards</span>
+                  <span>Published Cancellation & Privacy Standards</span>
                 </div>
                 <p className="leading-relaxed">
-                  Tour packages carry a 90% refund 15+ days prior and 50% at 7–14 days; taxi bookings cancelled 24+ hours before pickup qualify for a 100% refund (&lt;24h and no-shows non-refundable). {VERIFIED_POLICIES.refund_timeline}
+                  Tour packages carry a 90% refund 15+ days prior and 50% at 7–14 days; taxi bookings cancelled 24+ hours before pickup qualify for a 100% refund ({'<'}&24h and no-shows non-refundable). {VERIFIED_POLICIES.refund_timeline}
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-1 font-mono-tech text-[11px] uppercase tracking-wider">
                   <Link to="/terms" className="text-[#E9D7B7] hover:text-[#C85A32] underline underline-offset-4">
@@ -147,7 +148,7 @@ export const HimalayanManifestoPage: React.FC = () => {
                 key={item.to}
                 to={item.to}
                 onClick={() => triggerTactileFeedback('light')}
-                className="group p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 hover:border-[#B88B4A] transition-all flex items-center justify-between gap-3"
+                className="hm-bridge-card group p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 hover:border-[#B88B4A] transition-all flex items-center justify-between gap-3"
               >
                 <div>
                   <span className="font-serif-display text-xl text-[#162620] group-hover:text-[#C85A32] transition-colors block">
@@ -164,104 +165,8 @@ export const HimalayanManifestoPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ACT V: The Journey Invitation (Full-Bleed Twilight Closing Spread) */}
-      <section
-        aria-label="Begin Your Himalayan Journey"
-        className="hm-grain relative py-24 sm:py-32 bg-[#080C0E] text-[#FAF8F3] overflow-hidden"
-      >
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/images/himalayas/gangtok.jpg"
-            alt="Twilight lights across the Gangtok ridge in Sikkim"
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover opacity-32"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080C0E] via-[#080C0E]/75 to-[#080C0E]/88" />
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-10 text-center space-y-7">
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#E9D7B7] block">
-            The Invitation · Begin Your Crossing
-          </span>
-
-          <h2 className="font-serif-display text-4xl sm:text-6xl font-light text-[#FAF8F3] leading-[1.03]">
-            Tell us the season you dream of.{' '}
-            <em className="italic text-[#E9D7B7]">We will shape the altitude.</em>
-          </h2>
-
-          <p className="text-base sm:text-lg text-[#FAF8F3]/78 max-w-2xl mx-auto font-light leading-relaxed">
-            Whether you prefer an interactive conversation with our AI Concierge, a day-by-day route inside the Mountain Desk Studio, a written desk enquiry, or a direct call with Bagdogra—your journey starts on your terms.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
-            <button
-              type="button"
-              onClick={() => {
-                triggerTactileFeedback('confirm');
-                openQuickEnquiry({
-                  type: 'custom',
-                  title: 'Bespoke Eastern Himalayan Journey',
-                  subtitle: 'Direct confirmation with our Bagdogra (IXB) operations desk',
-                  priceLabel: 'Bespoke Quotation'
-                });
-              }}
-              className="cc-btn-vermilion px-6 py-3.5 font-mono-tech text-xs uppercase cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>Plan a Journey</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                triggerTactileFeedback('light');
-                window.dispatchEvent(
-                  new CustomEvent('mte-open-concierge', {
-                    detail: {
-                      tab: 'chat',
-                      prompt: 'Help me design an unhurried Eastern Himalayan journey from Bagdogra'
-                    }
-                  })
-                );
-              }}
-              className="min-h-[46px] px-5 py-3 rounded-full bg-[#162620]/90 hover:bg-[#1E332B] border border-[#B88B4A]/45 text-[#E9D7B7] font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
-              <span>Ask Aria AI</span>
-            </button>
-
-            <Link
-              to="/planner"
-              onClick={() => triggerTactileFeedback('light')}
-              className="min-h-[46px] px-5 py-3 rounded-full bg-[#080C0E]/75 hover:bg-[#162620] border border-[#FAF8F3]/22 hover:border-[#B88B4A] text-[#FAF8F3] font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
-            >
-              <Compass className="w-4 h-4 text-[#B88B4A]" />
-              <span>Mountain Desk Studio</span>
-            </Link>
-
-            <Link
-              to="/contact"
-              onClick={() => triggerTactileFeedback('light')}
-              className="min-h-[46px] px-5 py-3 rounded-full border border-[#FAF8F3]/22 hover:border-[#B88B4A] text-[#FAF8F3]/90 hover:text-[#FAF8F3] font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#B88B4A]" />
-              <span>Written Desk</span>
-            </Link>
-
-            <a
-              href={buildWhatsAppUrl('Hello MyTravelExpert! I just read your Himalayan Manifesto and would like to plan a journey.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[46px] px-5 py-3 rounded-full border border-[#FAF8F3]/18 hover:border-[#B88B4A] text-[#FAF8F3]/85 hover:text-[#FAF8F3] font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-[#B88B4A]" />
-              <span>WhatsApp Desk</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* ACT V: Interactive Seasonal Closing Experience */}
+      <ManifestoClosing />
     </div>
   );
 };
