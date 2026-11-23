@@ -5,8 +5,9 @@
 ## Canonical source and preview
 
 - Canonical branch: `agent/primary-cinematic-transformation`.
-- Final commit: `96fa7773e7188e096b24707655b3a8f99ca5f74d` (`Integrate final cinematic site contributions and polish mobile hero`).
-- Final integration branch: `agent/final-cinematic-freeze`, same commit.
+- Integration commit: `96fa7773e7188e096b24707655b3a8f99ca5f74d` (`Integrate final cinematic site contributions and polish mobile hero`).
+- Canonical final commit: `2adcb93` (`Document final cinematic freeze and preview handoff`), which adds this handoff report.
+- Integration branch `agent/final-cinematic-freeze` remains at `96fa777`; canonical branch includes it plus the final report commit.
 - Canonical worktree was clean after the fast-forward and final report commit.
 - Preview: <http://127.0.0.1:4560/> serves the canonical production `dist/`, not Vite/HMR.
 - Preview LaunchAgent: `com.mytravelexpert.cinematic-static-preview`, loaded and running from `~/Library/LaunchAgents/com.mytravelexpert.cinematic-static-preview.plist`; serving PID at handoff: `14253` (`scripts/serve.mjs`, canonical worktree). It restarts at user login and is kept alive while the user session is active. It is local-only, not production deployment.
