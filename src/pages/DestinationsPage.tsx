@@ -21,7 +21,9 @@ import {
   Car,
   CheckCircle2,
   PhoneCall,
-  X
+  X,
+  Plus,
+  Check
 } from 'lucide-react';
 import {
   DESTINATIONS,
@@ -44,6 +46,7 @@ import { TerritoryFieldGuide } from '../components/destination/TerritoryFieldGui
 import { SeasonalAcclimatizationMatrix } from '../components/destination/SeasonalAcclimatizationMatrix';
 import { DestinationExpeditionGallery } from '../components/destination/DestinationExpeditionGallery';
 import { MobileExpeditionBar } from '../components/package/MobileExpeditionBar';
+import { DestinationComparatorStudio, DestinationCompareDock } from '../components/destination/DestinationComparatorStudio';
 import { NotFoundPage } from './NotFoundPage';
 import { triggerTactileFeedback } from '../utils/tactileFeedback';
 
@@ -133,7 +136,22 @@ export const DestinationsIndexPage: React.FC = () => {
   const [sortBy, setSortBy] = useState<'featured' | 'name-asc' | 'altitude-asc' | 'altitude-desc'>('featured');
   const [savedOnly, setSavedOnly] = useState(false);
   const [quickPeekDest, setQuickPeekDest] = useState<DestinationItem | null>(null);
+  const [compareSlugs, setCompareSlugs] = useState<string[]>(['darjeeling', 'gangtok', 'punakha']);
   const [tick, setTick] = useState(0);
+
+  const toggleCompare = (slug: string) => {
+    setCompareSlugs((prev) => {
+      if (prev.includes(slug)) {
+        triggerTactileFeedback('confirm');
+        return prev.filter((s) => s !== slug);
+      }
+      triggerTactileFeedback('confirm');
+      if (prev.length >= 3) {
+        return [...prev.slice(1), slug];
+      }
+      return [...prev, slug];
+    });
+  };
 
   const filtered = useMemo(() => {
     void tick;
@@ -467,6 +485,7 @@ export const DestinationsIndexPage: React.FC = () => {
             const imgMeta = getImageMeta(dest.image);
             const altitudeStr = dest.altitude || dest.coordinates.label.split(' · ')[2] || 'Himalayan Corridor';
             const isLeadDestination = idx === 0 && !query && altitudeFilter === 'all';
+            const isComparing = compareSlugs.includes(dest.slug);
 
             if (isLeadDestination) {
               return (
@@ -499,6 +518,25 @@ export const DestinationsIndexPage: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleCompare(dest.slug);
+                        }}
+                        aria-label={`${isComparing ? 'Remove' : 'Add'} ${dest.name} to comparison`}
+                        aria-pressed={isComparing}
+                        className={`cc-tactile-press h-10 px-3.5 rounded-full flex items-center gap-1.5 backdrop-blur-md border transition-all cursor-pointer font-mono-tech text-xs uppercase font-semibold ${
+                          isComparing
+                            ? 'bg-[#B88B4A] border-[#B88B4A] text-white shadow-md'
+                            : 'bg-black/60 border-white/20 text-white hover:bg-[#B88B4A]'
+                        }`}
+                      >
+                        {isComparing ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                        <span>{isComparing ? 'Comparing' : 'Compare'}</span>
+                      </button>
+
                       <button
                         type="button"
                         onClick={(e) => {
@@ -643,6 +681,25 @@ export const DestinationsIndexPage: React.FC = () => {
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
+                        toggleCompare(dest.slug);
+                      }}
+                      aria-label={`${isComparing ? 'Remove' : 'Add'} ${dest.name} to comparison`}
+                      aria-pressed={isComparing}
+                      className={`cc-tactile-press h-10 px-3 rounded-full flex items-center gap-1.5 backdrop-blur-md border transition-all cursor-pointer font-mono-tech text-xs uppercase font-semibold ${
+                        isComparing
+                          ? 'bg-[#B88B4A] border-[#B88B4A] text-white shadow-md'
+                          : 'bg-black/50 border-white/20 text-white hover:bg-[#B88B4A]'
+                      }`}
+                    >
+                      {isComparing ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                      <span className="hidden sm:inline">{isComparing ? 'Comparing' : 'Compare'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
                         triggerTactileFeedback('light');
                         setQuickPeekDest(dest);
                       }}
@@ -739,6 +796,20 @@ export const DestinationsIndexPage: React.FC = () => {
             );
           })}
         </div>
+
+        {/* TASK 1 & 3: Interactive Destination Comparison Studio & Connected Circuits Bridge */}
+        <DestinationComparatorStudio
+          selectedSlugs={compareSlugs}
+          onToggleDestination={toggleCompare}
+          onClearAll={() => {
+            triggerTactileFeedback('light');
+            setCompareSlugs([]);
+          }}
+          onSelectSampleComparison={(slugs) => {
+            triggerTactileFeedback('confirm');
+            setCompareSlugs(slugs);
+          }}
+        />
       </div>
 
       {/* Task 1 Feature: Quick Photographic Inspection Lens Modal */}
@@ -846,6 +917,16 @@ export const DestinationsIndexPage: React.FC = () => {
           <FunctionalTravelGlobe />
         </Suspense>
       </div>
+
+      {/* Destination Compare Sticky Mobile Dock */}
+      <DestinationCompareDock
+        selectedSlugs={compareSlugs}
+        onRemove={(slug) => toggleCompare(slug)}
+        onClearAll={() => {
+          triggerTactileFeedback('light');
+          setCompareSlugs([]);
+        }}
+      />
     </div>
   );
 };

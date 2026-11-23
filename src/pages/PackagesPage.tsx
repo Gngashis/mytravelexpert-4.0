@@ -22,7 +22,9 @@ import {
   Car,
   Clock,
   PhoneCall,
-  ChevronRight
+  ChevronRight,
+  Plus,
+  Check
 } from 'lucide-react';
 import {
   PACKAGES,
@@ -41,6 +43,7 @@ import { ElevationRibbon, ElevationStop } from '../components/motion/ElevationRi
 import { PackageHeroCinematic } from '../components/package/PackageHeroCinematic';
 import { ExpeditionJournalTimeline } from '../components/package/ExpeditionJournalTimeline';
 import { MobileExpeditionBar } from '../components/package/MobileExpeditionBar';
+import { ExpeditionDiscoveryStudio, ExpeditionCompareDock } from '../components/package/ExpeditionDiscoveryStudio';
 import { NotFoundPage } from './NotFoundPage';
 import { triggerTactileFeedback } from '../utils/tactileFeedback';
 
@@ -58,7 +61,25 @@ export const PackagesIndexPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [quickPeekPackage, setQuickPeekPackage] = useState<TourPackage | null>(null);
+  const [comparePkgSlugs, setComparePkgSlugs] = useState<string[]>([
+    'darjeeling-pelling-zuluk-grand-circuit-5n-6d',
+    'sikkim-alpine-odyssey-gangtok-lachung-lachen-6n-7d'
+  ]);
   const [, setTick] = useState(0);
+
+  const toggleComparePkg = (slug: string) => {
+    setComparePkgSlugs((prev) => {
+      if (prev.includes(slug)) {
+        triggerTactileFeedback('confirm');
+        return prev.filter((s) => s !== slug);
+      }
+      triggerTactileFeedback('confirm');
+      if (prev.length >= 3) {
+        return [...prev.slice(1), slug];
+      }
+      return [...prev, slug];
+    });
+  };
 
   const destinationOptions = useMemo(() => {
     const unique = Array.from(new Set(PACKAGES.map((p) => p.destination)));
@@ -243,6 +264,16 @@ export const PackagesIndexPage: React.FC = () => {
           />
         </div>
 
+        {/* TASK 2 & 3: Interactive Choose Your Expedition Discovery Studio & Comparison Matrix */}
+        <ExpeditionDiscoveryStudio
+          selectedSlugs={comparePkgSlugs}
+          onTogglePackage={toggleComparePkg}
+          onClearAll={() => {
+            triggerTactileFeedback('light');
+            setComparePkgSlugs([]);
+          }}
+        />
+
         {/* Filter Bar Console */}
         <div className="bg-[#FAF8F3] rounded-2xl p-4 sm:p-5 border border-[#162620]/14 shadow-xs mb-8 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
@@ -426,6 +457,21 @@ export const PackagesIndexPage: React.FC = () => {
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
+                            onClick={() => toggleComparePkg(pkg.slug)}
+                            aria-label={`${comparePkgSlugs.includes(pkg.slug) ? 'Remove' : 'Add'} ${pkg.name} to comparison`}
+                            aria-pressed={comparePkgSlugs.includes(pkg.slug)}
+                            className={`cc-tactile-press px-2.5 py-1.5 rounded-full font-mono-tech text-[11px] uppercase tracking-wider flex items-center gap-1 cursor-pointer border transition-all ${
+                              comparePkgSlugs.includes(pkg.slug)
+                                ? 'bg-[#B88B4A] border-[#B88B4A] text-white shadow-sm'
+                                : 'bg-white/10 hover:bg-white/20 text-[#FAF8F3] border-white/15'
+                            }`}
+                          >
+                            {comparePkgSlugs.includes(pkg.slug) ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                            <span>{comparePkgSlugs.includes(pkg.slug) ? 'Comparing' : 'Compare'}</span>
+                          </button>
+
+                          <button
+                            type="button"
                             onClick={() => {
                               triggerTactileFeedback('light');
                               setQuickPeekPackage(pkg);
@@ -523,6 +569,21 @@ export const PackagesIndexPage: React.FC = () => {
                       </span>
 
                       <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleComparePkg(pkg.slug)}
+                          aria-label={`${comparePkgSlugs.includes(pkg.slug) ? 'Remove' : 'Add'} ${pkg.name} to comparison`}
+                          aria-pressed={comparePkgSlugs.includes(pkg.slug)}
+                          className={`cc-tactile-press px-2.5 py-1 rounded-full font-mono-tech text-[10px] uppercase tracking-wider flex items-center gap-1 cursor-pointer border transition-all ${
+                            comparePkgSlugs.includes(pkg.slug)
+                              ? 'bg-[#B88B4A] border-[#B88B4A] text-white shadow-sm'
+                              : 'bg-black/60 hover:bg-[#B88B4A] text-white border-white/20'
+                          }`}
+                        >
+                          {comparePkgSlugs.includes(pkg.slug) ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                          <span>{comparePkgSlugs.includes(pkg.slug) ? 'Comparing' : 'Compare'}</span>
+                        </button>
+
                         <button
                           type="button"
                           onClick={() => {
@@ -729,6 +790,16 @@ export const PackagesIndexPage: React.FC = () => {
         </div>,
         document.body
       )}
+
+      {/* Expedition Compare Sticky Mobile Dock */}
+      <ExpeditionCompareDock
+        selectedSlugs={comparePkgSlugs}
+        onRemove={(slug) => toggleComparePkg(slug)}
+        onClearAll={() => {
+          triggerTactileFeedback('light');
+          setComparePkgSlugs([]);
+        }}
+      />
     </div>
   );
 };
