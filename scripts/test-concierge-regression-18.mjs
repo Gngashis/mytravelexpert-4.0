@@ -628,6 +628,11 @@ async function runRegressionSuite() {
         `({count: document.querySelectorAll('[role="log"] .mte-concierge-message').length, text: document.querySelector('[role="log"]')?.innerText || ''})`,
         (state) => state.count > assistantMessagesBeforePlan + 1 && /Day 6:|5N\/6D|6N\/7D/.test(state.text)
       );
+      await waitForPage(`!document.querySelector('[role="status"]')`, Boolean);
+      await waitForPage(`(function() {
+        const log = document.querySelector('[role="log"]');
+        return !!log && log.scrollHeight - log.scrollTop - log.clientHeight < 4;
+      })()`, Boolean);
 
       // Test 14: Safe Markdown Rendering in DOM
       const mdState = await evalPage(`
@@ -669,17 +674,28 @@ async function runRegressionSuite() {
           deltaY: -Math.max(200, Math.floor(scrollState.before || 0) + 200)
         });
       }
-      const userScrollPosition = await waitForPage(
-        `document.querySelector('[role="log"]')?.scrollTop || 0`,
-        (top) => top < scrollState.before - 20 || (scrollState.before < 20 && top < 20)
-      );
+      let userScrollPosition = 0;
+      let stableSamples = 0;
+      let previousScrollPosition = await evalPage(`document.querySelector('[role="log"]')?.scrollTop || 0`);
+      const scrollSettleDeadline = Date.now() + 3000;
+      while (Date.now() < scrollSettleDeadline && stableSamples < 3) {
+        await sleep(100);
+        userScrollPosition = await evalPage(`document.querySelector('[role="log"]')?.scrollTop || 0`);
+        if (Math.abs(userScrollPosition - previousScrollPosition) < 1) stableSamples++;
+        else stableSamples = 0;
+        previousScrollPosition = userScrollPosition;
+      }
+      const userWasReadingHistory = await evalPage(`(function() {
+        const container = document.querySelector('[role="log"]');
+        return !!container && container.scrollHeight - container.scrollTop - container.clientHeight > 120;
+      })()`);
       const messageCountBefore = await evalPage(`document.querySelectorAll('[role="log"] .mte-concierge-message').length`);
       await typeAndSend('Tell me briefly about Gangtok');
       await waitForPage(
         `({count: document.querySelectorAll('[role="log"] .mte-concierge-message').length, text: document.querySelector('[role="log"]')?.innerText || ''})`,
         (state) => state.count > messageCountBefore && /Gangtok is Sikkim/i.test(state.text)
       );
-       const retainedScroll = await evalPage(`(function() {
+      const retainedScroll = await evalPage(`(function() {
          const container = document.querySelector('[role="log"]');
          return {
            top: container?.scrollTop,
@@ -688,7 +704,7 @@ async function runRegressionSuite() {
          };
        })()`);
       const stayedWithHistory = Math.abs(retainedScroll.top - userScrollPosition) <= 80;
-      record(15, 'Smart Scrolling Position Retention', scrollState.ok && retainedScroll.overflow && stayedWithHistory && retainedScroll.top < retainedScroll.max - 120, `User scroll ${userScrollPosition}px; retained at ${retainedScroll.top}px (max ${retainedScroll.max}px)`);
+      record(15, 'Smart Scrolling Position Retention', scrollState.ok && stableSamples >= 3 && userWasReadingHistory && retainedScroll.overflow && stayedWithHistory && retainedScroll.top < retainedScroll.max - 120, `Before ${scrollState.before}px; user scroll ${userScrollPosition}px; retained at ${retainedScroll.top}px (max ${retainedScroll.max}px); settled: ${stableSamples >= 3}; away from bottom: ${userWasReadingHistory}`);
 
       // Test 16: Mobile Layout (390x844 iPhone Viewport)
       await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
