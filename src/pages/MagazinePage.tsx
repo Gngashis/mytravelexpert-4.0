@@ -28,6 +28,7 @@ import { NotFoundPage } from './NotFoundPage';
 import { DispatchBroadsideCard } from '../components/magazine/DispatchBroadsideCard';
 import { EditorialFieldDesk } from '../components/magazine/EditorialFieldDesk';
 import { DispatchArticleBody } from '../components/magazine/DispatchArticleBody';
+import { ImmersiveStoryAtlas } from '../components/magazine/ImmersiveStoryAtlas';
 import { triggerTactileFeedback } from '../components/motion/TactileFeedback';
 
 export const MagazineIndexPage: React.FC = () => {
@@ -88,6 +89,9 @@ export const MagazineIndexPage: React.FC = () => {
       </CinematicPageMasthead>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 space-y-16">
+        {/* SECTION 1: Immersive Story Atlas */}
+        <ImmersiveStoryAtlas />
+
         {/* Featured Full-Width Editorial Hero Dispatch */}
         {featuredArticle && (
           <div className="rounded-[32px] bg-[#162620] text-[#F4F0E8] p-6 sm:p-10 border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">

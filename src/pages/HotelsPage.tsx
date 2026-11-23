@@ -33,6 +33,8 @@ import { SanctuarySpecsMatrix } from '../components/hotels/SanctuarySpecsMatrix'
 import { SanctuaryBookingForm } from '../components/hotels/SanctuaryBookingForm';
 import { SanctuaryDetailMonograph } from '../components/hotels/SanctuaryDetailMonograph';
 import { SanctuaryGalleryModal } from '../components/hotels/SanctuaryGalleryModal';
+import { PhotographicComparisonStudio } from '../components/hotels/PhotographicComparisonStudio';
+import { SanctuaryJourneyNexus } from '../components/hotels/SanctuaryJourneyNexus';
 import { triggerTactileFeedback } from '../components/motion/TactileFeedback';
 
 // HotelsPage delegates resilient lead capture directly to submitEnquiry(payload)
@@ -365,8 +367,18 @@ const SanctuaryIndexView: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 2: Curated 2-Column Property Grid */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-8">
+      {/* SECTION 2: Photographic Comparison Studio */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8">
+        <PhotographicComparisonStudio />
+      </section>
+
+      {/* SECTION 3: Sanctuary & Expedition Journey Nexus */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12">
+        <SanctuaryJourneyNexus />
+      </section>
+
+      {/* SECTION 4: Curated 2-Column Property Grid */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-8 pt-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#162620]/12">
           <div>
             <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-semibold block mb-1">
@@ -400,7 +412,7 @@ const SanctuaryIndexView: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 3: Comparative Specifications & Quality Disclosures Matrix */}
+      {/* SECTION 5: Comparative Specifications & Quality Disclosures Matrix */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-20">
         <SanctuarySpecsMatrix />
       </section>
