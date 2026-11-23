@@ -492,7 +492,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
 
       {/* Mountain Desk AI Concierge Drawer (Cloudline & Cedar) */}
       {isOpen && (
-        <div className="mte-concierge-backdrop fixed inset-0 z-50 flex items-end justify-end bg-[#07110e]/55 backdrop-blur-[3px] sm:p-4 lg:p-5">
+        <div className="mte-concierge-backdrop fixed inset-0 z-[80] flex items-end justify-end bg-[#07110e]/55 backdrop-blur-[3px] sm:p-4 lg:p-5">
         <section
           ref={dialogRef}
           role="dialog"
@@ -1029,7 +1029,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
           onClick={() => setSelectedModalMedia(null)}
         >
           <div
