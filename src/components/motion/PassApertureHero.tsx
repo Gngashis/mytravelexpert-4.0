@@ -292,13 +292,13 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
 
         {/* Top live scroll-synced altitude telemetry strip */}
         <div
-          className="absolute top-20 sm:top-22 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-[#080C0E]/78 border border-[#B88B4A]/40 backdrop-blur-md text-[10px] sm:text-xs font-mono-tech uppercase tracking-[0.2em] text-[#E9D7B7] whitespace-nowrap max-w-[92vw] truncate shadow-lg transition-opacity duration-300 flex items-center gap-2"
+          className="absolute top-20 sm:top-22 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-[#080C0E]/78 border border-[#B88B4A]/40 backdrop-blur-md text-[10px] sm:text-xs font-mono-tech uppercase tracking-[0.2em] text-[#E9D7B7] whitespace-nowrap max-w-[calc(100vw-7.5rem)] sm:max-w-[92vw] truncate shadow-lg transition-opacity duration-300 flex items-center gap-2"
           style={{ opacity: Math.max(0.32, 1 - p * 0.55) }}
         >
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C85A32]" aria-hidden="true" />
           <span>ELEV {liveElevationM} M</span>
-          <span className="opacity-45">·</span>
-          <span>KANCHENJUNGA MASSIF</span>
+          <span className="hidden sm:inline opacity-45">·</span>
+          <span className="hidden sm:inline">KANCHENJUNGA MASSIF</span>
           <span className="hidden sm:inline opacity-45">·</span>
           <span className="hidden sm:inline">BAGDOGRA (IXB) DESK</span>
         </div>
@@ -326,11 +326,11 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
 
         {/* Monumental Split Display Typography */}
         <div
-          className="absolute inset-0 z-20 pointer-events-none flex flex-col md:flex-row items-center justify-between px-6 sm:px-12 lg:px-20 pt-28 pb-40 md:py-0 transition-opacity duration-200"
+          className="absolute inset-x-0 top-32 z-20 pointer-events-none flex flex-col items-center justify-start gap-1 px-4 text-center md:inset-0 md:flex-row md:justify-between md:gap-0 md:px-12 lg:px-20 md:py-0 transition-opacity duration-200"
           style={{ opacity: splitOpacity }}
         >
           <div
-            className="text-center md:text-left transition-transform duration-75 ease-out"
+            className="max-w-full text-center md:text-left transition-transform duration-75 ease-out"
             style={{ transform: `translate3d(${-splitShift}px, 0, 0)` }}
           >
             <span className="hidden md:block font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#E9D7B7]/90 mb-2">
@@ -342,7 +342,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
           </div>
 
           <div
-            className="text-center md:text-right transition-transform duration-75 ease-out"
+            className="max-w-full text-center md:text-right transition-transform duration-75 ease-out"
             style={{ transform: `translate3d(${splitShift}px, 0, 0)` }}
           >
             <span className="hidden md:block font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#E9D7B7]/90 mb-2">
