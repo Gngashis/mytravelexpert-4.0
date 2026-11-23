@@ -267,6 +267,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
   const radiusBottom = Math.round((1 - p) * (isMobile ? 16 : 28));
   const splitShift = Math.round(p * (isMobile ? 42 : 120));
   const splitOpacity = Math.max(0.02, 1 - p * 1.15);
+  const liveElevationM = Math.round(126 + p * 8460).toLocaleString('en-US');
 
   return (
     <section
@@ -285,16 +286,21 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 75% 55% at 50% 35%, rgba(184,139,74,0.16), rgba(200,90,50,0.06) 45%, transparent 75%)'
+              'radial-gradient(ellipse 75% 55% at 50% 35%, rgba(184,139,74,0.18), rgba(200,90,50,0.07) 45%, transparent 75%)'
           }}
         />
 
-        {/* Top geographic telemetry strip */}
+        {/* Top live scroll-synced altitude telemetry strip */}
         <div
-          className="absolute top-20 sm:top-22 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-[#080C0E]/75 border border-[#B88B4A]/35 backdrop-blur-md text-[10px] sm:text-xs font-mono-tech uppercase tracking-[0.2em] text-[#E9D7B7] whitespace-nowrap max-w-[92vw] truncate shadow-lg transition-opacity duration-300"
-          style={{ opacity: Math.max(0.25, 1 - p * 0.65) }}
+          className="absolute top-20 sm:top-22 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-[#080C0E]/78 border border-[#B88B4A]/40 backdrop-blur-md text-[10px] sm:text-xs font-mono-tech uppercase tracking-[0.2em] text-[#E9D7B7] whitespace-nowrap max-w-[92vw] truncate shadow-lg transition-opacity duration-300 flex items-center gap-2"
+          style={{ opacity: Math.max(0.32, 1 - p * 0.55) }}
         >
-          8,586 M Kanchenjunga Massif · Bagdogra (IXB) Desk · Darjeeling · Sikkim · Bhutan
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C85A32]" aria-hidden="true" />
+          <span>ELEV {liveElevationM} M</span>
+          <span className="opacity-45">·</span>
+          <span>KANCHENJUNGA MASSIF</span>
+          <span className="hidden sm:inline opacity-45">·</span>
+          <span className="hidden sm:inline">BAGDOGRA (IXB) DESK</span>
         </div>
 
         {/* Tactile Audio Mode Toggle */}

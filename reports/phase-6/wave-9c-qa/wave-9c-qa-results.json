@@ -1,0 +1,23 @@
+{
+  "screenshots": [
+    "01-mobile-homepage-header-logo-target.png",
+    "02-desktop-hotels-specs-matrix-refined.png",
+    "03-desktop-sanctuary-detail-monograph-refined.png",
+    "04-mobile-sanctuary-detail-monograph-refined.png",
+    "05-desktop-magazine-dispatches.png",
+    "06-mobile-hotels-discovery-refined.png"
+  ],
+  "consoleErrors": [],
+  "overflowIssues": [],
+  "logoTarget": {
+    "height": 44,
+    "width": 235,
+    "isAccessible": true,
+    "text": "MYTRAVELEXPERTDARJEELING · SIK"
+  },
+  "hotelDetailChecked": false,
+  "magazineDetailChecked": true,
+  "reducedMotionChecked": true,
+  "destinationEngineImagesLoaded": true,
+  "specsMatrixChecked": true
+}

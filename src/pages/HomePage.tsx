@@ -32,6 +32,9 @@ import { ElevationRibbon } from '../components/motion/ElevationRibbon';
 import { DestinationTransitionEngine } from '../components/motion/DestinationTransitionEngine';
 import { MomentumGallery } from '../components/motion/MomentumGallery';
 import { CinematicRegionFeature } from '../components/codex-visual/CinematicRegionFeature';
+import { HimalayanAtmosphereBand } from '../components/home/HimalayanAtmosphereBand';
+import { ConciergeInvitationBand } from '../components/home/ConciergeInvitationBand';
+import { CinematicReveal } from '../components/home/CinematicReveal';
 
 const EasternHimalayasMap = React.lazy(() =>
   import('../components/motionsites/EasternHimalayasMap').then((m) => ({ default: m.EasternHimalayasMap }))
@@ -201,20 +204,36 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           ACT 2A: CINEMATIC HIMALAYAN FIELD GUIDE (INTEGRATED CODEX EDITORIAL)
          ===================================================================== */}
-      <CinematicRegionFeature
-        activeIndex={activeMoodIdx}
-        onSelectIndex={handleSelectMood}
-      />
+      <CinematicReveal>
+        <CinematicRegionFeature
+          activeIndex={activeMoodIdx}
+          onSelectIndex={handleSelectMood}
+        />
+      </CinematicReveal>
 
       {/* =====================================================================
-          ACT 2B: ALTITUDE TELEMETRY & ZERO-FLASH DESTINATION TRANSITION ENGINE
+          ACT 2B: FOUR ALTITUDES, FOUR WORLDS — WAVE 8A ATMOSPHERIC SHOWCASE
+         ===================================================================== */}
+      <CinematicReveal>
+        <HimalayanAtmosphereBand />
+      </CinematicReveal>
+
+      {/* =====================================================================
+          ACT 2C: ALTITUDE TELEMETRY & ZERO-FLASH DESTINATION TRANSITION ENGINE
          ===================================================================== */}
       <section className="py-16 sm:py-24 bg-[#F4F0E8] text-[#162620] border-b border-[#162620]/14">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 space-y-12">
+        <CinematicReveal className="max-w-[1440px] mx-auto px-5 sm:px-10 space-y-12">
           <ElevationRibbon />
           <DestinationTransitionEngine />
-        </div>
+        </CinematicReveal>
       </section>
+
+      {/* =====================================================================
+          ACT 2D: ARIA AI EXPEDITION CONCIERGE EDITORIAL SALON
+         ===================================================================== */}
+      <CinematicReveal>
+        <ConciergeInvitationBand />
+      </CinematicReveal>
 
       {/* =====================================================================
           ACT 3: 15 EASTERN HIMALAYAN TERRITORIES (PARCHMENT EDITORIAL GRID)

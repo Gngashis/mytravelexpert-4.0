@@ -13,14 +13,19 @@ import {
   Compass,
   Sparkles,
   ArrowLeft,
-  Share2
+  Share2,
+  Radio,
+  ShieldCheck
 } from 'lucide-react';
-import { MAGAZINE_ARTICLES, PACKAGES, DESTINATIONS, buildWhatsAppUrl } from '../data/businessData';
+import { MAGAZINE_ARTICLES, PACKAGES, DESTINATIONS, buildWhatsAppUrl, MagazineArticle } from '../data/businessData';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { CinematicPageMasthead } from '../components/layout/CinematicPageMasthead';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { NotFoundPage } from './NotFoundPage';
+import { DispatchBroadsideCard } from '../components/magazine/DispatchBroadsideCard';
+import { EditorialFieldDesk } from '../components/magazine/EditorialFieldDesk';
+import { DispatchArticleBody } from '../components/magazine/DispatchArticleBody';
 
 export const MagazineIndexPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -34,22 +39,23 @@ export const MagazineIndexPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F4F0E8] cc-parchment-grain text-[#162620] pb-24">
+      {/* Masthead */}
       <CinematicPageMasthead
         eyebrow="MyTravelExpert Editorial Journal · Himalayan Field Dispatches"
         title={<>Eastern Himalayan <em className="italic text-[#E9D7B7]">Travel Journal</em></>}
         description="In-depth seasonal reports, pass logistics, cultural heritage, and high-altitude dispatches compiled by our Bagdogra operations desk and local expedition directors."
         image="/images/himalayas/darjeeling_train.jpg"
         imageAlt="Darjeeling Himalayan Railway curving through misty mountain ridges"
-        telemetry="SEASON 2026 DISPATCHES · FIELD NOTES"
-        conciergePrompt="Share the best season to visit Sikkim, Darjeeling, and Zuluk"
+        telemetry="SEASON 2026 DISPATCHES · 4 VERIFIED FIELD MONOGRAPHS"
+        conciergePrompt="Share the best season and route recommendations for visiting Sikkim, Darjeeling, and Zuluk"
       >
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 pt-2">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`cc-tactile-press min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
+              className={`cc-tactile-press min-h-[42px] px-5 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
                 selectedCategory === cat
                   ? 'bg-[#C85A32] text-[#FAF8F3] border border-[#C85A32] shadow-md'
                   : 'bg-[#080C0E]/70 border border-[#F4F0E8]/22 text-[#F4F0E8] hover:border-[#B88B4A]'
@@ -61,51 +67,57 @@ export const MagazineIndexPage: React.FC = () => {
         </div>
       </CinematicPageMasthead>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 space-y-12">
-
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 space-y-16">
         {/* Featured Full-Width Editorial Hero Dispatch */}
         {featuredArticle && (
-          <div className="rounded-[32px] bg-[#162620] text-[#F4F0E8] p-6 sm:p-10 border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xl">
-            <div className="lg:col-span-7 relative h-[340px] sm:h-[440px] rounded-2xl overflow-hidden border border-white/15">
+          <div className="rounded-[32px] bg-[#162620] text-[#F4F0E8] p-6 sm:p-10 border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
+            <div className="lg:col-span-7 relative h-[360px] sm:h-[460px] rounded-2xl overflow-hidden border border-white/15">
               <FadingVideo
                 src={featuredArticle.video}
                 poster={featuredArticle.image}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-4 left-4 flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-[#C85A32] text-white font-mono-tech text-xs uppercase tracking-wider font-bold">
-                  LEAD EXPEDITION DISPATCH
+              <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
+                <span className="px-3.5 py-1.5 rounded-full bg-[#C85A32] text-white font-mono-tech text-xs uppercase tracking-wider font-bold shadow-md">
+                  LEAD EXPEDITION MONOGRAPH
                 </span>
-                <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-mono-tech text-xs">
+                <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white font-mono-tech text-xs">
                   {featuredArticle.category}
                 </span>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono-tech text-white/90 bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl">
+                <span>{featuredArticle.read_time}</span>
+                <span>{featuredArticle.words} words</span>
               </div>
             </div>
 
             <div className="lg:col-span-5 space-y-5">
               <div className="flex items-center gap-3 font-mono-tech text-xs text-[#B88B4A]">
-                <span>{featuredArticle.published}</span>
+                <span>Season {featuredArticle.published}</span>
                 <span>·</span>
-                <span>{featuredArticle.read_time} ({featuredArticle.words} words)</span>
+                <span>Field Report by {featuredArticle.author}</span>
               </div>
 
-              <h2 className="font-serif-display text-3xl sm:text-4xl text-[#F4F0E8] leading-snug">
-                {featuredArticle.title}
-              </h2>
+              <Link to={`/magazine/${featuredArticle.slug}`}>
+                <h2 className="font-serif-display text-3xl sm:text-4xl text-[#F4F0E8] hover:text-[#B88B4A] transition-colors leading-snug">
+                  {featuredArticle.title}
+                </h2>
+              </Link>
 
               <p className="text-sm sm:text-base text-[#F4F0E8]/85 leading-relaxed font-light">
                 {featuredArticle.subtitle}
               </p>
 
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-xs font-mono-tech text-[#F4F0E8]/80 space-y-1">
-                <span className="text-[#B88B4A] block uppercase tracking-wider font-bold">Field Overview:</span>
+                <span className="text-[#B88B4A] block uppercase tracking-wider font-bold">Altitude &amp; Terrain Profile:</span>
                 <p>{featuredArticle.altitude_fact}</p>
               </div>
 
               <div className="pt-2">
                 <Link
                   to={`/magazine/${featuredArticle.slug}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-widest font-bold transition-all shadow-md"
                 >
                   <span>Read Full Dispatch</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -116,70 +128,35 @@ export const MagazineIndexPage: React.FC = () => {
         )}
 
         {/* 3-Column Dispatches Grid */}
-        <div className="space-y-6 pt-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-serif-display text-2xl sm:text-3xl text-[#162620]">
-              Published Himalayan Guides ({filteredArticles.length})
-            </h2>
-            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#4E5A55]">
-              Season 2026 Telemetry
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#162620]/12">
+            <div>
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-semibold block mb-1">
+                CURATED FIELD ANTHOLOGY
+              </span>
+              <h2 className="font-serif-display text-2xl sm:text-3xl text-[#162620]">
+                Published Himalayan Guides &amp; Dispatches ({filteredArticles.length})
+              </h2>
+            </div>
+            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#4E5A55] flex items-center gap-1.5">
+              <Radio className="w-3.5 h-3.5 text-[#C85A32]" />
+              <span>Season 2026 Operational Telemetry</span>
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredArticles.map((art) => {
-              const imgMeta = getImageMeta(art.image);
-              return (
-                <Link
-                  key={art.slug}
-                  to={`/magazine/${art.slug}`}
-                  className="group bg-[#FAF8F3] rounded-3xl p-6 border border-[#162620]/14 hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-4">
-                    <div className="relative aspect-16/10 rounded-2xl overflow-hidden bg-[#162620]">
-                      <img
-                        src={art.image}
-                        alt={`${art.title} — ${imgMeta.imageAlt}`}
-                        width={imgMeta.imageWidth}
-                        height={imgMeta.imageHeight}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/70 via-transparent to-transparent pointer-events-none" />
-
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#162620]/80 backdrop-blur-md text-[#F4F0E8] font-mono-tech text-xs font-semibold uppercase tracking-wider">
-                        {art.category}
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 font-mono-tech text-xs text-[#4E5A55]">
-                        <span>{art.published}</span>
-                        <span>·</span>
-                        <span>{art.read_time}</span>
-                      </div>
-                      <h3 className="font-serif-display text-2xl leading-snug text-[#162620] group-hover:text-[#C85A32] transition-colors">
-                        {art.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#4E5A55] line-clamp-3 leading-relaxed font-light">
-                        {art.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#162620]/10 flex items-center justify-between font-mono-tech text-xs">
-                    <span className="text-[#4E5A55] font-medium">{art.author}</span>
-                    <span className="text-[#C85A32] inline-flex items-center gap-1 font-semibold group-hover:underline">
-                      <span>Read Dispatch</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+            {filteredArticles.map((art) => (
+              <DispatchBroadsideCard
+                key={art.slug}
+                article={art}
+                featured={art.featured}
+              />
+            ))}
           </div>
-        </div>
+        </section>
+
+        {/* Editorial Field Desks Section */}
+        <EditorialFieldDesk />
       </div>
     </div>
   );
@@ -239,10 +216,10 @@ export const MagazineDetailPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pb-24">
+    <div className="min-h-screen bg-[#F4F0E8] cc-parchment-grain text-[#162620] pb-24">
       {/* Pinned Reading Progress Hairline */}
       <div
-        className="fixed top-0 left-0 right-0 h-1 bg-[#C85A32] z-50 transition-all duration-150"
+        className="fixed top-0 left-0 right-0 h-1.5 bg-[#C85A32] z-50 transition-all duration-150"
         style={{ width: `${readingProgress}%` }}
         role="progressbar"
         aria-valuenow={Math.round(readingProgress)}
@@ -258,19 +235,19 @@ export const MagazineDetailPage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-[#0E1318]/60 to-transparent" />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto w-full space-y-4">
+        <div className="relative z-10 max-w-4xl mx-auto w-full space-y-5">
           <Breadcrumbs variant="dark" />
 
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full bg-[#B88B4A] text-[#162620] font-mono-tech text-xs uppercase tracking-wider font-bold">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="px-3.5 py-1 rounded-full bg-[#B88B4A] text-[#162620] font-mono-tech text-xs uppercase tracking-wider font-bold">
               {article.category}
             </span>
-            <span className="font-mono-tech text-xs text-[#F4F0E8]/70">
+            <span className="px-3 py-1 rounded-full bg-white/10 text-white font-mono-tech text-xs">
               {article.read_time} ({article.words} words)
             </span>
           </div>
 
-          <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[56px] leading-[1.04] text-[#F4F0E8]">
+          <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] text-[#F4F0E8]">
             {article.title}
           </h1>
 
@@ -278,7 +255,7 @@ export const MagazineDetailPage: React.FC = () => {
             {article.subtitle}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-3 font-mono-tech text-xs text-[#F4F0E8]/70 border-t border-white/15">
+          <div className="flex flex-wrap items-center gap-4 pt-4 font-mono-tech text-xs text-[#F4F0E8]/70 border-t border-white/15">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-[#B88B4A]" />
               Season {article.published}
@@ -293,161 +270,17 @@ export const MagazineDetailPage: React.FC = () => {
 
       {/* Article Body + Field Data */}
       <div className="max-w-4xl mx-auto px-4 sm:px-8 pt-14 space-y-12">
-        {/* Telemetry Fact Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-[#FAF8F3] rounded-2xl p-5 border border-[#162620]/12 shadow-sm">
-            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] flex items-center gap-1.5 font-bold">
-              <Mountain className="w-3.5 h-3.5" /> Elevation &amp; Terrain
-            </span>
-            <p className="text-sm font-medium text-[#162620] mt-1.5 leading-relaxed">{article.altitude_fact}</p>
-          </div>
+        <DispatchArticleBody
+          article={article}
+          relatedPackages={relatedPackages}
+          relatedDestinations={relatedDestinations}
+        />
 
-          <div className="bg-[#FAF8F3] rounded-2xl p-5 border border-[#162620]/12 shadow-sm">
-            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] flex items-center gap-1.5 font-bold">
-              <MapPin className="w-3.5 h-3.5" /> Primary Corridors
-            </span>
-            <p className="text-sm font-medium text-[#162620] mt-1.5 leading-relaxed">{article.gateway_fact}</p>
-          </div>
-
-          <div className="bg-[#FAF8F3] rounded-2xl p-5 border border-[#162620]/12 shadow-sm">
-            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] flex items-center gap-1.5 font-bold">
-              <Utensils className="w-3.5 h-3.5" /> Regional Gastronomy
-            </span>
-            <p className="text-sm font-medium text-[#162620] mt-1.5 leading-relaxed">
-              {article.food_highlights.join(' · ')}
-            </p>
-          </div>
-        </div>
-
-        {/* Structured Editorial Sections with Comedor Drop-Caps */}
-        <div className="space-y-10">
-          {article.sections.map((sec, idx) => (
-            <div key={idx} className="bg-[#FAF8F3] rounded-3xl p-6 sm:p-10 border border-[#162620]/12 space-y-5 shadow-sm">
-              <h2 className="font-serif-display text-2xl sm:text-4xl text-[#162620] leading-snug">
-                {sec.heading}
-              </h2>
-
-              <p className="text-base sm:text-lg text-[#162620]/90 leading-relaxed font-light first-letter:font-serif-display first-letter:text-6xl first-letter:float-left first-letter:mr-4 first-letter:leading-none first-letter:text-[#C85A32]">
-                {sec.body}
-              </p>
-
-              {sec.facts && sec.facts.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-                  {sec.facts.map((f, fi) => (
-                    <div key={fi} className="p-4 rounded-xl bg-white border border-[#162620]/10">
-                      <h3 className="font-serif-display text-xl font-semibold text-[#162620]">{f.place}</h3>
-                      <p className="text-xs sm:text-sm text-[#4E5A55] mt-1.5 leading-relaxed">{f.fact}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Embedded Journey Blueprint Linking Directly to Packages */}
-        {relatedPackages.length > 0 && (
-          <div className="p-8 rounded-3xl bg-[#162620] text-[#F4F0E8] border border-white/10 space-y-6 shadow-xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span className="font-mono-tech text-xs uppercase tracking-widest text-[#B88B4A] font-bold block mb-1">
-                  JOURNEY BLUEPRINT · CORRESPONDING CIRCUITS
-                </span>
-                <h3 className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8]">
-                  Experience This Dispatch in Person
-                </h3>
-              </div>
-              <span className="font-mono-tech text-xs text-[#F4F0E8]/70">
-                100% Private Chauffeur &amp; Verified Stays
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {relatedPackages.map((pkg) => (
-                <div key={pkg.slug} className="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-3 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-xs text-[#B88B4A] uppercase font-semibold">{pkg.duration}</span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#C85A32] text-white font-mono-tech text-[10px] font-bold">Bespoke</span>
-                    </div>
-                    <h4 className="font-serif-display text-xl text-[#F4F0E8] mt-1 leading-snug">{pkg.name}</h4>
-                    <p className="text-xs text-[#F4F0E8]/80 line-clamp-2 mt-1">{pkg.overview}</p>
-                  </div>
-
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-xs">
-                    <span className="text-[#F4F0E8]/70">Custom Quote</span>
-                    <Link
-                      to={`/packages/${pkg.slug}`}
-                      className="inline-flex items-center gap-1 text-[#B88B4A] hover:text-[#C85A32] font-semibold transition-colors"
-                    >
-                      <span>View Circuit</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Regional Destinations in this Article */}
-        {relatedDestinations.length > 0 && (
-          <div className="space-y-4 pt-4 border-t border-[#162620]/14">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] block font-bold">
-                  GEOGRAPHIC FIELD CONTEXT
-                </span>
-                <h2 className="font-serif-display text-2xl text-[#162620]">Destinations in This Dispatch</h2>
-              </div>
-              <Compass className="w-5 h-5 text-[#B88B4A]" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {relatedDestinations.map((dest) => {
-                const imgMeta = getImageMeta(dest.image);
-                return (
-                  <Link
-                    key={dest.slug}
-                    to={`/destinations/${dest.slug}`}
-                    className="group bg-[#FAF8F3] rounded-2xl p-4 border border-[#162620]/12 hover:shadow-md transition flex flex-col justify-between"
-                  >
-                    <div className="relative aspect-16/10 rounded-xl overflow-hidden mb-3 bg-[#162620]">
-                      <img
-                        src={dest.image}
-                        alt={`${dest.name} — ${imgMeta.imageAlt}`}
-                        width={imgMeta.imageWidth}
-                        height={imgMeta.imageHeight}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                      <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-mono-tech text-xs">
-                        {dest.altitude}
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="font-serif-display text-lg text-[#162620] group-hover:text-[#C85A32] transition-colors leading-snug">
-                        {dest.name}
-                      </h3>
-                      <p className="text-xs text-[#4E5A55] line-clamp-2 mt-1 leading-relaxed">{dest.overview}</p>
-                    </div>
-                    <div className="pt-3 mt-3 border-t border-[#162620]/10 flex items-center justify-between font-mono-tech text-xs font-semibold text-[#B88B4A]">
-                      <span>View Dossier</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Back Link */}
-        <div className="pt-6 text-center">
+        {/* Return to Magazine */}
+        <div className="pt-8 text-center border-t border-[#162620]/12">
           <Link
             to="/magazine"
-            className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-wider text-[#162620] hover:text-[#C85A32] font-semibold transition-colors"
+            className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-widest text-[#162620] hover:text-[#C85A32] font-bold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to All Magazine Dispatches</span>
