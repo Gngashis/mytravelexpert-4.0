@@ -12,11 +12,11 @@ export interface SanctuaryTelemetry {
   landmarkProximity: string;
   bestSeason: string;
   architecturalStyle: string;
+  verificationStatus: string;
   roomHighlights: {
     tier: string;
     description: string;
     view: string;
-    sizeSqFt?: number;
   }[];
 }
 
@@ -28,18 +28,19 @@ export const SANCTUARY_TELEMETRY: Record<string, SanctuaryTelemetry> = {
     altitudeBand: 'capital-ridge',
     altitudeBandLabel: 'Capital Ridge Corridor',
     mountainVista: 'Upper Sichey Valley & Ranka Ridge Panorama',
-    heatingSystem: 'Ceramic Room Heaters & Heated Blankets on Request',
-    powerBackup: '24/7 Heavy-Duty Diesel Generator',
-    culinaryTradition: 'In-House Multi-Cuisine Fine Dining & Sikkimese Specialties',
+    heatingSystem: 'Room heaters & heated blankets on seasonal request (subject to grid load)',
+    powerBackup: 'Generator backup for primary lighting and reception circuits during cuts',
+    culinaryTradition: 'In-House Multi-Cuisine Dining & Sikkimese Regional Specialties',
     chauffeurStay: true,
     landmarkProximity: '1.2 km to MG Marg · Near Sangram Bhawan',
     bestSeason: 'Year-Round (March–May & Oct–Jan for clearest skies)',
     architecturalStyle: 'Modern Himalayan Boutique Hotel',
+    verificationStatus: 'Partner property · Seasonal heating & room availability confirmed by Bagdogra desk per reservation',
     roomHighlights: [
-      { tier: 'Deluxe Room', description: 'Cozy mountain-facing room with hardwood accents and modern en-suite bath', view: 'Valley View', sizeSqFt: 240 },
-      { tier: 'Super Deluxe Room', description: 'Spacious corner room with panoramic picture windows and valley balcony', view: 'Panoramic Ridge', sizeSqFt: 310 },
-      { tier: 'Suite Room', description: 'Executive suite with private sitting salon, deep soaking bathtub, and ridge outlook', view: 'Full Valley Panorama', sizeSqFt: 420 },
-      { tier: 'Twin Bed Room', description: 'Comfortable double arrangement ideal for traveling companions and families', view: 'City & Ridge', sizeSqFt: 260 }
+      { tier: 'Deluxe Room', description: 'Cozy mountain-facing room with hardwood accents and en-suite bath', view: 'Valley View' },
+      { tier: 'Super Deluxe Room', description: 'Corner accommodation with picture windows and valley balcony', view: 'Panoramic Ridge' },
+      { tier: 'Suite Room', description: 'Executive accommodation with sitting area, deep bathtub, and ridge outlook', view: 'Full Valley Panorama' },
+      { tier: 'Twin Bed Room', description: 'Double configuration suitable for traveling companions and families', view: 'City & Ridge' }
     ]
   },
   'kava-suites': {
@@ -49,16 +50,17 @@ export const SANCTUARY_TELEMETRY: Record<string, SanctuaryTelemetry> = {
     altitudeBand: 'sacred-valley',
     altitudeBandLabel: 'Valley & Sacred Foothills',
     mountainVista: 'Samdruptse Hill & Rangit River Valley Horizon',
-    heatingSystem: 'Electric Blanket Warmer Sets & Climate Comfort Units',
-    powerBackup: 'Automated Inverter & Generator Redundancy',
-    culinaryTradition: 'Organic South Sikkim Harvest Kitchen & Indian Classics',
+    heatingSystem: 'Electric blanket warmer sets on request; seasonal room warming units',
+    powerBackup: 'Inverter & generator support covering essential lighting during outages',
+    culinaryTradition: 'South Sikkim Regional Harvest Kitchen & Indian Classics',
     chauffeurStay: true,
     landmarkProximity: '4.0 km to Siddhesvara Dham (Char Dham) · 18 km to Temi Tea',
     bestSeason: 'September to May (Cherry blossom season in November)',
     architecturalStyle: 'Contemporary Scenic Mountain Lodge',
+    verificationStatus: 'Partner property · Amenities and regional transit access confirmed prior to booking',
     roomHighlights: [
-      { tier: 'Deluxe Valley View', description: 'Private balcony looking over the lush terraces of South Sikkim', view: 'Samdruptse Hill', sizeSqFt: 260 },
-      { tier: 'Executive Family Suite', description: 'Interconnected twin-chamber accommodation with mountain-facing lounge', view: 'Rangit Valley', sizeSqFt: 380 }
+      { tier: 'Deluxe Valley View', description: 'Private balcony looking over the terraced hills of South Sikkim', view: 'Samdruptse Hill' },
+      { tier: 'Executive Family Suite', description: 'Interconnected twin-chamber accommodation with mountain-facing lounge', view: 'Rangit Valley' }
     ]
   },
   'rufina-pinasa-residency': {
@@ -67,17 +69,18 @@ export const SANCTUARY_TELEMETRY: Record<string, SanctuaryTelemetry> = {
     altitudeDisplay: '5,410 ft / 1,649 m',
     altitudeBand: 'capital-ridge',
     altitudeBandLabel: 'Capital Ridge Corridor',
-    mountainVista: 'Gangtok Promenade & Enchey Monastery Ridgeline',
-    heatingSystem: 'Dual Radiant Heaters & High-Loft Thermal Duvets',
-    powerBackup: 'Dedicated DG Redundancy Line',
-    culinaryTradition: 'North Indian, Continental & Traditional Himalayan Comfort Fare',
+    mountainVista: 'Gangtok Townscape & Enchey Monastery Ridgeline',
+    heatingSystem: 'Radiant space heaters and winter duvets available upon seasonal request',
+    powerBackup: 'Generator line backup for essential room lighting and reception',
+    culinaryTradition: 'North Indian, Continental & Himalayan Comfort Fare',
     chauffeurStay: true,
     landmarkProximity: '500m pedestrian stroll to MG Marg Promenade',
     bestSeason: 'March to June & September to December',
     architecturalStyle: 'Classic Alpine City Residency',
+    verificationStatus: 'Partner property · Heating protocol and pedestrian access verified on request',
     roomHighlights: [
-      { tier: 'Deluxe Urban Room', description: 'Soundproofed alpine accommodation just steps from the capital promenade', view: 'Capital Cityscape', sizeSqFt: 230 },
-      { tier: 'Super Deluxe Balcony', description: 'Elevated floor suite with walk-out private balcony over the valley', view: 'Valley & Enchey Ridge', sizeSqFt: 290 }
+      { tier: 'Deluxe Urban Room', description: 'Soundproofed alpine accommodation just steps from the capital promenade', view: 'Capital Cityscape' },
+      { tier: 'Super Deluxe Balcony', description: 'Elevated floor accommodation with private balcony over the valley', view: 'Valley & Enchey Ridge' }
     ]
   },
   'divine-himalayan-resort': {
@@ -86,17 +89,18 @@ export const SANCTUARY_TELEMETRY: Record<string, SanctuaryTelemetry> = {
     altitudeDisplay: '6,700 ft / 2,042 m',
     altitudeBand: 'glacial-ridge',
     altitudeBandLabel: 'High Glacial Ridge',
-    mountainVista: 'Unobstructed 180° Kanchenjunga Main Range (8,586m) & Lebong Valley',
-    heatingSystem: 'Radiator Space Heating & Evening Turndown Hot Water Bottles',
-    powerBackup: 'Full-Capacity Commercial Generator',
-    culinaryTradition: 'First-Flush Darjeeling Tea Lounge & Colonial Heritage Dining',
+    mountainVista: 'Direct Kanchenjunga Range (weather permitting) & Lebong Valley',
+    heatingSystem: 'Space heating units and evening hot water bottles on winter schedule',
+    powerBackup: 'Commercial generator backup covering core lighting and operational circuits',
+    culinaryTradition: 'First-Flush Darjeeling Tea Lounge & Regional Dining',
     chauffeurStay: true,
     landmarkProximity: '2.5 km to Mall Road · Near Happy Valley Tea Estate',
-    bestSeason: 'October to May (December–January for snow-dusted vistas)',
+    bestSeason: 'October to May (December–January for crispest mountain air)',
     architecturalStyle: 'Colonial Hill Station Retreat',
+    verificationStatus: 'Partner property · Mountain vista orientation and seasonal heating verified on request',
     roomHighlights: [
-      { tier: 'Kanchenjunga View Deluxe', description: 'Wake up to the golden sunrise over Mt. Kanchenjunga from your bed', view: 'Direct Kanchenjunga', sizeSqFt: 280 },
-      { tier: 'Colonial Heritage Suite', description: 'Antique teak furnishings, fireplace alcove, and panoramic tea valley bay windows', view: 'Kanchenjunga & Tea Estate', sizeSqFt: 410 }
+      { tier: 'Kanchenjunga View Deluxe', description: 'East-facing room positioned toward Mount Kanchenjunga', view: 'Kanchenjunga Facing' },
+      { tier: 'Colonial Heritage Suite', description: 'Teak accents, heritage sitting alcove, and tea valley bay windows', view: 'Valley & Tea Estate' }
     ]
   },
   'divine-the-celeste': {
@@ -105,17 +109,18 @@ export const SANCTUARY_TELEMETRY: Record<string, SanctuaryTelemetry> = {
     altitudeDisplay: '7,200 ft / 2,195 m',
     altitudeBand: 'glacial-ridge',
     altitudeBandLabel: 'High Glacial Ridge',
-    mountainVista: 'Dramatic 180° Kanchenjunga East Face & Singalila Range Panorama',
-    heatingSystem: 'High-Altitude Radiators & Multi-Layer Winter Thermal Quilts',
-    powerBackup: 'Commercial Diesel Generator with Instant Automatic Switch',
-    culinaryTradition: '100% Dedicated Pure Vegetarian & Jain-Friendly Himalayan Kitchen',
+    mountainVista: 'Kanchenjunga Range & Singalila Ridge Panorama (clear weather)',
+    heatingSystem: 'High-altitude space heaters and winter quilts on seasonal schedule',
+    powerBackup: 'Generator backup supporting essential lighting; high-wattage heating curtailed during grid cuts',
+    culinaryTradition: '100% Dedicated Pure Vegetarian & Jain-Friendly Kitchen',
     chauffeurStay: true,
     landmarkProximity: '3.0 km to Pemayangtse Monastery · 2.2 km to Pelling Skywalk',
-    bestSeason: 'September to May (Crispest crystal-clear Kanchenjunga vistas in Nov–Feb)',
+    bestSeason: 'September to May (November–February for clearest mountain views)',
     architecturalStyle: 'High-Altitude Panoramic Sanctuary',
+    verificationStatus: 'Partner property · Pure-vegetarian kitchen protocol and generator boundaries verified on request',
     roomHighlights: [
-      { tier: 'Imperial Mountain View', description: 'Floor-to-ceiling glass framing the world’s third highest peak in full panorama', view: 'Direct Mt. Kanchenjunga', sizeSqFt: 300 },
-      { tier: 'Celeste Valley Suite', description: 'Wrap-around balcony overlooking the sacred forested valleys of West Sikkim', view: 'Singalila Range & Valley', sizeSqFt: 430 }
+      { tier: 'Imperial Mountain View', description: 'Panoramic glazing positioned toward the Kanchenjunga range', view: 'Mountain Facing' },
+      { tier: 'Celeste Valley Suite', description: 'Balcony overlooking the forested slopes and valleys of West Sikkim', view: 'Singalila Valley' }
     ]
   },
   'rufina-premiere-hotels-amp-resorts': {
@@ -124,17 +129,18 @@ export const SANCTUARY_TELEMETRY: Record<string, SanctuaryTelemetry> = {
     altitudeDisplay: '5,200 ft / 1,585 m',
     altitudeBand: 'capital-ridge',
     altitudeBandLabel: 'Capital Ridge Corridor',
-    mountainVista: 'Cascading Forested Valley & Eastern Himalayan Cloud Inversions',
-    heatingSystem: 'Climate-Controlled Suites & Ceramic Convector Heating',
-    powerBackup: 'Dual Generator Setup with 100% Power Redundancy',
-    culinaryTradition: 'Full-Service Resort Dining, Lounge Bar & Chauffeur Room Service',
+    mountainVista: 'Forested Valley Slopes & Cloud Formations',
+    heatingSystem: 'Convector space heating and winter bedding provided on seasonal schedule',
+    powerBackup: 'Dual generator capacity for resort lighting and core services during municipal cuts',
+    culinaryTradition: 'Full-Service Resort Dining & Himalayan Regional Selections',
     chauffeurStay: true,
     landmarkProximity: 'East Sikkim valley setting · Quick connection to Rumtek circuit',
-    bestSeason: 'Year-Round (Lush monsoon greenery in July–Aug; crystal skies in winter)',
-    architecturalStyle: 'Full-Service Mountain Resort & Spa Base',
+    bestSeason: 'Year-Round (Lush monsoon greenery in July–Aug; clear skies in winter)',
+    architecturalStyle: 'Full-Service Mountain Resort Base',
+    verificationStatus: 'Partner property · Resort amenities and group inventory confirmed via Bagdogra desk',
     roomHighlights: [
-      { tier: 'Valley Deluxe', description: 'Serene forested outlook with sound of mountain streams and birdsong', view: 'Forest & Valley', sizeSqFt: 270 },
-      { tier: 'Premiere Executive Suite', description: 'Expansive private suite with separate living parlor and cocktail minibar', view: 'Valley Panorama', sizeSqFt: 450 }
+      { tier: 'Valley Deluxe', description: 'Forested outlook with tranquil mountain atmosphere', view: 'Forest & Valley' },
+      { tier: 'Premiere Executive Suite', description: 'Spacious private suite with separate living area', view: 'Valley Outlook' }
     ]
   }
 };

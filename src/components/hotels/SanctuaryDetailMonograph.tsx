@@ -140,11 +140,11 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
               <p className="truncate text-[#F4F0E8]">{telemetry.mountainVista}</p>
             </div>
             <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-              <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Heating Protocol</span>
+              <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Heating (Seasonal)</span>
               <p className="truncate text-[#F4F0E8]">{telemetry.heatingSystem.split('&')[0]}</p>
             </div>
             <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-              <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Power Redundancy</span>
+              <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Power Backup</span>
               <p className="truncate text-[#F4F0E8]">{telemetry.powerBackup}</p>
             </div>
             <div className="p-3 rounded-xl bg-white/5 border border-white/10">
@@ -162,7 +162,7 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-semibold block mb-1">
-                Visual Documentation · Verified Perspective Deck
+                Visual Documentation · Regional &amp; Property Perspectives
               </span>
               <h2 className="font-serif-display text-2xl sm:text-3xl text-[#162620]">
                 Sanctuary Grounds &amp; Living Spaces
@@ -302,11 +302,6 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
                           <span className={`font-mono-tech text-[11px] uppercase font-bold tracking-wider ${isSelected ? 'text-[#B88B4A]' : 'text-[#C85A32]'}`}>
                             {rh.view}
                           </span>
-                          {rh.sizeSqFt && (
-                            <span className={`font-mono-tech text-[10px] ${isSelected ? 'text-white/70' : 'text-[#4E5A55]'}`}>
-                              {rh.sizeSqFt} sq.ft
-                            </span>
-                          )}
                         </div>
                         <h4 className="font-serif-display text-xl leading-snug">
                           {rh.tier}
@@ -383,11 +378,11 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
             {/* Quality Assurance Card */}
             <div className="p-5 rounded-2xl bg-[#162620] text-[#F4F0E8] border border-white/10 space-y-3">
               <div className="flex items-center gap-2 text-xs font-mono-tech text-[#B88B4A] font-bold uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Bagdogra Operations Guarantee</span>
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>Pre-Arrival Verification Protocol</span>
               </div>
               <p className="text-xs text-[#F4F0E8]/80 leading-relaxed font-light">
-                Direct phone verification with hotel manager before confirming reservation. Private chauffeur transfers between airport and hotel coordinated seamlessly.
+                Direct telephone verification with hotel management before confirming your reservation to verify seasonal heating, room category, and road access.
               </p>
             </div>
           </div>

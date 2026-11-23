@@ -28,13 +28,13 @@ export const SanctuarySpecsMatrix: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
         <div>
           <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B88B4A] font-bold block mb-2">
-            HIMALAYAN HOSPITALITY AUDIT &amp; WINTER RESILIENCE
+            HIMALAYAN HOSPITALITY PROVISIONS &amp; ELEVATION CONTEXT
           </span>
           <h2 className="font-serif-display text-3xl sm:text-4xl text-[#F4F0E8] leading-tight">
-            Sanctuary Specifications &amp; Climate Matrix
+            Sanctuary Specifications &amp; Infrastructure Matrix
           </h2>
           <p className="text-xs sm:text-sm text-[#F4F0E8]/75 font-light mt-2 max-w-2xl leading-relaxed">
-            Every Himalayan elevation demands specific physical infrastructure. We audit heating systems, generator redundancies, and mountain views across our 6 contracted partner sanctuaries before guest arrival.
+            Every Himalayan elevation involves specific physical infrastructure. Partner-reported provisions for seasonal heating, generator backup, and mountain outlooks are reconfirmed by our Bagdogra desk per reservation.
           </p>
         </div>
 
@@ -70,8 +70,8 @@ export const SanctuarySpecsMatrix: React.FC = () => {
               <th className="py-4 pr-6 font-semibold">Sanctuary &amp; Region</th>
               <th className="py-4 px-4 font-semibold">Elevation Band</th>
               <th className="py-4 px-4 font-semibold">Mountain Vista</th>
-              <th className="py-4 px-4 font-semibold">Heating Protocol</th>
-              <th className="py-4 px-4 font-semibold">Power Redundancy</th>
+              <th className="py-4 px-4 font-semibold">Seasonal Heating</th>
+              <th className="py-4 px-4 font-semibold">Power Backup</th>
               <th className="py-4 px-4 font-semibold">Culinary Tradition</th>
               <th className="py-4 pl-4 text-right font-semibold">Action</th>
             </tr>
@@ -157,10 +157,10 @@ export const SanctuarySpecsMatrix: React.FC = () => {
 
       <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-tech text-[#F4F0E8]/70">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[#B88B4A]" />
-          <span>All 6 partner sanctuaries verified for power continuity and room heating during winter months.</span>
+          <ShieldCheck className="w-4 h-4 text-[#B88B4A] shrink-0" />
+          <span>Partner disclosures documented; heating schedules and power backup limitations reconfirmed prior to booking.</span>
         </div>
-        <span className="text-[#B88B4A]">Bagdogra Operations Desk Inspection · Season 2026</span>
+        <span className="text-[#B88B4A]">Bagdogra Operations Desk Coordination · 2026 Season</span>
       </div>
     </section>
   );

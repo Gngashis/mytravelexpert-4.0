@@ -117,7 +117,7 @@ const SanctuaryIndexView: React.FC = () => {
       <CinematicPageMasthead
         eyebrow="Partner Hospitality Atelier · 6 Verified Sanctuaries Across Sikkim & Darjeeling"
         title={<>Himalayan Mountain Sanctuaries &amp; <em className="italic text-[#E9D7B7]">Partner Stays</em></>}
-        description="We partner exclusively with 6 verified properties across Gangtok, Darjeeling, Pelling, and Namchi—selected for heating resilience, 100% generator redundancy, valley panoramas, and direct Bagdogra desk support."
+        description="Curated partner accommodations across Gangtok, Darjeeling, Pelling, and Namchi—selected for mountain views, regional hospitality, and direct pre-arrival confirmation by our Bagdogra desk."
         image="/images/himalayas/pelling.jpg"
         imageAlt="Kanchenjunga mountain sunrise from luxury mountain sanctuary in Sikkim"
         telemetry="6 CONTRACTED SANCTUARIES · GANGTOK · DARJEELING · PELLING · NAMCHI"
@@ -147,7 +147,7 @@ const SanctuaryIndexView: React.FC = () => {
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#B88B4A] shrink-0" />
             <span>
-              <strong>Contracted Partner Standard:</strong> Every property maintains an active commercial partnership with our Bagdogra desk. Heating systems and room inventory verified prior to client arrival.
+              <strong>Contracted Partner Standard:</strong> Partner properties work directly with our Bagdogra operations desk. Seasonal heating provisions, power backups, and room categories are reconfirmed individually prior to guest arrival.
             </span>
           </div>
           <span className="px-3.5 py-1.5 rounded-full bg-[#162620] text-[#F4F0E8] font-mono-tech text-xs font-semibold shrink-0">

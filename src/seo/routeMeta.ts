@@ -82,12 +82,12 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number; a
   '/images/himalayas/darjeeling_ai_square.jpg': {
     width: 1024,
     height: 1024,
-    alt: 'Emerald tea terraces and golden sunrise over Mount Kanchenjunga in Darjeeling, Eastern Himalayas'
+    alt: 'Illustrative concept study — Emerald tea terraces and golden sunrise over Mount Kanchenjunga in Darjeeling'
   },
   '/images/himalayas/darjeeling_ai_landscape.jpg': {
     width: 1376,
     height: 768,
-    alt: 'Panoramic vista of Darjeeling tea estates and Mount Kanchenjunga under morning skies'
+    alt: 'Illustrative concept study — Panoramic vista of Darjeeling tea estates and Mount Kanchenjunga'
   },
   '/images/himalayas/darjeeling_kanchenjunga_view.jpg': {
     width: 1376,

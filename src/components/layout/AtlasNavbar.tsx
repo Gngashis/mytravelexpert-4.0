@@ -405,7 +405,11 @@ export const AtlasNavbar: React.FC = () => {
           </div>
 
           {/* Center: Horizon Seal + Sculpted Serif Wordmark */}
-          <Link to="/" className="flex items-center gap-2.5 group shrink-0" aria-label="MyTravelExpert Home">
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 group shrink-0 min-h-[44px] py-1 px-1 -my-1 rounded-sm focus:outline-none focus-visible:ring-1 focus-visible:ring-[#B88B4A]/60"
+            aria-label="MyTravelExpert Home"
+          >
             <HorizonSeal size={34} variant={useLightBar ? 'dark' : 'light'} />
             <span className="flex flex-col items-start leading-none">
               <span className="font-serif-display text-base sm:text-xl md:text-[22px] font-medium tracking-[0.2em] uppercase whitespace-nowrap">

@@ -1,0 +1,224 @@
+{
+  "screenshots": [
+    "01-mobile-homepage-header-logo-target.png",
+    "06-mobile-hotels-discovery-refined.png",
+    "04-mobile-sanctuary-detail-monograph-refined.png",
+    "02-desktop-hotels-specs-matrix-refined.png",
+    "03-desktop-sanctuary-detail-monograph-refined.png",
+    "05-desktop-magazine-dispatches.png"
+  ],
+  "consoleErrors": [],
+  "overflowIssues": [],
+  "hotelDetailChecked": true,
+  "magazineDetailChecked": true,
+  "touchTargetsChecked": true,
+  "touchTargetDetails": [
+    {
+      "tag": "button",
+      "text": "INDEX",
+      "height": 40,
+      "width": 88,
+      "top": 14,
+      "left": 12,
+      "meetsAccessibleTarget": true
+    },
+    {
+      "tag": "button",
+      "text": "DestinationsDestinations",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "button",
+      "text": "JourneysJourneys",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "button",
+      "text": "Stays & FleetStays & Fleet",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "StudioStudio",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "JournalJournal",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "MYTRAVELEXPERT",
+      "height": 44,
+      "width": 235,
+      "top": 12,
+      "left": 108,
+      "meetsAccessibleTarget": true
+    },
+    {
+      "tag": "button",
+      "text": "Search destinations, circuits,",
+      "height": 40,
+      "width": 40,
+      "top": 14,
+      "left": 351,
+      "meetsAccessibleTarget": true
+    },
+    {
+      "tag": "button",
+      "text": "0",
+      "height": 40,
+      "width": 53,
+      "top": 14,
+      "left": 399,
+      "meetsAccessibleTarget": true
+    },
+    {
+      "tag": "button",
+      "text": "ENQUIRE",
+      "height": 40,
+      "width": 109,
+      "top": 14,
+      "left": 460,
+      "meetsAccessibleTarget": true
+    },
+    {
+      "tag": "a",
+      "text": "Darjeeling & Heritage TeaTiger",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Sikkim Glacial & AlpineGangtok",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Kingdom of BhutanParo Taktsang",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Old Silk Route & DooarsZuluk 3",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Explore all →",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "View →",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "All journeys →",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Sikkim · DarjeelingAlpine & Gl",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Royal BhutanParo, Thimphu & Dz",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Partner Stays06",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Mountain Fleet17",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Mountain Desk StudioAI",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    },
+    {
+      "tag": "a",
+      "text": "Bagdogra (IXB) Desk8AM–8PM",
+      "height": 0,
+      "width": 0,
+      "top": 0,
+      "left": 0,
+      "meetsAccessibleTarget": false
+    }
+  ]
+}

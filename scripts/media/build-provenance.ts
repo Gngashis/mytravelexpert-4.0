@@ -175,7 +175,7 @@ async function classify(p: string) {
   const metaKnown = HIMALAYAN_METADATA[cleanBase];
 
   let authenticity = metaKnown ? metaKnown.authenticity : "authentic_candidate";
-  if (category === "media_legacy" || /prompt|ai|gen(erated)?|stable/i.test(rel)) {
+  if (category === "media_legacy" || /(^|[-_])ai([-_.]|$)|prompt|_gen_|-gen-|stable-diffusion|midjourney/i.test(rel)) {
     authenticity = "representative_or_ai";
   }
 
@@ -203,10 +203,16 @@ async function classify(p: string) {
     authenticity,
     location,
     description,
-    license: "Proprietary Client Asset / Licensed Himalayan Field Archive",
+    license: authenticity === "verified_field_photo"
+      ? "Client Archive Asset — Himalayan Field Photography (Commercial Model/Property Releases Unaudited)"
+      : authenticity === "authentic_candidate"
+        ? "Client Image Archive — Geographic Location Candidate (Unproven)"
+        : "Illustrative Concept Study / Prototype Asset (Commercial Licensing Unverified)",
     usageGuidelines: authenticity === "representative_or_ai"
-      ? "Label as representative illustration; do not present as verified field photograph"
-      : "Verified photographic asset for editorial, hero, and destination dossier presentation"
+      ? "Designated as representative concept or illustrative art. Prohibited from being represented as verified location photography."
+      : authenticity === "authentic_candidate"
+        ? "Regional Himalayan photo candidate; requires independent geographic landmark verification and licensing audit prior to commercial campaign use."
+        : "Verified Himalayan geographic location photography. Approved for editorial, hero, and regional dossier presentation; commercial licensing subject to client sign-off."
   };
 }
 
