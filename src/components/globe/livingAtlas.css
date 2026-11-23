@@ -1,0 +1,58 @@
+/* ============================================================================
+   WAVE 9F — THE LIVING HIMALAYAN ATLAS (SCOPED .la-*)
+   Obsidian-slate & Himalayan brass atmospheric stage for 3D exploration.
+   ============================================================================ */
+
+.la-stage {
+  background-color: #080C0E;
+  color: #FAF8F3;
+  position: relative;
+  overflow: hidden;
+}
+
+.la-atmosphere-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.la-reticle {
+  position: relative;
+}
+
+.la-reticle::before,
+.la-reticle::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 25;
+  border-color: rgba(233, 215, 183, 0.45);
+}
+
+.la-reticle::before {
+  top: 12px;
+  left: 12px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.la-reticle::after {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+.la-photo-fade {
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .la-atmosphere-glow,
+  .la-photo-fade {
+    transition: none !important;
+  }
+}

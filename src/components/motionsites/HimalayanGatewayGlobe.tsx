@@ -356,17 +356,17 @@ export const HimalayanGatewayGlobe: React.FC = () => {
       const cy = height / 2;
       const baseRadius = Math.min(width, height) * 0.37 * zoomScale;
 
-      // 1. Outer atmospheric halo glow
+      // 1. Outer atmospheric halo glow (Himalayan Brass & Cedar)
       const haloGrad = ctx.createRadialGradient(cx, cy, baseRadius * 0.72, cx, cy, baseRadius * 1.24);
-      haloGrad.addColorStop(0, 'rgba(0, 169, 157, 0.28)');
-      haloGrad.addColorStop(0.6, 'rgba(8, 127, 91, 0.14)');
-      haloGrad.addColorStop(1, 'rgba(11, 38, 33, 0)');
+      haloGrad.addColorStop(0, 'rgba(184, 139, 74, 0.24)');
+      haloGrad.addColorStop(0.6, 'rgba(22, 38, 32, 0.16)');
+      haloGrad.addColorStop(1, 'rgba(8, 12, 14, 0)');
       ctx.fillStyle = haloGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, baseRadius * 1.24, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Globe ocean sphere body
+      // 2. Globe ocean sphere body (Deodar Cedar -> Obsidian)
       const sphereGrad = ctx.createRadialGradient(
         cx - baseRadius * 0.3,
         cy - baseRadius * 0.3,
@@ -375,16 +375,16 @@ export const HimalayanGatewayGlobe: React.FC = () => {
         cy,
         baseRadius
       );
-      sphereGrad.addColorStop(0, '#174E43');
-      sphereGrad.addColorStop(0.55, '#0E332C');
-      sphereGrad.addColorStop(1, '#071B17');
+      sphereGrad.addColorStop(0, '#1D332B');
+      sphereGrad.addColorStop(0.55, '#111E19');
+      sphereGrad.addColorStop(1, '#080C0E');
       ctx.fillStyle = sphereGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, baseRadius, 0, Math.PI * 2);
       ctx.fill();
 
       // Rim highlight
-      ctx.strokeStyle = 'rgba(0, 196, 180, 0.45)';
+      ctx.strokeStyle = 'rgba(184, 139, 74, 0.48)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -558,23 +558,23 @@ export const HimalayanGatewayGlobe: React.FC = () => {
   return (
     <section
       id="himalayan-globe"
-      className="py-16 sm:py-24 bg-gradient-to-br from-[#071F1B] via-[#11332C] to-[#153D35] text-[#FFFDF7] border-b border-[#00A99D]/25 relative overflow-hidden"
+      className="py-14 sm:py-20 bg-[#080C0E] text-[#FAF8F3] rounded-3xl border border-[#B88B4A]/28 relative overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
         {/* Top Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#FFFDF7]/15">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#FAF8F3]/14">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00A99D]/25 border border-[#00C4B4]/40 text-[#00C4B4] font-mono-tech text-[11px] uppercase tracking-[0.2em] mb-3">
-              <GlobeIcon className="w-3.5 h-3.5" /> Interactive 3D Himalayan Gateway Globe · COBE Physics Engine
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#162620] border border-[#B88B4A]/40 text-[#E9D7B7] font-mono-tech text-[11px] uppercase tracking-[0.2em] mb-3">
+              <GlobeIcon className="w-3.5 h-3.5 text-[#C85A32]" /> 3D Corridor Radar · Feeder Flights &amp; Gateways
             </div>
-            <h2 className="font-serif-display text-4xl sm:text-6xl text-[#FFFDF7] leading-[0.95] tracking-tight">
-              Where the World Meets the <span className="italic text-[#F5B82E]">Eastern Himalayas.</span>
+            <h2 className="font-serif-display text-3xl sm:text-5xl text-[#FAF8F3] leading-[0.98] tracking-tight">
+              Where the World Meets the <em className="italic text-[#E9D7B7]">Eastern Himalayas.</em>
             </h2>
-            <p className="text-sm sm:text-base text-[#FFFDF7]/80 mt-2.5 max-w-2xl font-light">
-              Drag the interactive 3D globe or select a corridor below to trace feeder flights into{' '}
-              <strong className="text-[#F5B82E] font-medium">Bagdogra Airport (IXB)</strong>,{' '}
-              <strong className="text-[#00C4B4] font-medium">NJP Railway Station</strong>, and{' '}
-              <strong className="text-[#FF704F] font-medium">Paro International Airport (PBH)</strong> across Sikkim, Darjeeling, Dooars, and Bhutan.
+            <p className="text-sm sm:text-base text-[#FAF8F3]/78 mt-2.5 max-w-2xl font-light">
+              Drag the orbital radar or select a corridor below to trace feeder flights into{' '}
+              <strong className="text-[#E9D7B7] font-medium">Bagdogra Airport (IXB)</strong>,{' '}
+              <strong className="text-[#B88B4A] font-medium">NJP Railway Station</strong>, and{' '}
+              <strong className="text-[#C85A32] font-medium">Paro International Airport (PBH)</strong>.
             </p>
           </div>
 
@@ -583,16 +583,16 @@ export const HimalayanGatewayGlobe: React.FC = () => {
             <button
               type="button"
               onClick={() => setZoomScale((z) => (z > 1.2 ? 1.0 : 1.38))}
-              className="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFDF7]/10 hover:bg-[#00A99D] text-[#FFFDF7] border border-[#00A99D]/40 font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer"
+              className="cc-tactile-press min-h-[42px] px-4 py-2 rounded-full bg-[#121C18] hover:bg-[#162620] text-[#FAF8F3] border border-[#B88B4A]/35 font-mono-tech text-xs uppercase tracking-wider transition cursor-pointer"
             >
               {zoomScale > 1.2 ? 'Global View (1.0x)' : 'Zoom Himalayas (1.4x)'}
             </button>
             <button
               type="button"
               onClick={() => setIsRotating((r) => !r)}
-              className="min-h-[44px] px-4 py-2 rounded-full bg-[#FFFDF7]/10 hover:bg-[#00A99D] text-[#FFFDF7] border border-[#00A99D]/40 font-mono-tech text-xs uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
+              className="cc-tactile-press min-h-[42px] px-4 py-2 rounded-full bg-[#121C18] hover:bg-[#162620] text-[#FAF8F3] border border-[#B88B4A]/35 font-mono-tech text-xs uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer"
             >
-              {isRotating ? <Pause className="w-3.5 h-3.5 text-[#F5B82E]" /> : <Play className="w-3.5 h-3.5 text-[#00C4B4]" />}
+              {isRotating ? <Pause className="w-3.5 h-3.5 text-[#E9D7B7]" /> : <Play className="w-3.5 h-3.5 text-[#B88B4A]" />}
               <span>{isRotating ? 'Pause Orbit' : 'Resume Orbit'}</span>
             </button>
           </div>
@@ -607,15 +607,15 @@ export const HimalayanGatewayGlobe: React.FC = () => {
                 key={hub.id}
                 type="button"
                 onClick={() => focusOnHub(hub)}
-                className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
+                className={`cc-tactile-press min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
                   active
-                    ? 'bg-[#FF704F] text-[#FFFDF7] font-bold shadow-lg scale-102'
-                    : 'bg-[#FFFDF7]/10 text-[#FFFDF7]/85 border border-[#00A99D]/30 hover:bg-[#00A99D]/30'
+                    ? 'bg-[#C85A32] text-[#FAF8F3] font-semibold shadow-lg'
+                    : 'bg-[#121C18] text-[#FAF8F3]/85 border border-[#FAF8F3]/14 hover:border-[#B88B4A]'
                 }`}
               >
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ backgroundColor: active ? '#FFFDF7' : hub.color }}
+                  style={{ backgroundColor: active ? '#FAF8F3' : '#B88B4A' }}
                 />
                 <span>{hub.name.split(',')[0]}</span>
               </button>
