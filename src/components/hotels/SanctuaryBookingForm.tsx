@@ -102,7 +102,7 @@ export const SanctuaryBookingForm: React.FC<SanctuaryBookingFormProps> = ({
           Reserve {activeHotel.name}
         </h3>
         <p className="text-xs text-[#4E5A55] mt-1.5 leading-relaxed">
-          Direct liaison with hotel management via our Bagdogra Operations Desk. All quotations tailored to your exact dates with guaranteed heating &amp; generator protocols.
+          This sends a reservation enquiry, not a confirmed booking. Our Bagdogra Operations Desk will reconfirm room availability, seasonal heating, power backup, and other requested facilities with the property for your dates.
         </p>
       </div>
 

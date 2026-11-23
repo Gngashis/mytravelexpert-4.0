@@ -27,7 +27,7 @@ interface TerritoryFieldGuideProps {
   attractions: string[];
 }
 
-const KNOWN_VERIFIED_LANDMARKS: Record<string, {
+const KNOWN_LANDMARK_GUIDANCE: Record<string, {
   category: 'viewpoint' | 'monastery' | 'nature' | 'heritage';
   altitudeLabel: string;
   bestHour: string;
@@ -37,13 +37,13 @@ const KNOWN_VERIFIED_LANDMARKS: Record<string, {
     category: 'viewpoint',
     altitudeLabel: '2,590 m (8,497 ft)',
     bestHour: 'Dawn 04:00 – 06:00',
-    guidance: 'Pre-dawn departure (03:30–04:00 AM) essential for golden Kanchenjunga dawn light. Windproof thermal layers required.'
+    guidance: 'A pre-dawn departure is commonly used to reach the viewpoint for first light; confirm current access and road conditions locally. Windproof thermal layers are advised.'
   },
   'batasia': {
     category: 'heritage',
     altitudeLabel: '2,250 m (7,380 ft)',
     bestHour: 'Daily 05:00 – 18:00',
-    guidance: 'UNESCO DHR loop around Gorkha War Memorial with direct Kanchenjunga panoramas. Scheduled Toy Train loops 08:30–16:00.'
+    guidance: 'UNESCO DHR loop around Gorkha War Memorial with direct Kanchenjunga panoramas. Check the current Darjeeling Himalayan Railway timetable before travel.'
   },
   'ghoom': {
     category: 'monastery',
@@ -109,7 +109,7 @@ const KNOWN_VERIFIED_LANDMARKS: Record<string, {
     category: 'nature',
     altitudeLabel: '5,430 m (17,800 ft)',
     bestHour: 'Early Dawn 04:00 – 10:30',
-    guidance: 'Sacred high glacial lake. Departure from Lachen by 04:00 AM mandatory; civilian exit required by 11:00 AM due to acute winds.'
+    guidance: 'Sacred high glacial lake at extreme altitude. Local authorities set access and return windows; confirm same-day permit, road, weather, and departure requirements before travel.'
   },
   'taktsang': {
     category: 'monastery',
@@ -257,6 +257,19 @@ const KNOWN_VERIFIED_LANDMARKS: Record<string, {
   }
 };
 
+const getVisitWindowLabel = (value: string): string => {
+  const normalized = value.toLowerCase();
+  if (/safari|watchtower/.test(normalized)) return 'Seasonal operator schedule';
+  if (/scheduled dhr/.test(normalized)) return 'Check current service timetable';
+  if (/early dawn|dawn/.test(normalized)) return 'Pre-dawn visit window';
+  if (/morning/.test(normalized)) return 'Morning visit window';
+  if (/daylight/.test(normalized)) return 'Daylight visit window';
+  if (/\d{1,2}:\d{2}|daily|mon|tue|wed|thu|fri|sat|sun/.test(normalized)) {
+    return 'Confirm current access hours';
+  }
+  return value;
+};
+
 export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
   destinationName,
   cityName,
@@ -265,13 +278,13 @@ export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'viewpoint' | 'monastery' | 'nature' | 'heritage'>('all');
   const [selectedLandmarks, setSelectedLandmarks] = useState<string[]>([]);
 
-  // Generate verified metadata for each attraction
+      // Use planning cues only; local schedules must be reconfirmed before travel.
   const richLandmarks: LandmarkData[] = useMemo(() => {
     return attractions.map((att) => {
       const lower = att.toLowerCase();
 
       // Check verified knowledge base first
-      for (const [key, data] of Object.entries(KNOWN_VERIFIED_LANDMARKS)) {
+      for (const [key, data] of Object.entries(KNOWN_LANDMARK_GUIDANCE)) {
         if (lower.includes(key)) {
           return {
             title: att,
@@ -349,6 +362,9 @@ export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
           </h2>
           <p className="text-sm sm:text-base text-[#4E5A55] max-w-2xl mt-2 leading-relaxed font-light">
             Each landmark represents an authentic geological, monastic, or heritage waypoint. Select landmarks to compose your custom private circuit.
+          </p>
+          <p className="text-xs text-[#66766F] max-w-2xl mt-2 leading-relaxed">
+            Visit windows are planning cues, not guaranteed opening hours. Access can change with season, permits, weather, or local operations; confirm current arrangements before departure.
           </p>
         </div>
 
@@ -496,7 +512,7 @@ export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Sun className="w-3.5 h-3.5 text-[#C85A32]" />
-                  <span>{item.bestHour}</span>
+                  <span>{getVisitWindowLabel(item.bestHour)}</span>
                 </div>
               </div>
             </article>

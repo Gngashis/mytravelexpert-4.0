@@ -112,7 +112,7 @@ export const SANCTUARY_TELEMETRY: Record<string, SanctuaryTelemetry> = {
     mountainVista: 'Kanchenjunga Range & Singalila Ridge Panorama (clear weather)',
     heatingSystem: 'High-altitude space heaters and winter quilts on seasonal schedule',
     powerBackup: 'Generator backup supporting essential lighting; high-wattage heating curtailed during grid cuts',
-    culinaryTradition: '100% Dedicated Pure Vegetarian & Jain-Friendly Kitchen',
+    culinaryTradition: 'Partner-reported vegetarian & Jain-friendly dining; confirm menu and kitchen protocols for your dates',
     chauffeurStay: true,
     landmarkProximity: '3.0 km to Pemayangtse Monastery · 2.2 km to Pelling Skywalk',
     bestSeason: 'September to May (November–February for clearest mountain views)',
