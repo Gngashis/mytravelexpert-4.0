@@ -18,7 +18,8 @@ import {
   MapPin,
   CheckCircle2,
   Trash2,
-  Headphones
+  Headphones,
+  ChevronDown
 } from 'lucide-react';
 import { PACKAGES, HOTELS, TAXIS, COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
 import { getSavedPlaces } from '../../data/storage';
@@ -120,6 +121,14 @@ const buildDaysFromPackage = (pkgSlug: string, travellers: number): ItineraryDay
   }));
 };
 
+const DESTINATION_SCENES = [
+  { value: 'Sikkim & Darjeeling', label: 'Sikkim & Darjeeling', image: '/images/himalayas/darjeeling_kanchenjunga_view.jpg', note: 'Tea gardens · ridge views' },
+  { value: 'North Sikkim Expedition', label: 'North Sikkim', image: '/images/himalayas/lachung.jpg', note: 'Lachung · alpine valleys' },
+  { value: 'Bhutan Heritage Circuit', label: 'Bhutan', image: '/images/himalayas/punakha.jpg', note: 'Dzongs · heritage roads' },
+  { value: 'Old Silk Route & Zuluk', label: 'Old Silk Route', image: '/images/himalayas/zuluk.jpg', note: 'Zuluk · high passes' },
+  { value: 'Dooars Wildlife & Tea Safari', label: 'Dooars', image: '/images/himalayas/dooars.jpg', note: 'Forest · tea country' }
+];
+
 export const TravelStudioItineraryBuilder: React.FC = () => {
   const [searchParams] = useSearchParams();
   const ctxParam = searchParams.get('ctx');
@@ -135,6 +144,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
   const [itineraryDays, setItineraryDays] = useState<ItineraryDay[]>(() => buildDaysFromPackage(DEFAULT_PACKAGE.slug, 2));
   const [savedItineraries, setSavedItineraries] = useState<SavedItinerary[]>(loadItineraries());
   const [activeItineraryId, setActiveItineraryId] = useState<string | null>(null);
+  const [expandedDayIdx, setExpandedDayIdx] = useState<number>(0);
 
   // AI Generation States
   const [isGenerating, setIsGenerating] = useState(false);
@@ -142,6 +152,18 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
   const [aiStatusMessage, setAiStatusMessage] = useState<string | null>(null);
   const [saveSuccessMsg, setSaveSuccessMsg] = useState(false);
   const [showAudioTour, setShowAudioTour] = useState(false);
+  const safeTravellers = Math.max(1, Math.min(16, travellerCount || 1));
+
+  const chooseDestination = (destination: string) => {
+    setDestinationChoice(destination);
+    const matchingPackage = matchPackageToDestination(destination);
+    if (matchingPackage) {
+      setSelectedPkgSlug(matchingPackage.slug);
+      setItineraryDays(buildDaysFromPackage(matchingPackage.slug, safeTravellers));
+      setExpandedDayIdx(0);
+      setActiveItineraryId(null);
+    }
+  };
 
   // Prepopulate from Concierge URL context if provided (?ctx=...)
   useEffect(() => {
@@ -170,8 +192,6 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
   useEffect(() => {
     setSavedItineraries(loadItineraries());
   }, []);
-
-  const safeTravellers = Math.max(1, Math.min(16, travellerCount || 1));
 
   // Full AI Generation via Gateway
   const handleAIGenerateFull = async () => {
@@ -277,6 +297,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
     saveItineraries(updated);
     setSavedItineraries(updated);
     setActiveItineraryId(next.id);
+    setExpandedDayIdx(0);
     setSaveSuccessMsg(true);
     setTimeout(() => setSaveSuccessMsg(false), 2500);
   };
@@ -300,6 +321,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
     if (item.extraHotelNights) setExtraHotelNights(item.extraHotelNights);
     if (item.extraTaxiId) setExtraTaxiId(item.extraTaxiId);
     setActiveItineraryId(item.id);
+    setExpandedDayIdx(0);
     setAiStatusMessage(`Loaded saved itinerary: ${item.title}`);
   };
 
@@ -347,6 +369,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
       estimatedCost: 0
     };
     setItineraryDays([...itineraryDays, newDay]);
+    setExpandedDayIdx(itineraryDays.length);
   };
 
   const removeDay = (idx: number) => {
@@ -473,7 +496,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             </label>
             <select
               value={destinationChoice}
-              onChange={(e) => setDestinationChoice(e.target.value)}
+              onChange={(e) => chooseDestination(e.target.value)}
               className="w-full min-h-[46px] rounded-xl border border-[#162620]/20 bg-[#FAF8F3] px-3.5 text-base text-[#162620] focus:outline-none focus:ring-2 focus:ring-[#B88B4A]"
             >
               <option value="Sikkim & Darjeeling">Sikkim &amp; Darjeeling Classic</option>
@@ -526,6 +549,42 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
           </div>
         </div>
 
+        <div className="mt-5">
+          <div className="mb-2 flex items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#a27b40]">Choose a starting landscape</p>
+              <p className="mt-0.5 font-serif text-lg text-[#162620]">Where should the journey begin?</p>
+            </div>
+            <span className="hidden pb-1 text-xs text-[#162620]/55 sm:block">Your route remains an editable draft</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {DESTINATION_SCENES.map((scene) => {
+              const selected = destinationChoice === scene.value;
+              return (
+                <button
+                  key={scene.value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => chooseDestination(scene.value)}
+                  className={`mte-studio-destination group relative isolate min-h-[126px] overflow-hidden rounded-xl border text-left transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
+                    selected ? 'border-[#B88B4A] ring-2 ring-[#B88B4A]/30 shadow-[0_12px_28px_rgba(22,38,32,.15)]' : 'border-[#162620]/12 hover:border-[#B88B4A]/65'
+                  }`}
+                >
+                  <img src={scene.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span aria-hidden="true" className={`absolute inset-0 -z-10 transition-colors ${selected ? 'bg-gradient-to-t from-[#0a1712]/90 via-[#0a1712]/30 to-[#0a1712]/5' : 'bg-gradient-to-t from-[#0a1712]/85 via-[#0a1712]/20 to-transparent group-hover:from-[#0a1712]/90'}`} />
+                  <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full border border-white/55 bg-[#10231d]/45 text-[10px] text-white">
+                    {selected ? '✓' : ''}
+                  </span>
+                  <span className="absolute inset-x-3 bottom-3">
+                    <span className="block font-serif text-lg leading-tight text-white">{scene.label}</span>
+                    <span className="mt-0.5 block text-[9px] uppercase tracking-wider text-white/75">{scene.note}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {aiStatusMessage && (
           <div className="mt-4 p-3 rounded-xl bg-[#FAF8F3] border border-[#B88B4A]/30 text-sm text-[#162620] flex items-center justify-between">
             <span className="flex items-center gap-2 font-medium">
@@ -551,16 +610,16 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
       </div>
 
       {/* Main Builder & Sidebar Grid */}
-      <div className="grid gap-8 lg:grid-cols-12">
+      <div className="grid min-w-0 gap-8 lg:grid-cols-12">
         {/* Day-by-Day Workspace (Printable Target) */}
         <section
           id="printable-itinerary-sheet"
-          className="lg:col-span-7 space-y-6"
+          className="min-w-0 w-full lg:col-span-7 space-y-6"
         >
           {/* Printable Header */}
           <div className="p-6 rounded-[28px] border border-[#162620]/10 bg-[#FAF8F3] shadow-sm space-y-2">
-            <div className="flex items-center justify-between gap-3">
-              <div className="space-y-1">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 flex-1 space-y-1">
                 <span className="text-xs sm:text-sm uppercase tracking-widest font-mono text-[#C85A32] font-bold">
                   Your working journey draft
                 </span>
@@ -568,7 +627,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   type="text"
                   value={draftTitle || `${destinationChoice} Custom Journey`}
                   onChange={(e) => setDraftTitle(e.target.value)}
-                  className="font-serif text-2xl lg:text-3xl text-[#162620] bg-transparent border-b border-transparent hover:border-[#162620]/20 focus:border-[#B88B4A] focus:outline-none w-full"
+                  className="w-full min-w-0 font-serif text-2xl lg:text-3xl text-[#162620] bg-transparent border-b border-transparent hover:border-[#162620]/20 focus:border-[#B88B4A] focus:outline-none"
                 />
               </div>
               <span className="px-3 py-1 rounded-full text-xs sm:text-sm font-mono bg-[#162620] text-[#FAF8F3] shrink-0 font-medium">
@@ -580,34 +639,85 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             </p>
           </div>
 
+          <div className="mte-route-ribbon relative overflow-hidden rounded-[26px] border border-[#B88B4A]/25 bg-[#162620] text-[#FAF8F3] shadow-[0_14px_40px_rgba(22,38,32,.12)]">
+            <div className="absolute inset-0 opacity-20">
+              <img src="/images/himalayas/kanchenjunga_sunrise.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover" />
+            </div>
+            <div className="relative p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[.2em] text-[#d6b77d]">
+                    <MapPin className="h-3.5 w-3.5" /> Route sketch · {itineraryDays.length} stops
+                  </span>
+                  <h3 className="mt-1 font-serif text-xl text-white sm:text-2xl">The journey, in sequence</h3>
+                </div>
+                <span className="rounded-full border border-white/20 bg-white/5 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-white/75">Draft</span>
+              </div>
+              <div className="mte-route-stops mt-5 flex items-start gap-0 overflow-x-auto pb-1">
+                {itineraryDays.map((day, idx) => (
+                  <div key={`route-stop-${idx}-${day.dayNumber}`} className="mte-route-stop relative flex min-w-[116px] flex-1 items-start">
+                    <div className="relative z-10 flex w-full flex-col items-start">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d6b77d]/65 bg-[#162620] font-mono text-[10px] text-[#d6b77d]">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="mt-2 pr-3 font-serif text-sm leading-tight text-white">{day.destination || day.title}</span>
+                      <span className="mt-1 font-mono text-[8px] uppercase tracking-[.14em] text-white/55">Day {day.dayNumber}</span>
+                    </div>
+                    {idx < itineraryDays.length - 1 && <span aria-hidden="true" className="mte-route-connector absolute left-7 right-2 top-3.5 h-px bg-gradient-to-r from-[#d6b77d]/70 to-white/20" />}
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 border-t border-white/12 pt-3 text-[10px] leading-relaxed text-white/65">
+                Suggested sequence only. Mountain road conditions, permits and overnight stops must be confirmed with the Bagdogra desk.
+              </p>
+            </div>
+          </div>
+
           {/* Cards for each day */}
           <div className="space-y-4">
             {itineraryDays.map((day, idx) => (
               <article
                 key={`day-${day.dayNumber}-${idx}`}
-                className="group rounded-2xl border border-[#162620]/10 bg-white p-4 sm:p-5 shadow-[0_8px_28px_rgba(22,38,32,.045)] transition duration-300 hover:border-[#B88B4A]/35 hover:shadow-[0_16px_36px_rgba(22,38,32,.09)] space-y-4"
+                className={`mte-studio-day group w-full min-w-0 rounded-2xl border bg-white p-4 sm:p-5 transition duration-300 ${expandedDayIdx === idx ? 'border-[#B88B4A]/45 shadow-[0_16px_40px_rgba(22,38,32,.09)]' : 'border-[#162620]/10 shadow-[0_8px_28px_rgba(22,38,32,.045)] hover:border-[#B88B4A]/35'} space-y-4`}
               >
                 {/* Day Header */}
-                <div className="flex items-center justify-between gap-2 border-b border-[#162620]/10 pb-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-full bg-[#162620] text-[#B88B4A] text-sm font-bold flex items-center justify-center font-mono">
-                      {day.dayNumber}
-                    </span>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#162620]/10 pb-3">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <button
+                      type="button"
+                      aria-expanded={expandedDayIdx === idx}
+                      aria-controls={`studio-day-content-${idx}`}
+                      aria-label={`${expandedDayIdx === idx ? 'Collapse' : 'Expand'} day ${day.dayNumber}`}
+                      onClick={() => setExpandedDayIdx(expandedDayIdx === idx ? -1 : idx)}
+                      className="w-9 h-9 rounded-full bg-[#162620] text-[#B88B4A] text-sm font-bold flex items-center justify-center font-mono hover:bg-[#23483b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B88B4A]"
+                    >
+                      {String(day.dayNumber).padStart(2, '0')}
+                    </button>
                     <input
                       type="text"
                       value={day.title}
                       onChange={(e) => updateDay(idx, { title: e.target.value })}
-                      className="font-serif font-bold text-lg text-[#162620] bg-transparent border-b border-transparent hover:border-[#162620]/20 focus:border-[#B88B4A] focus:outline-none"
+                      className="w-0 min-w-0 flex-1 sm:w-auto sm:flex-none font-serif font-bold text-lg text-[#162620] bg-transparent border-b border-transparent hover:border-[#162620]/20 focus:border-[#B88B4A] focus:outline-none"
                     />
+                    <button
+                      type="button"
+                      aria-expanded={expandedDayIdx === idx}
+                      aria-controls={`studio-day-content-${idx}`}
+                      onClick={() => setExpandedDayIdx(expandedDayIdx === idx ? -1 : idx)}
+                      className="min-w-9 min-h-9 rounded-full text-[#6b786f] hover:bg-[#FAF8F3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B88B4A]"
+                      aria-label={`${expandedDayIdx === idx ? 'Collapse' : 'Expand'} ${day.title}`}
+                    >
+                      <ChevronDown className={`w-4 h-4 mx-auto transition-transform duration-300 ${expandedDayIdx === idx ? 'rotate-180' : ''}`} />
+                    </button>
                   </div>
 
-                  <div className="flex items-center gap-1 no-print">
+                  <div className="flex items-center justify-end gap-1 no-print">
                     <button
                       type="button"
                       title="Move earlier"
                       disabled={idx === 0}
                       onClick={() => moveDay(idx, -1)}
-                      className="w-8 h-8 rounded-lg border border-[#162620]/15 flex items-center justify-center text-[#162620] disabled:opacity-30 hover:bg-[#FAF8F3] cursor-pointer"
+                      className="min-w-10 min-h-10 rounded-lg border border-[#162620]/15 flex items-center justify-center text-[#162620] disabled:opacity-30 hover:bg-[#FAF8F3] cursor-pointer"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                     </button>
@@ -616,7 +726,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                       title="Move later"
                       disabled={idx === itineraryDays.length - 1}
                       onClick={() => moveDay(idx, 1)}
-                      className="w-8 h-8 rounded-lg border border-[#162620]/15 flex items-center justify-center text-[#162620] disabled:opacity-30 hover:bg-[#FAF8F3] cursor-pointer"
+                      className="min-w-10 min-h-10 rounded-lg border border-[#162620]/15 flex items-center justify-center text-[#162620] disabled:opacity-30 hover:bg-[#FAF8F3] cursor-pointer"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
@@ -625,7 +735,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                       title="Regenerate this day with AI"
                       disabled={generatingDayIdx === idx}
                       onClick={() => handleRegenerateDay(idx)}
-                      className="w-8 h-8 rounded-lg border border-[#B88B4A]/30 bg-[#B88B4A]/10 flex items-center justify-center text-[#B88B4A] hover:bg-[#B88B4A]/20 cursor-pointer"
+                      className="min-w-10 min-h-10 rounded-lg border border-[#B88B4A]/30 bg-[#B88B4A]/10 flex items-center justify-center text-[#B88B4A] hover:bg-[#B88B4A]/20 cursor-pointer"
                     >
                       <RotateCcw className={`w-3.5 h-3.5 ${generatingDayIdx === idx ? 'animate-spin' : ''}`} />
                     </button>
@@ -634,7 +744,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                         type="button"
                         title="Remove day"
                         onClick={() => removeDay(idx)}
-                        className="w-8 h-8 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 flex items-center justify-center cursor-pointer"
+                        className="min-w-10 min-h-10 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 flex items-center justify-center cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -642,6 +752,22 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   </div>
                 </div>
 
+                {expandedDayIdx !== idx && (
+                  <button
+                    type="button"
+                    onClick={() => setExpandedDayIdx(idx)}
+                    className="w-full text-left flex items-center justify-between gap-3 rounded-xl bg-[#f7f4ed] p-3 text-sm text-[#53635b] hover:bg-[#f1ecdf] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B88B4A]"
+                  >
+                    <span className="min-w-0 truncate">{day.destination} <span className="text-[#a27b40]">·</span> {day.activities.length} planned stops</span>
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-[#a27b40]">Edit day</span>
+                  </button>
+                )}
+
+                <div
+                  id={`studio-day-content-${idx}`}
+                  hidden={expandedDayIdx !== idx}
+                  className="mte-studio-day-content space-y-4"
+                >
                 {/* Authentic destination photography from the existing regional archive mapping. */}
                 {(() => {
                   const photo = matchAuthenticDestinationPhoto(
@@ -739,6 +865,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                     className="w-full text-sm text-[#162620]/85 bg-transparent border-0 p-0 focus:ring-0 resize-none font-sans leading-relaxed"
                   />
                 </div>
+                </div>
               </article>
             ))}
           </div>
@@ -763,7 +890,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
         </section>
 
         {/* Sidebar: Summary & Enquiries & Saved Itineraries */}
-        <aside className="lg:col-span-5 space-y-6 no-print">
+        <aside className="min-w-0 w-full lg:col-span-5 space-y-6 no-print">
           {/* Official Handoff Card */}
           <div className="rounded-[28px] border border-[#B88B4A]/30 bg-[#162620] text-[#FAF8F3] p-6 sm:p-7 space-y-5 shadow-lg relative overflow-hidden">
             <div className="flex items-center gap-2 text-[#B88B4A] font-mono text-xs sm:text-sm uppercase tracking-[0.2em] font-bold">

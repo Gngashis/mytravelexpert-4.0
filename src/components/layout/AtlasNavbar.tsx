@@ -167,6 +167,8 @@ export const AtlasNavbar: React.FC = () => {
     regions: null
   });
   const closeTimerRef = React.useRef<number | null>(null);
+  const indexTriggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const drawerWasOpenRef = React.useRef(false);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -215,6 +217,24 @@ export const AtlasNavbar: React.FC = () => {
     setPrevPanel(null);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (drawerOpen) {
+      drawerWasOpenRef.current = true;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        document.querySelector<HTMLElement>('#global-navigation-index a[href]')?.focus({ preventScroll: true });
+      });
+      return () => {
+        document.body.style.overflow = previousOverflow;
+      };
+    }
+    if (drawerWasOpenRef.current) {
+      drawerWasOpenRef.current = false;
+      requestAnimationFrame(() => indexTriggerRef.current?.focus({ preventScroll: true }));
+    }
+  }, [drawerOpen]);
+
   // Auto-adapting polarity: transparent dark over any [data-header-theme="dark"] masthead -> frosted Parchment below
   useEffect(() => {
     const syncPolarity = () => {
@@ -245,6 +265,24 @@ export const AtlasNavbar: React.FC = () => {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const navigationIndex = document.getElementById('global-navigation-index');
+      const indexIsOpen = navigationIndex?.getAttribute('aria-hidden') === 'false';
+      if (e.key === 'Tab' && indexIsOpen && navigationIndex) {
+        const focusable = navigationIndex.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length) {
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !navigationIndex.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !navigationIndex.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setDrawerOpen(false);
@@ -315,6 +353,7 @@ export const AtlasNavbar: React.FC = () => {
           {/* Left: Menu Trigger + Slot-Roll Desktop Links */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
+              ref={indexTriggerRef}
               type="button"
               onClick={() => {
                 setActivePanel(null);
@@ -323,6 +362,7 @@ export const AtlasNavbar: React.FC = () => {
                 setDrawerOpen((prev) => !prev);
               }}
               aria-expanded={drawerOpen}
+              aria-controls="global-navigation-index"
               aria-label="Toggle Navigation Index"
               className={`min-h-[40px] sm:min-h-[42px] px-3 sm:px-4 rounded-full border flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer ${
                 drawerOpen
@@ -353,6 +393,16 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.discover = el;
                 }}
                 onMouseEnter={() => openAtlasPanel('discover')}
+                onFocusCapture={() => openAtlasPanel('discover')}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    openAtlasPanel('discover');
+                  }
+                }}
+                aria-haspopup="true"
+                aria-expanded={activePanel === 'discover'}
+                aria-current={location.pathname.startsWith('/destinations') ? 'page' : undefined}
                 onClick={() => { triggerTactileFeedback('light'); navigate('/destinations'); }}
                 className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer ${location.pathname.startsWith('/destinations') ? 'cc-nav-active' : ''}`}
               >
@@ -365,6 +415,16 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.journeys = el;
                 }}
                 onMouseEnter={() => openAtlasPanel('journeys')}
+                onFocusCapture={() => openAtlasPanel('journeys')}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    openAtlasPanel('journeys');
+                  }
+                }}
+                aria-haspopup="true"
+                aria-expanded={activePanel === 'journeys'}
+                aria-current={location.pathname.startsWith('/packages') ? 'page' : undefined}
                 onClick={() => { triggerTactileFeedback('light'); navigate('/packages'); }}
                 className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer ${location.pathname.startsWith('/packages') ? 'cc-nav-active' : ''}`}
               >
@@ -377,6 +437,16 @@ export const AtlasNavbar: React.FC = () => {
                   triggerRefs.current.regions = el;
                 }}
                 onMouseEnter={() => openAtlasPanel('regions')}
+                onFocusCapture={() => openAtlasPanel('regions')}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    openAtlasPanel('regions');
+                  }
+                }}
+                aria-haspopup="true"
+                aria-expanded={activePanel === 'regions'}
+                aria-current={location.pathname.startsWith('/hotels') || location.pathname.startsWith('/taxi') ? 'page' : undefined}
                 onClick={() => { triggerTactileFeedback('light'); navigate('/hotels'); }}
                 className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] cursor-pointer ${location.pathname.startsWith('/hotels') || location.pathname.startsWith('/taxi') ? 'cc-nav-active' : ''}`}
               >
@@ -386,7 +456,9 @@ export const AtlasNavbar: React.FC = () => {
               <Link
                 to="/planner"
                 onMouseEnter={scheduleCloseAtlasPanel}
+                onFocus={scheduleCloseAtlasPanel}
                 onClick={() => triggerTactileFeedback('light')}
+                aria-current={location.pathname.startsWith('/planner') ? 'page' : undefined}
                 className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] ${location.pathname.startsWith('/planner') ? 'cc-nav-active' : ''}`}
               >
                 <span>Studio</span>
@@ -395,7 +467,9 @@ export const AtlasNavbar: React.FC = () => {
               <Link
                 to="/magazine"
                 onMouseEnter={scheduleCloseAtlasPanel}
+                onFocus={scheduleCloseAtlasPanel}
                 onClick={() => triggerTactileFeedback('light')}
+                aria-current={location.pathname.startsWith('/magazine') ? 'page' : undefined}
                 className={`cc-slot-link font-mono-tech text-[11px] uppercase tracking-[0.15em] ${location.pathname.startsWith('/magazine') ? 'cc-nav-active' : ''}`}
               >
                 <span>Journal</span>
@@ -664,10 +738,13 @@ export const AtlasNavbar: React.FC = () => {
 
       {/* Full-Screen Architectural Index Drawer */}
       <div
+        id="global-navigation-index"
         aria-hidden={!drawerOpen}
         inert={!drawerOpen ? true : undefined}
-        className={`fixed inset-0 z-55 bg-[#0E1318] text-[#F4F0E8] transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto ${
-          drawerOpen ? 'translate-y-0 pointer-events-auto' : '-translate-y-full pointer-events-none'
+        role="navigation"
+        aria-label="Global navigation index"
+        className={`mte-nav-index fixed inset-0 z-55 bg-[#0E1318] text-[#F4F0E8] transition-[transform,opacity] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto ${
+          drawerOpen ? 'mte-nav-index-open translate-y-0 opacity-100 pointer-events-auto' : '-translate-y-full opacity-0 pointer-events-none'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 pt-24 pb-24 min-h-screen flex flex-col justify-between">
@@ -675,20 +752,24 @@ export const AtlasNavbar: React.FC = () => {
             <div className="lg:col-span-7 flex flex-col">
               <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#F4F0E8]/14 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A]">
                 <span>Index · 01 — 07</span>
-                <span>Cloudline &amp; Cedar · IXB Desk</span>
+                <span className="hidden sm:inline">Cloudline &amp; Cedar · IXB Desk</span>
               </div>
 
               <div className="flex flex-col divide-y divide-[#F4F0E8]/10" onMouseLeave={() => setHoveredIdx(null)}>
                 {DRAWER_ITEMS.map((item, idx) => {
                   const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
-                  const isActive = location.pathname === item.path;
+                  const isActive = location.pathname === item.path || (item.path !== '/' && location.pathname.startsWith(`${item.path}/`));
                   return (
                     <Link
                       key={item.path}
                       to={item.path}
+                      style={{ '--nav-order': idx } as React.CSSProperties}
                       onMouseEnter={() => setHoveredIdx(idx)}
+                      onTouchStart={() => setHoveredIdx(idx)}
+                      onFocus={() => setHoveredIdx(idx)}
                       onClick={() => setDrawerOpen(false)}
-                      className={`group py-4 sm:py-5 flex items-center justify-between gap-4 transition-opacity duration-300 ${
+                      aria-current={isActive || (item.path !== '/' && location.pathname.startsWith(`${item.path}/`)) ? 'page' : undefined}
+                      className={`mte-nav-entry group py-4 sm:py-5 flex items-center justify-between gap-4 transition-opacity duration-300 ${
                         isDimmed ? 'opacity-35' : 'opacity-100'
                       }`}
                     >
@@ -748,7 +829,7 @@ export const AtlasNavbar: React.FC = () => {
                   key={activePreview.previewImage}
                   src={activePreview.previewImage}
                   alt={activePreview.previewBadge}
-                  className="w-full h-full object-cover"
+                  className="mte-nav-preview w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-black/25" />
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">

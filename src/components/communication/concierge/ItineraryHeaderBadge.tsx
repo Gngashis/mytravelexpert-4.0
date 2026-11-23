@@ -19,16 +19,16 @@ export const ItineraryHeaderBadge: React.FC<ItineraryHeaderBadgeProps> = ({
   onToggleExpand
 }) => {
   return (
-    <div className="rounded-xl border border-[#0D7A6F]/20 bg-gradient-to-br from-[#0F2922] via-[#12382E] to-[#0A1F19] text-[#FBF9F4] p-3.5 shadow-md">
+    <div className="rounded-xl border border-[#B88B4A]/35 bg-gradient-to-br from-[#10231d] via-[#18342a] to-[#0c1915] p-3.5 text-[#FAF8F3] shadow-md">
       {/* Top Badges */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-[#0D7A6F]/40 text-emerald-300 border border-[#0D7A6F]/50">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#B88B4A]/45 bg-[#B88B4A]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#e4c894]">
             <Sparkles className="w-3 h-3 text-[#D96B27]" />
             Recommended Itinerary
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-mono-tech bg-sky-900/40 text-sky-200 border border-sky-500/30">
-            <Calendar className="w-3 h-3 text-sky-400" />
+          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/8 px-2.5 py-0.5 text-[10.5px] font-mono-tech text-white/85">
+            <Calendar className="w-3 h-3 text-[#d6b77d]" />
             {durationLabel}
           </span>
         </div>
@@ -36,7 +36,7 @@ export const ItineraryHeaderBadge: React.FC<ItineraryHeaderBadgeProps> = ({
         <button
           type="button"
           onClick={onToggleExpand}
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono-tech text-[#FBF9F4]/80 hover:text-white bg-white/10 hover:bg-white/15 transition cursor-pointer"
+          className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-white/15 bg-white/8 px-2.5 py-1 text-[11px] font-mono-tech text-[#FAF8F3]/80 transition hover:border-[#B88B4A]/55 hover:bg-white/15 hover:text-white cursor-pointer"
         >
           <span>{isExpanded ? 'Compact View' : 'Full Photos'}</span>
           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -44,22 +44,22 @@ export const ItineraryHeaderBadge: React.FC<ItineraryHeaderBadgeProps> = ({
       </div>
 
       {/* Main Title */}
-      <h3 className="font-serif-display font-bold text-base sm:text-lg text-[#FBF9F4] leading-snug tracking-tight mb-1.5">
+      <h3 className="mb-1.5 font-serif-display text-base font-medium leading-snug tracking-tight text-[#FAF8F3] sm:text-lg">
         {title}
       </h3>
 
       {/* Route & Stay Plan */}
-      <div className="space-y-1 text-[12px] text-[#FBF9F4]/85">
+      <div className="space-y-1 text-[12px] text-[#FAF8F3]/85">
         <div className="flex items-start gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-[#D96B27] shrink-0 mt-0.5" />
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d6b77d]" />
           <span className="font-mono-tech leading-snug">
-            <strong className="text-white font-semibold">Route:</strong> {routeSummary}
+            <strong className="font-semibold text-white">Route:</strong> {routeSummary}
           </span>
         </div>
 
         {nightsDistribution && (
           <div className="flex items-start gap-1.5">
-            <Bed className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+            <Bed className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d6b77d]" />
             <span className="font-mono-tech leading-snug">
               <strong className="text-white font-semibold">Hotel Stay Plan:</strong> {nightsDistribution}
             </span>

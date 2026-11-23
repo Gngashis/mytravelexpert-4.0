@@ -37,7 +37,7 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
   };
 
   return (
-    <div className="my-3 rounded-2xl border border-[#0D7A6F]/25 bg-[#FBF9F4] shadow-md overflow-hidden text-[#0F2922] font-sans">
+    <div className="mte-concierge-itinerary my-3 overflow-hidden rounded-2xl border border-[#B88B4A]/30 bg-[#FAF8F3] font-sans text-[#162620] shadow-[0_18px_50px_rgba(22,38,32,.13)]">
       {/* 1. Header with Badges, Title, Route & Toggle */}
       <ItineraryHeaderBadge
         title={data.title}
@@ -92,12 +92,12 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
       </div>
 
       {/* 5. Sticky/Anchored Action Toolbar */}
-      <div className="p-3 bg-white border-t border-[#0F2922]/10 flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#162620]/10 bg-white p-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handleStudioClick}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0D7A6F]/10 hover:bg-[#0D7A6F]/20 text-[#0D7A6F] text-xs font-semibold transition cursor-pointer"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#162620] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#23483b] cursor-pointer"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Open in Travel Studio</span>
@@ -115,7 +115,7 @@ export const ItineraryCardView: React.FC<ItineraryCardViewProps> = ({
         <button
           type="button"
           onClick={handleWhatsAppClick}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0D7A6F] hover:bg-[#095950] text-white text-xs font-bold transition shadow-xs cursor-pointer"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#B88B4A] px-3.5 py-1.5 text-xs font-bold text-[#162620] transition hover:bg-[#c99a55] shadow-xs cursor-pointer"
         >
           <MessageSquare className="w-3.5 h-3.5 text-emerald-200" />
           <span>Enquire on WhatsApp</span>

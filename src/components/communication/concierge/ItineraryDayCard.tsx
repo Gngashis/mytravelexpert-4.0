@@ -12,7 +12,7 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
   const isExpanded = isExpandedMode || isSelfExpanded;
 
   return (
-    <div className="rounded-xl border border-[#0F2922]/12 bg-white shadow-xs overflow-hidden transition-all duration-200 hover:border-[#0D7A6F]/40 hover:shadow-sm">
+    <div className="rounded-xl border border-[#162620]/10 bg-white shadow-xs overflow-hidden transition-all duration-300 hover:border-[#B88B4A]/45 hover:shadow-[0_10px_28px_rgba(22,38,32,.09)]">
       {/* ------------------------------------------------------------- */}
       {/* 1. EXPANDED VIEW: Prominent 16:9 Hero Photograph & Deep Info  */}
       {/* ------------------------------------------------------------- */}
@@ -27,13 +27,13 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             {/* Day Number Badge */}
-            <div className="absolute top-2 left-2 bg-[#0F2922]/90 backdrop-blur-xs text-[#FBF9F4] text-[11px] font-bold font-mono-tech px-2.5 py-0.5 rounded-full border border-white/20 shadow-sm">
+              <div className="absolute top-2 left-2 bg-[#10231d]/90 backdrop-blur-xs text-[#FAF8F3] text-[11px] font-bold font-mono-tech px-2.5 py-0.5 rounded-full border border-white/20 shadow-sm">
               Day {day.day}
             </div>
 
             {/* Archive Label */}
-            <div className="absolute top-2 right-2 bg-emerald-950/80 backdrop-blur-xs text-emerald-300 text-[9px] font-mono-tech px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
-              <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />
+            <div className="absolute top-2 right-2 bg-[#10231d]/80 backdrop-blur-xs text-[#f0dbb3] text-[9px] font-mono-tech px-2 py-0.5 rounded-full border border-[#B88B4A]/35 flex items-center gap-1">
+              <CheckCircle2 className="w-2.5 h-2.5 text-[#d6b77d]" />
               <span>Authentic Archive</span>
             </div>
 
@@ -49,17 +49,17 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
           {/* Title & Pacing Header */}
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h4 className="font-serif-display font-bold text-[15px] sm:text-base text-[#0F2922] leading-snug">
+              <h4 className="font-serif-display font-medium text-[15px] sm:text-base text-[#162620] leading-snug">
                 {day.title}
               </h4>
-              <p className="text-xs text-[#0F2922]/70 mt-0.5 leading-relaxed">
+              <p className="text-xs text-[#162620]/70 mt-0.5 leading-relaxed">
                 {day.summary}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsSelfExpanded(!isSelfExpanded)}
-              className="text-[#0D7A6F] hover:text-[#095950] p-1 shrink-0 cursor-pointer"
+              className="text-[#9a7946] hover:text-[#162620] p-2 shrink-0 cursor-pointer"
               aria-label="Toggle day detail"
               aria-expanded={isExpanded}
             >
@@ -69,7 +69,7 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
 
           {/* Daily Highlights List */}
           {day.highlights && day.highlights.length > 0 && (
-            <ul className="space-y-1.5 pl-3 border-l-2 border-[#0D7A6F]/30 text-[12.5px] text-[#0F2922]/85">
+            <ul className="space-y-1.5 pl-3 border-l-2 border-[#B88B4A]/50 text-[12.5px] text-[#162620]/85">
               {day.highlights.map((h, i) => (
                 <li key={`h-${day.day}-${i}`} className="leading-snug">
                   • {h}
@@ -79,13 +79,13 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
           )}
 
           {/* Meals & Stays Chips */}
-          <div className="pt-2 border-t border-[#0F2922]/10 space-y-1.5 text-[11.5px]">
+          <div className="pt-2 border-t border-[#162620]/10 space-y-1.5 text-[11.5px]">
             {day.meals && (
-              <div className="flex items-start gap-1.5 text-[#0F2922]/80 bg-[#FBF9F4] p-2 rounded-lg border border-[#0F2922]/10">
+              <div className="flex items-start gap-1.5 text-[#162620]/80 bg-[#FAF8F3] p-2 rounded-lg border border-[#162620]/10">
                 <Utensils className="w-3.5 h-3.5 text-[#D96B27] shrink-0 mt-0.5" />
                 <div className="space-y-0.5 leading-tight">
-                  <span className="font-semibold text-[#0F2922]">Meal Recommendations:</span>
-                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[#0F2922]/70">
+                  <span className="font-semibold text-[#162620]">Meal Recommendations:</span>
+                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[#162620]/70">
                     {day.meals.breakfast && <span>🍳 {day.meals.breakfast}</span>}
                     {day.meals.lunch && <span>🍱 {day.meals.lunch}</span>}
                     {day.meals.dinner && <span>🍲 {day.meals.dinner}</span>}
@@ -147,14 +147,14 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day, isExpan
               <button
                 type="button"
                 onClick={() => setIsSelfExpanded(true)}
-                className="text-left font-serif-display font-bold text-[13.5px] sm:text-[14.5px] text-[#0F2922] leading-snug truncate cursor-pointer hover:text-[#0D7A6F] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A]"
+                className="text-left font-serif-display font-bold text-[13.5px] sm:text-[14.5px] text-[#162620] leading-snug truncate cursor-pointer hover:text-[#9a7946] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A]"
               >
                 Day {day.day}: {day.title.replace(/^Day\s*\d+\s*[:–—–-]\s*/i, '')}
               </button>
               <button
                 type="button"
                 onClick={() => setIsSelfExpanded(true)}
-                className="text-[#0D7A6F] hover:text-[#095950] p-0.5 shrink-0 cursor-pointer"
+                className="text-[#9a7946] hover:text-[#162620] p-2 shrink-0 cursor-pointer"
                 title="Expand day details"
                 aria-expanded={isExpanded}
               >

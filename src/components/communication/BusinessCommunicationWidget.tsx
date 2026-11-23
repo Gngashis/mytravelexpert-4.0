@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   MessageSquare,
   Mail,
@@ -13,7 +13,8 @@ import {
   Compass,
   Download,
   Eye,
-  Maximize2
+  Maximize2,
+  Minus
 } from 'lucide-react';
 import {
   buildDirectWhatsAppUrl,
@@ -54,6 +55,32 @@ interface ChatMessage {
 }
 
 const SESSION_STORAGE_KEY = 'mte_concierge_session_v1';
+const CONCIERGE_PATHWAYS = [
+  {
+    title: 'Sikkim & Darjeeling',
+    note: 'Tea country · mountain light',
+    image: '/images/himalayas/darjeeling_kanchenjunga_view.jpg',
+    prompt: 'Help me plan a 5-day Sikkim and Darjeeling journey with a relaxed pace.'
+  },
+  {
+    title: 'North Sikkim',
+    note: 'Lachung · alpine valleys',
+    image: '/images/himalayas/lachung.jpg',
+    prompt: 'Show me a North Sikkim route with Lachung and Yumthang Valley.'
+  },
+  {
+    title: 'Bhutan',
+    note: 'Dzongs · heritage roads',
+    image: '/images/himalayas/punakha.jpg',
+    prompt: 'Help me shape a Bhutan heritage journey and explain what needs desk confirmation.'
+  },
+  {
+    title: 'Old Silk Route',
+    note: 'Zuluk · high passes',
+    image: '/images/himalayas/zuluk.jpg',
+    prompt: 'Plan an Old Silk Route journey around Zuluk and the 32 hairpin bends.'
+  }
+];
 
 const DEFAULT_WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome-1',
@@ -91,12 +118,13 @@ const loadInitialSession = (): { messages: ChatMessage[]; tripContext: Concierge
 export const BusinessCommunicationWidget: React.FC = () => {
   const initialSession = loadInitialSession();
   const [isOpen, setIsOpen] = useState(false);
+  const [isLeaving, setIsLeaving] = useState(false);
   const [activeTab, setActiveTab] = useState<'chat' | 'whatsapp' | 'email'>('chat');
   const [messages, setMessages] = useState<ChatMessage[]>(initialSession.messages);
   const [inputMessage, setInputMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [currentTripContext, setCurrentTripContext] = useState<ConciergeTripContext>(initialSession.tripContext);
-  const [, setIsOfflineEngine] = useState(false);
+  const [isOfflineEngine, setIsOfflineEngine] = useState(false);
   const [selectedModalMedia, setSelectedModalMedia] = useState<ConciergeMediaItem | null>(null);
 
   // Quick WhatsApp enquiry form state
@@ -117,6 +145,17 @@ export const BusinessCommunicationWidget: React.FC = () => {
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const closeWidget = useCallback(() => {
+    setIsOpen(false);
+    setIsLeaving(true);
+    if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => {
+      setIsLeaving(false);
+      closeTimerRef.current = null;
+    }, 240);
+  }, []);
 
   // Synchronize session storage on message or tripContext changes
   useEffect(() => {
@@ -168,7 +207,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
         if (selectedModalMedia) {
           setSelectedModalMedia(null);
         } else if (isOpen) {
-          setIsOpen(false);
+          closeWidget();
         }
       }
       if (e.key === 'Tab' && isOpen && !selectedModalMedia && dialogRef.current) {
@@ -189,6 +228,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
     };
     const handleOpenConcierge = (e: Event) => {
       const detail = (e as CustomEvent<{ tab?: 'chat' | 'whatsapp' | 'email'; prompt?: string }>).detail;
+      setIsLeaving(false);
       setIsOpen(true);
       if (detail?.tab) setActiveTab(detail.tab);
       else setActiveTab('chat');
@@ -203,9 +243,15 @@ export const BusinessCommunicationWidget: React.FC = () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('mte-open-concierge', handleOpenConcierge);
     };
-  }, [isOpen, selectedModalMedia]);
+  }, [isOpen, selectedModalMedia, closeWidget]);
 
-  const toggleWidget = () => setIsOpen((prev) => !prev);
+  const toggleWidget = () => {
+    if (isOpen) closeWidget();
+    else {
+      setIsLeaving(false);
+      setIsOpen(true);
+    }
+  };
 
   const clearChat = () => {
     const resetMsg: ChatMessage = {
@@ -454,12 +500,19 @@ export const BusinessCommunicationWidget: React.FC = () => {
     <>
       <style>{`
         @keyframes mteConciergeFade { from { opacity: 0 } to { opacity: 1 } }
-        @keyframes mteConciergeRise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: translateY(0) } }
-        .mte-concierge-backdrop { animation: mteConciergeFade .18s ease-out both; }
-        .mte-concierge-dialog { animation: mteConciergeRise .24s cubic-bezier(.2,.8,.2,1) both; }
-        .mte-concierge-message { animation: mteConciergeRise .2s ease-out both; }
+        @keyframes mteConciergeRise { from { opacity: 0; transform: translate3d(0,18px,0) scale(.985) } to { opacity: 1; transform: translate3d(0,0,0) scale(1) } }
+        @keyframes mteConciergeFadeOut { to { opacity: 0 } }
+        @keyframes mteConciergeDrop { to { opacity: 0; transform: translate3d(0,14px,0) scale(.985) } }
+        .mte-concierge-backdrop { animation: mteConciergeFade .22s ease-out both; }
+        .mte-concierge-dialog { animation: mteConciergeRise .36s cubic-bezier(.2,.8,.2,1) both; }
+        .mte-concierge-backdrop.mte-concierge-leaving { animation: mteConciergeFadeOut .22s ease-in both; pointer-events: none; }
+        .mte-concierge-dialog.mte-concierge-dialog-leaving { animation: mteConciergeDrop .22s ease-in both; }
+        .mte-concierge-message { animation: mteConciergeRise .32s cubic-bezier(.2,.8,.2,1) both; }
+        .mte-concierge-composer:focus-within { box-shadow: 0 0 0 3px rgba(184,139,74,.14), 0 12px 30px rgba(22,38,32,.08); border-color: rgba(184,139,74,.8); }
+        .mte-concierge-composer { transition: box-shadow .24s ease, border-color .24s ease; }
         @media (prefers-reduced-motion: reduce) {
           .mte-concierge-backdrop, .mte-concierge-dialog, .mte-concierge-message { animation: none !important; }
+          .mte-concierge-backdrop.mte-concierge-leaving { display: none !important; }
         }
       `}</style>
       {/* Floating Mountain Desk AI Concierge Trigger */}
@@ -491,14 +544,15 @@ export const BusinessCommunicationWidget: React.FC = () => {
       </div>
 
       {/* Mountain Desk AI Concierge Drawer (Cloudline & Cedar) */}
-      {isOpen && (
-        <div className="mte-concierge-backdrop fixed inset-0 z-[80] flex items-end justify-end bg-[#07110e]/55 backdrop-blur-[3px] sm:p-4 lg:p-5">
+      {(isOpen || isLeaving) && (
+        <div className={`mte-concierge-backdrop fixed inset-0 z-[80] flex items-end justify-end bg-[#07110e]/55 backdrop-blur-[3px] sm:p-4 lg:p-5 ${isLeaving ? 'mte-concierge-leaving' : ''}`}>
         <section
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="concierge-heading"
-          className="mte-concierge-dialog relative w-full h-[100dvh] sm:h-[min(800px,calc(100dvh-2rem))] sm:w-[min(560px,calc(100vw-2rem))] bg-[#f7f4ed] sm:rounded-[26px] shadow-[0_28px_100px_rgba(7,17,14,.55)] border border-[#B88B4A]/45 flex flex-col overflow-hidden font-sans"
+          inert={isLeaving ? true : undefined}
+          className={`mte-concierge-dialog relative w-full h-[100dvh] sm:h-[min(800px,calc(100dvh-2rem))] sm:w-[min(560px,calc(100vw-2rem))] bg-[#f7f4ed] sm:rounded-[26px] shadow-[0_28px_100px_rgba(7,17,14,.55)] border border-[#B88B4A]/45 flex flex-col overflow-hidden font-sans ${isLeaving ? 'mte-concierge-dialog-leaving' : ''}`}
         >
           {/* Header */}
           <header className="relative isolate px-4 pt-4 pb-3 sm:px-5 sm:pt-5 bg-[#10231d] text-[#FAF8F3] border-b border-[#B88B4A]/35 shrink-0 overflow-hidden">
@@ -542,6 +596,15 @@ export const BusinessCommunicationWidget: React.FC = () => {
                 )}
                 <button
                   type="button"
+                  onClick={closeWidget}
+                  aria-label="Minimize communication desk"
+                  title="Minimize"
+                  className="min-w-[40px] min-h-[44px] rounded-lg text-[#FAF8F3]/70 hover:text-[#FAF8F3] hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
                   onClick={toggleWidget}
                   aria-label="Close desk dialog"
                   className="min-w-[44px] min-h-[44px] p-2 rounded-lg text-[#FAF8F3]/70 hover:text-[#FAF8F3] hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
@@ -561,10 +624,12 @@ export const BusinessCommunicationWidget: React.FC = () => {
             )}
 
             {/* Tab Navigation */}
-            <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-white/10 text-xs sm:text-sm font-mono">
+            <div role="tablist" aria-label="Ways to reach the Mountain Desk" className="flex items-center gap-1.5 mt-3 pt-2 border-t border-white/10 text-xs sm:text-sm font-mono">
               <button
                 type="button"
                 onClick={() => setActiveTab('chat')}
+                role="tab"
+                aria-selected={activeTab === 'chat'}
                 className={`flex-1 py-2 px-2.5 rounded-lg text-center transition cursor-pointer font-medium ${
                   activeTab === 'chat'
                     ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-xs'
@@ -576,6 +641,8 @@ export const BusinessCommunicationWidget: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('whatsapp')}
+                role="tab"
+                aria-selected={activeTab === 'whatsapp'}
                 className={`flex-1 py-2 px-2.5 rounded-lg text-center transition cursor-pointer font-medium ${
                   activeTab === 'whatsapp'
                     ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-xs'
@@ -587,6 +654,8 @@ export const BusinessCommunicationWidget: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('email')}
+                role="tab"
+                aria-selected={activeTab === 'email'}
                 className={`flex-1 py-2 px-2.5 rounded-lg text-center transition cursor-pointer font-medium ${
                   activeTab === 'email'
                     ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-xs'
@@ -601,6 +670,11 @@ export const BusinessCommunicationWidget: React.FC = () => {
           {/* TAB 1: AI Chat Assistant */}
           {activeTab === 'chat' && (
             <div className="flex-1 flex flex-col justify-between overflow-hidden bg-[#FAF8F3]">
+              {isOfflineEngine && (
+                <div role="status" className="mx-4 mt-3 sm:mx-5 rounded-xl border border-[#B88B4A]/35 bg-[#B88B4A]/10 px-3 py-2 text-xs text-[#162620]">
+                  Live desk connection is unavailable. Showing local travel guidance; confirm current details with the Bagdogra team.
+                </div>
+              )}
               {/* Message History */}
               <div
                 ref={chatScrollRef}
@@ -611,9 +685,10 @@ export const BusinessCommunicationWidget: React.FC = () => {
                 aria-label="Concierge conversation"
                 className="flex-1 px-4 py-5 sm:px-5 overflow-y-auto space-y-4 scroll-smooth"
               >
-                {messages.map((m) => (
+                {messages.map((m, messageIndex) => (
                   <div
                     key={m.id}
+                    style={{ animationDelay: `${Math.min(messageIndex, 5) * 35}ms` }}
                     className={`mte-concierge-message flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
                   >
                     {m.sender === 'assistant' && (
@@ -624,8 +699,8 @@ export const BusinessCommunicationWidget: React.FC = () => {
                     <div
                       className={`max-w-[94%] sm:max-w-[90%] rounded-[20px] p-4 sm:p-[18px] text-[15px] sm:text-[15.5px] leading-[1.7] ${
                         m.sender === 'user'
-                          ? 'bg-[#19352c] text-[#FAF8F3] rounded-br-[5px] shadow-[0_8px_24px_rgba(18,47,38,.13)]'
-                          : 'bg-white/90 text-[#162620] border border-[#162620]/[.08] rounded-bl-[5px] shadow-[0_8px_24px_rgba(18,47,38,.055)]'
+                          ? 'bg-gradient-to-br from-[#23483b] to-[#142b23] text-[#FAF8F3] rounded-br-[5px] shadow-[0_12px_32px_rgba(18,47,38,.18)]'
+                          : 'bg-white text-[#162620] border border-[#162620]/[.08] border-l-2 border-l-[#B88B4A] rounded-bl-[5px] shadow-[0_10px_28px_rgba(18,47,38,.065)]'
                       }`}
                     >
                       {/* 1. Concise Rich-Text Narrative */}
@@ -753,8 +828,10 @@ export const BusinessCommunicationWidget: React.FC = () => {
                           </div>
 
                           {/* Image Display */}
-                          <div
-                            className="relative overflow-hidden cursor-pointer bg-slate-900 group"
+                          <button
+                            type="button"
+                            aria-label={`View ${m.media.destinationName} image fullscreen`}
+                            className="relative block w-full overflow-hidden cursor-pointer bg-slate-900 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B88B4A]"
                             onClick={() => setSelectedModalMedia(m.media || null)}
                           >
                             <img
@@ -763,13 +840,13 @@ export const BusinessCommunicationWidget: React.FC = () => {
                               loading="lazy"
                               className="w-full h-auto max-h-48 object-cover transition-transform duration-300 group-hover:scale-102"
                             />
-                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold">
+                            <span className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold">
                               <Maximize2 className="w-3.5 h-3.5" /> Fullscreen
-                            </div>
-                            <div className="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-xs text-white text-[9px] px-1.5 py-0.5 rounded font-mono">
+                            </span>
+                            <span className="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-xs text-white text-[9px] px-1.5 py-0.5 rounded font-mono">
                               {m.media.destinationName}
-                            </div>
-                          </div>
+                            </span>
+                          </button>
 
                           {/* Truthful Attribution & Disclaimer Banner */}
                           <div className="px-2.5 py-1.5 bg-[#FAF8F3] border-t border-[#162620]/10 text-[9.5px] text-[#162620]/80 leading-tight">
@@ -828,6 +905,36 @@ export const BusinessCommunicationWidget: React.FC = () => {
                   </div>
                 ))}
 
+                {messages.length === 1 && !isTyping && (
+                  <section aria-label="Explore a Himalayan journey" className="mte-concierge-pathways -mx-1">
+                    <div className="flex items-end justify-between gap-3 px-1 mb-2.5">
+                      <div>
+                        <p className="font-mono text-[9px] uppercase tracking-[.2em] text-[#9a7946]">A good place to begin</p>
+                        <h3 className="mt-0.5 font-serif text-lg text-[#162620]">Choose your first horizon</h3>
+                      </div>
+                      <span className="pb-1 text-[10px] font-mono text-[#162620]/55">Swipe to explore</span>
+                    </div>
+                    <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory scroll-px-1 px-1 pb-2">
+                      {CONCIERGE_PATHWAYS.map((pathway) => (
+                        <button
+                          key={pathway.title}
+                          type="button"
+                          onClick={() => handleSendMessage(undefined, pathway.prompt)}
+                          className="mte-concierge-pathway group relative isolate min-h-[144px] w-[72%] max-w-[238px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#B88B4A]/30 text-left shadow-[0_8px_24px_rgba(22,38,32,.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A]"
+                        >
+                          <img src={pathway.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                          <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b1713]/95 via-[#0b1713]/28 to-transparent" />
+                          <span className="absolute right-3 top-3 rounded-full border border-white/35 bg-[#10231d]/55 px-2 py-1 font-mono text-[8px] uppercase tracking-wider text-white backdrop-blur-sm">Explore</span>
+                          <span className="absolute inset-x-3 bottom-3">
+                            <span className="block font-serif text-xl leading-tight text-white">{pathway.title}</span>
+                            <span className="mt-1 block text-[10px] tracking-wide text-white/78">{pathway.note}</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
                 {isTyping && (
                   <div role="status" aria-label="Aria is composing a response" className="flex items-center gap-2 p-3.5 rounded-2xl rounded-bl-[5px] bg-white border border-[#162620]/10 w-fit text-[#66766f] shadow-xs">
                     <span className="w-2 h-2 rounded-full bg-[#B88B4A] animate-bounce" />
@@ -873,7 +980,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
                     placeholder="Ask about a route, permit or journey…"
-                    className="flex-1 min-h-[50px] rounded-2xl border border-[#162620]/15 px-4 text-sm sm:text-base text-[#162620] bg-[#f7f4ed] placeholder:text-sm sm:placeholder:text-base placeholder:text-[#162620]/55 focus:outline-none focus:ring-2 focus:ring-[#B88B4A] focus:border-transparent"
+                    className="mte-concierge-composer flex-1 min-h-[50px] rounded-2xl border border-[#162620]/15 px-4 text-sm sm:text-base text-[#162620] bg-[#f7f4ed] placeholder:text-sm sm:placeholder:text-base placeholder:text-[#162620]/55 focus:outline-none focus:ring-2 focus:ring-[#B88B4A] focus:border-transparent"
                   />
                   <button
                     type="submit"

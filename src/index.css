@@ -147,6 +147,46 @@ body {
   transform: translateY(-3px);
 }
 
+.mte-studio-day {
+  transform-origin: center top;
+  transition: border-color .3s ease, box-shadow .35s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.mte-studio-day:focus-within { border-color: rgba(184,139,74,.55); }
+.mte-studio-day-content { animation: mte-studio-expand .32s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes mte-studio-expand {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mte-studio-day-content[hidden] { display: none; }
+.mte-studio-destination {
+  transform: translateZ(0);
+  -webkit-tap-highlight-color: transparent;
+}
+.mte-studio-destination:active { transform: scale(.985); }
+.mte-route-stops { scrollbar-width: thin; scrollbar-color: rgba(214,183,125,.42) transparent; }
+.mte-route-stop:last-child { flex: 0 0 116px; }
+.mte-route-ribbon { isolation: isolate; }
+.mte-route-connector { transform-origin: left center; }
+@media (prefers-reduced-motion: reduce) {
+  .mte-studio-day-content, .mte-studio-day, .mte-studio-destination {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.mte-concierge-pathways { animation: mte-pathways-arrive .38s cubic-bezier(.2,.8,.2,1) both; }
+.mte-concierge-pathways > div:last-child { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.mte-concierge-pathways > div:last-child::-webkit-scrollbar { display: none; }
+.mte-concierge-pathway { -webkit-tap-highlight-color: transparent; }
+.mte-concierge-pathway:active { transform: scale(.98); }
+@keyframes mte-pathways-arrive {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mte-concierge-pathways, .mte-concierge-pathway { animation: none !important; transition-duration: .01ms !important; }
+}
+
 .cc-index-numeral {
   font-family: var(--font-serif);
   font-style: italic;
@@ -335,6 +375,52 @@ body {
     transform var(--atlas-morph) var(--atlas-ease),
     filter 0.38s ease 0.04s,
     visibility 0s;
+}
+
+/* Wave 10D navigation: a quiet spatial reveal with a reduced-motion path. */
+.mte-nav-index {
+  transition: transform 600ms cubic-bezier(.16,1,.3,1), opacity 420ms ease;
+}
+.mte-nav-index-open .mte-nav-entry {
+  animation: mte-nav-arrive 520ms cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: calc(var(--nav-order, 0) * 42ms);
+}
+.mte-nav-preview { animation: mte-nav-preview-arrive 580ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes mte-nav-preview-arrive {
+  from { opacity: .25; transform: scale(1.04); filter: saturate(.65) blur(2px); }
+  to { opacity: 1; transform: scale(1); filter: saturate(1) blur(0); }
+}
+@keyframes mte-nav-arrive {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.atlas-dd.open {
+  box-shadow: 0 36px 90px -30px rgba(0,0,0,.82), 0 0 0 1px rgba(184,139,74,.06);
+}
+.atlas-d-img {
+  transition: opacity 360ms ease, transform 900ms cubic-bezier(.2,.8,.2,1), filter 500ms ease;
+  filter: saturate(.82);
+}
+.atlas-d-img.is-active {
+  transform: scale(1.035);
+  filter: saturate(1);
+}
+.cc-slot-link:focus-visible,
+.cc-slot-link:focus-visible > span {
+  outline: none;
+}
+.cc-slot-link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -5px -7px;
+  border: 1px solid var(--accent-brass);
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mte-nav-index, .mte-nav-index-open .mte-nav-entry, .mte-nav-preview { animation: none !important; }
+  .mte-nav-index, .atlas-dd, .atlas-panel, .atlas-d-img, .cc-slot-link > span {
+    transition-duration: .01ms !important;
+  }
 }
 .atlas-d-media {
   position: relative;
