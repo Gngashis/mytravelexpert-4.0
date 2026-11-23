@@ -297,14 +297,18 @@ export const AtlasNavbar: React.FC = () => {
       <header
         id="atlas-navbar"
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-60 transition-all duration-450 ${
+        className={`fixed z-60 transition-all duration-450 ${
           drawerOpen
-            ? 'bg-[#0E1318] text-[#F4F0E8] border-b border-[#F4F0E8]/12 py-3'
-            : useLightBar
-              ? 'bg-[#F4F0E8]/92 text-[#162620] backdrop-blur-xl border-b border-[#162620]/14 py-2.5 shadow-sm'
-              : scrolled || activePanel
-                ? 'bg-[#0E1318]/90 text-[#F4F0E8] backdrop-blur-xl border-b border-[#B88B4A]/25 py-2.5 shadow-lg'
-                : 'bg-gradient-to-b from-[#0E1318]/85 to-transparent text-[#F4F0E8] py-3.5'
+            ? 'top-0 left-0 right-0 bg-[#0E1318] text-[#F4F0E8] border-b border-[#F4F0E8]/12 py-3'
+            : scrolled && !activePanel
+              ? useLightBar
+                ? 'top-2.5 left-3 right-3 sm:left-6 sm:right-6 max-w-[1380px] mx-auto rounded-full bg-[#F4F0E8]/92 text-[#162620] backdrop-blur-xl border border-[#162620]/16 py-2 shadow-[0_18px_48px_rgba(8,12,14,0.14)]'
+                : 'top-2.5 left-3 right-3 sm:left-6 sm:right-6 max-w-[1380px] mx-auto rounded-full bg-[#080C0E]/88 text-[#F4F0E8] backdrop-blur-xl border border-[#B88B4A]/32 py-2 shadow-[0_20px_60px_rgba(0,0,0,0.55)]'
+              : activePanel
+                ? 'top-0 left-0 right-0 bg-[#080C0E]/94 text-[#F4F0E8] backdrop-blur-xl border-b border-[#B88B4A]/28 py-2.5 shadow-lg'
+                : useLightBar
+                  ? 'top-0 left-0 right-0 bg-[#F4F0E8]/92 text-[#162620] backdrop-blur-xl border-b border-[#162620]/14 py-2.5 shadow-sm'
+                  : 'top-0 left-0 right-0 bg-gradient-to-b from-[#080C0E]/88 to-transparent text-[#F4F0E8] py-3.5'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 sm:gap-4 relative w-full">
