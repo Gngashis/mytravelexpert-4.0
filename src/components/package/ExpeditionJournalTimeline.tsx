@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   BedDouble,
   Clock,
@@ -11,7 +11,11 @@ import {
   ChevronUp,
   Camera,
   Car,
-  Sparkles
+  Sparkles,
+  ArrowUpRight,
+  TrendingUp,
+  TrendingDown,
+  Minus
 } from 'lucide-react';
 import { PackageDay } from '../../data/businessData';
 import { ElevationStop } from '../motion/ElevationRibbon';
@@ -38,6 +42,16 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
     );
   };
 
+  const handleExpandAll = () => {
+    triggerTactileFeedback('light');
+    setExpandedDays(days.map((_, i) => i));
+  };
+
+  const handleCollapseAll = () => {
+    triggerTactileFeedback('light');
+    setExpandedDays([]);
+  };
+
   const handleSelectDay = (idx: number, dayNumber: number) => {
     triggerTactileFeedback('light');
     setActiveDayIdx(idx);
@@ -49,6 +63,25 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
+
+  // Calculate altitude deltas between consecutive stages
+  const stageAltitudeDeltas = useMemo(() => {
+    return days.map((_, idx) => {
+      const currentMeters = elevationStops[idx]?.meters || 0;
+      if (idx === 0) {
+        return { delta: 0, text: 'Base Stage' };
+      }
+      const prevMeters = elevationStops[idx - 1]?.meters || 0;
+      const diff = currentMeters - prevMeters;
+      if (Math.abs(diff) < 50) {
+        return { delta: diff, text: 'Level Ridge' };
+      }
+      if (diff > 0) {
+        return { delta: diff, text: `Ascent: +${diff.toLocaleString()} m` };
+      }
+      return { delta: diff, text: `Descent: ${diff.toLocaleString()} m` };
+    });
+  }, [days, elevationStops]);
 
   return (
     <div id="section-itinerary-journal" className="scroll-mt-24 space-y-8">
@@ -66,28 +99,51 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
           </p>
         </div>
 
-        {/* Day Quick Navigation Scrubber */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/14" role="tablist" aria-label="Expedition day stages">
-          {days.map((d, dIdx) => {
-            const isSelected = activeDayIdx === dIdx;
-            return (
-              <button
-                key={`scrub-${d.day}-${dIdx}`}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-label={`Jump to Day ${d.day}: ${d.title}`}
-                onClick={() => handleSelectDay(dIdx, d.day)}
-                className={`cc-tactile-press min-h-[36px] px-3 py-1.5 rounded-full font-mono-tech text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none ${
-                  isSelected
-                    ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
-                    : 'text-[#162620] hover:text-[#C85A32] hover:bg-white'
-                }`}
-              >
-                Day {String(d.day).padStart(2, '0')}
-              </button>
-            );
-          })}
+        {/* Global Expand/Collapse & Scrubber Controls */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1.5 text-xs font-mono-tech">
+            <button
+              type="button"
+              onClick={handleExpandAll}
+              className="cc-tactile-press px-3 py-1.5 rounded-lg bg-white border border-[#162620]/14 hover:border-[#B88B4A] text-[#162620] transition-colors cursor-pointer"
+            >
+              Expand All
+            </button>
+            <button
+              type="button"
+              onClick={handleCollapseAll}
+              className="cc-tactile-press px-3 py-1.5 rounded-lg bg-white border border-[#162620]/14 hover:border-[#B88B4A] text-[#4E5A55] transition-colors cursor-pointer"
+            >
+              Collapse
+            </button>
+          </div>
+
+          <div
+            className="flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#FAF8F3] border border-[#162620]/14"
+            role="tablist"
+            aria-label="Expedition day stages"
+          >
+            {days.map((d, dIdx) => {
+              const isSelected = activeDayIdx === dIdx;
+              return (
+                <button
+                  key={`scrub-${d.day}-${dIdx}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`Jump to Day ${d.day}: ${d.title}`}
+                  onClick={() => handleSelectDay(dIdx, d.day)}
+                  className={`cc-tactile-press min-h-[34px] px-3 py-1 rounded-full font-mono-tech text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none ${
+                    isSelected
+                      ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
+                      : 'text-[#162620] hover:text-[#C85A32] hover:bg-white'
+                  }`}
+                >
+                  D{d.day}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -97,6 +153,7 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
           const isSelected = idx === activeDayIdx;
           const isExpanded = expandedDays.includes(idx);
           const stopElevation = elevationStops[idx]?.elevation || 'Ridge Level';
+          const altitudeDelta = stageAltitudeDeltas[idx];
           const dayBody = day.description || day.details || '';
 
           return (
@@ -111,7 +168,7 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
               className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
                 isSelected
                   ? 'bg-white border-[#B88B4A] shadow-xl ring-1 ring-[#B88B4A]/30'
-                  : 'bg-[#FAF8F3] border-[#162620]/14 hover:bg-white hover:border-[#162620]/25'
+                  : 'bg-[#FAF8F3] border-[#162620]/14 hover:bg-white hover:border-[#162620]/25 shadow-xs'
               }`}
             >
               {/* Day Card Header Bar */}
@@ -127,43 +184,66 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
                     toggleDayExpansion(idx);
                   }
                 }}
-                className="p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4 cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none rounded-t-3xl"
+                className="p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer group focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-start sm:items-center gap-4">
+                  {/* Stage Day Circle */}
                   <div
-                    className={`w-12 h-12 rounded-2xl flex flex-col items-center justify-center font-mono-tech font-bold transition-colors ${
+                    className={`w-12 h-12 rounded-2xl flex flex-col items-center justify-center shrink-0 font-mono-tech transition-colors ${
                       isSelected
-                        ? 'bg-[#C85A32] text-white shadow-md'
-                        : 'bg-[#162620] text-[#F4F0E8]'
+                        ? 'bg-[#162620] text-[#F4F0E8]'
+                        : 'bg-[#162620]/8 text-[#162620] group-hover:bg-[#C85A32] group-hover:text-white'
                     }`}
                   >
-                    <span className="text-[10px] uppercase tracking-wider opacity-80 leading-none">Day</span>
-                    <span className="text-base leading-none mt-0.5">{String(day.day).padStart(2, '0')}</span>
+                    <span className="text-[10px] uppercase tracking-wider font-semibold">Day</span>
+                    <span className="text-lg font-bold leading-none">{String(day.day).padStart(2, '0')}</span>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B88B4A] font-semibold">
-                        Stage {idx + 1} of {days.length}
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-bold">
+                        STAGE 0{day.day}
                       </span>
                       <span className="text-[#162620]/30">·</span>
-                      <span className="font-mono-tech text-[11px] text-[#4E5A55] flex items-center gap-1">
-                        <Mountain className="w-3 h-3 text-[#B88B4A]" />
-                        ~{stopElevation}
+                      <span className="font-mono-tech text-xs text-[#B88B4A] font-semibold flex items-center gap-1">
+                        <Mountain className="w-3.5 h-3.5" />
+                        <span>{stopElevation}</span>
                       </span>
+
+                      {/* Altitude Delta Chip */}
+                      {idx > 0 && (
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase font-semibold ${
+                            altitudeDelta.delta > 0
+                              ? 'bg-[#B88B4A]/15 text-[#B88B4A]'
+                              : altitudeDelta.delta < 0
+                              ? 'bg-[#C85A32]/15 text-[#C85A32]'
+                              : 'bg-black/5 text-[#4E5A55]'
+                          }`}
+                        >
+                          {altitudeDelta.delta > 0 ? (
+                            <TrendingUp className="w-3 h-3" />
+                          ) : altitudeDelta.delta < 0 ? (
+                            <TrendingDown className="w-3 h-3" />
+                          ) : (
+                            <Minus className="w-3 h-3" />
+                          )}
+                          <span>{altitudeDelta.text}</span>
+                        </span>
+                      )}
                     </div>
-                    <h3 className="font-serif-display text-2xl sm:text-3xl text-[#162620] leading-snug">
+
+                    <h3 className="font-serif-display text-xl sm:text-2xl text-[#162620] leading-snug group-hover:text-[#C85A32] transition-colors">
                       {day.title}
                     </h3>
                   </div>
                 </div>
 
-                {/* Right Metadata & Expand Toggle */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
                   {day.stay ? (
-                    <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/12 text-xs font-mono-tech text-[#162620]">
+                    <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#162620]/10 text-xs font-mono-tech text-[#4E5A55]">
                       <BedDouble className="w-3.5 h-3.5 text-[#B88B4A]" />
-                      <span>Stay: {day.stay}</span>
+                      <span className="truncate max-w-[140px]">{day.stay}</span>
                     </div>
                   ) : (
                     <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#B88B4A]/30 text-xs font-mono-tech text-[#162620]">
@@ -171,9 +251,7 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
                     </div>
                   )}
 
-                  <div
-                    className="w-9 h-9 rounded-full bg-white border border-[#162620]/14 flex items-center justify-center text-[#162620] group-hover:border-[#B88B4A] transition-colors"
-                  >
+                  <div className="w-9 h-9 rounded-full bg-white border border-[#162620]/14 flex items-center justify-center text-[#162620] group-hover:border-[#B88B4A] transition-colors">
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </div>
                 </div>

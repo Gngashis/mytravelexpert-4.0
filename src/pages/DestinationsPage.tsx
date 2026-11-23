@@ -15,14 +15,20 @@ import {
   ShieldCheck,
   Calendar,
   Layers,
-  ChevronRight
+  ChevronRight,
+  Eye,
+  Camera,
+  Car,
+  CheckCircle2,
+  PhoneCall
 } from 'lucide-react';
 import {
   DESTINATIONS,
   PACKAGES,
   COMPANY_INFO,
   buildWhatsAppUrl,
-  slugify
+  slugify,
+  DestinationItem
 } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
@@ -35,6 +41,7 @@ import { ElevationRibbon, ElevationStop } from '../components/motion/ElevationRi
 import { DestinationHeroCinematic } from '../components/destination/DestinationHeroCinematic';
 import { TerritoryFieldGuide } from '../components/destination/TerritoryFieldGuide';
 import { SeasonalAcclimatizationMatrix } from '../components/destination/SeasonalAcclimatizationMatrix';
+import { DestinationExpeditionGallery } from '../components/destination/DestinationExpeditionGallery';
 import { MobileExpeditionBar } from '../components/package/MobileExpeditionBar';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -51,6 +58,70 @@ const parseAltitudeMeters = (alt?: string | null): number => {
   if (!match) return 0;
   const num = parseInt(match[1].replace(/,/g, ''), 10);
   return alt.toLowerCase().includes('ft') ? Math.round(num * 0.3048) : num;
+};
+
+// Regional Spotlight Dossier Metadata for Task 1
+interface TerritorySpotlightData {
+  title: string;
+  eyebrow: string;
+  elevationSpan: string;
+  gatewayVector: string;
+  narrative: string;
+  image: string;
+  keyLandmarks: string[];
+}
+
+const TERRITORY_SPOTLIGHTS: Record<TerritoryFilter, TerritorySpotlightData> = {
+  All: {
+    title: 'The Greater Eastern Himalayan Arc',
+    eyebrow: '15 CANONICAL DESTINATIONS · SIKKIM · BENGAL · BHUTAN · NORTHEAST',
+    elevationSpan: '55 M (Brahmaputra) — 5,430 M (Gurudongmar)',
+    gatewayVector: 'Bagdogra Airport (IXB) / NJP Railway Chauffeur Station',
+    narrative:
+      'Traverse five distinct geographical zones spanning sub-Himalayan Dooars terai, mist-shrouded Darjeeling tea ridges, Sikkim’s high alpine passes, and the sacred monastic dzongs of Bhutan.',
+    image: '/images/himalayas/sikkim.jpg',
+    keyLandmarks: ['Tiger Hill (2,590 m)', 'Gurudongmar Lake (5,430 m)', 'Paro Taktsang (3,120 m)', 'Dooars Terai Corridor']
+  },
+  Sikkim: {
+    title: 'State of Sikkim · Sacred Alpine Sanctuary',
+    eyebrow: '6 CANONICAL HUBS · GANGTOK · LACHEN · LACHUNG · PELLING · ZULUK',
+    elevationSpan: '1,650 M (Gangtok) — 5,430 M (Gurudongmar Lake)',
+    gatewayVector: 'Bagdogra (IXB) → Sevoke Corridor → Rangpo PAP Checkpoint',
+    narrative:
+      'North, South, East, and West Sikkim circuits connecting capital monasteries, ancient Silk Route hairpins, high rhododendron sanctuaries, and Himalayan glacial lakes.',
+    image: '/images/himalayas/kanchenjunga_sunrise.jpg',
+    keyLandmarks: ['Nathula Pass (4,310 m)', 'Gurudongmar (5,430 m)', 'Pelling Kanchenjunga Balcony', 'Zuluk 32 Hairpin Loops']
+  },
+  'West Bengal': {
+    title: 'Darjeeling, Kurseong & Kalimpong Ridges',
+    eyebrow: '4 CANONICAL HUBS · TEA ESTATES & HISTORIC RIDGE OBSERVATORIES',
+    elevationSpan: '90 M (Dooars) — 2,590 M (Tiger Hill Summit)',
+    gatewayVector: 'Bagdogra (IXB) → Matigara → Hill Cart Road (NH110)',
+    narrative:
+      'Historic British-era hill stations perched above rolling tea estates, UNESCO Toy Train loops, and dawn viewpoints facing the Everest and Kanchenjunga ranges.',
+    image: '/images/himalayas/darjeeling_tea_garden_view.jpg',
+    keyLandmarks: ['Tiger Hill Dawn (2,590 m)', 'Batasia Loop UNESCO DHR', 'Happy Valley Tea Estate', 'Sumendu Lake Mirik']
+  },
+  Bhutan: {
+    title: 'The Kingdom of Bhutan · Land of the Thunder Dragon',
+    eyebrow: '3 CANONICAL HUBS · THIMPHU · PARO · PUNAKHA',
+    elevationSpan: '1,250 M (Punakha Valley) — 3,120 M (Paro Taktsang)',
+    gatewayVector: 'Bagdogra (IXB) → Phuentsholing Land Gate / Paro (PBH)',
+    narrative:
+      'Preserved Vajrayana Buddhist culture, monumental fortress dzongs, Dochula’s 108 memorial chortens, and the sacred cliff-hanging Tiger’s Nest monastery.',
+    image: '/images/himalayas/bhutan.jpg',
+    keyLandmarks: ['Paro Taktsang (3,120 m)', 'Punakha Dzong Confluence', 'Dochula 108 Chortens (3,100 m)', 'Buddha Dordenma']
+  },
+  Northeast: {
+    title: 'Assam, Meghalaya & Arunachal Frontier',
+    eyebrow: '3 CANONICAL HUBS · BIOLOGICAL CORRIDORS & CLOUDLINE CANYONS',
+    elevationSpan: '55 M (Kaziranga Plain) — 3,048 M (Tawang Monastery)',
+    gatewayVector: 'Guwahati (GAU) Airport & Brahmaputra River Gateway',
+    narrative:
+      'From the one-horned rhinoceros floodplains of Kaziranga and the living root bio-architecture of Meghalaya to high Tibetan Buddhist sanctuaries in Tawang.',
+    image: '/images/wildlife/asian_elephant_dooars_jaldapara.jpg',
+    keyLandmarks: ['Kaziranga Rhino Sanctuary', 'Nohkalikai Falls (340 m)', 'Double Decker Root Bridge', 'Tawang High Monastery']
+  }
 };
 
 export const DestinationsIndexPage: React.FC = () => {
@@ -125,8 +196,11 @@ export const DestinationsIndexPage: React.FC = () => {
     setSavedOnly(false);
   };
 
+  const spotlight = TERRITORY_SPOTLIGHTS[regionFilter];
+
   return (
-    <div className="bg-[#F4F0E8] cc-parchment-grain text-[#162620] min-h-screen pb-24">
+    <div className="bg-[#F4F0E8] cc-parchment-grain text-[#162620] min-h-screen pb-28 max-w-full overflow-x-clip">
+      {/* Cinematic Masthead */}
       <CinematicPageMasthead
         eyebrow="15 Eastern Himalayan Territories · Sikkim · Darjeeling · Bhutan · Dooars · Northeast"
         title={<>Himalayan Hubs &amp; <em className="italic text-[#E9D7B7]">Territories</em></>}
@@ -139,10 +213,10 @@ export const DestinationsIndexPage: React.FC = () => {
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter destinations by territory">
           {[
             { id: 'All', label: 'All 15 Hubs' },
-            { id: 'Sikkim', label: 'Sikkim' },
-            { id: 'West Bengal', label: 'Darjeeling & Bengal' },
-            { id: 'Bhutan', label: 'Kingdom of Bhutan' },
-            { id: 'Northeast', label: 'Northeast' }
+            { id: 'Sikkim', label: 'Sikkim (6)' },
+            { id: 'West Bengal', label: 'Darjeeling & Bengal (4)' },
+            { id: 'Bhutan', label: 'Kingdom of Bhutan (3)' },
+            { id: 'Northeast', label: 'Northeast (3)' }
           ].map((tab) => (
             <button
               key={tab.id}
@@ -162,9 +236,135 @@ export const DestinationsIndexPage: React.FC = () => {
       </CinematicPageMasthead>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        {/* TASK 1: Interactive Territory Expedition Spotlight Stage */}
+        <div className="mt-10 rounded-[28px] overflow-hidden bg-[#0E1318] text-[#F4F0E8] border border-[#B88B4A]/35 shadow-2xl relative">
+          <img
+            src={spotlight.image}
+            alt={spotlight.title}
+            className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none transition-opacity duration-700"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E1318]/95 via-[#0E1318]/80 to-[#0E1318]/60 pointer-events-none" />
 
-        {/* Discovery & Altitude Control Bar */}
-        <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12">
+          <div className="relative z-10 p-6 sm:p-10 lg:p-12 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#162620]/80 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#E9D7B7] font-semibold">
+                {spotlight.eyebrow}
+              </span>
+              <span className="font-mono-tech text-xs text-[#F4F0E8]/70">
+                {filtered.length} Hubs Available in Active Filter
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <div className="lg:col-span-8 space-y-3">
+                <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-light text-[#F4F0E8] leading-tight">
+                  {spotlight.title}
+                </h2>
+                <p className="text-sm sm:text-base text-[#F4F0E8]/85 max-w-2xl leading-relaxed font-light">
+                  {spotlight.narrative}
+                </p>
+
+                {/* Key Landmarks Pills */}
+                <div className="pt-2 flex flex-wrap items-center gap-2">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B88B4A] font-semibold mr-1">
+                    Signature Waypoints:
+                  </span>
+                  {spotlight.keyLandmarks.map((lm) => (
+                    <span
+                      key={lm}
+                      className="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-mono-tech text-[#FAF8F3]"
+                    >
+                      {lm}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 bg-[#162620]/80 backdrop-blur-md p-5 rounded-2xl border border-white/10 space-y-3">
+                <div className="text-xs font-mono-tech space-y-2">
+                  <div className="flex items-center gap-2 text-[#E9D7B7]">
+                    <Mountain className="w-4 h-4 text-[#C85A32] shrink-0" />
+                    <span>Elevation Transect: <strong>{spotlight.elevationSpan}</strong></span>
+                  </div>
+                  <div className="flex items-center gap-2 text-[#F4F0E8]/80">
+                    <Compass className="w-4 h-4 text-[#B88B4A] shrink-0" />
+                    <span className="truncate">Gateway: {spotlight.gatewayVector}</span>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-white/15 flex items-center justify-between gap-3">
+                  <Link
+                    to="/packages"
+                    className="cc-tactile-press text-xs font-mono-tech uppercase font-semibold text-[#B88B4A] hover:text-[#C85A32] transition-colors flex items-center gap-1"
+                  >
+                    <span>View Connected Circuits</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openQuickEnquiry({
+                        type: 'destination',
+                        title: spotlight.title,
+                        subtitle: `${regionFilter} Expedition Arc · ${spotlight.elevationSpan}`,
+                        priceLabel: 'Bespoke Circuit',
+                        defaultDestination: regionFilter === 'All' ? 'Sikkim & Darjeeling' : regionFilter
+                      })
+                    }
+                    className="cc-tactile-press px-4 py-2 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer"
+                  >
+                    Custom Quote
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Fast-Flick Horizontal Highlight Rail */}
+        <div className="md:hidden mt-8 space-y-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="font-mono-tech text-xs uppercase tracking-widest text-[#4E5A55] font-semibold">
+              Fast-Flick Destination Rail
+            </span>
+            <span className="font-mono-tech text-[10px] text-[#4E5A55]/70">Swipe to Browse</span>
+          </div>
+
+          <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2 pt-1 px-1 snap-x snap-mandatory">
+            {filtered.map((d) => (
+              <Link
+                key={`mobile-rail-${d.slug}`}
+                to={`/destinations/${d.slug}`}
+                className="snap-start shrink-0 w-56 rounded-2xl bg-white border border-[#162620]/14 overflow-hidden shadow-xs hover:border-[#B88B4A] transition-all flex flex-col"
+              >
+                <div className="relative h-28 bg-black overflow-hidden">
+                  <img
+                    src={d.image}
+                    alt={d.name}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-[#162620]/80 font-mono-tech text-[10px] text-[#F4F0E8]">
+                    {d.altitude || d.city}
+                  </span>
+                </div>
+                <div className="p-3 flex-1 flex flex-col justify-between">
+                  <h4 className="font-serif-display text-base font-semibold text-[#162620] leading-snug line-clamp-1">
+                    {d.name.split(' - ')[0]}
+                  </h4>
+                  <span className="font-mono-tech text-[11px] text-[#C85A32] mt-1 flex items-center justify-between font-semibold">
+                    <span>{d.state_region}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Discovery & Altitude Control Console */}
+        <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 shadow-xs">
           {/* Search Input */}
           <div className="relative flex-1 min-w-[260px]">
             <Search
@@ -196,9 +396,9 @@ export const DestinationsIndexPage: React.FC = () => {
                 key={alt.id}
                 type="button"
                 onClick={() => setAltitudeFilter(alt.id as AltitudeFilter)}
-                className={`min-h-[38px] px-3 py-1.5 rounded-lg font-mono-tech text-xs tracking-wider transition-all cursor-pointer ${
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg font-mono-tech text-xs tracking-wider transition-all cursor-pointer font-semibold ${
                   altitudeFilter === alt.id
-                    ? 'bg-[#B88B4A] text-white font-bold'
+                    ? 'bg-[#B88B4A] text-white shadow-xs'
                     : 'bg-white border border-[#162620]/10 text-[#4E5A55] hover:text-[#162620]'
                 }`}
               >
@@ -230,9 +430,9 @@ export const DestinationsIndexPage: React.FC = () => {
               type="button"
               onClick={() => setSavedOnly((v) => !v)}
               aria-pressed={savedOnly}
-              className={`min-h-[42px] px-3.5 py-2 rounded-xl font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`min-h-[42px] px-3.5 py-2 rounded-xl font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 font-semibold ${
                 savedOnly
-                  ? 'bg-[#C85A32] text-white font-bold'
+                  ? 'bg-[#C85A32] text-white shadow-sm'
                   : 'bg-white border border-[#162620]/14 text-[#162620] hover:border-[#162620]/40'
               }`}
             >
@@ -256,18 +456,132 @@ export const DestinationsIndexPage: React.FC = () => {
           </div>
         )}
 
-        {/* 15 Editorial Destination Cards Grid */}
+        {/* 15 Editorial Destination Cards Grid with Asymmetric Lead Feature */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filtered.map((dest, idx) => {
             const shortTitle = dest.name.split(' - ')[0].split(' – ')[0].toUpperCase();
             const saved = isPlaceSaved(`dest-${dest.slug}`);
             const imgMeta = getImageMeta(dest.image);
             const altitudeStr = dest.altitude || dest.coordinates.label.split(' · ')[2] || 'Himalayan Corridor';
+            const isLeadDestination = idx === 0 && !query && altitudeFilter === 'all';
+
+            if (isLeadDestination) {
+              return (
+                <div
+                  key={dest.slug}
+                  className="group relative lg:col-span-2 min-h-[500px] rounded-3xl overflow-hidden border border-[#B88B4A]/30 bg-[#0E1318] text-[#F4F0E8] shadow-xl hover:shadow-2xl transition-all duration-500 flex flex-col justify-between p-7 sm:p-9"
+                >
+                  <img
+                    src={dest.image}
+                    alt={`${dest.name} — ${imgMeta.imageAlt}`}
+                    width={imgMeta.imageWidth}
+                    height={imgMeta.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-70"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-[#0E1318]/50 to-black/35 pointer-events-none" />
+
+                  {/* Top Badge Strip */}
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3.5 py-1.5 rounded-full bg-[#162620]/85 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-xs uppercase tracking-widest text-[#E9D7B7] font-semibold">
+                        FEATURED CORRIDOR · 01 · {dest.state_region}
+                      </span>
+                      {dest.package_count > 0 && (
+                        <span className="px-3 py-1 rounded-full bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs font-bold shadow-sm">
+                          {dest.package_count} Curated Circuits
+                        </span>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleSavedPlace({
+                          id: `dest-${dest.slug}`,
+                          kind: 'destination',
+                          title: dest.name,
+                          subtitle: `${dest.city}, ${dest.state_region}`,
+                          priceLabel: 'Bespoke Himalayan Journey',
+                          slugOrLink: `/destinations/${dest.slug}`,
+                          image: dest.image
+                        });
+                        setTick((t) => t + 1);
+                      }}
+                      aria-label={`Save ${dest.name}`}
+                      className={`cc-tactile-press w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                        saved
+                          ? 'bg-[#C85A32] text-white shadow-md'
+                          : 'bg-black/60 backdrop-blur-md border border-white/20 text-white hover:bg-[#B88B4A]'
+                      }`}
+                    >
+                      <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
+                    </button>
+                  </div>
+
+                  {/* Lead Content Dossier */}
+                  <div className="relative z-10 max-w-2xl space-y-4">
+                    <div className="flex items-center gap-2 font-mono-tech text-xs text-[#B88B4A] uppercase tracking-wider font-semibold">
+                      <Mountain className="w-4 h-4 shrink-0 text-[#C85A32]" />
+                      <span>{altitudeStr} · Verified Terrain</span>
+                      <span className="text-white/30">·</span>
+                      <span className="text-[#F4F0E8]/80 font-mono-tech">{dest.coordinates.label}</span>
+                    </div>
+
+                    <h3 className="font-serif-display text-3xl sm:text-5xl text-[#F4F0E8] leading-tight font-light">
+                      {dest.name}
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-[#F4F0E8]/85 line-clamp-3 leading-relaxed font-light">
+                      {dest.overview}
+                    </p>
+
+                    {/* Curated Attractions Chips */}
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {dest.attractions.slice(0, 4).map((att) => (
+                        <span
+                          key={att}
+                          className="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-mono-tech text-[#FAF8F3]"
+                        >
+                          {att}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-xs">
+                      <span className="text-[#E9D7B7]">
+                        Optimal Visiting Window: <strong>{dest.best_time || 'Mar–Jun, Oct–Dec'}</strong>
+                      </span>
+                      <Link
+                        to={`/destinations/${dest.slug}`}
+                        className="cc-tactile-press inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B88B4A] hover:bg-[#C85A32] text-white font-semibold transition-all shadow-md"
+                      >
+                        <span>Explore Full Territory Dossier</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Watermark Wordmark */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute left-6 right-6 bottom-0 h-[64px] overflow-hidden flex items-start"
+                  >
+                    <span className="font-serif-display text-[72px] leading-[0.88] font-bold tracking-[-0.03em] text-white/10 uppercase whitespace-nowrap">
+                      {shortTitle}
+                    </span>
+                  </div>
+                </div>
+              );
+            }
 
             return (
               <div
                 key={dest.slug}
-                className="group relative h-[480px] rounded-3xl overflow-hidden border border-[#162620]/14 bg-[#162620] text-[#F4F0E8] shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between p-6 sm:p-7"
+                className="group relative min-h-[500px] rounded-3xl overflow-hidden border border-[#162620]/14 bg-[#162620] text-[#F4F0E8] shadow-sm hover:shadow-2xl hover:border-[#B88B4A]/60 transition-all duration-500 flex flex-col justify-between p-6 sm:p-7"
               >
                 {/* Background Image with Cinematic Gradient */}
                 <img
@@ -311,7 +625,7 @@ export const DestinationsIndexPage: React.FC = () => {
                       setTick((t) => t + 1);
                     }}
                     aria-label={`Save ${dest.name}`}
-                    className={`w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                    className={`cc-tactile-press w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                       saved
                         ? 'bg-[#C85A32] text-white'
                         : 'bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-[#B88B4A]'
@@ -328,13 +642,25 @@ export const DestinationsIndexPage: React.FC = () => {
                     <span>{altitudeStr}</span>
                   </div>
 
-                  <h3 className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8] leading-tight">
+                  <h3 className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8] leading-tight font-light group-hover:text-[#E9D7B7] transition-colors">
                     {dest.name}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#F4F0E8]/85 line-clamp-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#F4F0E8]/85 line-clamp-2 leading-relaxed font-light">
                     {dest.overview}
                   </p>
+
+                  {/* Highlights Tags */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {dest.attractions.slice(0, 3).map((att) => (
+                      <span
+                        key={att}
+                        className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-mono-tech text-white/90 truncate max-w-[200px]"
+                      >
+                        {att}
+                      </span>
+                    ))}
+                  </div>
 
                   <div className="pt-3 border-t border-[#F4F0E8]/15 flex items-center justify-between font-mono-tech text-xs">
                     <span className="text-[#F4F0E8]/70">
@@ -629,7 +955,17 @@ export const DestinationDetailPage: React.FC = () => {
         />
       </section>
 
-      {/* SECTION 4: Microclimates & Seasonal Radar */}
+      {/* SECTION 4: Photographic Expedition Archive (Wave 10B Masterpiece) */}
+      <section id="section-gallery" className="scroll-mt-24 py-12 max-w-[1440px] mx-auto px-5 sm:px-10">
+        <DestinationExpeditionGallery
+          destinationName={dest.name}
+          destinationSlug={dest.slug}
+          stateRegion={dest.state_region}
+          country={dest.country}
+        />
+      </section>
+
+      {/* SECTION 5: Microclimates & Seasonal Radar */}
       <section className="py-12 max-w-[1440px] mx-auto px-5 sm:px-10">
         <SeasonalAcclimatizationMatrix
           destinationName={dest.name}
@@ -640,14 +976,14 @@ export const DestinationDetailPage: React.FC = () => {
         />
       </section>
 
-      {/* SECTION 5: Linked Tour Packages passing through this Destination */}
+      {/* SECTION 6: Linked Tour Packages passing through this Destination */}
       {directPackages.length > 0 && (
         <section id="section-circuits" className="scroll-mt-24 py-16 bg-[#FAF8F3] border-y border-[#162620]/12">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
                 <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#C85A32] font-semibold block mb-1">
-                  04 · CURATED CIRCUITS ROUTING THROUGH {dest.city.toUpperCase()}
+                  05 · CURATED CIRCUITS ROUTING THROUGH {dest.city.toUpperCase()}
                 </span>
                 <h2 className="font-serif-display text-3xl sm:text-4xl text-[#162620]">
                   Published Expedition Packages
@@ -726,7 +1062,7 @@ export const DestinationDetailPage: React.FC = () => {
         </section>
       )}
 
-      {/* SECTION 6: Regulatory Permits & Ground Operations Desk */}
+      {/* SECTION 7: Regulatory Permits & Ground Operations Desk */}
       <section id="section-logistics" className="scroll-mt-24 py-16 max-w-[1440px] mx-auto px-5 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6">
@@ -739,7 +1075,7 @@ export const DestinationDetailPage: React.FC = () => {
           <div className="lg:col-span-6 p-8 rounded-3xl bg-[#162620] text-[#F4F0E8] border border-white/10 shadow-xl space-y-6">
             <div>
               <span className="font-mono-tech text-xs uppercase tracking-widest text-[#B88B4A] font-bold block mb-1">
-                05 · BAGDOGRA OPERATIONS DESK (IXB)
+                06 · BAGDOGRA OPERATIONS DESK (IXB)
               </span>
               <h3 className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8]">
                 Ground Logistics Coordination for {dest.city}
@@ -784,6 +1120,59 @@ export const DestinationDetailPage: React.FC = () => {
         </div>
       </section>
 
+      {/* SECTION 8: Bespoke Itinerary Planning Salon & Mountain Fleet (Wave 10B Masterpiece) */}
+      <section className="py-16 bg-[#162620] text-[#F4F0E8] border-t border-white/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B88B4A] font-semibold block">
+                07 · PRIVATE EXPEDITION COORDINATION · BAGDOGRA
+              </span>
+              <h2 className="font-serif-display text-3xl sm:text-4xl text-[#F4F0E8]">
+                Ready to Experience {dest.city}?
+              </h2>
+              <p className="text-sm sm:text-base text-[#F4F0E8]/80 max-w-2xl leading-relaxed font-light">
+                Our Bagdogra operations team allocates dedicated 4x4 &amp; luxury mountain vehicles (Innova Crysta / Scorpio-N), verifies protected area permits, and coordinates handpicked heritage stays tailored to your dates.
+              </p>
+              <div className="flex flex-wrap gap-4 pt-2 text-xs font-mono-tech text-[#E9D7B7]">
+                <div className="flex items-center gap-2">
+                  <Car className="w-4 h-4 text-[#C85A32]" />
+                  <span>Dedicated Private Chauffeur</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#B88B4A]" />
+                  <span>Transparent Itemized Estimates</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#C85A32]" />
+                  <span>Pre-Arranged Forest &amp; Border Permits</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+              <button
+                type="button"
+                onClick={handleOpenEnquiry}
+                className="cc-tactile-press w-full min-h-[48px] px-6 py-3 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Begin Custom Itinerary Quote</span>
+              </button>
+              <a
+                href={buildWhatsAppUrl(`Hello MyTravelExpert! I would like to request an itemized estimate for ${dest.name}.`)}
+                target="_blank"
+                rel="noreferrer"
+                className="cc-tactile-press w-full min-h-[48px] px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#FAF8F3] font-mono-tech text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2"
+              >
+                <PhoneCall className="w-4 h-4 text-[#B88B4A]" />
+                <span>Call Bagdogra Desk ({COMPANY_INFO.phone_display})</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Floating Contextual Mobile Action Dock */}
       <MobileExpeditionBar
         title={dest.name.split(' - ')[0]}
@@ -795,4 +1184,3 @@ export const DestinationDetailPage: React.FC = () => {
     </div>
   );
 };
-

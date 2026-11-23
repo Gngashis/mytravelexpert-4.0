@@ -157,9 +157,10 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
             {[
               { id: 'section-profile', label: '01 · Topography' },
               { id: 'section-field-guide', label: '02 · Field Guide' },
-              { id: 'section-seasons', label: '03 · Season Radar' },
-              { id: 'section-circuits', label: '04 · Tour Circuits' },
-              { id: 'section-logistics', label: '05 · Ground Desk' }
+              { id: 'section-gallery', label: '03 · Expedition Archive' },
+              { id: 'section-seasons', label: '04 · Climate & Altitude' },
+              { id: 'section-circuits', label: '05 · Tour Circuits' },
+              { id: 'section-logistics', label: '06 · Ground Desk' }
             ].map((anchor) => (
               <a
                 key={anchor.id}

@@ -15,12 +15,19 @@ import {
   Info,
   Compass,
   Sparkles,
-  ArrowLeft
+  ArrowLeft,
+  Eye,
+  X,
+  Car,
+  Clock,
+  PhoneCall,
+  ChevronRight
 } from 'lucide-react';
 import {
   PACKAGES,
   COMPANY_INFO,
-  buildWhatsAppUrl
+  buildWhatsAppUrl,
+  TourPackage
 } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
 import { submitEnquiry } from '../services/enquiryService';
@@ -34,6 +41,7 @@ import { PackageHeroCinematic } from '../components/package/PackageHeroCinematic
 import { ExpeditionJournalTimeline } from '../components/package/ExpeditionJournalTimeline';
 import { MobileExpeditionBar } from '../components/package/MobileExpeditionBar';
 import { NotFoundPage } from './NotFoundPage';
+import { triggerTactileFeedback } from '../utils/tactileFeedback';
 
 type SortValue = 'featured' | 'duration-asc' | 'duration-desc';
 type DiscoveryParamKey = 'q' | 'region' | 'duration' | 'destination' | 'sort';
@@ -48,6 +56,7 @@ const canonicalOption = (options: string[], raw: string | null, fallback = 'All'
 export const PackagesIndexPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [quickPeekPackage, setQuickPeekPackage] = useState<TourPackage | null>(null);
   const [, setTick] = useState(0);
 
   const destinationOptions = useMemo(() => {
@@ -172,7 +181,7 @@ export const PackagesIndexPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pt-28 pb-24 max-w-full overflow-x-clip">
+    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pt-28 pb-28 max-w-full overflow-x-clip">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
         <Breadcrumbs className="mb-5" />
 
@@ -233,7 +242,7 @@ export const PackagesIndexPage: React.FC = () => {
           />
         </div>
 
-        {/* Filter Bar */}
+        {/* Filter Bar Console */}
         <div className="bg-[#FAF8F3] rounded-2xl p-4 sm:p-5 border border-[#162620]/14 shadow-xs mb-8 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
             <div className="md:col-span-5 relative">
@@ -258,9 +267,9 @@ export const PackagesIndexPage: React.FC = () => {
                   type="button"
                   aria-pressed={selectedDuration === dur}
                   onClick={() => updateParams({ duration: dur === 'All' ? null : dur })}
-                  className={`min-h-[40px] px-3.5 py-1.5 rounded-full font-mono-tech text-xs whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`min-h-[40px] px-3.5 py-1.5 rounded-full font-mono-tech text-xs whitespace-nowrap transition-colors cursor-pointer font-semibold ${
                     selectedDuration === dur
-                      ? 'bg-[#162620] text-[#F4F0E8] font-semibold'
+                      ? 'bg-[#162620] text-[#F4F0E8]'
                       : 'bg-white text-[#162620] border border-[#162620]/14 hover:border-[#B88B4A]'
                   }`}
                 >
@@ -282,7 +291,7 @@ export const PackagesIndexPage: React.FC = () => {
                 aria-label="Sort tour packages"
                 value={sortBy}
                 onChange={(e) => updateParams({ sort: e.target.value === 'featured' ? null : e.target.value })}
-                className="w-full md:w-auto min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-[#162620]/16 text-xs font-mono-tech uppercase tracking-wider text-[#162620]"
+                className="w-full md:w-auto min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-[#162620]/16 text-xs font-mono-tech uppercase tracking-wider text-[#162620] cursor-pointer"
               >
                 <option value="featured">Sort: Catalogue Order</option>
                 <option value="duration-asc">Duration: Shortest First</option>
@@ -302,13 +311,13 @@ export const PackagesIndexPage: React.FC = () => {
                   type="button"
                   aria-pressed={selectedRegion === reg}
                   onClick={() => updateParams({ region: reg === 'All' ? null : reg })}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-mono-tech uppercase transition-colors cursor-pointer ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-mono-tech uppercase transition-colors cursor-pointer font-semibold ${
                     selectedRegion === reg
                       ? 'bg-[#162620] text-[#F4F0E8]'
                       : 'bg-white text-[#162620] border border-[#162620]/14 hover:border-[#B88B4A]'
                   }`}
                 >
-                  {reg === 'All' ? 'All Regions' : reg}
+                  {reg === 'All' ? 'All Regions (16)' : reg}
                 </button>
               ))}
             </div>
@@ -351,10 +360,11 @@ export const PackagesIndexPage: React.FC = () => {
           )}
         </div>
 
-        {/* 16 Circuits Editorial Grid */}
+        {/* 16 Circuits Editorial Grid with Asymmetric Heroic Lead */}
         <h2 className="font-serif-display text-3xl sm:text-4xl font-light text-[#162620] mb-6">
           All 16 Curated Tour Circuits
         </h2>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filtered.length === 0 && (
             <div className="col-span-full py-16 text-center bg-[#FAF8F3] rounded-3xl border border-[#162620]/14 p-8 space-y-4">
@@ -375,13 +385,14 @@ export const PackagesIndexPage: React.FC = () => {
             const nightsCount = pkg.days.filter((d) => d.stay).length;
             const imgMeta = getImageMeta(pkg.image);
             const isLeadCircuit = idx === 0 && activeFilterCount === 0 && filtered.length > 2;
+
             if (isLeadCircuit) {
               return (
                 <article
                   key={pkg.slug}
                   className="cc-editorial-card group lg:col-span-2 rounded-3xl bg-[#0E1318] text-[#F4F0E8] overflow-hidden border border-[#B88B4A]/35 grid grid-cols-1 md:grid-cols-12 shadow-2xl"
                 >
-                  <div className="md:col-span-7 relative min-h-[260px] md:min-h-[360px] overflow-hidden">
+                  <div className="md:col-span-7 relative min-h-[280px] md:min-h-[400px] overflow-hidden">
                     <img
                       src={pkg.image}
                       alt={`${pkg.name} — ${imgMeta.imageAlt}`}
@@ -391,7 +402,7 @@ export const PackagesIndexPage: React.FC = () => {
                       loading="lazy"
                       decoding="async"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-black/20" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/90 via-transparent to-black/20" />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
                       <span className="px-3 py-1 rounded-full bg-[#0E1318]/82 backdrop-blur-md border border-[#B88B4A]/45 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E9D7B7]">
                         SIGNATURE LEAD · {pkg.destination}
@@ -404,43 +415,68 @@ export const PackagesIndexPage: React.FC = () => {
                       01
                     </span>
                   </div>
+
                   <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#B88B4A]">
-                          CIRCUIT #{String(pkg.source_id).replace("pkg", "")} · {pkg.difficulty}
+                          CIRCUIT #{String(pkg.source_id).replace('pkg', '')} · {pkg.difficulty}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => handleBookmark(pkg)}
-                          aria-label="Save package"
-                          className={`cc-tactile-press w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                            saved ? "bg-[#C85A32] text-[#FAF8F3]" : "bg-[#162620] text-[#F4F0E8] hover:bg-[#B88B4A]"
-                          }`}
-                        >
-                          <Bookmark className="w-4 h-4 fill-current" />
-                        </button>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              triggerTactileFeedback('light');
+                              setQuickPeekPackage(pkg);
+                            }}
+                            aria-label={`Quick peek at ${pkg.name} itinerary`}
+                            className="cc-tactile-press px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#FAF8F3] font-mono-tech text-[11px] uppercase tracking-wider flex items-center gap-1 cursor-pointer border border-white/15"
+                          >
+                            <Eye className="w-3.5 h-3.5 text-[#B88B4A]" />
+                            <span>Quick Peek</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleBookmark(pkg)}
+                            aria-label="Save package"
+                            className={`cc-tactile-press w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                              saved ? 'bg-[#C85A32] text-[#FAF8F3]' : 'bg-[#162620] text-[#F4F0E8] hover:bg-[#B88B4A]'
+                            }`}
+                          >
+                            <Bookmark className="w-4 h-4 fill-current" />
+                          </button>
+                        </div>
                       </div>
-                      <h3 className="font-serif-display text-3xl font-light text-[#F4F0E8] leading-[1.08] mt-2">
+
+                      <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#F4F0E8] leading-[1.08] mt-2">
                         {pkg.name}
                       </h3>
                       <p className="text-sm text-[#F4F0E8]/78 mt-3 leading-relaxed font-light line-clamp-3">
                         {pkg.overview}
                       </p>
-                      <p className="mt-4 pt-3 border-t border-[#F4F0E8]/12 font-mono-tech text-xs text-[#E9D7B7]/85 line-clamp-2">
-                        {pkg.highlights.slice(0, 3).join(" · ")}
-                      </p>
+
+                      {/* Route Waypoints Sequence Preview */}
+                      <div className="mt-3 pt-3 border-t border-[#F4F0E8]/12 space-y-1">
+                        <span className="font-mono-tech text-[10px] uppercase text-[#B88B4A] block font-semibold">
+                          Route Sequence:
+                        </span>
+                        <p className="font-mono-tech text-xs text-[#E9D7B7]/90 line-clamp-1">
+                          {pkg.days.map((d) => d.title.split('–')[0].split('-')[0].trim()).join(' → ')}
+                        </p>
+                      </div>
                     </div>
+
                     <div className="flex flex-wrap items-center gap-2.5 pt-2">
                       <button
                         type="button"
                         onClick={() =>
                           openQuickEnquiry({
-                            type: "package",
+                            type: 'package',
                             title: pkg.name,
                             packageSlug: pkg.slug,
                             subtitle: `${pkg.destination} · ${pkg.duration}`,
-                            priceLabel: "Bespoke Circuit",
+                            priceLabel: 'Bespoke Circuit',
                             defaultDestination: pkg.destination,
                             defaultDuration: pkg.duration
                           })
@@ -451,9 +487,9 @@ export const PackagesIndexPage: React.FC = () => {
                       </button>
                       <Link
                         to={`/packages/${pkg.slug}`}
-                        className="cc-tactile-press min-h-[44px] inline-flex items-center gap-1 px-4 py-2 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-[#F4F0E8] text-[11px] font-mono-tech uppercase"
+                        className="cc-tactile-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-[#F4F0E8] text-[11px] font-mono-tech uppercase font-semibold"
                       >
-                        Full Dossier
+                        <span>Full Dossier</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
                       </Link>
                     </div>
@@ -461,71 +497,91 @@ export const PackagesIndexPage: React.FC = () => {
                 </article>
               );
             }
+
             return (
               <article
                 key={pkg.slug}
-                className="cc-editorial-card group bg-[#FAF8F3] rounded-2xl overflow-hidden border border-[#162620]/14 hover:border-[#B88B4A] hover:shadow-xl flex flex-col"
+                className="cc-editorial-card group rounded-3xl bg-white border border-[#162620]/14 overflow-hidden flex flex-col justify-between hover:border-[#B88B4A] transition-all duration-300 shadow-sm hover:shadow-xl"
               >
-                <div className="relative h-60 overflow-hidden bg-[#0E1318]">
-                  <img
-                    src={pkg.image}
-                    alt={`${pkg.name} — ${imgMeta.imageAlt}`}
-                    width={imgMeta.imageWidth}
-                    height={imgMeta.imageHeight}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/92 via-[#0E1318]/25 to-transparent" />
-                  <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 pr-12">
-                    <span className="px-2.5 py-1 rounded-full bg-[#0E1318]/80 text-[#F4F0E8] font-mono-tech text-[11px] uppercase border border-[#F4F0E8]/15">
-                      {pkg.destination}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-[#C85A32] text-[#FAF8F3] font-mono-tech text-[11px] font-semibold">
-                      {nightsCount}N / {pkg.days.length}D
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleBookmark(pkg)}
-                    aria-label="Save package"
-                    className={`absolute top-3.5 right-3.5 w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                      saved ? 'bg-[#C85A32] text-[#FAF8F3]' : 'bg-[#0E1318]/75 text-[#F4F0E8] hover:bg-[#B88B4A]'
-                    }`}
-                  >
-                    <Bookmark className="w-4 h-4 fill-current" />
-                  </button>
-                  <div className="absolute bottom-3.5 left-4 right-4 text-[#F4F0E8]">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#B88B4A] block">
-                      CIRCUIT #{String(pkg.source_id).replace('pkg', '')} · {pkg.difficulty}
-                    </span>
-                    <h3 className="font-serif-display text-2xl leading-snug text-[#F4F0E8] mt-0.5">
-                      {pkg.name}
-                    </h3>
-                  </div>
-                </div>
+                <div>
+                  <div className="relative h-56 bg-[#0E1318] overflow-hidden">
+                    <img
+                      src={pkg.image}
+                      alt={`${pkg.name} — ${imgMeta.imageAlt}`}
+                      width={imgMeta.imageWidth}
+                      height={imgMeta.imageHeight}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/90 via-transparent to-transparent" />
 
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <p className="text-sm text-[#4E5A55] line-clamp-2 leading-relaxed">{pkg.overview}</p>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full bg-[#162620]/85 backdrop-blur-md border border-white/10 text-[#F4F0E8] font-mono-tech text-xs font-semibold">
+                        {nightsCount}N / {pkg.days.length}D
+                      </span>
+
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            triggerTactileFeedback('light');
+                            setQuickPeekPackage(pkg);
+                          }}
+                          aria-label={`Quick peek at ${pkg.name} itinerary`}
+                          className="cc-tactile-press w-8 h-8 rounded-full bg-black/60 hover:bg-[#B88B4A] text-white flex items-center justify-center transition-colors cursor-pointer border border-white/20"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleBookmark(pkg)}
+                          aria-label="Save package"
+                          className={`cc-tactile-press w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                            saved ? 'bg-[#C85A32] text-white' : 'bg-black/60 text-white hover:bg-[#B88B4A]'
+                          }`}
+                        >
+                          <Bookmark className="w-3.5 h-3.5 fill-current" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="absolute bottom-3 left-3.5 right-3.5">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#E9D7B7] block font-semibold">
+                        {pkg.destination} · {pkg.difficulty}
+                      </span>
+                      <h3 className="font-serif-display text-xl leading-snug text-[#F4F0E8] mt-0.5 truncate">
+                        {pkg.name}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="p-5 space-y-3">
+                    <p className="text-xs sm:text-sm text-[#4E5A55] line-clamp-2 leading-relaxed">
+                      {pkg.overview}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
                       {pkg.highlights.slice(0, 3).map((h, hIdx) => (
                         <span
                           key={`${h}-${hIdx}`}
-                          className="px-2.5 py-1 rounded-full bg-[#F4F0E8] border border-[#162620]/10 text-xs text-[#162620]"
+                          className="px-2.5 py-1 rounded-md bg-[#F4F0E8] border border-[#162620]/10 text-[11px] font-mono-tech text-[#162620] truncate max-w-[190px]"
                         >
                           {h}
                         </span>
                       ))}
                     </div>
                   </div>
+                </div>
 
-                  <div className="pt-4 border-t border-[#162620]/10 flex items-center justify-between gap-2">
+                <div className="p-5 pt-0">
+                  <div className="pt-3 border-t border-[#162620]/10 flex items-center justify-between gap-2">
                     <div>
                       <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B88B4A] font-semibold block">
                         Bespoke Circuit
                       </span>
-                      <span className="font-mono-tech text-xs font-semibold text-[#162620]">Custom Quote on Request</span>
+                      <span className="font-mono-tech text-xs font-semibold text-[#162620]">Itemized Desk Quote</span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
@@ -548,9 +604,9 @@ export const PackagesIndexPage: React.FC = () => {
                       </button>
                       <Link
                         to={`/packages/${pkg.slug}`}
-                        className="min-h-[38px] inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#162620] text-[#F4F0E8] hover:bg-[#1E332B] transition-colors text-[11px] font-mono-tech uppercase"
+                        className="min-h-[38px] inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#162620] text-[#F4F0E8] hover:bg-[#1E332B] transition-colors text-[11px] font-mono-tech uppercase font-semibold"
                       >
-                        Dossier
+                        <span>Dossier</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
                       </Link>
                     </div>
@@ -561,6 +617,116 @@ export const PackagesIndexPage: React.FC = () => {
           })}
         </div>
       </div>
+
+      {/* Task 3 Feature: Interactive Circuit Quick-Peek Modal */}
+      {quickPeekPackage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Quick peek for ${quickPeekPackage.name}`}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+        >
+          <div className="relative w-full max-w-2xl bg-[#FAF8F3] rounded-3xl border border-[#162620]/20 shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-200">
+            {/* Modal Header */}
+            <div className="bg-[#162620] text-[#F4F0E8] p-6 flex items-start justify-between gap-4 border-b border-[#B88B4A]/30">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 font-mono-tech text-xs text-[#B88B4A] uppercase tracking-wider">
+                  <Compass className="w-3.5 h-3.5 text-[#C85A32]" />
+                  <span>{quickPeekPackage.destination} · {quickPeekPackage.duration} · {quickPeekPackage.difficulty}</span>
+                </div>
+                <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#F4F0E8] leading-tight">
+                  {quickPeekPackage.name}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setQuickPeekPackage(null)}
+                aria-label="Close itinerary preview"
+                className="cc-tactile-press w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer border border-white/20 shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body: Day-by-Day Stage List */}
+            <div className="p-6 overflow-y-auto space-y-4">
+              <div className="p-4 rounded-2xl bg-white border border-[#162620]/10 text-xs font-mono-tech flex flex-wrap items-center justify-between gap-3 text-[#4E5A55]">
+                <div className="flex items-center gap-2">
+                  <Car className="w-4 h-4 text-[#B88B4A]" />
+                  <span>Dedicated Cab (Sedan / SUV)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Utensils className="w-4 h-4 text-[#C85A32]" />
+                  <span>Daily Breakfast &amp; Dinner (MAP)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#B88B4A]" />
+                  <span>Itemized Bagdogra Desk Quote</span>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-semibold block">
+                  {quickPeekPackage.days.length}-Day Expedition Stages:
+                </span>
+                {quickPeekPackage.days.map((day) => (
+                  <div
+                    key={`quick-day-${day.day}`}
+                    className="p-3.5 rounded-2xl bg-white border border-[#162620]/10 flex items-start gap-3.5 text-xs text-[#162620]"
+                  >
+                    <div className="w-8 h-8 rounded-xl bg-[#162620] text-[#F4F0E8] font-mono-tech font-bold flex items-center justify-center shrink-0">
+                      D{day.day}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-serif-display text-base font-semibold leading-tight text-[#162620]">
+                        {day.title}
+                      </h4>
+                      {day.stay && (
+                        <span className="font-mono-tech text-[11px] text-[#4E5A55] block mt-0.5">
+                          Stay: {day.stay}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="p-5 bg-white border-t border-[#162620]/10 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const p = quickPeekPackage;
+                  setQuickPeekPackage(null);
+                  openQuickEnquiry({
+                    type: 'package',
+                    title: p.name,
+                    packageSlug: p.slug,
+                    subtitle: `${p.destination} · ${p.duration}`,
+                    priceLabel: 'Bespoke Circuit',
+                    defaultDestination: p.destination,
+                    defaultDuration: p.duration
+                  });
+                }}
+                className="cc-tactile-press px-5 py-2.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold cursor-pointer shadow-sm"
+              >
+                Request Custom Quote
+              </button>
+
+              <Link
+                to={`/packages/${quickPeekPackage.slug}`}
+                onClick={() => setQuickPeekPackage(null)}
+                className="cc-tactile-press px-5 py-2.5 rounded-full bg-[#162620] hover:bg-[#1E332B] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold flex items-center gap-1.5"
+              >
+                <span>Open Full Itinerary Dossier</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

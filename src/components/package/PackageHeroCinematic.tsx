@@ -10,7 +10,8 @@ import {
   Mountain,
   ShieldCheck,
   Car,
-  Utensils
+  Utensils,
+  ChevronRight
 } from 'lucide-react';
 import { TourPackage, COMPANY_INFO } from '../../data/businessData';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
@@ -35,10 +36,29 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
 }) => {
   const heroImgMeta = getImageMeta(pkg.image);
 
+  // Extract key waypoints from day titles for the route transect ribbon
+  const routeWaypoints = React.useMemo(() => {
+    return pkg.days.map((d) => {
+      // Clean up common prefixes like "Day 1 - " or "Arrival at "
+      const cleanTitle = d.title
+        .replace(/^(Day\s*\d+\s*[:–-]\s*)/i, '')
+        .replace(/^(Arrival\s*(at|in)\s*)/i, '')
+        .replace(/^(Departure\s*(from)?\s*)/i, 'Departure ')
+        .split('–')[0]
+        .split('-')[0]
+        .trim();
+      return {
+        day: d.day,
+        label: cleanTitle.length > 24 ? cleanTitle.slice(0, 22) + '…' : cleanTitle,
+        stay: d.stay ? d.stay.split(' ')[0] : 'Transit'
+      };
+    });
+  }, [pkg.days]);
+
   return (
     <section
       data-header-theme="dark"
-      className="relative min-h-[85vh] pt-28 pb-10 px-5 sm:px-10 flex flex-col justify-between overflow-hidden bg-[#080C0E] text-[#F4F0E8]"
+      className="relative min-h-[88vh] pt-28 pb-10 px-5 sm:px-10 flex flex-col justify-between overflow-hidden bg-[#080C0E] text-[#F4F0E8]"
     >
       {/* Background Media with Cinema Aperture Overlay */}
       <div className="absolute inset-0 z-0">
@@ -99,8 +119,8 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
         </div>
       </div>
 
-      {/* Center Editorial Title */}
-      <div className="relative z-10 max-w-[1440px] mx-auto w-full my-auto py-10 sm:py-14">
+      {/* Center Editorial Title & Route Waypoint Sequence */}
+      <div className="relative z-10 max-w-[1440px] mx-auto w-full my-auto py-8 sm:py-12">
         <div className="max-w-4xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#162620]/80 backdrop-blur-md border border-[#B88B4A]/45 text-[#B88B4A] font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold">
             <Compass className="w-3.5 h-3.5 text-[#C85A32]" />
@@ -109,13 +129,33 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
             <span className="text-[#F4F0E8]/90 font-mono-tech">{nightsCount} NIGHTS / {pkg.days.length} DAYS</span>
           </div>
 
-          <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-[70px] font-light leading-[1.02] tracking-[-0.02em] text-[#F4F0E8]">
+          <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-[68px] font-light leading-[1.02] tracking-[-0.02em] text-[#F4F0E8]">
             {pkg.name}
           </h1>
 
           <p className="text-base sm:text-xl text-[#F4F0E8]/85 max-w-3xl leading-relaxed font-light">
             {pkg.overview}
           </p>
+
+          {/* Route Waypoints Sequence Ribbon (Task 3 Visual Feature) */}
+          <div className="pt-2">
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A] font-semibold block mb-2">
+              Expedition Route Transect:
+            </span>
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+              {routeWaypoints.map((wp, wIdx) => (
+                <React.Fragment key={`wp-${wp.day}-${wIdx}`}>
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#162620]/80 backdrop-blur-md border border-white/10 text-xs font-mono-tech shrink-0">
+                    <span className="text-[#C85A32] font-bold">D{wp.day}</span>
+                    <span className="text-[#FAF8F3]">{wp.label}</span>
+                  </div>
+                  {wIdx < routeWaypoints.length - 1 && (
+                    <ChevronRight className="w-3.5 h-3.5 text-[#B88B4A]/60 shrink-0" />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
 
           {/* Quick Anchor Jumps */}
           <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-[#F4F0E8]/70">
