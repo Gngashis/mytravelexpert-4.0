@@ -6,7 +6,7 @@
 
 - Canonical branch: `agent/primary-cinematic-transformation`.
 - Integration commit: `96fa7773e7188e096b24707655b3a8f99ca5f74d` (`Integrate final cinematic site contributions and polish mobile hero`).
-- Canonical final commit: `2adcb93` (`Document final cinematic freeze and preview handoff`), which adds this handoff report.
+- Canonical final commit: `92148ee` (final handoff-record correction).
 - Integration branch `agent/final-cinematic-freeze` remains at `96fa777`; canonical branch includes it plus the final report commit.
 - Canonical worktree was clean after the fast-forward and final report commit.
 - Preview: <http://127.0.0.1:4560/> serves the canonical production `dist/`, not Vite/HMR.
