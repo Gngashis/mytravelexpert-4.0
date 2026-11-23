@@ -1,14 +1,23 @@
 // Generates public/sitemap.xml from the SAME route table the prerenderer uses.
 // No <lastmod> is emitted (we have no verified modification dates).
 import { writeFileSync } from 'node:fs';
-import { listAllRoutes, BASE_URL } from '../src/seo/routeMeta.ts';
+import { listIndexableRoutes, canonicalFor, BASE_URL } from '../src/seo/routeMeta.ts';
 
-const routes = listAllRoutes().filter((r) => r !== '/under-development');
-const dupes = routes.filter((r, i) => routes.indexOf(r) !== i);
+const routes = listIndexableRoutes();
+const urls = routes.map(canonicalFor);
+const dupes = urls.filter((url, i) => urls.indexOf(url) !== i);
 if (dupes.length) throw new Error('Duplicate routes: ' + dupes.join(', '));
+for (const url of urls) {
+  const parsed = new URL(url);
+  if (parsed.origin !== new URL(BASE_URL).origin || parsed.protocol !== 'https:') {
+    throw new Error(`Invalid canonical URL in sitemap: ${url}`);
+  }
+}
+const xmlEscape = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 const xml =
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  routes.map((r) => `  <url><loc>${BASE_URL}${r === '/' ? '/' : r}</loc></url>`).join('\n') +
+  urls.map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`).join('\n') +
   '\n</urlset>\n';
 writeFileSync(new URL('../public/sitemap.xml', import.meta.url), xml);
 const robots = `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;

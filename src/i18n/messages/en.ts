@@ -1,0 +1,22 @@
+export const en = {
+  'common.home': 'Home',
+  'common.destinations': 'Destinations',
+  'common.packages': 'Packages',
+  'common.hotels': 'Hotels & stays',
+  'common.taxi': 'Mountain transport',
+  'common.magazine': 'Travel journal',
+  'common.planner': 'Trip planner',
+  'common.contact': 'Contact the Bagdogra desk',
+  'search.label': 'Search destinations, itineraries, stays and stories',
+  'search.placeholder': 'Where would you like to go?',
+  'search.submit': 'Search',
+  'search.clear': 'Clear search',
+  'search.empty.title': 'No matching travel content',
+  'search.empty.body': 'Try a destination, town, travel style, hotel name, or a shorter search.',
+  'search.category.destination': 'Destinations',
+  'search.category.package': 'Packages & itineraries',
+  'search.category.hotel': 'Partner stays',
+  'search.category.article': 'Travel journal',
+  'locale.label': 'Language',
+  'locale.unavailable': 'Full translation in progress'
+} as const;
