@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { Compass, ExternalLink } from 'lucide-react';
 
 interface Waypoint {
@@ -19,6 +19,9 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
   routeSummary,
   onOpenStudio
 }) => {
+  const mapId = useId().replace(/:/g, '');
+  const glowId = `${mapId}-route-glow`;
+  const gradientId = `${mapId}-route-gradient`;
   if (!waypoints || waypoints.length === 0) return null;
 
   // Deduplicate consecutive identical waypoints
@@ -72,18 +75,18 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
   }, '');
 
   return (
-    <div className="my-2.5 rounded-xl border border-[#0F2922]/15 bg-[#0F2922] text-[#FBF9F4] overflow-hidden shadow-inner">
+    <div className="my-2.5 overflow-hidden rounded-xl border border-[#B88B4A]/25 bg-[#10231d] text-[#FAF8F3] shadow-inner">
       {/* Top Banner */}
-      <div className="px-3 py-1.5 bg-[#0A1D18] border-b border-[#0D7A6F]/30 flex items-center justify-between text-[10px] font-mono-tech">
-        <div className="flex items-center gap-1.5 text-emerald-300">
-          <Compass className="w-3.5 h-3.5 text-[#D96B27] animate-spin-slow" />
+      <div className="flex items-center justify-between border-b border-[#B88B4A]/20 bg-[#0b1915] px-3 py-1.5 text-[10px] font-mono-tech">
+        <div className="flex items-center gap-1.5 text-[#e5ca98]">
+          <Compass className="w-3.5 h-3.5 text-[#d6b77d]" />
           <span className="font-bold tracking-wider uppercase">Journey Route Schematic</span>
         </div>
         <span className="text-[#FBF9F4]/60 text-[9px]">Indicative · not turn-by-turn</span>
       </div>
 
       {/* SVG Map Canvas */}
-      <div className="relative p-1 bg-gradient-to-b from-[#0F2922] to-[#0A1D18]">
+      <div className="relative bg-gradient-to-b from-[#10231d] to-[#0b1915] p-1">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto max-h-[145px] block select-none"
@@ -92,22 +95,22 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
         >
           <defs>
             {/* Glow Filter */}
-            <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="2" result="blur" />
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
             {/* Linear Gradient for Route Polyline */}
-            <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0D7A6F" />
-              <stop offset="50%" stopColor="#D96B27" />
-              <stop offset="100%" stopColor="#F59E0B" />
+            <linearGradient id={gradientId} x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#B88B4A" />
+              <stop offset="50%" stopColor="#E8C98D" />
+              <stop offset="100%" stopColor="#C85A32" />
             </linearGradient>
           </defs>
 
           {/* Background Grid Lines (Subtle Elevation Contour Feel) */}
-          <line x1="20" y1="35" x2="360" y2="35" stroke="#0D7A6F" strokeOpacity="0.15" strokeDasharray="3 3" />
-          <line x1="20" y1="70" x2="360" y2="70" stroke="#0D7A6F" strokeOpacity="0.15" strokeDasharray="3 3" />
-          <line x1="20" y1="105" x2="360" y2="105" stroke="#0D7A6F" strokeOpacity="0.15" strokeDasharray="3 3" />
+          <line x1="20" y1="35" x2="360" y2="35" stroke="#B88B4A" strokeOpacity="0.15" strokeDasharray="3 3" />
+          <line x1="20" y1="70" x2="360" y2="70" stroke="#B88B4A" strokeOpacity="0.15" strokeDasharray="3 3" />
+          <line x1="20" y1="105" x2="360" y2="105" stroke="#B88B4A" strokeOpacity="0.15" strokeDasharray="3 3" />
 
           {/* Route Path (Animated / Glowing) */}
           <path
@@ -120,9 +123,9 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
           <path
             d={pathData}
             fill="none"
-            stroke="url(#routeGrad)"
+            stroke={`url(#${gradientId})`}
             strokeWidth="2.5"
-            filter="url(#routeGlow)"
+            filter={`url(#${glowId})`}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -131,7 +134,7 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
           {projectedPoints.map((pt) => {
             const isFirst = pt.pinNumber === 1;
             const isLast = pt.pinNumber === projectedPoints.length;
-            const pinColor = isFirst ? '#0D7A6F' : isLast ? '#D96B27' : '#1E293B';
+            const pinColor = isFirst ? '#B88B4A' : isLast ? '#C85A32' : '#20362e';
 
             return (
               <g key={`pin-${pt.pinNumber}`} className="cursor-pointer">
@@ -191,15 +194,15 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
       </div>
 
       {/* Bottom Bar with Route & Travel Studio Handoff */}
-      <div className="px-3 py-1.5 bg-[#0A1D18] border-t border-[#0D7A6F]/25 flex items-center justify-between text-[10px]">
-        <div className="truncate text-[#FBF9F4]/75 font-mono-tech max-w-[70%]">
+      <div className="flex items-center justify-between border-t border-[#B88B4A]/20 bg-[#0b1915] px-3 py-1.5 text-[10px]">
+        <div className="max-w-[70%] truncate font-mono-tech text-[#FAF8F3]/75">
           {routeSummary || 'Himalayan Ridge Highway Corridor'}
         </div>
         {onOpenStudio ? (
           <button
             type="button"
             onClick={onOpenStudio}
-            className="inline-flex items-center gap-1 text-[#D96B27] hover:text-amber-400 font-semibold cursor-pointer transition text-[10.5px]"
+            className="inline-flex items-center gap-1 text-[#d6b77d] hover:text-white font-semibold cursor-pointer transition text-[10.5px]"
           >
             <span>Interactive Map in Studio</span>
             <ExternalLink className="w-3 h-3" />
@@ -207,7 +210,7 @@ export const ItinerarySchematicMap: React.FC<ItinerarySchematicMapProps> = ({
         ) : (
           <a
             href="/planner"
-            className="inline-flex items-center gap-1 text-[#D96B27] hover:text-amber-400 font-semibold transition text-[10.5px]"
+            className="inline-flex items-center gap-1 text-[#d6b77d] hover:text-white font-semibold transition text-[10.5px]"
           >
             <span>Interactive Map</span>
             <ExternalLink className="w-3 h-3" />
