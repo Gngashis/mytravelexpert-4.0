@@ -10,13 +10,15 @@ import {
   MessageCircle,
   X,
   Sparkles,
-  Map
+  Map,
+  Search
 } from 'lucide-react';
 import { COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
 import { getSavedPlaces, toggleSavedPlace, SavedPlaceItem } from '../../data/storage';
 import { HorizonSeal } from '../brand/HorizonSeal';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { MagneticControl } from '../motion/MagneticControl';
+import { UnifiedSearchModal } from '../search/UnifiedSearchModal';
 import { isTactileAudioEnabled, setTactileAudioEnabled, triggerTactileFeedback } from '../../utils/tactileFeedback';
 
 interface DrawerNavItem {
@@ -145,6 +147,7 @@ const PANEL_DIMS: Record<AtlasPanelId, { w: number; h: number }> = {
 export const AtlasNavbar: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [savedDrawerOpen, setSavedDrawerOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [savedItems, setSavedItems] = useState<SavedPlaceItem[]>([]);
   const [scrolled, setScrolled] = useState(false);
@@ -207,33 +210,34 @@ export const AtlasNavbar: React.FC = () => {
   useEffect(() => {
     setDrawerOpen(false);
     setSavedDrawerOpen(false);
+    setSearchOpen(false);
     setActivePanel(null);
     setPrevPanel(null);
   }, [location.pathname]);
 
-  // Auto-adapting polarity: transparent dark on Hero -> frosted Parchment on light sections
+  // Auto-adapting polarity: transparent dark over any [data-header-theme="dark"] masthead -> frosted Parchment below
   useEffect(() => {
     const syncPolarity = () => {
       const y = window.scrollY;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       setScrollProgress(Math.min(100, Math.max(0, (y / maxScroll) * 100)));
       setScrolled(y > 32);
-      if (!isHomeRoute) {
+      const darkHero =
+        document.getElementById('hero-stage') ||
+        (document.querySelector('[data-header-theme="dark"]') as HTMLElement | null);
+      if (!darkHero) {
         setLightPolarity(true);
         return;
       }
-      const heroEl = document.getElementById('hero-stage');
-      if (!heroEl) {
-        setLightPolarity(y > 120);
-        return;
-      }
-      const heroBottom = heroEl.getBoundingClientRect().bottom;
+      const heroBottom = darkHero.getBoundingClientRect().bottom;
       setLightPolarity(heroBottom <= 80);
     };
     syncPolarity();
+    const raf = window.requestAnimationFrame(syncPolarity);
     window.addEventListener('scroll', syncPolarity, { passive: true });
     window.addEventListener('resize', syncPolarity, { passive: true });
     return () => {
+      window.cancelAnimationFrame(raf);
       window.removeEventListener('scroll', syncPolarity);
       window.removeEventListener('resize', syncPolarity);
     };
@@ -241,9 +245,18 @@ export const AtlasNavbar: React.FC = () => {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setDrawerOpen(false);
+        setSavedDrawerOpen(false);
+        setActivePanel(null);
+        setSearchOpen((prev) => !prev);
+        return;
+      }
       if (e.key === 'Escape') {
         setDrawerOpen(false);
         setSavedDrawerOpen(false);
+        setSearchOpen(false);
         setActivePanel(null);
       }
     };
@@ -400,8 +413,29 @@ export const AtlasNavbar: React.FC = () => {
             </span>
           </Link>
 
-          {/* Right: Shortlist + Plan a Journey CTA */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Right: Unified Search (Cmd+K) + Shortlist + Plan a Journey CTA */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                triggerTactileFeedback('light');
+                setActivePanel(null);
+                setDrawerOpen(false);
+                setSavedDrawerOpen(false);
+                setSearchOpen(true);
+              }}
+              aria-label="Search destinations, circuits, stays, and journal"
+              className={`cc-tactile-press min-h-[40px] px-3 rounded-full border flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                useLightBar
+                  ? 'border-[#162620]/20 text-[#162620] hover:border-[#B88B4A]'
+                  : 'border-[#F4F0E8]/25 text-[#F4F0E8] hover:border-[#B88B4A]'
+              }`}
+            >
+              <Search className="w-3.5 h-3.5 text-[#B88B4A]" />
+              <span className="hidden md:inline">Search</span>
+              <kbd className="hidden lg:inline px-1.5 py-0.5 rounded bg-current/10 text-[9px] opacity-75">⌘K</kbd>
+            </button>
+
             <button
               type="button"
               onClick={() => {
@@ -861,6 +895,9 @@ export const AtlasNavbar: React.FC = () => {
           <span>Enquire</span>
         </button>
       </nav>
+
+      {/* Unified Atlas Search Command Palette (Cmd+K) */}
+      <UnifiedSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 };

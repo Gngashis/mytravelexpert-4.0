@@ -26,6 +26,7 @@ import {
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
+import { CinematicPageMasthead } from '../components/layout/CinematicPageMasthead';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { PermitDossierCard } from '../components/common/PermitDossierCard';
@@ -120,49 +121,42 @@ export const DestinationsIndexPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F4F0E8] text-[#162620] min-h-screen pt-28 pb-24">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <Breadcrumbs className="mb-4" />
-
-        {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#162620]/14">
-          <div>
-            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#C85A32] font-semibold block">
-              15 Eastern Himalayan Territories · Sikkim · Darjeeling · Bhutan · Dooars · Northeast
-            </span>
-            <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[54px] text-[#162620] mt-2 leading-[1.06]">
-              Himalayan Hubs &amp; Territories
-            </h1>
-            <p className="text-base sm:text-lg text-[#4E5A55] mt-3 max-w-2xl font-light leading-relaxed">
-              Explore 15 canonical hubs across the Eastern Himalayas. From the misty tea ridges of Darjeeling and sacred high glacial passes of North Sikkim to the monastic kingdom of Bhutan and wild Dooars foothills.
-            </p>
-          </div>
-
-          {/* Territory Pills */}
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter destinations by territory">
-            {[
-              { id: 'All', label: 'All 15 Hubs' },
-              { id: 'Sikkim', label: 'Sikkim' },
-              { id: 'West Bengal', label: 'Darjeeling & Bengal' },
-              { id: 'Bhutan', label: 'Kingdom of Bhutan' },
-              { id: 'Northeast', label: 'Northeast' }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setRegionFilter(tab.id as TerritoryFilter)}
-                aria-pressed={regionFilter === tab.id}
-                className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
-                  regionFilter === tab.id
-                    ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
-                    : 'bg-[#FAF8F3] border border-[#162620]/14 text-[#162620] hover:border-[#162620]/40'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+    <div className="bg-[#F4F0E8] cc-parchment-grain text-[#162620] min-h-screen pb-24">
+      <CinematicPageMasthead
+        eyebrow="15 Eastern Himalayan Territories · Sikkim · Darjeeling · Bhutan · Dooars · Northeast"
+        title={<>Himalayan Hubs &amp; <em className="italic text-[#E9D7B7]">Territories</em></>}
+        description="Explore 15 canonical hubs across the Eastern Himalayas—from Darjeeling's misty tea ridges and North Sikkim's glacial passes to the monastic valleys of Bhutan and Dooars wildlife corridors."
+        image="/images/himalayas/sikkim.jpg"
+        imageAlt="Eastern Himalayan alpine ridge in Sikkim"
+        telemetry="180 M — 5,430 M · 15 CANONICAL HUBS"
+        conciergePrompt="Help me choose the best Eastern Himalayan destinations for my travel dates"
+      >
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter destinations by territory">
+          {[
+            { id: 'All', label: 'All 15 Hubs' },
+            { id: 'Sikkim', label: 'Sikkim' },
+            { id: 'West Bengal', label: 'Darjeeling & Bengal' },
+            { id: 'Bhutan', label: 'Kingdom of Bhutan' },
+            { id: 'Northeast', label: 'Northeast' }
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setRegionFilter(tab.id as TerritoryFilter)}
+              aria-pressed={regionFilter === tab.id}
+              className={`cc-tactile-press min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
+                regionFilter === tab.id
+                  ? 'bg-[#C85A32] text-[#FAF8F3] border border-[#C85A32] shadow-md'
+                  : 'bg-[#080C0E]/70 border border-[#F4F0E8]/22 text-[#F4F0E8] hover:border-[#B88B4A]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
+      </CinematicPageMasthead>
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
 
         {/* Discovery & Altitude Control Bar */}
         <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12">
@@ -545,7 +539,7 @@ export const DestinationDetailPage: React.FC = () => {
   return (
     <div className="bg-[#F4F0E8] text-[#162620] min-h-screen">
       {/* SECTION 1: Cinematic Full-Bleed Atmospheric Hero */}
-      <section className="relative min-h-[85vh] w-full bg-[#0E1318] text-[#F4F0E8] flex flex-col justify-between pt-28 pb-12 overflow-hidden">
+      <section data-header-theme="dark" className="relative min-h-[85vh] w-full bg-[#080C0E] text-[#F4F0E8] flex flex-col justify-between pt-28 pb-12 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <FadingVideo src={dest.video} poster={dest.image} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-[#0E1318]/50 to-[#0E1318]/70" />

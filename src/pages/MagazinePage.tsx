@@ -18,6 +18,7 @@ import {
 import { MAGAZINE_ARTICLES, PACKAGES, DESTINATIONS, buildWhatsAppUrl } from '../data/businessData';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
+import { CinematicPageMasthead } from '../components/layout/CinematicPageMasthead';
 import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -32,40 +33,35 @@ export const MagazineIndexPage: React.FC = () => {
       : MAGAZINE_ARTICLES.filter((a) => a.category === selectedCategory);
 
   return (
-    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pt-28 pb-24">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-12">
-        <Breadcrumbs />
-
-        {/* Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#162620]/14 pb-8">
-          <div>
-            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#C85A32] block mb-2 font-semibold">
-              MYTRAVELEXPERT EDITORIAL JOURNAL · HIMALAYAN FIELD DISPATCHES
-            </span>
-            <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] text-[#162620]">
-              Eastern Himalayan Travel Journal
-            </h1>
-            <p className="text-base sm:text-lg text-[#4E5A55] mt-2 max-w-2xl font-light leading-relaxed">
-              In-depth seasonal reports, pass logistics, cultural heritage, and high-altitude dispatches compiled by our Bagdogra operations desk and local expedition directors.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
-                  selectedCategory === cat
-                    ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
-                    : 'bg-[#FAF8F3] border border-[#162620]/14 text-[#162620] hover:border-[#162620]/40'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+    <div className="min-h-screen bg-[#F4F0E8] cc-parchment-grain text-[#162620] pb-24">
+      <CinematicPageMasthead
+        eyebrow="MyTravelExpert Editorial Journal · Himalayan Field Dispatches"
+        title={<>Eastern Himalayan <em className="italic text-[#E9D7B7]">Travel Journal</em></>}
+        description="In-depth seasonal reports, pass logistics, cultural heritage, and high-altitude dispatches compiled by our Bagdogra operations desk and local expedition directors."
+        image="/images/himalayas/darjeeling_train.jpg"
+        imageAlt="Darjeeling Himalayan Railway curving through misty mountain ridges"
+        telemetry="SEASON 2026 DISPATCHES · FIELD NOTES"
+        conciergePrompt="Share the best season to visit Sikkim, Darjeeling, and Zuluk"
+      >
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`cc-tactile-press min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
+                selectedCategory === cat
+                  ? 'bg-[#C85A32] text-[#FAF8F3] border border-[#C85A32] shadow-md'
+                  : 'bg-[#080C0E]/70 border border-[#F4F0E8]/22 text-[#F4F0E8] hover:border-[#B88B4A]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
+      </CinematicPageMasthead>
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 space-y-12">
 
         {/* Featured Full-Width Editorial Hero Dispatch */}
         {featuredArticle && (
@@ -256,7 +252,7 @@ export const MagazineDetailPage: React.FC = () => {
       />
 
       {/* Article Cinematic Aperture Hero */}
-      <section className="relative min-h-[65vh] pt-28 pb-16 px-4 sm:px-8 bg-[#0E1318] text-[#F4F0E8] flex items-end overflow-hidden">
+      <section data-header-theme="dark" className="relative min-h-[65vh] pt-28 pb-16 px-4 sm:px-8 bg-[#080C0E] text-[#F4F0E8] flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <FadingVideo src={article.video} poster={article.image} className="w-full h-full object-cover opacity-60" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-[#0E1318]/60 to-transparent" />

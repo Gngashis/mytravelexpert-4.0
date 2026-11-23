@@ -155,8 +155,22 @@ export const BusinessCommunicationWidget: React.FC = () => {
         }
       }
     };
+    const handleOpenConcierge = (e: Event) => {
+      const detail = (e as CustomEvent<{ tab?: 'chat' | 'whatsapp' | 'email'; prompt?: string }>).detail;
+      setIsOpen(true);
+      if (detail?.tab) setActiveTab(detail.tab);
+      else setActiveTab('chat');
+      if (detail?.prompt) {
+        setInputMessage(detail.prompt);
+        setTimeout(() => inputRef.current?.focus(), 180);
+      }
+    };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('mte-open-concierge', handleOpenConcierge);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('mte-open-concierge', handleOpenConcierge);
+    };
   }, [isOpen, selectedModalMedia]);
 
   const toggleWidget = () => setIsOpen((prev) => !prev);
@@ -800,14 +814,25 @@ export const BusinessCommunicationWidget: React.FC = () => {
                   </button>
                 </form>
 
-                <div className="flex items-center justify-between text-xs text-[#162620]/70 font-mono px-1">
-                  <span>Zero-price policy enforced</span>
-                  <a
-                    href={`/planner?ctx=${encodeItineraryContext(currentTripContext)}`}
-                    className="text-[#B88B4A] hover:underline inline-flex items-center gap-1 font-semibold"
-                  >
-                    Open in Studio <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#162620]/72 font-mono px-1 pt-0.5">
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#B88B4A]" />
+                    Bespoke Desk · Zero-Price Policy
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href="/contact"
+                      className="text-[#162620] hover:text-[#C85A32] hover:underline font-semibold"
+                    >
+                      Contact Form
+                    </a>
+                    <a
+                      href={`/planner?ctx=${encodeItineraryContext(currentTripContext)}`}
+                      className="text-[#B88B4A] hover:underline inline-flex items-center gap-1 font-semibold"
+                    >
+                      Studio <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

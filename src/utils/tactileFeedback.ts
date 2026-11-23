@@ -7,6 +7,11 @@
  * 3. Respects `prefers-reduced-motion: reduce` automatically.
  */
 
+import {
+  isTactileSoundEnabled as isMotionSoundEnabled,
+  setTactileSoundEnabled as setMotionSoundEnabled
+} from '../components/motion/TactileFeedback';
+
 const AUDIO_PREF_KEY = 'mte_tactile_audio_v1';
 
 let sharedAudioCtx: AudioContext | null = null;
@@ -19,7 +24,7 @@ export function isReducedMotionPreferred(): boolean {
 export function isTactileAudioEnabled(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    return window.localStorage.getItem(AUDIO_PREF_KEY) === 'on';
+    return window.localStorage.getItem(AUDIO_PREF_KEY) === 'on' || isMotionSoundEnabled();
   } catch {
     return false;
   }
@@ -32,6 +37,7 @@ export function setTactileAudioEnabled(enabled: boolean): boolean {
   } catch {
     // storage restricted
   }
+  setMotionSoundEnabled(enabled);
   if (enabled) {
     playSubtleChime('confirm');
   }

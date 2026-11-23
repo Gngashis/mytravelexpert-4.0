@@ -31,6 +31,7 @@ import { PassApertureHero } from '../components/motion/PassApertureHero';
 import { ElevationRibbon } from '../components/motion/ElevationRibbon';
 import { DestinationTransitionEngine } from '../components/motion/DestinationTransitionEngine';
 import { MomentumGallery } from '../components/motion/MomentumGallery';
+import { CinematicRegionFeature } from '../components/codex-visual/CinematicRegionFeature';
 
 const EasternHimalayasMap = React.lazy(() =>
   import('../components/motionsites/EasternHimalayasMap').then((m) => ({ default: m.EasternHimalayasMap }))
@@ -198,125 +199,20 @@ export const HomePage: React.FC = () => {
       />
 
       {/* =====================================================================
-          ACT 2: EMOTION-DRIVEN DISCOVERY & MIST-WIPE TRANSITION (PARCHMENT)
+          ACT 2A: CINEMATIC HIMALAYAN FIELD GUIDE (INTEGRATED CODEX EDITORIAL)
          ===================================================================== */}
-      <section
-        id="emotion-discovery"
-        className="py-20 sm:py-28 bg-[#F4F0E8] text-[#162620] border-b border-[#162620]/14"
-      >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#162620]/14">
-            <div>
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#C85A32] font-semibold">
-                01 · Emotion-Driven Discovery · Eastern Himalayas
-              </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-light text-[#162620] mt-2 leading-[1.02] tracking-[-0.02em]">
-                The Himalayas are not <em className="italic">one feeling.</em>
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-[#4E5A55] max-w-lg leading-relaxed">
-              Choose the atmospheric rhythm that calls to you—from heritage tea ridges at 2,000 meters to sacred glacial passes above 5,400 meters. Every route is custom-quoted directly by our Bagdogra (IXB) desk.
-            </p>
-          </div>
+      <CinematicRegionFeature
+        activeIndex={activeMoodIdx}
+        onSelectIndex={handleSelectMood}
+      />
 
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Left 4 cols: Interactive Chapter Selector */}
-            <div className="lg:col-span-4 flex flex-col divide-y divide-[#162620]/12" role="tablist" aria-label="Himalayan Moods">
-              {EMOTION_CHAPTERS.map((chapter, idx) => {
-                const isActive = idx === activeMoodIdx;
-                return (
-                  <button
-                    key={chapter.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => handleSelectMood(idx)}
-                    className={`text-left py-5 px-4 transition-all duration-300 cursor-pointer flex flex-col gap-1.5 ${
-                      isActive
-                        ? 'bg-[#FAF8F3] border-l-3 border-l-[#C85A32] pl-5'
-                        : 'hover:bg-[#FAF8F3]/60 hover:pl-5'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-serif-display text-2xl sm:text-[28px] font-medium text-[#162620] leading-none">
-                        {chapter.label}
-                      </span>
-                      <span className="font-mono-tech text-[11px] text-[#B88B4A] font-semibold">
-                        {chapter.altitude}
-                      </span>
-                    </div>
-                    <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#4E5A55]">
-                      {chapter.region}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right 8 cols: Mist-Wipe Atmospheric Photography Stage */}
-            <div className="lg:col-span-8 relative rounded-2xl overflow-hidden min-h-[420px] sm:min-h-[480px] bg-[#0E1318] border border-[#162620]/14 shadow-xl">
-              <img
-                src={activeChapter.image}
-                alt={activeChapter.title}
-                className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
-                  mistSweeping ? 'scale-105 opacity-70 blur-[3px]' : 'scale-100 opacity-100 blur-0'
-                }`}
-              />
-              {/* Radial Mist Veil Sweep */}
-              <div
-                aria-hidden="true"
-                className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${
-                  mistSweeping ? 'opacity-80' : 'opacity-0'
-                }`}
-                style={{
-                  background:
-                    'radial-gradient(circle at 50% 50%, rgba(244,240,232,0.85), rgba(244,240,232,0.22) 60%, transparent)'
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/92 via-[#0E1318]/25 to-transparent" />
-
-              <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2">
-                <span className="px-3.5 py-1.5 rounded-full bg-[#0E1318]/75 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#F4F0E8]">
-                  ELEV {activeChapter.altitude} · {activeChapter.duration}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-[#C85A32] text-[#FAF8F3] font-mono-tech text-[10px] uppercase tracking-[0.14em]">
-                  Bespoke Quotation
-                </span>
-              </div>
-
-              <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5 text-[#F4F0E8]">
-                <div className="max-w-xl">
-                  <h3 className="font-serif-display text-3xl sm:text-4xl font-light leading-tight">
-                    {activeChapter.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#F4F0E8]/82 mt-2 leading-relaxed font-light">
-                    {activeChapter.desc}
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  <Link
-                    to={activeChapter.pkgPath}
-                    className="cc-btn-vermilion px-5 py-2.5 text-xs uppercase"
-                  >
-                    <span>View Circuit</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <Link
-                    to={activeChapter.destPath}
-                    className="min-h-[46px] px-4 py-2.5 rounded-full bg-[#0E1318]/75 border border-[#F4F0E8]/25 hover:border-[#B88B4A] text-xs font-mono-tech uppercase tracking-wider inline-flex items-center gap-1.5 text-[#F4F0E8]"
-                  >
-                    <span>Territory Guide</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive SVG Elevation Ribbon + Zero-Flash Destination Transition Engine */}
-          <div className="mt-12 space-y-10">
-            <ElevationRibbon />
-            <DestinationTransitionEngine />
-          </div>
+      {/* =====================================================================
+          ACT 2B: ALTITUDE TELEMETRY & ZERO-FLASH DESTINATION TRANSITION ENGINE
+         ===================================================================== */}
+      <section className="py-16 sm:py-24 bg-[#F4F0E8] text-[#162620] border-b border-[#162620]/14">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 space-y-12">
+          <ElevationRibbon />
+          <DestinationTransitionEngine />
         </div>
       </section>
 

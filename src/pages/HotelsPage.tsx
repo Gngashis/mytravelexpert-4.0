@@ -21,7 +21,7 @@ import { HOTELS, COMPANY_INFO, buildWhatsAppUrl, slugify } from '../data/busines
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
 import { submitEnquiry } from '../services/enquiryService';
 import { getImageMeta } from '../seo/routeMeta';
-import { Breadcrumbs } from '../components/seo/Breadcrumbs';
+import { CinematicPageMasthead } from '../components/layout/CinematicPageMasthead';
 import { VellRunwayLookbook } from '../components/motionsites/VellRunwayLookbook';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { NotFoundPage } from './NotFoundPage';
@@ -147,30 +147,32 @@ export const HotelsPage: React.FC = () => {
   const currentImgMeta = getImageMeta(currentDisplayImage);
 
   return (
-    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pt-28 pb-24">
-      {/* Editorial Header */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pb-10 border-b border-[#162620]/14">
-        <Breadcrumbs className="mb-4" />
-        <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#C85A32] font-semibold block mb-2">
-          Partner Hospitality Atelier · 6 Verified Sanctuaries Across Sikkim &amp; Darjeeling
-        </span>
-        <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] text-[#162620]">
-          {normalizedSlug
+    <div className="min-h-screen bg-[#F4F0E8] cc-parchment-grain text-[#162620] pb-24">
+      <CinematicPageMasthead
+        eyebrow="Partner Hospitality Atelier · 6 Verified Sanctuaries Across Sikkim & Darjeeling"
+        title={
+          normalizedSlug
             ? `${activeHotel.name} (${activeHotel.city}, ${activeHotel.state})`
-            : 'Mountain Sanctuaries & Partner Stays'}
-        </h1>
-        <p className="text-base sm:text-lg text-[#4E5A55] mt-3 max-w-2xl font-light leading-relaxed">
-          {normalizedSlug
+            : <>Mountain Sanctuaries &amp; <em className="italic text-[#E9D7B7]">Partner Stays</em></>
+        }
+        description={
+          normalizedSlug
             ? activeHotel.description
-            : 'We partner exclusively with 6 verified properties across Gangtok, Darjeeling, Pelling, and Namchi. Each stay is selected for certified heating, generator resilience, valley panoramas, and authentic hospitality.'}
-        </p>
+            : 'We partner exclusively with 6 verified properties across Gangtok, Darjeeling, Pelling, and Namchi—selected for heating, generator resilience, valley panoramas, and direct Bagdogra desk support.'
+        }
+        image={normalizedSlug ? activeHotel.exterior_image : '/images/himalayas/pelling.jpg'}
+        imageAlt={`${activeHotel.name} Himalayan sanctuary view`}
+        telemetry="6 CONTRACTED PROPERTIES · GANGTOK · DARJEELING · PELLING · NAMCHI"
+        conciergePrompt={`Recommend the best partner stay in ${activeHotel.city} for my trip`}
+      />
 
-        {/* Quality Assurance & Transparency Bar */}
-        <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#4E5A55]">
+      {/* Quality Assurance & Transparency Bar */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#4E5A55]">
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#B88B4A] shrink-0" />
             <span>
-              <strong>Contracted Partner Standard:</strong> Every property maintains active commercial partnership with our Bagdogra desk. Real-time suite photos and bathroom inspection videos are shared on WhatsApp prior to booking.
+              <strong>Contracted Partner Standard:</strong> Every property maintains an active commercial partnership with our Bagdogra desk. Recent suite photos are shared on request prior to confirmation.
             </span>
           </div>
           <span className="px-3.5 py-1.5 rounded-full bg-[#162620] text-[#F4F0E8] font-mono-tech text-xs font-semibold shrink-0">

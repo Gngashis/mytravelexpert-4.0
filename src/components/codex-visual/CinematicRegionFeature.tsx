@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowUpRight, Compass, MoveUpRight } from 'lucide-react';
 import { triggerTactileFeedback } from '../../utils/tactileFeedback';
 import './cinematic-region-feature.css';
@@ -37,7 +38,7 @@ const CHAPTERS: RegionChapter[] = [
       'First light moves over the tea ridges before the town wakes. Take the long way: through pine shade, old rail loops and verandas that still face the mountain.',
     detail: 'A gentler beginning',
     destinationHref: '/destinations/darjeeling-queen-of-the-himalayas',
-    packageHref: '/packages/darjeeling-tea-toy-train-tour',
+    packageHref: '/packages/darjeeling-4n-5d',
     accent: '#DDBB7B'
   },
   {
@@ -96,30 +97,40 @@ const CHAPTERS: RegionChapter[] = [
   }
 ];
 
+interface CinematicRegionFeatureProps {
+  activeIndex?: number;
+  onSelectIndex?: (index: number) => void;
+}
+
 /**
- * Standalone editorial feature, designed for integration into a homepage chapter.
- * This component intentionally owns no global layout, navigation, or page CSS.
+ * Standalone editorial feature, integrated into the homepage discovery chapter.
  */
-export const CinematicRegionFeature: React.FC = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+export const CinematicRegionFeature: React.FC<CinematicRegionFeatureProps> = ({
+  activeIndex: controlledIndex,
+  onSelectIndex
+}) => {
+  const [internalIndex, setInternalIndex] = useState(0);
+  const activeIndex = controlledIndex !== undefined ? controlledIndex % CHAPTERS.length : internalIndex;
   const chapter = CHAPTERS[activeIndex];
 
   const chooseChapter = (index: number) => {
     if (index === activeIndex) return;
     triggerTactileFeedback('light');
-    setActiveIndex(index);
+    if (onSelectIndex) onSelectIndex(index);
+    else setInternalIndex(index);
   };
 
   return (
     <section
-      className="crf"
+      id="emotion-discovery"
+      className="crf scroll-mt-20"
       aria-labelledby="crf-title"
       style={{ '--crf-accent': chapter.accent } as React.CSSProperties}
     >
       <div className="crf__topline">
         <span className="crf__eyebrow">
           <Compass aria-hidden="true" size={14} />
-          A field guide to the Eastern Himalayas
+          01 · A field guide to the Eastern Himalayas
         </span>
         <span className="crf__coordinates">27°42′ N — 88°36′ E</span>
       </div>
@@ -142,18 +153,18 @@ export const CinematicRegionFeature: React.FC = () => {
           </p>
 
           <div className="crf__actions">
-            <a
+            <Link
               className="crf__primary"
-              href={chapter.destinationHref}
+              to={chapter.destinationHref}
               onClick={() => triggerTactileFeedback('confirm')}
             >
               <span>Enter {chapter.shortName}</span>
               <ArrowUpRight aria-hidden="true" size={17} />
-            </a>
-            <a className="crf__secondary" href={chapter.packageHref}>
+            </Link>
+            <Link className="crf__secondary" to={chapter.packageHref}>
               View a considered itinerary
               <ArrowDownRight aria-hidden="true" size={15} />
-            </a>
+            </Link>
           </div>
 
           <div className="crf__chapter-meta">

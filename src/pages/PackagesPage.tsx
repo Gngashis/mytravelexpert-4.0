@@ -675,7 +675,7 @@ export const PackageDetailPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pb-32 lg:pb-24 max-w-full overflow-x-clip">
       {/* SECTION 1: Full-Bleed Cloudline & Cedar Expedition Hero */}
-      <section className="relative min-h-[82vh] pt-28 pb-12 px-5 sm:px-10 flex flex-col justify-between overflow-hidden bg-[#0E1318] text-[#F4F0E8]">
+      <section data-header-theme="dark" className="relative min-h-[82vh] pt-28 pb-12 px-5 sm:px-10 flex flex-col justify-between overflow-hidden bg-[#080C0E] text-[#F4F0E8]">
         <div className="absolute inset-0 z-0">
           {pkg.video ? (
             <FadingVideo src={pkg.video} poster={pkg.image} className="w-full h-full object-cover opacity-55" />

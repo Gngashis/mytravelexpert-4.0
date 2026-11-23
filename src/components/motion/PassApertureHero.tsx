@@ -260,13 +260,13 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
   // Normalized progression value
   const p = reducedMotion ? 1 : progress;
 
-  // Responsive geometry calculations
-  const widthVw = isMobile ? (86 + p * 14) : (62 + p * 38);
-  const heightVh = isMobile ? (72 + p * 28) : (66 + p * 34);
-  const radiusTop = Math.round((1 - p) * (isMobile ? 120 : 220));
-  const radiusBottom = Math.round((1 - p) * (isMobile ? 12 : 24));
-  const splitShift = Math.round(p * (isMobile ? 45 : 110));
-  const splitOpacity = Math.max(0.02, 1 - p * 1.1);
+  // Responsive geometry calculations — grander opening aperture with clean breathing room
+  const widthVw = isMobile ? (92 + p * 8) : (78 + p * 22);
+  const heightVh = isMobile ? (78 + p * 22) : (76 + p * 24);
+  const radiusTop = Math.round((1 - p) * (isMobile ? 84 : 180));
+  const radiusBottom = Math.round((1 - p) * (isMobile ? 16 : 28));
+  const splitShift = Math.round(p * (isMobile ? 42 : 120));
+  const splitOpacity = Math.max(0.02, 1 - p * 1.15);
 
   return (
     <section
@@ -274,18 +274,27 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
       id="hero-stage"
       data-header-theme="dark"
       aria-label="Eastern Himalayas Cinematic Opening"
-      className={`relative w-full bg-[#0E1318] text-[#F4F0E8] ${
+      className={`relative w-full bg-[#080C0E] text-[#F4F0E8] ${
         reducedMotion ? 'h-[100svh]' : isMobile ? 'h-[145vh]' : 'h-[168vh]'
       }`}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
-        
+        {/* Ambient Golden-Hour Atmospheric Backglow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 75% 55% at 50% 35%, rgba(184,139,74,0.16), rgba(200,90,50,0.06) 45%, transparent 75%)'
+          }}
+        />
+
         {/* Top geographic telemetry strip */}
         <div
-          className="absolute top-20 sm:top-24 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-[#0E1318]/75 border border-[#B88B4A]/35 backdrop-blur-md text-[10px] sm:text-xs font-mono-tech uppercase tracking-[0.2em] text-[#B88B4A] whitespace-nowrap max-w-[92vw] truncate shadow-lg transition-opacity duration-300"
-          style={{ opacity: Math.max(0.2, 1 - p * 0.65) }}
+          className="absolute top-20 sm:top-22 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-[#080C0E]/75 border border-[#B88B4A]/35 backdrop-blur-md text-[10px] sm:text-xs font-mono-tech uppercase tracking-[0.2em] text-[#E9D7B7] whitespace-nowrap max-w-[92vw] truncate shadow-lg transition-opacity duration-300"
+          style={{ opacity: Math.max(0.25, 1 - p * 0.65) }}
         >
-          Bagdogra (IXB) &amp; NJP Desk · 27.7025° N, 88.1475° E · Darjeeling · Sikkim · Bhutan
+          8,586 M Kanchenjunga Massif · Bagdogra (IXB) Desk · Darjeeling · Sikkim · Bhutan
         </div>
 
         {/* Tactile Audio Mode Toggle */}
@@ -294,34 +303,34 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
           onClick={handleToggleSound}
           aria-label={soundActive ? "Mute tactile audio feedback" : "Enable tactile audio feedback"}
           title={soundActive ? "Tactile Audio Active (Click to mute)" : "Enable luxury tactile audio feedback"}
-          className="absolute top-20 sm:top-24 right-4 sm:right-8 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0E1318]/85 border border-[#B88B4A]/40 backdrop-blur-md font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-[#B88B4A] hover:text-[#FAF8F3] hover:border-[#B88B4A] transition-all cursor-pointer shadow-lg select-none"
+          className="absolute top-20 sm:top-22 right-4 sm:right-8 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#080C0E]/82 border border-[#B88B4A]/40 backdrop-blur-md font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-[#E9D7B7] hover:text-[#FAF8F3] hover:border-[#C85A32] transition-all cursor-pointer shadow-lg select-none"
         >
           {soundActive ? (
             <>
-              <Volume2 className="w-3.5 h-3.5 text-[#C85A32] animate-pulse" />
-              <span className="hidden sm:inline">Tactile Audio: On</span>
+              <Volume2 className="w-3.5 h-3.5 text-[#C85A32] motion-safe:animate-pulse" />
+              <span className="hidden lg:inline">Sound: On</span>
             </>
           ) : (
             <>
-              <VolumeX className="w-3.5 h-3.5 text-[#B88B4A]/60" />
-              <span className="hidden sm:inline">Tactile Audio: Off</span>
+              <VolumeX className="w-3.5 h-3.5 text-[#B88B4A]/70" />
+              <span className="hidden lg:inline">Sound: Off</span>
             </>
           )}
         </button>
 
         {/* Monumental Split Display Typography */}
         <div
-          className="absolute inset-0 z-20 pointer-events-none flex flex-col md:flex-row items-center justify-between px-6 sm:px-10 lg:px-16 py-28 md:py-0 transition-opacity duration-200"
+          className="absolute inset-0 z-20 pointer-events-none flex flex-col md:flex-row items-center justify-between px-6 sm:px-12 lg:px-20 pt-28 pb-40 md:py-0 transition-opacity duration-200"
           style={{ opacity: splitOpacity }}
         >
           <div
             className="text-center md:text-left transition-transform duration-75 ease-out"
             style={{ transform: `translate3d(${-splitShift}px, 0, 0)` }}
           >
-            <span className="hidden md:block font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#B88B4A] mb-2">
+            <span className="hidden md:block font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#E9D7B7]/90 mb-2">
               Eastern Himalayan Expedition House
             </span>
-            <h1 className="font-serif-display text-5xl sm:text-7xl xl:text-[94px] font-light leading-[0.92] tracking-[-0.025em] text-[#F4F0E8] drop-shadow-[0_14px_38px_rgba(0,0,0,0.65)]">
+            <h1 className="font-serif-display text-5xl sm:text-7xl xl:text-[106px] font-light leading-[0.88] tracking-[-0.03em] text-[#FAF8F3] drop-shadow-[0_18px_48px_rgba(0,0,0,0.75)]">
               Above the
             </h1>
           </div>
@@ -330,10 +339,10 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
             className="text-center md:text-right transition-transform duration-75 ease-out"
             style={{ transform: `translate3d(${splitShift}px, 0, 0)` }}
           >
-            <span className="hidden md:block font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#B88B4A] mb-2">
+            <span className="hidden md:block font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#E9D7B7]/90 mb-2">
               15 Hubs · 16 Circuits · 6 Stays · 17 Cabs
             </span>
-            <p className="font-serif-display text-5xl sm:text-7xl xl:text-[94px] font-light italic leading-[0.92] tracking-[-0.025em] text-[#E9D7B7] drop-shadow-[0_14px_38px_rgba(0,0,0,0.65)]">
+            <p className="font-serif-display text-5xl sm:text-7xl xl:text-[106px] font-light italic leading-[0.88] tracking-[-0.03em] text-[#E9D7B7] drop-shadow-[0_18px_48px_rgba(0,0,0,0.75)]">
               Cloudline
             </p>
           </div>
@@ -341,16 +350,16 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
 
         {/* Central Expanding Architectural Pass Aperture */}
         <div
-          className="relative overflow-hidden border border-[#B88B4A]/35 shadow-[0_36px_120px_rgba(0,0,0,0.72)] transition-[border-radius,box-shadow] duration-200 ease-out"
+          className="relative overflow-hidden border border-[#B88B4A]/40 shadow-[0_40px_140px_rgba(0,0,0,0.8)] transition-[border-radius,box-shadow] duration-200 ease-out"
           style={{
             width: `min(${widthVw}vw, 100vw)`,
             height: `${heightVh}svh`,
             borderRadius: `${radiusTop}px ${radiusTop}px ${radiusBottom}px ${radiusBottom}px`,
-            boxShadow: `0 36px 120px rgba(0,0,0,0.72), 0 0 ${Math.round(p * 35)}px rgba(184, 139, 74, 0.16)`
+            boxShadow: `0 40px 140px rgba(0,0,0,0.82), 0 0 ${Math.round(p * 42)}px rgba(184, 139, 74, 0.22)`
           }}
         >
           {/* Background Dawn Gradient (Visible while image loads) */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#141d26] via-[#212c37] to-[#0E1318]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#141d26] via-[#212c37] to-[#080C0E]" />
 
           {/* High-Altitude Massif Imagery */}
           <img
@@ -362,11 +371,11 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
             className={`w-full h-full object-cover object-center transition-all duration-700 ease-out ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
-            style={{ transform: `scale(${1.06 - p * 0.06})` }}
+            style={{ transform: `scale(${1.07 - p * 0.07})` }}
           />
 
-          {/* Deep Architectural Vignette Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0E1318]/65 via-[#0E1318]/20 to-[#0E1318]/85 pointer-events-none" />
+          {/* Cinematic Alpenglow & Architectural Vignette */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080C0E]/60 via-[#080C0E]/15 to-[#080C0E]/90 pointer-events-none" />
 
           {/* Subtle Drifting Valley Mist (Canvas) */}
           <canvas
@@ -375,16 +384,16 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
             aria-hidden="true"
           />
 
-          {/* Revealed Editorial Pitch & Primary Actions as Aperture Opens */}
+          {/* Revealed Editorial Pitch & Primary Actions — Cleanly spaced above Compass */}
           <div
-            className="absolute inset-x-0 bottom-24 sm:bottom-32 z-20 px-5 sm:px-10 text-center flex flex-col items-center gap-4 transition-opacity duration-300"
-            style={{ opacity: Math.min(1, 0.2 + p * 0.95) }}
+            className="absolute inset-x-0 bottom-24 sm:bottom-28 z-20 px-5 sm:px-10 text-center flex flex-col items-center gap-4 transition-opacity duration-300"
+            style={{ opacity: Math.min(1, 0.55 + p * 0.55) }}
           >
-            <p className="max-w-2xl text-sm sm:text-base md:text-lg text-[#F4F0E8]/95 font-light leading-relaxed drop-shadow-md">
-              Bespoke Himalayan journeys across Darjeeling, Sikkim, Zuluk Old Silk Route, Dooars, Bhutan &amp; Northeast India—coordinated directly from our Bagdogra (IXB) operations desk.
+            <p className="max-w-2xl text-sm sm:text-base md:text-lg text-[#FAF8F3]/95 font-light leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+              Private Himalayan expeditions across Darjeeling, Sikkim, Zuluk Old Silk Route, Dooars, Bhutan &amp; Northeast India—crafted directly from our Bagdogra (IXB) operations desk.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -396,7 +405,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
                     priceLabel: 'Bespoke Quotation'
                   });
                 }}
-                className="cc-btn-vermilion px-6 py-3 text-xs sm:text-sm uppercase cursor-pointer shadow-xl hover:scale-105 active:scale-95 transition-all"
+                className="cc-btn-vermilion px-6 py-3 text-xs sm:text-sm uppercase cursor-pointer shadow-xl hover:scale-[1.03] active:scale-95 transition-all"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Plan a Journey</span>
@@ -406,11 +415,23 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
               <Link
                 to="/packages"
                 onClick={() => triggerTactileFeedback('click')}
-                className="min-h-[46px] px-6 py-3 rounded-full bg-[#0E1318]/80 hover:bg-[#162620] text-[#F4F0E8] border border-[#B88B4A]/45 font-mono-tech text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2 backdrop-blur-md transition-all hover:scale-105 active:scale-95"
+                className="min-h-[46px] px-5 sm:px-6 py-3 rounded-full bg-[#080C0E]/78 hover:bg-[#162620] text-[#FAF8F3] border border-[#B88B4A]/45 font-mono-tech text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2 backdrop-blur-md transition-all hover:scale-[1.03] active:scale-95"
               >
                 <span>Explore 16 Circuits</span>
                 <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
               </Link>
+
+              <button
+                type="button"
+                onClick={() => {
+                  triggerTactileFeedback('snap');
+                  window.dispatchEvent(new CustomEvent('mte-open-concierge', { detail: { tab: 'chat' } }));
+                }}
+                className="min-h-[46px] px-5 py-3 rounded-full bg-[#162620]/85 hover:bg-[#1f352d] text-[#E9D7B7] border border-[#E9D7B7]/35 font-mono-tech text-xs uppercase tracking-[0.15em] inline-flex items-center gap-2 backdrop-blur-md transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
+                <span>Ask Aria AI</span>
+              </button>
             </div>
           </div>
 
@@ -428,22 +449,22 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
                   });
                 }
               }}
-              className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 text-[#B88B4A]/90 hover:text-[#FAF8F3] transition-colors cursor-pointer group"
+              className="hidden sm:flex absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-0.5 text-[#E9D7B7]/85 hover:text-[#FAF8F3] transition-colors cursor-pointer group"
               aria-label="Advance into Himalayan Pass Aperture"
             >
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] group-hover:tracking-[0.26em] transition-all">
-                Enter Pass
+              <span className="font-mono-tech text-[9px] uppercase tracking-[0.24em]">
+                Scroll to Enter Pass
               </span>
-              <ChevronDown className="w-3.5 h-3.5 animate-bounce text-[#B88B4A]" />
+              <ChevronDown className="w-3.5 h-3.5 motion-safe:animate-bounce text-[#B88B4A]" />
             </button>
           )}
         </div>
 
-        {/* Floating Journey Compass Pill (Safeer-inspired quick discovery bar) */}
+        {/* Floating Journey Compass Pill */}
         <div
           role="region"
           aria-label="Journey Compass"
-          className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full bg-[#0E1318]/85 border border-[#B88B4A]/40 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.65)] max-w-[94vw] overflow-x-auto no-scrollbar"
+          className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#080C0E]/88 border border-[#B88B4A]/42 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.72)] max-w-[94vw] overflow-x-auto no-scrollbar"
         >
           <span className="hidden sm:inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#B88B4A] pl-1 pr-2 border-r border-[#F4F0E8]/15 shrink-0">
             <Compass className="w-3.5 h-3.5" />
@@ -463,7 +484,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
               }}
               className={`min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium whitespace-nowrap transition-all cursor-pointer ${
                 activeMoodIdx === idx
-                  ? 'bg-[#C85A32] text-[#FAF8F3] shadow-md scale-105'
+                  ? 'bg-[#C85A32] text-[#FAF8F3] shadow-md'
                   : 'text-[#F4F0E8]/85 hover:bg-[#F4F0E8]/14 hover:text-[#FAF8F3]'
               }`}
             >
