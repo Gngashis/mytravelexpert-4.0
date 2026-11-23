@@ -1,0 +1,57 @@
+{
+  "screenshots": [
+    "01-desktop-homepage-hero-telemetry.png",
+    "02-desktop-search-palette-modal.png",
+    "03-desktop-four-altitudes-showcase.png",
+    "04-desktop-destination-transition-slide1.png",
+    "05-desktop-destination-transition-slide2-gangtok.png",
+    "06-desktop-concierge-invitation-band.png",
+    "07-desktop-hotels-discovery-listing.png",
+    "08-desktop-sanctuary-detail-monograph.png",
+    "09-desktop-magazine-broadside-listing.png",
+    "10-desktop-magazine-article-reading-view.png",
+    "11-mobile-homepage-hero.png",
+    "12-mobile-navigation-drawer-open.png",
+    "13-mobile-four-altitudes-band.png",
+    "14-mobile-concierge-invitation-band.png",
+    "15-mobile-hotels-discovery.png",
+    "15a-mobile-sanctuary-detail-monograph.png",
+    "16-mobile-magazine-dispatches.png",
+    "16a-mobile-magazine-article-reading-view.png",
+    "17-reduced-motion-homepage.png"
+  ],
+  "consoleErrors": [],
+  "overflowIssues": [],
+  "hotelDetailChecked": true,
+  "magazineDetailChecked": true,
+  "reducedMotionChecked": true,
+  "touchTargetsChecked": false,
+  "touchTargetDetails": [
+    {
+      "text": "Index",
+      "height": 40,
+      "width": 88
+    },
+    {
+      "text": "MYTRAVELEXPERTDARJEELING · SIK",
+      "height": 34,
+      "width": 227
+    },
+    {
+      "text": "Search⌘K",
+      "height": 40,
+      "width": 40
+    },
+    {
+      "text": "0",
+      "height": 40,
+      "width": 53
+    },
+    {
+      "text": "Plan a JourneyEnquire",
+      "height": 40,
+      "width": 109
+    }
+  ],
+  "destinationEngineImagesLoaded": true
+}
