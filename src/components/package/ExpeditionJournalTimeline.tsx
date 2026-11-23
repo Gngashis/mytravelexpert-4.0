@@ -15,7 +15,11 @@ import {
   ArrowUpRight,
   TrendingUp,
   TrendingDown,
-  Minus
+  Minus,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2
 } from 'lucide-react';
 import { PackageDay } from '../../data/businessData';
 import { ElevationStop } from '../motion/ElevationRibbon';
@@ -26,6 +30,44 @@ interface ExpeditionJournalTimelineProps {
   elevationStops: ElevationStop[];
   destinationName: string;
 }
+
+const getStageLandscapePhoto = (title: string, destinationName: string): { url: string; caption: string } => {
+  const t = title.toLowerCase();
+  const d = destinationName.toLowerCase();
+
+  if (t.includes('tiger hill')) {
+    return { url: '/images/himalayas/kanchenjunga_sunrise.jpg', caption: 'Tiger Hill (2,590 m) — Dawn illumination over Kanchenjunga' };
+  }
+  if (t.includes('darjeeling') || d.includes('darjeeling')) {
+    return { url: '/images/himalayas/darjeeling_tea_garden_view.jpg', caption: 'Darjeeling Highlands (2,042 m) — Tea slopes & cedar ridges' };
+  }
+  if (t.includes('gurudongmar') || t.includes('lachen')) {
+    return { url: '/images/himalayas/lachen.jpg', caption: 'Lachen & Gurudongmar Sanctuary — Trans-Himalayan glacial corridor' };
+  }
+  if (t.includes('yumthang') || t.includes('zero point') || t.includes('lachung')) {
+    return { url: '/images/himalayas/lachung.jpg', caption: 'Lachung Valley (2,700 m) — Conifer river gorge & alpine meadow base' };
+  }
+  if (t.includes('tsomgo') || t.includes('nathula') || t.includes('gangtok') || d.includes('gangtok') || d.includes('sikkim')) {
+    return { url: '/images/himalayas/gangtok.jpg', caption: 'Gangtok & East Sikkim (1,650 m) — Monastic sanctuaries & ridge lookouts' };
+  }
+  if (t.includes('pelling') || t.includes('kanchenjunga')) {
+    return { url: '/images/himalayas/pelling.jpg', caption: 'Pelling Ridge (2,150 m) — Direct panoramic balcony facing Kanchenjunga' };
+  }
+  if (t.includes('zuluk') || t.includes('silk route')) {
+    return { url: '/images/himalayas/zuluk.jpg', caption: 'Zuluk & Silk Route (2,865 m) — 32 hairpin loops ascending eastern ridges' };
+  }
+  if (t.includes('punakha')) {
+    return { url: '/images/himalayas/punakha.jpg', caption: 'Punakha Dzong (1,250 m) — Monastic palace at sacred river confluence' };
+  }
+  if (t.includes('bhutan') || t.includes('paro') || t.includes('thimphu') || d.includes('bhutan')) {
+    return { url: '/images/himalayas/bhutan.jpg', caption: 'Paro Taktsang & Kingdom of Bhutan — Cliffside monastic sanctuaries' };
+  }
+  if (t.includes('dooars') || t.includes('jaldapara') || t.includes('gorumara') || d.includes('dooars')) {
+    return { url: '/images/wildlife/asian_elephant_dooars_jaldapara.jpg', caption: 'Dooars Terai Wildlife Belt (120 m) — Sub-Himalayan biological corridor' };
+  }
+
+  return { url: '/images/himalayas/sikkim.jpg', caption: `${destinationName} Expedition Corridor — Alpine ridges & transit valleys` };
+};
 
 export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps> = ({
   days,
@@ -155,6 +197,7 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
           const stopElevation = elevationStops[idx]?.elevation || 'Ridge Level';
           const altitudeDelta = stageAltitudeDeltas[idx];
           const dayBody = day.description || day.details || '';
+          const stageLandscape = getStageLandscapePhoto(day.title, destinationName);
 
           return (
             <article
@@ -167,7 +210,7 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
               }}
               className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
                 isSelected
-                  ? 'bg-white border-[#B88B4A] shadow-xl ring-1 ring-[#B88B4A]/30'
+                  ? 'bg-white border-[#B88B4A] shadow-xl ring-2 ring-[#B88B4A]/40'
                   : 'bg-[#FAF8F3] border-[#162620]/14 hover:bg-white hover:border-[#162620]/25 shadow-xs'
               }`}
             >
@@ -187,11 +230,11 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
                 className="p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer group focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none"
               >
                 <div className="flex items-start sm:items-center gap-4">
-                  {/* Stage Day Circle */}
+                  {/* Stage Day Circle with Active Stage Focus */}
                   <div
-                    className={`w-12 h-12 rounded-2xl flex flex-col items-center justify-center shrink-0 font-mono-tech transition-colors ${
+                    className={`w-12 h-12 rounded-2xl flex flex-col items-center justify-center shrink-0 font-mono-tech transition-all ${
                       isSelected
-                        ? 'bg-[#162620] text-[#F4F0E8]'
+                        ? 'bg-[#162620] text-[#F4F0E8] shadow-md ring-2 ring-[#C85A32]'
                         : 'bg-[#162620]/8 text-[#162620] group-hover:bg-[#C85A32] group-hover:text-white'
                     }`}
                   >
@@ -231,6 +274,12 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
                           <span>{altitudeDelta.text}</span>
                         </span>
                       )}
+
+                      {isSelected && (
+                        <span className="px-2 py-0.5 rounded-full bg-[#162620] text-[#E9D7B7] font-mono-tech text-[10px] uppercase tracking-wider font-bold">
+                          Focused
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="font-serif-display text-xl sm:text-2xl text-[#162620] leading-snug group-hover:text-[#C85A32] transition-colors">
@@ -260,6 +309,39 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
               {/* Day Card Expanded Body */}
               {isExpanded && (
                 <div className="px-6 pb-7 sm:px-7 sm:pb-8 pt-2 border-t border-[#162620]/10 space-y-6 animate-in fade-in duration-200">
+                  {/* Landscape Photography & Route Context Card (Wave 11 Feature) */}
+                  <div className="relative rounded-2xl overflow-hidden bg-[#0E1318] border border-[#B88B4A]/30 text-white shadow-md">
+                    <div className="relative h-44 sm:h-52 bg-black overflow-hidden group/stageimg">
+                      <img
+                        src={stageLandscape.url}
+                        alt={stageLandscape.caption}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover/stageimg:scale-105 opacity-80"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-black/30 pointer-events-none" />
+
+                      <div className="absolute top-3 left-3 flex items-center gap-2">
+                        <span className="px-2.5 py-1 rounded-full bg-[#162620]/90 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-[10px] uppercase tracking-wider text-[#E9D7B7] font-semibold">
+                          STAGE 0{day.day} VANTAGE · {stopElevation}
+                        </span>
+                      </div>
+
+                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
+                        <p className="text-xs sm:text-sm font-serif-display text-white drop-shadow-md line-clamp-1">
+                          {stageLandscape.caption}
+                        </p>
+                        <a
+                          href="#section-elevation-ribbon"
+                          onClick={() => triggerTactileFeedback('light')}
+                          className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-[11px] font-mono-tech text-white transition-colors shrink-0"
+                        >
+                          <Mountain className="w-3 h-3 text-[#B88B4A]" />
+                          <span>Elevation Curve</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
                   {/* Narrative Schedule */}
                   <p className="text-base sm:text-lg text-[#4E5A55] leading-relaxed font-light">
                     {dayBody}
@@ -327,6 +409,33 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
                       </span>
                     </div>
                   )}
+
+                  {/* Stage Traverser Navigation */}
+                  <div className="pt-3 border-t border-[#162620]/10 flex items-center justify-between">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={() => handleSelectDay(idx - 1, days[idx - 1].day)}
+                      className="cc-tactile-press px-3.5 py-1.5 rounded-xl bg-white border border-[#162620]/14 hover:border-[#B88B4A] disabled:opacity-30 disabled:pointer-events-none text-xs font-mono-tech text-[#162620] flex items-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                      <span>Day {idx > 0 ? days[idx - 1].day : 1}</span>
+                    </button>
+
+                    <span className="font-mono-tech text-[11px] text-[#4E5A55]">
+                      Stage {day.day} of {days.length}
+                    </span>
+
+                    <button
+                      type="button"
+                      disabled={idx === days.length - 1}
+                      onClick={() => handleSelectDay(idx + 1, days[idx + 1].day)}
+                      className="cc-tactile-press px-3.5 py-1.5 rounded-xl bg-[#162620] hover:bg-[#C85A32] disabled:opacity-30 disabled:pointer-events-none text-xs font-mono-tech text-[#FAF8F3] flex items-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <span>Day {idx < days.length - 1 ? days[idx + 1].day : days.length}</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               )}
             </article>

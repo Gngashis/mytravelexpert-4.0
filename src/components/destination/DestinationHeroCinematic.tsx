@@ -10,11 +10,14 @@ import {
   Sun,
   ShieldCheck,
   Calendar,
-  Layers
+  Layers,
+  Camera,
+  ChevronRight
 } from 'lucide-react';
 import { DestinationItem } from '../../data/businessData';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
 import { FadingVideo } from '../motionsites/FadingVideo';
+import { triggerTactileFeedback } from '../../utils/tactileFeedback';
 
 interface DestinationHeroCinematicProps {
   dest: DestinationItem;
@@ -150,6 +153,28 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
           <p className="text-base sm:text-xl text-[#F4F0E8]/85 max-w-3xl leading-relaxed font-light">
             {dest.overview}
           </p>
+
+          {/* Photographic Archive Continuity Anchor */}
+          <div className="pt-1 flex flex-wrap items-center gap-3">
+            <a
+              href="#section-gallery"
+              onClick={() => triggerTactileFeedback('light')}
+              className="cc-tactile-press inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#162620]/85 hover:bg-[#162620] backdrop-blur-md border border-[#B88B4A]/50 hover:border-[#B88B4A] text-xs font-mono-tech uppercase text-[#F4F0E8] transition-all group/archive cursor-pointer shadow-lg"
+            >
+              <div className="w-7 h-7 rounded-lg bg-[#C85A32] flex items-center justify-center text-white shrink-0 group-hover/archive:scale-105 transition-transform">
+                <Camera className="w-3.5 h-3.5" />
+              </div>
+              <div className="text-left">
+                <span className="block text-[10px] text-[#B88B4A] tracking-widest font-semibold">
+                  SECTION 03 CONTINUITY
+                </span>
+                <span className="font-serif-display text-sm text-[#FAF8F3] group-hover/archive:text-[#E9D7B7] transition-colors">
+                  Inspect Vantage Points &amp; Light Studies
+                </span>
+              </div>
+              <ChevronRight className="w-4 h-4 text-[#B88B4A] ml-1 group-hover/archive:translate-x-1 transition-transform" />
+            </a>
+          </div>
 
           {/* Quick Anchor Jumps */}
           <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-[#F4F0E8]/70">

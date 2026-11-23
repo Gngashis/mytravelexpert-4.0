@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -11,7 +11,11 @@ import {
   ShieldCheck,
   Car,
   Utensils,
-  ChevronRight
+  ChevronRight,
+  Camera,
+  X,
+  Eye,
+  Sparkles
 } from 'lucide-react';
 import { TourPackage, COMPANY_INFO } from '../../data/businessData';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
@@ -27,6 +31,56 @@ interface PackageHeroCinematicProps {
   altitudeSpan?: string;
 }
 
+const getWaypointPhoto = (title: string, destination: string): string => {
+  const t = title.toLowerCase();
+  const d = destination.toLowerCase();
+  if (t.includes('tiger hill') || t.includes('darjeeling') || d.includes('darjeeling')) {
+    return '/images/himalayas/darjeeling_tea_garden_view.jpg';
+  }
+  if (t.includes('gangtok') || t.includes('rumtek') || t.includes('tsomgo')) {
+    return '/images/himalayas/gangtok.jpg';
+  }
+  if (t.includes('yumthang') || t.includes('lachung')) {
+    return '/images/himalayas/lachung.jpg';
+  }
+  if (t.includes('gurudongmar') || t.includes('lachen')) {
+    return '/images/himalayas/lachen.jpg';
+  }
+  if (t.includes('pelling') || t.includes('kanchenjunga')) {
+    return '/images/himalayas/pelling.jpg';
+  }
+  if (t.includes('zuluk') || t.includes('silk route') || t.includes('kupup')) {
+    return '/images/himalayas/zuluk.jpg';
+  }
+  if (t.includes('bhutan') || t.includes('thimphu') || t.includes('paro') || d.includes('bhutan')) {
+    return '/images/himalayas/bhutan.jpg';
+  }
+  if (t.includes('punakha')) {
+    return '/images/himalayas/punakha.jpg';
+  }
+  if (t.includes('dooars') || t.includes('jaldapara') || t.includes('gorumara') || d.includes('dooars')) {
+    return '/images/wildlife/asian_elephant_dooars_jaldapara.jpg';
+  }
+  return '/images/himalayas/sikkim.jpg';
+};
+
+const getTerrainClassification = (title: string, destination: string): string => {
+  const t = title.toLowerCase();
+  if (t.includes('gurudongmar')) return '5,430 M · Sacred Glacial Sanctuary';
+  if (t.includes('zero point') || t.includes('nathula')) return '4,310 M – 4,663 M · Alpine Military Pass';
+  if (t.includes('tsomgo') || t.includes('kupup')) return '3,780 M · High Sacred Glacial Lake';
+  if (t.includes('yumthang')) return '3,564 M · Sub-Alpine Rhododendron Sanctuary';
+  if (t.includes("tiger's nest") || t.includes('taktsang') || t.includes('dochula')) return '3,100 M – 3,120 M · Monastic Cliff Sanctuary';
+  if (t.includes('zuluk')) return '2,865 M · 32 Hairpin Silk Route Loops';
+  if (t.includes('lachen') || t.includes('lachung')) return '2,700 M – 2,750 M · Pine River Conifer Gorge';
+  if (t.includes('tiger hill')) return '2,590 M · Eastern Himalayan Dawn Crest';
+  if (t.includes('darjeeling') || t.includes('pelling') || t.includes('thimphu') || t.includes('paro')) return '2,042 M – 2,334 M · Mist Tea Ridge & Dzong Valley';
+  if (t.includes('gangtok') || t.includes('kalimpong') || t.includes('kurseong')) return '1,458 M – 1,650 M · Mid-Himalayan Cultural Capital';
+  if (t.includes('punakha')) return '1,250 M · Subtropical River Confluence Palace';
+  if (t.includes('dooars') || t.includes('jaldapara') || t.includes('gorumara')) return '95 M – 150 M · Sub-Himalayan Wildlife Floodplain';
+  return '126 M · Bagdogra Plains Gateway Corridor';
+};
+
 export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
   pkg,
   nightsCount,
@@ -34,10 +88,11 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
   onToggleSave,
   altitudeSpan = '126 M — 2,590 M'
 }) => {
+  const [activeWaypointIdx, setActiveWaypointIdx] = useState<number | null>(null);
   const heroImgMeta = getImageMeta(pkg.image);
 
-  // Extract key waypoints from day titles for the route transect ribbon
-  const routeWaypoints = React.useMemo(() => {
+  // Extract key waypoints from day titles with authentic landscape photography and terrain classification
+  const routeWaypoints = useMemo(() => {
     return pkg.days.map((d) => {
       // Clean up common prefixes like "Day 1 - " or "Arrival at "
       const cleanTitle = d.title
@@ -47,13 +102,29 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
         .split('–')[0]
         .split('-')[0]
         .trim();
+
+      const photo = getWaypointPhoto(d.title, pkg.destination);
+      const terrain = getTerrainClassification(d.title, pkg.destination);
+
       return {
         day: d.day,
         label: cleanTitle.length > 24 ? cleanTitle.slice(0, 22) + '…' : cleanTitle,
-        stay: d.stay ? d.stay.split(' ')[0] : 'Transit'
+        fullTitle: d.title,
+        stay: d.stay ? d.stay.split(' ')[0] : 'Transit',
+        photo,
+        terrain
       };
     });
-  }, [pkg.days]);
+  }, [pkg.days, pkg.destination]);
+
+  const handleWaypointSelect = (idx: number, dayNumber: number) => {
+    triggerTactileFeedback('confirm');
+    setActiveWaypointIdx(idx);
+    const el = document.getElementById(`day-stage-${dayNumber}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
 
   return (
     <section
@@ -137,24 +208,128 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
             {pkg.overview}
           </p>
 
-          {/* Route Waypoints Sequence Ribbon (Task 3 Visual Feature) */}
-          <div className="pt-2">
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A] font-semibold block mb-2">
-              Expedition Route Transect:
-            </span>
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-              {routeWaypoints.map((wp, wIdx) => (
-                <React.Fragment key={`wp-${wp.day}-${wIdx}`}>
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#162620]/80 backdrop-blur-md border border-white/10 text-xs font-mono-tech shrink-0">
-                    <span className="text-[#C85A32] font-bold">D{wp.day}</span>
-                    <span className="text-[#FAF8F3]">{wp.label}</span>
-                  </div>
-                  {wIdx < routeWaypoints.length - 1 && (
-                    <ChevronRight className="w-3.5 h-3.5 text-[#B88B4A]/60 shrink-0" />
-                  )}
-                </React.Fragment>
-              ))}
+          {/* Interactive Route Waypoint Transect (Wave 11 Feature) */}
+          <div className="pt-2 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A] font-semibold block">
+                Interactive Expedition Route Transect:
+              </span>
+              <span className="font-mono-tech text-[10px] text-[#F4F0E8]/70">
+                Click waypoint to inspect &amp; focus stage
+              </span>
             </div>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+              {routeWaypoints.map((wp, wIdx) => {
+                const isSelected = activeWaypointIdx === wIdx;
+                return (
+                  <React.Fragment key={`wp-${wp.day}-${wIdx}`}>
+                    <button
+                      type="button"
+                      onClick={() => handleWaypointSelect(wIdx, wp.day)}
+                      aria-label={`Inspect Stage ${wp.day}: ${wp.fullTitle}`}
+                      className={`cc-tactile-press flex items-center gap-2 px-3.5 py-2 rounded-xl backdrop-blur-md text-xs font-mono-tech shrink-0 transition-all cursor-pointer border ${
+                        isSelected
+                          ? 'bg-[#C85A32] text-white border-[#C85A32] shadow-lg ring-2 ring-[#B88B4A]/50'
+                          : 'bg-[#162620]/80 text-[#F4F0E8] border-white/10 hover:border-[#B88B4A] hover:bg-[#162620]'
+                      }`}
+                    >
+                      <span className={`font-bold ${isSelected ? 'text-[#FAF8F3]' : 'text-[#C85A32]'}`}>
+                        D{wp.day}
+                      </span>
+                      <span className="font-medium">{wp.label}</span>
+                    </button>
+                    {wIdx < routeWaypoints.length - 1 && (
+                      <ChevronRight className="w-3.5 h-3.5 text-[#B88B4A]/60 shrink-0" />
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+
+            {/* Active Waypoint Inspection Flyout Card */}
+            {activeWaypointIdx !== null && routeWaypoints[activeWaypointIdx] && (() => {
+              const curWp = routeWaypoints[activeWaypointIdx];
+              const progressPct = Math.round((curWp.day / routeWaypoints.length) * 100);
+              return (
+                <div className="p-4 rounded-2xl bg-[#162620]/95 backdrop-blur-xl border border-[#B88B4A]/40 shadow-2xl space-y-3 animate-in fade-in zoom-in-95 duration-200 max-w-xl">
+                  <div className="flex items-center justify-between text-xs font-mono-tech text-[#E9D7B7]">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded bg-[#C85A32] text-white font-bold text-[10px]">
+                        STAGE 0{curWp.day}
+                      </span>
+                      <span>Progress: Stage {curWp.day} of {routeWaypoints.length} ({progressPct}%)</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveWaypointIdx(null)}
+                      aria-label="Close waypoint preview"
+                      className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  {/* Route Progression Progress Bar */}
+                  <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-[#B88B4A] to-[#C85A32] transition-all duration-500 rounded-full"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="relative w-20 h-16 rounded-xl overflow-hidden shrink-0 border border-white/20 bg-black">
+                      <img src={curWp.photo} alt={curWp.fullTitle} className="w-full h-full object-cover" />
+                    </div>
+
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <h4 className="font-serif-display text-base text-[#FAF8F3] leading-snug truncate">
+                        {curWp.fullTitle}
+                      </h4>
+                      <div className="flex items-center gap-2 text-xs font-mono-tech text-[#B88B4A]">
+                        <Mountain className="w-3.5 h-3.5 shrink-0 text-[#C85A32]" />
+                        <span className="truncate">{curWp.terrain}</span>
+                      </div>
+                      <div className="text-[11px] font-mono-tech text-[#F4F0E8]/70">
+                        Overnight Base: <strong className="text-white">{curWp.stay}</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+                    <a
+                      href={`#day-stage-${curWp.day}`}
+                      onClick={() => triggerTactileFeedback('light')}
+                      className="text-xs font-mono-tech text-[#B88B4A] hover:text-[#C85A32] font-semibold flex items-center gap-1 transition-colors"
+                    >
+                      <span>Jump to Stage Details</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </a>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={activeWaypointIdx === 0}
+                        onClick={() => handleWaypointSelect(activeWaypointIdx - 1, routeWaypoints[activeWaypointIdx - 1].day)}
+                        className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:pointer-events-none text-xs font-mono-tech cursor-pointer transition-colors"
+                      >
+                        Prev
+                      </button>
+                      <button
+                        type="button"
+                        disabled={activeWaypointIdx === routeWaypoints.length - 1}
+                        onClick={() => handleWaypointSelect(activeWaypointIdx + 1, routeWaypoints[activeWaypointIdx + 1].day)}
+                        className="px-2.5 py-1 rounded bg-[#B88B4A] hover:bg-[#C85A32] disabled:opacity-30 disabled:pointer-events-none text-xs font-mono-tech font-bold cursor-pointer transition-colors"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
           {/* Quick Anchor Jumps */}

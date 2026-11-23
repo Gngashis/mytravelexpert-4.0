@@ -1,5 +1,22 @@
-import React, { useState, useMemo } from 'react';
-import { Camera, Maximize2, X, ChevronLeft, ChevronRight, Eye, Compass, Mountain, ShieldCheck } from 'lucide-react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import {
+  Camera,
+  Maximize2,
+  Minimize2,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Compass,
+  Mountain,
+  ShieldCheck,
+  Sun,
+  ZoomIn,
+  ZoomOut,
+  Sliders,
+  Sparkles
+} from 'lucide-react';
+import { triggerTactileFeedback } from '../../utils/tactileFeedback';
 
 interface PhotoItem {
   id: string;
@@ -9,6 +26,10 @@ interface PhotoItem {
   elevation: string;
   optimalLight: string;
   territoryContext: string;
+  aperture?: string;
+  shutter?: string;
+  azimuth?: string;
+  filter?: string;
 }
 
 interface DestinationExpeditionGalleryProps {
@@ -280,19 +301,148 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxZoom, setLightboxZoom] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [tiltStyle, setTiltStyle] = useState<{ transform: string; glareStyle: React.CSSProperties }>({
+    transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg)',
+    glareStyle: { opacity: 0 }
+  });
+
+  const mainFrameRef = useRef<HTMLDivElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
+
+  // Check prefers-reduced-motion
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => setReducedMotion(mq.matches);
+    updateMotion();
+    mq.addEventListener('change', updateMotion);
+    return () => mq.removeEventListener('change', updateMotion);
+  }, []);
 
   const activePhoto = galleryPhotos[activeIndex] || galleryPhotos[0];
 
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % galleryPhotos.length);
+  // Default authentic optical telemetry parameters
+  const opticalTelemetry = useMemo(() => {
+    const p = activePhoto;
+    return {
+      focalLength: p.aperture || (p.elevation.includes('5,430') || p.elevation.includes('4,663') ? '24mm ƒ/2.8 Ultra-Wide' : '35mm ƒ/2.0 Field Prime'),
+      shutterSpeed: p.shutter || (p.optimalLight.toLowerCase().includes('dawn') ? '1/250s · ISO 200' : '1/640s · ISO 100'),
+      solarAzimuth: p.azimuth || (p.optimalLight.toLowerCase().includes('dawn') ? 'Azimuth 088° E · First Solar Ray' : 'Azimuth 145° SE · High Alpine Contrast'),
+      opticalFilter: p.filter || (p.elevation.includes('m') && parseInt(p.elevation) > 2500 ? 'Circular Polarizer · 1.5 EV Density' : 'Multi-Coated UV Protective Filter')
+    };
+  }, [activePhoto]);
+
+  const selectPlate = useCallback((index: number) => {
+    if (index === activeIndex) return;
+    triggerTactileFeedback('confirm');
+    setIsTransitioning(true);
+    setActiveIndex(index);
+    const timer = setTimeout(() => setIsTransitioning(false), 300);
+    return () => clearTimeout(timer);
+  }, [activeIndex]);
+
+  const handleNext = useCallback(() => {
+    triggerTactileFeedback('light');
+    selectPlate((activeIndex + 1) % galleryPhotos.length);
+  }, [activeIndex, galleryPhotos.length, selectPlate]);
+
+  const handlePrev = useCallback(() => {
+    triggerTactileFeedback('light');
+    selectPlate((activeIndex - 1 + galleryPhotos.length) % galleryPhotos.length);
+  }, [activeIndex, galleryPhotos.length, selectPlate]);
+
+  // Touch swipe gesture handlers
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
   };
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + galleryPhotos.length) % galleryPhotos.length);
+  const handleTouchEnd = (e: React.TouchEvent, isModal = false) => {
+    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    const diffX = e.changedTouches[0].clientX - touchStartXRef.current;
+    const diffY = e.changedTouches[0].clientY - touchStartYRef.current;
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+
+    // Horizontal swipe threshold
+    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    } else if (isModal && diffY > 75) {
+      // Downward swipe to dismiss in modal
+      triggerTactileFeedback('confirm');
+      setLightboxOpen(false);
+      setLightboxZoom(false);
+    }
+  };
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't intercept if user is typing in an input
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) return;
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleNext();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handlePrev();
+      } else if (e.key >= '1' && e.key <= String(Math.min(9, galleryPhotos.length))) {
+        e.preventDefault();
+        selectPlate(parseInt(e.key, 10) - 1);
+      } else if (e.key === 'Escape' && lightboxOpen) {
+        e.preventDefault();
+        setLightboxOpen(false);
+        setLightboxZoom(false);
+      } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setLightboxOpen((prev) => !prev);
+        setLightboxZoom(false);
+      } else if ((e.key === 'z' || e.key === 'Z') && lightboxOpen) {
+        e.preventDefault();
+        setLightboxZoom((z) => !z);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [galleryPhotos.length, handleNext, handlePrev, lightboxOpen, selectPlate]);
+
+  // Subtle 3D cursor tilt on main photographic plate
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reducedMotion || !mainFrameRef.current) return;
+    const rect = mainFrameRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width; // 0 to 1
+    const y = (e.clientY - rect.top) / rect.height; // 0 to 1
+
+    const rotX = (0.5 - y) * 5; // -2.5 to +2.5 deg
+    const rotY = (x - 0.5) * 5; // -2.5 to +2.5 deg
+
+    setTiltStyle({
+      transform: `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.008, 1.008, 1.008)`,
+      glareStyle: {
+        opacity: 0.18,
+        background: `radial-gradient(circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255, 255, 255, 0.4) 0%, transparent 65%)`
+      }
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTiltStyle({
+      transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
+      glareStyle: { opacity: 0 }
+    });
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8" id="expedition-gallery-root">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#162620]/14">
         <div>
@@ -303,11 +453,20 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
             Vantage Points &amp; Light Studies
           </h2>
           <p className="text-sm sm:text-base text-[#4E5A55] max-w-2xl mt-2 leading-relaxed font-light">
-            Genuine terrain compositions captured across distinct daylight phases in {destinationName}. Verified altitude vantage points and recommended optical windows.
+            Authentic terrain compositions captured across distinct daylight phases in {destinationName}. Verified altitude vantage points, simulated optical parameters, and archival light studies.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/12 text-xs font-mono-tech text-[#4E5A55]">
+            <span className="text-[#C85A32] font-bold">Hotkeys:</span>
+            <span>[← / →] Plates</span>
+            <span className="text-black/20">·</span>
+            <span>[1-{galleryPhotos.length}] Direct</span>
+            <span className="text-black/20">·</span>
+            <span>[F] Light Table</span>
+          </div>
+
           <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] font-semibold bg-[#FAF8F3] px-3.5 py-2 rounded-xl border border-[#162620]/10">
             {galleryPhotos.length} Documented Plates
           </span>
@@ -316,57 +475,101 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
 
       {/* Main Photographic Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Main Frame (8 Columns) */}
-        <div className="lg:col-span-8 relative rounded-3xl overflow-hidden bg-[#0E1318] border border-[#162620]/14 shadow-2xl group min-h-[420px] sm:min-h-[520px] flex flex-col justify-between">
+        {/* Main Frame (8 Columns) with Interactive 3D Depth & Optical HUD */}
+        <div
+          ref={mainFrameRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={(e) => handleTouchEnd(e, false)}
+          style={{
+            transform: tiltStyle.transform,
+            transition: 'transform 0.25s ease-out'
+          }}
+          className="lg:col-span-8 relative rounded-3xl overflow-hidden bg-[#0E1318] border border-[#162620]/20 shadow-2xl group min-h-[440px] sm:min-h-[540px] flex flex-col justify-between select-none"
+        >
+          {/* Active Image with Optical Transition */}
           <img
+            key={activePhoto.id}
             src={activePhoto.url}
             alt={activePhoto.caption}
-            className="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] ${
+              isTransitioning ? 'opacity-70 scale-95' : 'opacity-100 scale-100'
+            }`}
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/95 via-transparent to-black/30 pointer-events-none" />
 
-          {/* Top Stage Controls */}
-          <div className="relative z-10 p-5 sm:p-6 flex items-center justify-between">
-            <span className="px-3.5 py-1.5 rounded-full bg-[#0E1318]/85 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-xs uppercase tracking-widest text-[#E9D7B7] font-semibold">
-              PLATE 0{activeIndex + 1} OF 0{galleryPhotos.length} · {activePhoto.territoryContext}
-            </span>
+          {/* Dynamic Interactive Sheen / Glare Overlay */}
+          <div
+            className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+            style={tiltStyle.glareStyle}
+          />
 
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              aria-label="Inspect high-resolution photographic plate"
-              className="cc-tactile-press w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white hover:bg-[#B88B4A] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <Maximize2 className="w-4 h-4" />
-            </button>
+          {/* Deep Cinematic Contrast Vignette */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/95 via-transparent to-black/35 pointer-events-none" />
+
+          {/* Top Stage Controls & Optical Telemetry Pill */}
+          <div className="relative z-10 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#0E1318]/85 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-xs uppercase tracking-widest text-[#E9D7B7] font-semibold">
+                PLATE 0{activeIndex + 1} OF 0{galleryPhotos.length} · {activePhoto.territoryContext}
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#162620]/80 backdrop-blur-md border border-white/10 font-mono-tech text-[11px] text-[#F4F0E8]/80">
+                <Sliders className="w-3 h-3 text-[#B88B4A]" />
+                <span>{opticalTelemetry.focalLength}</span>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  triggerTactileFeedback('confirm');
+                  setLightboxOpen(true);
+                }}
+                aria-label="Inspect high-resolution photographic plate in light table"
+                className="cc-tactile-press px-3.5 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white hover:bg-[#B88B4A] flex items-center gap-2 text-xs font-mono-tech uppercase transition-colors cursor-pointer"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Light Table</span>
+              </button>
+            </div>
           </div>
 
           {/* Bottom Telemetry & Caption Dossier */}
           <div className="relative z-10 p-6 sm:p-8 space-y-4">
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {/* 4-Cell Telemetry Matrix */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div className="p-3 rounded-xl bg-[#0E1318]/85 backdrop-blur-md border border-white/10 text-xs font-mono-tech text-[#F4F0E8]">
                 <div className="flex items-center gap-1.5 text-[#B88B4A] mb-0.5">
                   <Mountain className="w-3.5 h-3.5" />
-                  <span className="uppercase text-[10px] tracking-wider">Vantage Elevation</span>
+                  <span className="uppercase text-[10px] tracking-wider">Elevation</span>
                 </div>
-                <span className="font-semibold">{activePhoto.elevation}</span>
+                <span className="font-semibold block truncate">{activePhoto.elevation}</span>
               </div>
 
               <div className="p-3 rounded-xl bg-[#0E1318]/85 backdrop-blur-md border border-white/10 text-xs font-mono-tech text-[#F4F0E8]">
                 <div className="flex items-center gap-1.5 text-[#C85A32] mb-0.5">
                   <Compass className="w-3.5 h-3.5" />
-                  <span className="uppercase text-[10px] tracking-wider">Vantage Position</span>
+                  <span className="uppercase text-[10px] tracking-wider">Position</span>
                 </div>
                 <span className="font-semibold truncate block">{activePhoto.vantagePoint}</span>
               </div>
 
-              <div className="col-span-2 sm:col-span-1 p-3 rounded-xl bg-[#0E1318]/85 backdrop-blur-md border border-white/10 text-xs font-mono-tech text-[#F4F0E8]">
+              <div className="p-3 rounded-xl bg-[#0E1318]/85 backdrop-blur-md border border-white/10 text-xs font-mono-tech text-[#F4F0E8]">
                 <div className="flex items-center gap-1.5 text-[#E9D7B7] mb-0.5">
                   <Camera className="w-3.5 h-3.5" />
-                  <span className="uppercase text-[10px] tracking-wider">Optimal Lighting</span>
+                  <span className="uppercase text-[10px] tracking-wider">Lighting</span>
                 </div>
-                <span className="font-semibold">{activePhoto.optimalLight}</span>
+                <span className="font-semibold block truncate">{activePhoto.optimalLight}</span>
+              </div>
+
+              <div className="p-3 rounded-xl bg-[#0E1318]/85 backdrop-blur-md border border-white/10 text-xs font-mono-tech text-[#F4F0E8]">
+                <div className="flex items-center gap-1.5 text-[#B88B4A] mb-0.5">
+                  <Sun className="w-3.5 h-3.5" />
+                  <span className="uppercase text-[10px] tracking-wider">Exposure</span>
+                </div>
+                <span className="font-semibold block truncate">{opticalTelemetry.shutterSpeed}</span>
               </div>
             </div>
 
@@ -374,10 +577,12 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
               "{activePhoto.caption}"
             </p>
 
-            {/* Stepper Controls */}
+            {/* Stepper Controls & Swipe Prompt */}
             <div className="flex items-center justify-between pt-2 border-t border-white/10">
-              <span className="font-mono-tech text-xs text-[#F4F0E8]/70">
-                Archival Lens Study · {destinationName}
+              <span className="font-mono-tech text-xs text-[#F4F0E8]/70 flex items-center gap-2">
+                <span>Archival Lens Study · {destinationName}</span>
+                <span className="hidden sm:inline text-white/30">·</span>
+                <span className="hidden sm:inline text-[11px] text-[#B88B4A]">{opticalTelemetry.solarAzimuth}</span>
               </span>
 
               <div className="flex items-center gap-2">
@@ -405,9 +610,14 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
         {/* Thumbnail Selector Strip (4 Columns) */}
         <div className="lg:col-span-4 flex flex-col justify-between gap-3">
           <div className="space-y-3">
-            <span className="font-mono-tech text-xs uppercase tracking-widest text-[#4E5A55] font-semibold block px-1">
-              Select Field Plate
-            </span>
+            <div className="flex items-center justify-between px-1">
+              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#4E5A55] font-semibold block">
+                Select Field Plate
+              </span>
+              <span className="font-mono-tech text-[10px] text-[#4E5A55]">
+                {galleryPhotos.length} Plates
+              </span>
+            </div>
 
             {galleryPhotos.map((photo, pIdx) => {
               const isSelected = pIdx === activeIndex;
@@ -415,11 +625,11 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
                 <button
                   key={photo.id}
                   type="button"
-                  onClick={() => setActiveIndex(pIdx)}
+                  onClick={() => selectPlate(pIdx)}
                   aria-pressed={isSelected}
                   className={`w-full text-left p-3 rounded-2xl border transition-all duration-300 flex items-center gap-3.5 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#162620] text-[#F4F0E8] border-[#B88B4A] shadow-md'
+                      ? 'bg-[#162620] text-[#F4F0E8] border-[#B88B4A] shadow-md ring-1 ring-[#B88B4A]/40'
                       : 'bg-[#FAF8F3] text-[#162620] border-[#162620]/12 hover:border-[#B88B4A]/60'
                   }`}
                 >
@@ -427,17 +637,17 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
                     <img
                       src={photo.url}
                       alt={photo.caption}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                       loading="lazy"
                     />
                     {isSelected && (
-                      <div className="absolute inset-0 bg-[#B88B4A]/30 border-2 border-[#B88B4A]" />
+                      <div className="absolute inset-0 bg-[#B88B4A]/25 border-2 border-[#B88B4A]" />
                     )}
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between text-[11px] font-mono-tech mb-1">
-                      <span className={isSelected ? 'text-[#B88B4A]' : 'text-[#C85A32]'}>
+                      <span className={isSelected ? 'text-[#B88B4A] font-bold' : 'text-[#C85A32] font-semibold'}>
                         Plate 0{pIdx + 1}
                       </span>
                       <span className={isSelected ? 'text-[#F4F0E8]/70' : 'text-[#4E5A55]'}>
@@ -456,80 +666,125 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
             })}
           </div>
 
-          {/* Archival Note */}
-          <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#162620]/10 text-xs font-mono-tech text-[#4E5A55] space-y-1">
+          {/* Archival Note & Optical Protocol */}
+          <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#162620]/10 text-xs font-mono-tech text-[#4E5A55] space-y-1.5 shadow-xs">
             <div className="flex items-center gap-1.5 text-[#162620] font-semibold">
               <ShieldCheck className="w-3.5 h-3.5 text-[#B88B4A]" />
-              <span>Camera Operations Protocol</span>
+              <span>Camera Operations &amp; Optics Protocol</span>
             </div>
             <p className="text-[11px] leading-relaxed">
-              High mountain altitudes require battery insulation against freezing temperatures and polarizers to mitigate snow glare.
+              High mountain altitudes require battery insulation against freezing temperatures and {opticalTelemetry.opticalFilter} to mitigate snow glare.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox / Light Table Modal with Zoom, Filmstrip & Gestures */}
       {lightboxOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="High-resolution photograph viewer"
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-8"
+          aria-label="High-resolution photographic light table"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={(e) => handleTouchEnd(e, true)}
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-200"
         >
           {/* Top Bar */}
-          <div className="flex items-center justify-between text-white">
-            <div className="space-y-0.5">
-              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#B88B4A]">
-                Plate 0{activeIndex + 1} · {activePhoto.vantagePoint} ({activePhoto.elevation})
+          <div className="flex items-center justify-between text-white max-w-6xl mx-auto w-full gap-4">
+            <div className="space-y-0.5 min-w-0">
+              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#B88B4A] block truncate">
+                Plate 0{activeIndex + 1} OF 0{galleryPhotos.length} · {activePhoto.vantagePoint} ({activePhoto.elevation})
               </span>
-              <p className="text-xs sm:text-sm text-white/80 font-serif-display">
+              <p className="text-xs sm:text-sm text-white/80 font-serif-display truncate">
                 {activePhoto.caption}
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(false)}
-              aria-label="Close photograph inspector"
-              className="cc-tactile-press w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer border border-white/20"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Zoom Toggle */}
+              <button
+                type="button"
+                onClick={() => setLightboxZoom((z) => !z)}
+                aria-label={lightboxZoom ? 'Reset zoom to fit' : 'Zoom in to photographic details'}
+                className="cc-tactile-press px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center gap-1.5 text-xs font-mono-tech cursor-pointer border border-white/20"
+              >
+                {lightboxZoom ? <ZoomOut className="w-3.5 h-3.5 text-[#B88B4A]" /> : <ZoomIn className="w-3.5 h-3.5" />}
+                <span className="hidden sm:inline">{lightboxZoom ? '100% Fit' : '150% Loupe'}</span>
+              </button>
+
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setLightboxOpen(false);
+                  setLightboxZoom(false);
+                }}
+                aria-label="Close photograph inspector"
+                className="cc-tactile-press w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer border border-white/20"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
-          {/* Centered Image */}
-          <div className="relative flex-1 flex items-center justify-center py-4 max-h-[75vh]">
+          {/* Centered Image Stage */}
+          <div className="relative flex-1 flex items-center justify-center py-4 max-h-[68vh] overflow-hidden">
             <img
               src={activePhoto.url}
               alt={activePhoto.caption}
-              className="max-h-full max-w-full object-contain rounded-2xl shadow-2xl"
+              className={`max-h-full max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300 ${
+                lightboxZoom ? 'scale-150 cursor-grab active:cursor-grabbing' : 'scale-100'
+              }`}
             />
           </div>
 
-          {/* Bottom Navigation */}
-          <div className="flex items-center justify-between text-white border-t border-white/10 pt-4 max-w-2xl mx-auto w-full">
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="cc-tactile-press px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center gap-2 font-mono-tech text-xs uppercase cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              <span>Previous Plate</span>
-            </button>
+          {/* Bottom Filmstrip & Controls */}
+          <div className="max-w-4xl mx-auto w-full space-y-3">
+            {/* Filmstrip Strip */}
+            <div className="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1">
+              {galleryPhotos.map((photo, pIdx) => {
+                const isSelected = pIdx === activeIndex;
+                return (
+                  <button
+                    key={`modal-thumb-${photo.id}`}
+                    type="button"
+                    onClick={() => selectPlate(pIdx)}
+                    className={`relative w-16 h-12 rounded-lg overflow-hidden shrink-0 border transition-all cursor-pointer ${
+                      isSelected ? 'border-[#B88B4A] ring-2 ring-[#B88B4A]/50 scale-105' : 'border-white/20 opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={photo.url} alt={photo.caption} className="w-full h-full object-cover" />
+                  </button>
+                );
+              })}
+            </div>
 
-            <span className="font-mono-tech text-xs text-[#E9D7B7]">
-              {activeIndex + 1} / {galleryPhotos.length}
-            </span>
+            {/* Stepper & Hotkey Indicators */}
+            <div className="flex items-center justify-between text-white border-t border-white/10 pt-3 text-xs font-mono-tech">
+              <button
+                type="button"
+                onClick={handlePrev}
+                className="cc-tactile-press px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center gap-2 uppercase cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span className="hidden sm:inline">Previous Plate</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={handleNext}
-              className="cc-tactile-press px-4 py-2 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] flex items-center gap-2 font-mono-tech text-xs uppercase cursor-pointer"
-            >
-              <span>Next Plate</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+              <div className="flex items-center gap-2 text-[#E9D7B7]">
+                <span>{activeIndex + 1} / {galleryPhotos.length}</span>
+                <span className="hidden sm:inline text-white/30">·</span>
+                <span className="hidden sm:inline text-[11px] text-white/60">[Swipe or Arrows to navigate]</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                className="cc-tactile-press px-4 py-2 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] flex items-center gap-2 uppercase cursor-pointer"
+              >
+                <span className="hidden sm:inline">Next Plate</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       )}

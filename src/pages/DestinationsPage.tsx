@@ -20,7 +20,8 @@ import {
   Camera,
   Car,
   CheckCircle2,
-  PhoneCall
+  PhoneCall,
+  X
 } from 'lucide-react';
 import {
   DESTINATIONS,
@@ -44,6 +45,7 @@ import { SeasonalAcclimatizationMatrix } from '../components/destination/Seasona
 import { DestinationExpeditionGallery } from '../components/destination/DestinationExpeditionGallery';
 import { MobileExpeditionBar } from '../components/package/MobileExpeditionBar';
 import { NotFoundPage } from './NotFoundPage';
+import { triggerTactileFeedback } from '../utils/tactileFeedback';
 
 const FunctionalTravelGlobe = React.lazy(() =>
   import('../components/globe/FunctionalTravelGlobe').then((m) => ({ default: m.FunctionalTravelGlobe }))
@@ -130,6 +132,7 @@ export const DestinationsIndexPage: React.FC = () => {
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<'featured' | 'name-asc' | 'altitude-asc' | 'altitude-desc'>('featured');
   const [savedOnly, setSavedOnly] = useState(false);
+  const [quickPeekDest, setQuickPeekDest] = useState<DestinationItem | null>(null);
   const [tick, setTick] = useState(0);
 
   const filtered = useMemo(() => {
@@ -495,31 +498,47 @@ export const DestinationsIndexPage: React.FC = () => {
                       )}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        toggleSavedPlace({
-                          id: `dest-${dest.slug}`,
-                          kind: 'destination',
-                          title: dest.name,
-                          subtitle: `${dest.city}, ${dest.state_region}`,
-                          priceLabel: 'Bespoke Himalayan Journey',
-                          slugOrLink: `/destinations/${dest.slug}`,
-                          image: dest.image
-                        });
-                        setTick((t) => t + 1);
-                      }}
-                      aria-label={`Save ${dest.name}`}
-                      className={`cc-tactile-press w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                        saved
-                          ? 'bg-[#C85A32] text-white shadow-md'
-                          : 'bg-black/60 backdrop-blur-md border border-white/20 text-white hover:bg-[#B88B4A]'
-                      }`}
-                    >
-                      <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          triggerTactileFeedback('light');
+                          setQuickPeekDest(dest);
+                        }}
+                        aria-label={`Quick inspection of ${dest.name}`}
+                        className="cc-tactile-press w-10 h-10 rounded-full flex items-center justify-center bg-black/60 hover:bg-[#B88B4A] text-white backdrop-blur-md border border-white/20 transition-colors cursor-pointer"
+                      >
+                        <Camera className="w-4 h-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleSavedPlace({
+                            id: `dest-${dest.slug}`,
+                            kind: 'destination',
+                            title: dest.name,
+                            subtitle: `${dest.city}, ${dest.state_region}`,
+                            priceLabel: 'Bespoke Himalayan Journey',
+                            slugOrLink: `/destinations/${dest.slug}`,
+                            image: dest.image
+                          });
+                          setTick((t) => t + 1);
+                        }}
+                        aria-label={`Save ${dest.name}`}
+                        className={`cc-tactile-press w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                          saved
+                            ? 'bg-[#C85A32] text-white shadow-md'
+                            : 'bg-black/60 backdrop-blur-md border border-white/20 text-white hover:bg-[#B88B4A]'
+                        }`}
+                      >
+                        <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
+                      </button>
+                    </div>
                   </div>
 
                   {/* Lead Content Dossier */}
@@ -555,13 +574,23 @@ export const DestinationsIndexPage: React.FC = () => {
                       <span className="text-[#E9D7B7]">
                         Optimal Visiting Window: <strong>{dest.best_time || 'Mar–Jun, Oct–Dec'}</strong>
                       </span>
-                      <Link
-                        to={`/destinations/${dest.slug}`}
-                        className="cc-tactile-press inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B88B4A] hover:bg-[#C85A32] text-white font-semibold transition-all shadow-md"
-                      >
-                        <span>Explore Full Territory Dossier</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
+                      <div className="flex items-center gap-2.5">
+                        <Link
+                          to={`/destinations/${dest.slug}#section-gallery`}
+                          onClick={() => triggerTactileFeedback('light')}
+                          className="cc-tactile-press inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#FAF8F3] font-semibold transition-all"
+                        >
+                          <Camera className="w-3.5 h-3.5 text-[#B88B4A]" />
+                          <span>Vantage Studies</span>
+                        </Link>
+                        <Link
+                          to={`/destinations/${dest.slug}`}
+                          className="cc-tactile-press inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B88B4A] hover:bg-[#C85A32] text-white font-semibold transition-all shadow-md"
+                        >
+                          <span>Explore Full Territory Dossier</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
 
@@ -608,31 +637,47 @@ export const DestinationsIndexPage: React.FC = () => {
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      toggleSavedPlace({
-                        id: `dest-${dest.slug}`,
-                        kind: 'destination',
-                        title: dest.name,
-                        subtitle: `${dest.city}, ${dest.state_region}`,
-                        priceLabel: 'Bespoke Himalayan Journey',
-                        slugOrLink: `/destinations/${dest.slug}`,
-                        image: dest.image
-                      });
-                      setTick((t) => t + 1);
-                    }}
-                    aria-label={`Save ${dest.name}`}
-                    className={`cc-tactile-press w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                      saved
-                        ? 'bg-[#C85A32] text-white'
-                        : 'bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-[#B88B4A]'
-                    }`}
-                  >
-                    <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        triggerTactileFeedback('light');
+                        setQuickPeekDest(dest);
+                      }}
+                      aria-label={`Quick inspection of ${dest.name}`}
+                      className="cc-tactile-press w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center bg-black/50 hover:bg-[#B88B4A] text-white backdrop-blur-md border border-white/20 transition-colors cursor-pointer"
+                    >
+                      <Camera className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleSavedPlace({
+                          id: `dest-${dest.slug}`,
+                          kind: 'destination',
+                          title: dest.name,
+                          subtitle: `${dest.city}, ${dest.state_region}`,
+                          priceLabel: 'Bespoke Himalayan Journey',
+                          slugOrLink: `/destinations/${dest.slug}`,
+                          image: dest.image
+                        });
+                        setTick((t) => t + 1);
+                      }}
+                      aria-label={`Save ${dest.name}`}
+                      className={`cc-tactile-press w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                        saved
+                          ? 'bg-[#C85A32] text-white'
+                          : 'bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-[#B88B4A]'
+                      }`}
+                    >
+                      <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Bottom Content Dossier */}
@@ -663,9 +708,14 @@ export const DestinationsIndexPage: React.FC = () => {
                   </div>
 
                   <div className="pt-3 border-t border-[#F4F0E8]/15 flex items-center justify-between font-mono-tech text-xs">
-                    <span className="text-[#F4F0E8]/70">
-                      Bespoke Itinerary
-                    </span>
+                    <Link
+                      to={`/destinations/${dest.slug}#section-gallery`}
+                      onClick={() => triggerTactileFeedback('light')}
+                      className="inline-flex items-center gap-1 text-[#F4F0E8]/70 hover:text-[#E9D7B7] transition-colors"
+                    >
+                      <Camera className="w-3.5 h-3.5 text-[#B88B4A]" />
+                      <span>Vantage Studies</span>
+                    </Link>
                     <Link
                       to={`/destinations/${dest.slug}`}
                       className="inline-flex items-center gap-1.5 text-[#B88B4A] hover:text-[#C85A32] font-semibold transition-colors"
@@ -690,6 +740,98 @@ export const DestinationsIndexPage: React.FC = () => {
           })}
         </div>
       </div>
+
+      {/* Task 1 Feature: Quick Photographic Inspection Lens Modal */}
+      {quickPeekDest && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Quick inspection lens for ${quickPeekDest.name}`}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+        >
+          <div className="relative w-full max-w-2xl bg-[#0E1318] text-[#F4F0E8] rounded-3xl border border-[#B88B4A]/40 shadow-2xl overflow-hidden flex flex-col max-h-[88vh] animate-in fade-in zoom-in-95 duration-200">
+            {/* Image Stage with Aperture Overlay */}
+            <div className="relative h-64 sm:h-72 bg-black overflow-hidden shrink-0">
+              <img
+                src={quickPeekDest.image}
+                alt={quickPeekDest.name}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-black/40 pointer-events-none" />
+
+              <div className="absolute top-4 left-4 flex items-center gap-2">
+                <span className="px-3.5 py-1.5 rounded-full bg-[#162620]/90 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-xs uppercase tracking-widest text-[#E9D7B7] font-semibold">
+                  {quickPeekDest.state_region} · {quickPeekDest.altitude || 'Himalayan Ridge'}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setQuickPeekDest(null)}
+                aria-label="Close destination preview"
+                className="cc-tactile-press absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#C85A32] transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Dossier Body */}
+            <div className="p-6 sm:p-7 space-y-4 overflow-y-auto">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 font-mono-tech text-xs text-[#B88B4A] uppercase tracking-wider">
+                  <Mountain className="w-3.5 h-3.5 text-[#C85A32]" />
+                  <span>{quickPeekDest.coordinates.label}</span>
+                </div>
+                <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#F4F0E8] leading-tight">
+                  {quickPeekDest.name}
+                </h3>
+              </div>
+
+              <p className="text-sm text-[#F4F0E8]/85 leading-relaxed font-light">
+                {quickPeekDest.overview}
+              </p>
+
+              {/* Curated Landmarks */}
+              <div className="space-y-2">
+                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B88B4A] font-semibold block">
+                  Signature Vantage Waypoints:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {quickPeekDest.attractions.slice(0, 5).map((att) => (
+                    <span
+                      key={`modal-${att}`}
+                      className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono-tech text-[#FAF8F3]"
+                    >
+                      {att}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Actions */}
+            <div className="p-5 bg-[#162620] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <Link
+                to={`/destinations/${quickPeekDest.slug}#section-gallery`}
+                onClick={() => setQuickPeekDest(null)}
+                className="cc-tactile-press px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#FAF8F3] font-mono-tech text-xs uppercase tracking-wider font-semibold flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <Camera className="w-3.5 h-3.5 text-[#B88B4A]" />
+                <span>Vantage Studies (Section 03)</span>
+              </Link>
+
+              <Link
+                to={`/destinations/${quickPeekDest.slug}`}
+                onClick={() => setQuickPeekDest(null)}
+                className="cc-tactile-press px-5 py-2.5 rounded-full bg-[#B88B4A] hover:bg-[#C85A32] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+              >
+                <span>Open Full Dossier</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 3D Himalayan Globe Band */}
       <div className="mt-24 min-h-[480px]">
