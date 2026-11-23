@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   ChevronLeft,
@@ -192,12 +193,12 @@ export const SanctuaryGalleryModal: React.FC<SanctuaryGalleryModalProps> = ({
     setPanPos({ x: -xRel * 100, y: -yRel * 100 });
   };
 
-  return (
+  return createPortal((
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`${hotel.name} Photographic Gallery`}
-      className="fixed inset-0 z-50 bg-[#080C0E]/95 backdrop-blur-2xl flex flex-col justify-between text-[#F4F0E8] overflow-hidden animate-in fade-in duration-300"
+      className="fixed inset-0 z-[100] bg-[#080C0E]/95 backdrop-blur-2xl flex flex-col justify-between text-[#F4F0E8] overflow-hidden animate-in fade-in duration-300"
     >
       {/* Top Header Bar */}
       <div className="p-4 sm:p-6 flex items-center justify-between border-b border-white/10 z-20 bg-[#080C0E]/80 backdrop-blur-md">
@@ -356,5 +357,5 @@ export const SanctuaryGalleryModal: React.FC<SanctuaryGalleryModalProps> = ({
         </div>
       </div>
     </div>
-  );
+  ), document.body);
 };

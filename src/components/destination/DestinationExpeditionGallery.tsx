@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Camera,
   Maximize2,
@@ -88,7 +89,7 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
         },
         {
           id: 'bhutan-04',
-          url: '/images/himalayas/himalayan_ridge_sunrise.jpg',
+          url: '/images/himalayas/kanchenjunga_sunrise.jpg',
           caption: 'Dochula Pass panoramic view of the snow-capped Eastern Himalayan crest',
           vantagePoint: '108 Memorial Chortens, Dochula',
           elevation: '3,100 m (10,170 ft)',
@@ -680,14 +681,14 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
       </div>
 
       {/* Lightbox / Light Table Modal with Zoom, Filmstrip & Gestures */}
-      {lightboxOpen && (
+      {lightboxOpen && createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-label="High-resolution photographic light table"
           onTouchStart={handleTouchStart}
           onTouchEnd={(e) => handleTouchEnd(e, true)}
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-200"
+          className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-200"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between text-white max-w-6xl mx-auto w-full gap-4">
@@ -786,7 +787,8 @@ export const DestinationExpeditionGallery: React.FC<DestinationExpeditionGallery
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

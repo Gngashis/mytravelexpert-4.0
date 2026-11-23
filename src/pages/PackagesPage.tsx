@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   Bookmark,
@@ -619,12 +620,12 @@ export const PackagesIndexPage: React.FC = () => {
       </div>
 
       {/* Task 3 Feature: Interactive Circuit Quick-Peek Modal */}
-      {quickPeekPackage && (
+      {quickPeekPackage && createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`Quick peek for ${quickPeekPackage.name}`}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
         >
           <div className="relative w-full max-w-2xl bg-[#FAF8F3] rounded-3xl border border-[#162620]/20 shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
@@ -725,7 +726,8 @@ export const PackagesIndexPage: React.FC = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
