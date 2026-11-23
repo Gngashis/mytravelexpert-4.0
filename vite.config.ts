@@ -215,10 +215,9 @@ export default defineConfig({
       }
     }
   },
-  // Isolated local preview for the NEW primary project only.
-  // Never 4300 (legacy unified preview) — strictPort fails safely instead of shifting ports.
+  // Dedicated preview for Wave 8B Antigravity 1 Destination & Tour Experience (Port 4593)
   server: {
-    port: 4560,
+    port: 4593,
     strictPort: true,
     host: '127.0.0.1',
     fs: {
