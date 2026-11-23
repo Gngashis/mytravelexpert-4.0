@@ -73,7 +73,7 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
         <div className="flex items-center gap-2.5 sm:gap-3">
           <Link
             to="/packages"
-            className="cc-tactile-press min-h-[42px] px-4 py-2 rounded-full bg-[#0E1318]/70 backdrop-blur-md border border-[#F4F0E8]/20 hover:border-[#B88B4A] font-mono-tech text-xs sm:text-[13px] uppercase tracking-wider inline-flex items-center gap-2 text-[#F4F0E8] transition-all font-semibold"
+            className="cc-tactile-press min-h-[42px] px-4 py-2 rounded-full bg-[#0E1318]/70 backdrop-blur-md border border-[#F4F0E8]/20 hover:border-[#B88B4A] focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none font-mono-tech text-xs sm:text-[13px] uppercase tracking-wider inline-flex items-center gap-2 text-[#F4F0E8] transition-all font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#B88B4A]" />
             <span>All 16 Circuits</span>
@@ -81,11 +81,13 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
 
           <button
             type="button"
+            aria-pressed={saved}
+            aria-label={saved ? 'Remove circuit from saved folio' : 'Save circuit to folio'}
             onClick={() => {
               triggerTactileFeedback('confirm');
               onToggleSave();
             }}
-            className={`cc-tactile-press min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs sm:text-[13px] uppercase tracking-wider inline-flex items-center gap-2 transition-all cursor-pointer font-semibold ${
+            className={`cc-tactile-press min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs sm:text-[13px] uppercase tracking-wider inline-flex items-center gap-2 transition-all cursor-pointer font-semibold focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none ${
               saved
                 ? 'bg-[#C85A32] text-[#FAF8F3] shadow-md border border-[#C85A32]'
                 : 'bg-[#0E1318]/70 backdrop-blur-md border border-[#F4F0E8]/20 text-[#F4F0E8] hover:border-[#B88B4A]'
@@ -127,7 +129,7 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
               <a
                 key={anchor.id}
                 href={`#${anchor.id}`}
-                className="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-[#B88B4A]/50 transition-colors text-[#F4F0E8]/80 hover:text-[#FAF8F3]"
+                className="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-[#B88B4A]/50 focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none transition-colors text-[#F4F0E8]/80 hover:text-[#FAF8F3]"
               >
                 {anchor.label}
               </a>
@@ -156,16 +158,16 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
 
           <div className="p-4 sm:p-5 flex flex-col justify-between">
             <span className="block font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#B88B4A] font-semibold">
-              02 · DEDICATED VEHICLE
+              02 · PRIVATE VEHICLE
             </span>
             <div className="flex items-baseline gap-2 mt-1.5">
               <Car className="w-4 h-4 text-[#B88B4A] shrink-0" />
               <span className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8]">
-                {pkg.group_size}
+                Dedicated Cab
               </span>
             </div>
             <span className="text-[11px] font-mono-tech text-[#F4F0E8]/60 mt-1">
-              Private Mountain Chauffeur
+              Point-to-Point &amp; Sightseeing (Sedan / SUV)
             </span>
           </div>
 
@@ -176,11 +178,11 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
             <div className="flex items-baseline gap-2 mt-1.5">
               <Utensils className="w-4 h-4 text-[#C85A32] shrink-0" />
               <span className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8]">
-                MAP Plan
+                Meal Plan
               </span>
             </div>
             <span className="text-[11px] font-mono-tech text-[#F4F0E8]/60 mt-1">
-              {pkg.difficulty} · Breakfast &amp; Dinner
+              {pkg.difficulty} · As Detailed in Daily Stages
             </span>
           </div>
 
@@ -195,7 +197,7 @@ export const PackageHeroCinematic: React.FC<PackageHeroCinematicProps> = ({
               </span>
             </div>
             <span className="text-[11px] font-mono-tech text-[#F4F0E8]/60 mt-1">
-              Direct Bagdogra Desk
+              Transparent Itemized Estimate
             </span>
           </div>
         </div>

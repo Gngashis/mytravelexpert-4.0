@@ -38,9 +38,9 @@ export const MobileExpeditionBar: React.FC<MobileExpeditionBarProps> = ({
             href={buildWhatsAppUrl(whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Direct WhatsApp to Bagdogra desk"
+            aria-label="Direct WhatsApp consultation with Bagdogra desk"
             onClick={() => triggerTactileFeedback('light')}
-            className="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#F4F0E8] hover:bg-white/20 transition-all active:scale-95"
+            className="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#F4F0E8] hover:bg-white/20 transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none"
           >
             <MessageCircle className="w-5 h-5 text-[#B88B4A]" />
           </a>
@@ -51,7 +51,7 @@ export const MobileExpeditionBar: React.FC<MobileExpeditionBarProps> = ({
               triggerTactileFeedback('confirm');
               onOpenEnquiry();
             }}
-            className="cc-tactile-press min-h-[44px] px-5 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer"
+            className="cc-tactile-press min-h-[44px] px-5 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-md flex items-center gap-1.5 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{ctaText}</span>

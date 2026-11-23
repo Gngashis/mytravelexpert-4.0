@@ -866,7 +866,7 @@ export const PackageDetailPage: React.FC = () => {
                 Request Bespoke Quote
               </h2>
               <p className="text-xs text-[#F4F0E8]/75 mt-1.5 font-mono-tech">
-                Private vehicle · MAP stays · Zero hidden markups
+                Dedicated vehicle · Hotel stays as per itinerary · Itemized desk quotations
               </p>
             </div>
 
@@ -1033,6 +1033,10 @@ export const PackageDetailPage: React.FC = () => {
                     <MessageSquare className="w-4 h-4 text-[#B88B4A]" />
                     <span>WhatsApp Desk Direct ({COMPANY_INFO.phone_display})</span>
                   </a>
+
+                  <p className="text-[11px] font-mono-tech text-[#4E5A55] text-center leading-relaxed pt-1">
+                    Transparent estimates with zero undisclosed booking fees. Government permits, entry fees, and personal extras are itemized clearly in writing.
+                  </p>
                 </form>
               )}
             </div>

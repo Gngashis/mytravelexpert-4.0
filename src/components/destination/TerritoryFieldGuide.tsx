@@ -27,6 +27,110 @@ interface TerritoryFieldGuideProps {
   attractions: string[];
 }
 
+const KNOWN_VERIFIED_LANDMARKS: Record<string, {
+  category: 'viewpoint' | 'monastery' | 'nature' | 'heritage';
+  altitudeLabel: string;
+  bestHour: string;
+  guidance: string;
+}> = {
+  'tiger hill': {
+    category: 'viewpoint',
+    altitudeLabel: '2,590 m (8,497 ft)',
+    bestHour: 'Dawn 04:00 – 06:00',
+    guidance: 'Pre-dawn departure (03:30–04:00 AM) essential for golden Kanchenjunga dawn light. Windproof thermal layers required.'
+  },
+  'batasia': {
+    category: 'heritage',
+    altitudeLabel: '2,250 m (7,380 ft)',
+    bestHour: 'Daily 05:00 – 18:00',
+    guidance: 'UNESCO DHR loop around Gorkha War Memorial with direct Kanchenjunga panoramas. Scheduled Toy Train loops 08:30–16:00.'
+  },
+  'ghoom': {
+    category: 'monastery',
+    altitudeLabel: '2,258 m (7,407 ft)',
+    bestHour: 'Daily 06:00 – 18:00',
+    guidance: 'Historic Yiga Choeling monastery (Est. 1850) housing the 15-foot Maitreya Buddha. Modest attire requested during prayers.'
+  },
+  'himalayan mountaineering': {
+    category: 'heritage',
+    altitudeLabel: '2,042 m (6,700 ft)',
+    bestHour: '08:30 – 16:30 (Thu Closed)',
+    guidance: 'Everest expedition museum and Tenzing Norgay memorial. Combined admission covers Padmaja Naidu Himalayan Zoo.'
+  },
+  'tea': {
+    category: 'heritage',
+    altitudeLabel: '2,000 m (6,560 ft)',
+    bestHour: 'Tue–Sat 08:00 – 16:30',
+    guidance: 'High-altitude tea slopes and artisanal orthodox processing. Factory tours subject to seasonal plucking cycles.'
+  },
+  'toy train': {
+    category: 'heritage',
+    altitudeLabel: '2,042 m – 2,258 m',
+    bestHour: 'Scheduled DHR Services',
+    guidance: 'UNESCO World Heritage mountain railway joyrides between Darjeeling and Ghoom. Advance seat reservation recommended.'
+  },
+  'mall road': {
+    category: 'heritage',
+    altitudeLabel: '2,042 m (6,700 ft)',
+    bestHour: 'Daylight & Evening',
+    guidance: 'Vehicle-free Chowrasta promenade with heritage bakeries, bookshops, and evening mountain ridge views.'
+  },
+  'nathula': {
+    category: 'viewpoint',
+    altitudeLabel: '4,310 m (14,140 ft)',
+    bestHour: 'Tue–Sun 08:30 – 13:30',
+    guidance: 'Historic Indo-China border pass. Indian passport holders only with mandatory Protected Area Permit. Closed Mondays.'
+  },
+  'tsomgo': {
+    category: 'nature',
+    altitudeLabel: '3,780 m (12,400 ft)',
+    bestHour: 'Morning 08:00 – 12:30',
+    guidance: 'Sacred alpine glacial lake along Jawaharlal Nehru Road. Morning departure advised before afternoon mist and freezing winds.'
+  },
+  'rumtek': {
+    category: 'monastery',
+    altitudeLabel: '1,500 m (4,921 ft)',
+    bestHour: 'Daily 06:00 – 18:00',
+    guidance: 'Main seat of Karma Kagyu lineage in Sikkim. Golden Stupa and sacred relics. Government ID check at security post.'
+  },
+  'yumthang': {
+    category: 'nature',
+    altitudeLabel: '3,564 m (11,693 ft)',
+    bestHour: 'Morning 07:00 – 11:30',
+    guidance: 'Subalpine valley with hot springs and rhododendron sanctuaries. Flowering season peaks mid-April to late May.'
+  },
+  'zero point': {
+    category: 'viewpoint',
+    altitudeLabel: '4,663 m (15,300 ft)',
+    bestHour: 'Morning Departure Only',
+    guidance: 'End of civilian road near snowline. Subject to local supplemental permit, road snow clearance, and weather stability.'
+  },
+  'gurudongmar': {
+    category: 'nature',
+    altitudeLabel: '5,430 m (17,800 ft)',
+    bestHour: 'Early Dawn 04:00 – 10:30',
+    guidance: 'Sacred high glacial lake. Departure from Lachen by 04:00 AM mandatory; civilian exit required by 11:00 AM due to acute winds.'
+  },
+  'taktsang': {
+    category: 'monastery',
+    altitudeLabel: '3,120 m (10,240 ft)',
+    bestHour: 'Daily 08:00 – 16:00',
+    guidance: 'Iconic cliffside Tiger\'s Nest sanctuary. 4–5 hour round-trip trail with 900m ascent from valley base. Modest attire mandatory.'
+  },
+  'punakha': {
+    category: 'heritage',
+    altitudeLabel: '1,250 m (4,100 ft)',
+    bestHour: 'Daily 09:00 – 17:00',
+    guidance: 'Majestic fortress at Pho Chhu and Mo Chhu confluence; winter residence of Bhutan\'s Central Monastic Body.'
+  },
+  'dochula': {
+    category: 'viewpoint',
+    altitudeLabel: '3,100 m (10,170 ft)',
+    bestHour: 'Morning 07:00 – 10:30',
+    guidance: 'Panoramic pass with 108 Druk Wangyal chortens offering clear sightlines across the snow-capped Eastern Himalayas.'
+  }
+};
+
 export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
   destinationName,
   cityName,
@@ -35,35 +139,42 @@ export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'viewpoint' | 'monastery' | 'nature' | 'heritage'>('all');
   const [selectedLandmarks, setSelectedLandmarks] = useState<string[]>([]);
 
-  // Generate rich metadata for each attraction
+  // Generate verified metadata for each attraction
   const richLandmarks: LandmarkData[] = useMemo(() => {
     return attractions.map((att) => {
       const lower = att.toLowerCase();
-      let category: 'viewpoint' | 'monastery' | 'nature' | 'heritage' = 'heritage';
-      let altitudeLabel = 'Himalayan Ridge Belt';
-      let bestHour = 'Morning 07:00 – 10:00';
-      let guidance = 'Early departure recommended to avoid mountain fog. Verified private vehicle parking available.';
 
-      if (lower.includes('tiger hill') || lower.includes('view') || lower.includes('pass') || lower.includes('nathula') || lower.includes('zero point')) {
+      // Check verified knowledge base first
+      for (const [key, data] of Object.entries(KNOWN_VERIFIED_LANDMARKS)) {
+        if (lower.includes(key)) {
+          return {
+            title: att,
+            ...data
+          };
+        }
+      }
+
+      // Authentic generic fallback without invented precise numbers
+      let category: 'viewpoint' | 'monastery' | 'nature' | 'heritage' = 'heritage';
+      let altitudeLabel = 'Regional Terrain';
+      let bestHour = 'Daylight Operational Hours';
+      let guidance = 'Regional sightseeing waypoint. Departure timing coordinated by your dedicated private mountain chauffeur.';
+
+      if (lower.includes('view') || lower.includes('pass') || lower.includes('peak') || lower.includes('hill') || lower.includes('crag')) {
         category = 'viewpoint';
-        altitudeLabel = lower.includes('tiger hill') ? '2,590 M' : lower.includes('nathula') ? '4,310 M' : '2,150 M+';
-        bestHour = 'Dawn 04:30 – 06:30';
-        guidance = 'Pre-dawn departure essential for golden Kanchenjunga sunrise illumination. Carry windproof layers.';
-      } else if (lower.includes('monastery') || lower.includes('dzong') || lower.includes('gompa') || lower.includes('temple') || lower.includes('chorten')) {
+        altitudeLabel = 'Elevated Ridge / Viewpoint';
+        bestHour = 'Morning 06:00 – 10:00';
+        guidance = 'Panoramic mountain viewpoint. Morning transit recommended for maximum clarity across Himalayan valleys.';
+      } else if (lower.includes('monastery') || lower.includes('dzong') || lower.includes('gompa') || lower.includes('temple') || lower.includes('chorten') || lower.includes('church')) {
         category = 'monastery';
-        altitudeLabel = 'Valley Sanctuary';
-        bestHour = 'Morning 08:00 – 11:30';
-        guidance = 'Quiet hours observed during morning prayers. Photography permitted in outer courtyard only.';
-      } else if (lower.includes('lake') || lower.includes('garden') || lower.includes('park') || lower.includes('valley') || lower.includes('wildlife') || lower.includes('falls')) {
+        altitudeLabel = 'Sacred Heritage Site';
+        bestHour = 'Daily 08:00 – 16:30';
+        guidance = 'Sacred monastic sanctuary. Quiet reflection and modest dress code observed during prayer services.';
+      } else if (lower.includes('lake') || lower.includes('garden') || lower.includes('park') || lower.includes('valley') || lower.includes('wildlife') || lower.includes('falls') || lower.includes('sanctuary') || lower.includes('forest')) {
         category = 'nature';
-        altitudeLabel = lower.includes('lake') ? 'Alpine Water Body' : 'Valley Flora';
-        bestHour = 'Afternoon 13:00 – 16:00';
-        guidance = 'Naturalist trail with gentle walking gradients. Sturdy walking shoes advised.';
-      } else {
-        category = 'heritage';
-        altitudeLabel = 'Colonial Foothills';
-        bestHour = 'Midday 10:00 – 14:00';
-        guidance = 'Heritage architecture and artisanal tea heritage. Tea tasting sessions available with prior booking.';
+        altitudeLabel = 'Valley / Forest Belt';
+        bestHour = 'Daylight 08:30 – 16:00';
+        guidance = 'Naturalist trail with gentle walking gradients. Sturdy walking shoes and seasonal layers advised.';
       }
 
       return {
@@ -156,7 +267,7 @@ export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
                 triggerTactileFeedback('light');
                 setSelectedCategory(tab.id as any);
               }}
-              className={`cc-tactile-press min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
+              className={`cc-tactile-press min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none ${
                 isActive
                   ? 'bg-[#162620] text-[#F4F0E8] shadow-md border border-[#162620]'
                   : 'bg-[#FAF8F3] text-[#162620] border border-[#162620]/14 hover:border-[#B88B4A]'
@@ -175,8 +286,17 @@ export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
           return (
             <article
               key={item.title}
+              role="button"
+              tabIndex={0}
+              aria-pressed={isSelected}
               onClick={() => toggleLandmarkSelection(item.title)}
-              className={`group relative rounded-2xl p-6 border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggleLandmarkSelection(item.title);
+                }
+              }}
+              className={`group relative rounded-2xl p-6 border transition-all duration-300 cursor-pointer flex flex-col justify-between focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none ${
                 isSelected
                   ? 'bg-[#162620] text-[#F4F0E8] border-[#B88B4A] shadow-xl ring-2 ring-[#B88B4A]/50 -translate-y-1'
                   : 'bg-[#FAF8F3] text-[#162620] border-[#162620]/14 hover:border-[#B88B4A] hover:bg-white hover:shadow-md'
@@ -209,7 +329,7 @@ export const TerritoryFieldGuide: React.FC<TerritoryFieldGuideProps> = ({
                       toggleLandmarkSelection(item.title);
                     }}
                     aria-label={`Toggle inclusion of ${item.title}`}
-                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
+                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-all focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none ${
                       isSelected
                         ? 'bg-[#B88B4A] text-[#162620]'
                         : 'border border-[#162620]/25 text-[#162620]/50 group-hover:border-[#B88B4A] group-hover:text-[#B88B4A]'

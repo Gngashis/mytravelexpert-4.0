@@ -22,6 +22,24 @@ interface DestinationHeroCinematicProps {
   onToggleAudio: () => void;
 }
 
+const VERIFIED_DESTINATION_ELEVATIONS: Record<string, { display: string; note: string }> = {
+  'darjeeling-queen-of-the-himalayas': { display: '2,042 m (6,700 ft)', note: 'Ridge Observatory & Tea Slopes' },
+  'gangtok-nathula-lachung-lachen-pelling-zuluk': { display: '1,650 m – 4,310 m', note: 'Capital Valley to High Border Pass' },
+  'thimphu-paro-punakha': { display: '1,250 m – 3,120 m', note: 'Punakha Valley to Paro Taktsang' },
+  'darjeeling-kurseong': { display: '1,458 m (4,783 ft)', note: 'Mid-Himalayan Tea Ridge' },
+  'zuluk-silk-route-adventure-himalayan-views': { display: '2,865 m – 4,310 m', note: 'Silk Route High Pass Transect' },
+  'dooars-the-gateway-to-wildlife': { display: '90 m – 150 m', note: 'Sub-Himalayan Terai & Wildlife Belt' },
+  'lachen': { display: '2,750 m (9,020 ft)', note: 'North Sikkim High Staging Base' },
+  'lachung-valley-of-flowers': { display: '2,700 m (8,858 ft)', note: 'Yumthang Alpine Sanctuary Base' },
+  'kalimpong-orchid-paradise': { display: '1,250 m (4,101 ft)', note: 'Ridge Saddle overlooking Teesta' },
+  'Ravangla-south sikkim-sikkim': { display: '2,133 m (7,000 ft)', note: 'Buddha Park & Maenam Ridge' },
+  'Mirik-darjeeling': { display: '1,495 m (4,905 ft)', note: 'Sumendu Lake Basin & Pine Hills' },
+  'pelling-kanchenjunga-viewpoint': { display: '2,150 m (7,053 ft)', note: 'Direct Kanchenjunga Ridge Balcony' },
+  'assam-guwahati-kaziranga': { display: '55 m – 120 m', note: 'Brahmaputra Floodplain & Wildlife Basin' },
+  'meghalaya-shillong-cherrapunji': { display: '1,430 m – 1,496 m', note: 'Shillong Plateau & Sohra Gorges' },
+  'arunachal-pradesh-tawang-ziro': { display: '1,572 m – 3,048 m', note: 'Ziro Basin to Tawang Monastic Ridge' }
+};
+
 export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> = ({
   dest,
   audioOn,
@@ -39,6 +57,10 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
       : dest.state_region === 'Meghalaya'
       ? 'Abode of Clouds · Meghalaya'
       : 'Eastern Himalaya · Darjeeling & Bengal Foothills';
+
+  const verifiedElevation =
+    VERIFIED_DESTINATION_ELEVATIONS[dest.slug] ||
+    (dest.altitude ? { display: dest.altitude, note: 'Topographical Transect' } : { display: 'Eastern Himalaya', note: 'Regional Terrain' });
 
   return (
     <section
@@ -69,7 +91,7 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
         <div className="flex items-center gap-2.5 sm:gap-3">
           <Link
             to="/destinations"
-            className="cc-tactile-press min-h-[42px] px-4 py-2 rounded-full bg-[#0E1318]/70 backdrop-blur-md border border-[#F4F0E8]/20 hover:border-[#B88B4A] text-xs sm:text-[13px] font-mono-tech uppercase tracking-wider flex items-center gap-2 transition-all font-semibold text-[#F4F0E8]"
+            className="cc-tactile-press min-h-[42px] px-4 py-2 rounded-full bg-[#0E1318]/70 backdrop-blur-md border border-[#F4F0E8]/20 hover:border-[#B88B4A] focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none text-xs sm:text-[13px] font-mono-tech uppercase tracking-wider flex items-center gap-2 transition-all font-semibold text-[#F4F0E8]"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#B88B4A]" />
             <span>All 15 Hubs</span>
@@ -79,7 +101,8 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
             type="button"
             onClick={onToggleAudio}
             aria-pressed={audioOn}
-            className={`cc-tactile-press min-h-[42px] px-4 py-2 rounded-full backdrop-blur-md border text-xs sm:text-[13px] font-mono-tech uppercase tracking-wider flex items-center gap-2.5 cursor-pointer transition-all font-semibold ${
+            aria-label={audioOn ? 'Mute ambient alpine soundscape' : 'Enable ambient alpine soundscape'}
+            className={`cc-tactile-press min-h-[42px] px-4 py-2 rounded-full backdrop-blur-md border focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none text-xs sm:text-[13px] font-mono-tech uppercase tracking-wider flex items-center gap-2.5 cursor-pointer transition-all font-semibold ${
               audioOn
                 ? 'bg-[#B88B4A]/25 border-[#B88B4A] text-[#FAF8F3] shadow-[0_0_15px_rgba(184,139,74,0.3)]'
                 : 'bg-[#0E1318]/70 border-[#F4F0E8]/20 text-[#F4F0E8] hover:border-[#B88B4A]'
@@ -87,12 +110,12 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
           >
             {audioOn ? (
               <>
-                <Volume2 className="w-4 h-4 text-[#B88B4A] animate-pulse" />
+                <Volume2 className="w-4 h-4 text-[#B88B4A] animate-pulse motion-reduce:animate-none" />
                 <span>Alpine Breeze: Active</span>
                 <span className="flex items-center gap-0.5 ml-1">
-                  <span className="w-0.5 h-2.5 bg-[#B88B4A] animate-[pulse_1s_infinite_100ms]" />
-                  <span className="w-0.5 h-3.5 bg-[#B88B4A] animate-[pulse_1s_infinite_200ms]" />
-                  <span className="w-0.5 h-1.5 bg-[#B88B4A] animate-[pulse_1s_infinite_300ms]" />
+                  <span className="w-0.5 h-2.5 bg-[#B88B4A] animate-[pulse_1s_infinite_100ms] motion-reduce:animate-none" />
+                  <span className="w-0.5 h-3.5 bg-[#B88B4A] animate-[pulse_1s_infinite_200ms] motion-reduce:animate-none" />
+                  <span className="w-0.5 h-1.5 bg-[#B88B4A] animate-[pulse_1s_infinite_300ms] motion-reduce:animate-none" />
                 </span>
               </>
             ) : (
@@ -139,7 +162,7 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
               <a
                 key={anchor.id}
                 href={`#${anchor.id}`}
-                className="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-[#B88B4A]/50 transition-colors text-[#F4F0E8]/80 hover:text-[#FAF8F3]"
+                className="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-[#B88B4A]/50 focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none transition-colors text-[#F4F0E8]/80 hover:text-[#FAF8F3]"
               >
                 {anchor.label}
               </a>
@@ -158,11 +181,11 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
             <div className="flex items-baseline gap-2 mt-1.5">
               <Mountain className="w-4 h-4 text-[#C85A32] shrink-0" />
               <span className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8]">
-                {dest.altitude || 'Ridge Belt'}
+                {verifiedElevation.display}
               </span>
             </div>
             <span className="text-[11px] font-mono-tech text-[#F4F0E8]/60 mt-1">
-              Topographical Transect
+              {verifiedElevation.note}
             </span>
           </div>
 
@@ -207,7 +230,7 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
               </span>
             </div>
             <span className="text-[11px] font-mono-tech text-[#F4F0E8]/60 mt-1">
-              Direct Bagdogra Desk
+              Itemized Bagdogra Desk Estimate
             </span>
           </div>
         </div>

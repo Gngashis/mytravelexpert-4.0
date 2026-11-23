@@ -70,10 +70,10 @@ export const SeasonalAcclimatizationMatrix: React.FC<SeasonalAcclimatizationMatr
         </div>
 
         {/* Tab Controls */}
-        <div className="flex flex-wrap gap-1.5 p-1.5 rounded-full bg-[#162620]/8 border border-[#162620]/12">
+        <div className="flex flex-wrap gap-1.5 p-1.5 rounded-full bg-[#162620]/8 border border-[#162620]/12" role="tablist" aria-label="Microclimate and altitude tabs">
           {[
             { id: 'seasons', label: '12-Month Window' },
-            { id: 'acclimatization', label: 'Altitude Protocol' },
+            { id: 'acclimatization', label: 'Altitude Advisory' },
             { id: 'packing', label: 'Field Gear' }
           ].map((tab) => {
             const isActive = activeTab === tab.id;
@@ -81,11 +81,13 @@ export const SeasonalAcclimatizationMatrix: React.FC<SeasonalAcclimatizationMatr
               <button
                 key={tab.id}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => {
                   triggerTactileFeedback('light');
                   setActiveTab(tab.id as any);
                 }}
-                className={`cc-tactile-press px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                className={`cc-tactile-press px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none ${
                   isActive
                     ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
                     : 'text-[#162620] hover:text-[#C85A32]'
@@ -150,62 +152,81 @@ export const SeasonalAcclimatizationMatrix: React.FC<SeasonalAcclimatizationMatr
           <div className="p-4 rounded-xl bg-white border border-[#162620]/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-tech text-[#4E5A55]">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#162620] border border-[#B88B4A]" />
-              <span><strong>Peak Window:</strong> October–November (Unbroken Kanchenjunga Vistas) &amp; April–May (Rhododendron Blossom)</span>
+              <span><strong>Peak Window:</strong> October–November (Clear Ridge Views) &amp; April–May (Rhododendron Blossom)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-              <span><strong>Monsoon Notice:</strong> July–August carries NH10 landslides; 90-minute Bagdogra airport buffer mandatory.</span>
+              <span><strong>Monsoon Notice:</strong> July–August experiences heavy rainfall along foothills; extra airport buffer times recommended.</span>
             </div>
           </div>
         </div>
       )}
 
-      {/* Tab 2: Altitude Acclimatization Protocol */}
+      {/* Tab 2: Altitude Advisory & Logistics Protocol */}
       {activeTab === 'acclimatization' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-white border border-[#162620]/12 space-y-4">
-            <div className="flex items-center gap-2.5 text-[#C85A32]">
-              <ShieldAlert className="w-5 h-5 shrink-0" />
-              <h3 className="font-serif-display text-xl text-[#162620]">
-                {isHighAltitude ? 'High-Pass Acclimatization Protocol (> 3,000 M)' : 'Himalayan Ridge Elevation Guidance'}
-              </h3>
+        <div className="space-y-6">
+          {/* Non-Medical Guidance Notice */}
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-600/25 text-amber-950 text-xs leading-relaxed flex items-start gap-3">
+            <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+            <div>
+              <strong className="block text-[11px] font-mono-tech uppercase tracking-wider text-amber-900 mb-0.5">
+                General Wellness &amp; Logistical Advice (Not Medical Advice)
+              </strong>
+              <span>
+                This advisory outlines general mountain logistics and common Himalayan travel recommendations. It does not constitute medical advice and cannot guarantee prevention of Acute Mountain Sickness (AMS). AMS can affect anyone regardless of age, fitness, or previous experience. Travelers with cardiovascular, respiratory, hypertensive, or other pre-existing conditions should consult a certified physician before planning visits exceeding 2,500 m (8,200 ft).
+              </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#4E5A55] leading-relaxed">
-              {isHighAltitude
-                ? `Ascending into ${cityName}'s high glacial valleys requires deliberate biological pacing. Our Bagdogra desk coordinates mandatory overnight staging at intermediate elevations (1,650m – 2,700m) before pass entry.`
-                : `At an elevation of ~${altitude || '2,000 M'}, ${cityName} offers crisp mountain air with minimal altitude sickness risk for healthy travelers. Mild shortness of breath on steep walks is normal.`}
-            </p>
-            <ul className="space-y-2 text-xs sm:text-sm text-[#162620]">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
-                <span>Hydration target: 3–4 liters of warm water or ginger-honey tea daily.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
-                <span>Avoid alcohol and heavy smoking on the first 24 hours of ascent.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
-                <span>Our private chauffeur vehicles carry first-aid kits and emergency descent protocols.</span>
-              </li>
-            </ul>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-[#162620]/12 space-y-4">
-            <div className="flex items-center gap-2.5 text-[#162620]">
-              <ShieldCheck className="w-5 h-5 text-[#B88B4A] shrink-0" />
-              <h3 className="font-serif-display text-xl">
-                {isBhutan ? 'Bhutan Cross-Border Protocols' : 'Official Ground Permit Rules'}
-              </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 rounded-2xl bg-white border border-[#162620]/12 space-y-4">
+              <div className="flex items-center gap-2.5 text-[#C85A32]">
+                <ShieldAlert className="w-5 h-5 shrink-0" />
+                <h3 className="font-serif-display text-xl text-[#162620]">
+                  {isHighAltitude ? 'High-Pass Acclimatization Protocol (> 3,000 M)' : 'Himalayan Ridge Elevation Guidance'}
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-[#4E5A55] leading-relaxed">
+                {isHighAltitude
+                  ? `Ascending into high glacial corridors (${cityName} and beyond 3,000 m) involves lower atmospheric pressure and decreased oxygen availability. Our itineraries schedule intermediate overnight staging (e.g. Gangtok at ~1,650 m or Lachen at ~2,750 m) to assist gradual physiological adjustment before visiting high pass destinations.`
+                  : `Elevations in the ridge belt (~${altitude || '2,000 m'} in ${cityName}) are generally well-tolerated by most travelers, though brisk walking on steep uphill gradients may cause noticeable exertion and elevated breathing.`}
+              </p>
+              <ul className="space-y-2 text-xs sm:text-sm text-[#162620]">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
+                  <span>Maintain steady fluid intake (3–4 liters of warm water, clear broths, or tea daily) to counteract dry mountain air.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
+                  <span>Pace walking deliberately; avoid heavy alcohol, sedatives, and severe physical exhaustion during initial ascent stages.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
+                  <span>Recognize early AMS indicators (persistent headache, nausea, dizziness). Never ascend to higher altitudes while experiencing active symptoms.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
+                  <span>Immediate descent is the definitive primary safety protocol if symptoms persist. Vehicles carry basic first-aid supplies and drivers are briefed on descent routes toward local primary health centres (PHCs) or military aid posts.</span>
+                </li>
+              </ul>
             </div>
-            <p className="text-xs sm:text-sm text-[#4E5A55] leading-relaxed">
-              {isBhutan
-                ? 'Travel into the Kingdom of Bhutan requires official entry permits, a licensed Bhutanese tour guide, and payment of the Sustainable Development Fee (SDF: Nu 1,200 per night for Indian passport holders).'
-                : 'Protected Area Permits (PAP) for restricted corridors (Nathula Pass, Tsomgo, Gurudongmar, Zuluk Silk Route) are coordinated exclusively with official military clearance desks.'}
-            </p>
-            <div className="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/10 text-xs font-mono-tech text-[#162620] space-y-1">
-              <span className="text-[#C85A32] font-bold block uppercase tracking-wider">Permit Processing:</span>
-              <p>Submitted 24–48 hours prior via registered desk. Voter ID or Passport required (Aadhaar not accepted by military posts).</p>
+
+            <div className="p-6 rounded-2xl bg-white border border-[#162620]/12 space-y-4">
+              <div className="flex items-center gap-2.5 text-[#162620]">
+                <ShieldCheck className="w-5 h-5 text-[#B88B4A] shrink-0" />
+                <h3 className="font-serif-display text-xl">
+                  {isBhutan ? 'Bhutan Cross-Border Protocols' : 'Official Ground Permit Rules'}
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-[#4E5A55] leading-relaxed">
+                {isBhutan
+                  ? 'Travel into the Kingdom of Bhutan requires official entry permits, a licensed Bhutanese tour guide, and payment of the Sustainable Development Fee (SDF: Nu 1,200 per night for Indian passport holders).'
+                  : 'Protected Area Permits (PAP) for restricted corridors (Nathula Pass, Tsomgo, Gurudongmar, Zuluk Silk Route) are coordinated exclusively with official military clearance desks.'}
+              </p>
+              <div className="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/10 text-xs font-mono-tech text-[#162620] space-y-1">
+                <span className="text-[#C85A32] font-bold block uppercase tracking-wider">Permit Processing:</span>
+                <p>Submitted 24–48 hours prior via registered desk. Voter ID or Passport required (Aadhaar not accepted by military posts).</p>
+              </div>
             </div>
           </div>
         </div>

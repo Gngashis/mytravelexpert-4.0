@@ -67,15 +67,18 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
         </div>
 
         {/* Day Quick Navigation Scrubber */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/14">
+        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[#FAF8F3] border border-[#162620]/14" role="tablist" aria-label="Expedition day stages">
           {days.map((d, dIdx) => {
             const isSelected = activeDayIdx === dIdx;
             return (
               <button
                 key={`scrub-${d.day}-${dIdx}`}
                 type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-label={`Jump to Day ${d.day}: ${d.title}`}
                 onClick={() => handleSelectDay(dIdx, d.day)}
-                className={`cc-tactile-press min-h-[36px] px-3 py-1.5 rounded-full font-mono-tech text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                className={`cc-tactile-press min-h-[36px] px-3 py-1.5 rounded-full font-mono-tech text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none ${
                   isSelected
                     ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
                     : 'text-[#162620] hover:text-[#C85A32] hover:bg-white'
@@ -113,8 +116,18 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
             >
               {/* Day Card Header Bar */}
               <div
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                aria-label={`Toggle schedule details for Day ${day.day}: ${day.title}`}
                 onClick={() => toggleDayExpansion(idx)}
-                className="p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4 cursor-pointer select-none"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleDayExpansion(idx);
+                  }
+                }}
+                className="p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4 cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-[#B88B4A] focus-visible:outline-none rounded-t-3xl"
               >
                 <div className="flex items-center gap-4">
                   <div
@@ -158,14 +171,11 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
                     </div>
                   )}
 
-                  <button
-                    type="button"
-                    aria-expanded={isExpanded}
-                    aria-label={`Toggle details for Day ${day.day}`}
-                    className="w-9 h-9 rounded-full bg-white border border-[#162620]/14 flex items-center justify-center text-[#162620] hover:border-[#B88B4A] transition-colors"
+                  <div
+                    className="w-9 h-9 rounded-full bg-white border border-[#162620]/14 flex items-center justify-center text-[#162620] group-hover:border-[#B88B4A] transition-colors"
                   >
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                  </button>
+                  </div>
                 </div>
               </div>
 
@@ -214,7 +224,7 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
                         <span>Meal Coverage</span>
                       </div>
                       <p className="text-xs text-[#162620] font-medium leading-relaxed">
-                        {day.meals || 'Breakfast & Dinner (MAP Plan) included at partner stay.'}
+                        {day.meals ? `${day.meals} included at hotel / homestay.` : 'Meals as indicated per daily schedule.'}
                       </p>
                     </div>
 
@@ -225,7 +235,7 @@ export const ExpeditionJournalTimeline: React.FC<ExpeditionJournalTimelineProps>
                         <span>Overnight Stay</span>
                       </div>
                       <p className="text-xs text-[#162620] font-semibold leading-relaxed">
-                        {day.stay ? `Verified Room in ${day.stay}` : 'Airport / Railway Transit'}
+                        {day.stay ? `Room Allocation: ${day.stay}` : 'Airport / Railway Transit'}
                       </p>
                     </div>
                   </div>
