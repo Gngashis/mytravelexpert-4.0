@@ -503,7 +503,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             type="button"
             aria-label="Previous runway slide"
             onClick={() => stepRunway(-1)}
-            className="min-h-[36px] px-3.5 py-1.5 rounded-full border border-[#141312]/20 bg-[#F4F1EC]/70 hover:bg-[#141312] hover:text-[#F7F5F0] transition-colors text-xs font-semibold cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-full border border-[#141312]/20 bg-[#F4F1EC]/70 hover:bg-[#141312] hover:text-[#F7F5F0] transition-colors text-xs font-semibold cursor-pointer"
           >
             ← Prev
           </button>
@@ -511,7 +511,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             type="button"
             aria-label="Next runway slide"
             onClick={() => stepRunway(1)}
-            className="min-h-[36px] px-3.5 py-1.5 rounded-full border border-[#141312]/20 bg-[#F4F1EC]/70 hover:bg-[#141312] hover:text-[#F7F5F0] transition-colors text-xs font-semibold cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-full border border-[#141312]/20 bg-[#F4F1EC]/70 hover:bg-[#141312] hover:text-[#F7F5F0] transition-colors text-xs font-semibold cursor-pointer"
           >
             Next →
           </button>

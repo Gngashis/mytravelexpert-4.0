@@ -71,7 +71,7 @@ export const MagazineIndexPage: React.FC = () => {
                 setSelectedCategory(cat);
                 triggerTactileFeedback('switch');
               }}
-              className={`cc-tactile-press min-h-[42px] px-5 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center gap-2 ${
+              className={`cc-tactile-press min-h-[44px] px-5 py-2.5 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center gap-2 ${
                 selectedCategory === cat
                   ? 'bg-[#C85A32] text-[#FAF8F3] border border-[#C85A32] shadow-md'
                   : 'bg-[#080C0E]/70 border border-[#F4F0E8]/22 text-[#F4F0E8] hover:border-[#B88B4A]'
@@ -305,7 +305,7 @@ export const MagazineDetailPage: React.FC = () => {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="w-10 h-10 rounded-full bg-[#162620]/90 text-[#FAF8F3] border border-white/15 backdrop-blur-md flex items-center justify-center shadow-xl active:scale-95"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#162620]/90 text-[#FAF8F3] border border-white/15 backdrop-blur-md flex items-center justify-center shadow-xl active:scale-95 cursor-pointer"
           >
             <ArrowUp className="w-4 h-4 text-[#B88B4A]" />
           </button>

@@ -24,7 +24,7 @@ export const SanctuarySpecsMatrix: React.FC = () => {
   });
 
   return (
-    <section className="rounded-3xl bg-[#162620] text-[#F4F0E8] p-6 sm:p-10 border border-white/10 space-y-8 shadow-xl">
+    <section className="w-full max-w-full overflow-hidden rounded-3xl bg-[#162620] text-[#F4F0E8] p-6 sm:p-10 border border-white/10 space-y-8 shadow-xl">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
         <div>
           <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B88B4A] font-bold block mb-2">
@@ -50,7 +50,7 @@ export const SanctuarySpecsMatrix: React.FC = () => {
               key={band.id}
               type="button"
               onClick={() => setSelectedAltitudeFilter(band.id)}
-              className={`px-3.5 py-1.5 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
+              className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center justify-center ${
                 selectedAltitudeFilter === band.id
                   ? 'bg-[#C85A32] text-white shadow-sm'
                   : 'bg-white/10 text-[#F4F0E8]/80 hover:bg-white/20'
@@ -63,7 +63,7 @@ export const SanctuarySpecsMatrix: React.FC = () => {
       </div>
 
       {/* Responsive Matrix Grid / Table */}
-      <div className="overflow-x-auto">
+      <div className="w-full max-w-full overflow-x-auto overscroll-x-contain pb-2">
         <table className="w-full text-left border-collapse min-w-[800px]">
           <thead>
             <tr className="border-b border-white/15 text-xs font-mono-tech uppercase tracking-wider text-[#B88B4A]">

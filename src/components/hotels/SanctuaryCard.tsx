@@ -124,22 +124,22 @@ export const SanctuaryCard: React.FC<SanctuaryCardProps> = ({
                   type="button"
                   onClick={(e) => openGallery(e, activePhoto)}
                   aria-label={`Open gallery for ${hotel.name}`}
-                  className="w-9 h-9 rounded-full bg-black/50 text-white/90 border border-white/15 hover:bg-[#162620] hover:text-[#B88B4A] flex items-center justify-center transition-all cursor-pointer backdrop-blur-md shadow-md"
+                  className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/60 text-white/90 border border-white/15 hover:bg-[#162620] hover:text-[#B88B4A] flex items-center justify-center transition-all cursor-pointer backdrop-blur-md shadow-md"
                 >
-                  <Camera className="w-3.5 h-3.5" />
+                  <Camera className="w-4 h-4" />
                 </button>
 
                 <button
                   type="button"
                   onClick={handleBookmarkToggle}
                   aria-label={isSaved ? `Remove ${hotel.name} from shortlist` : `Save ${hotel.name} to shortlist`}
-                  className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer backdrop-blur-md shadow-md border ${
+                  className={`min-w-[44px] min-h-[44px] w-11 h-11 rounded-full flex items-center justify-center transition-all cursor-pointer backdrop-blur-md shadow-md border ${
                     isSaved
                       ? 'bg-[#C85A32] text-white border-[#C85A32]'
-                      : 'bg-black/50 text-white/90 border-white/15 hover:bg-[#162620] hover:text-[#B88B4A]'
+                      : 'bg-black/60 text-white/90 border-white/15 hover:bg-[#162620] hover:text-[#B88B4A]'
                   }`}
                 >
-                  <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
+                  <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
                 </button>
               </div>
             </div>
@@ -156,7 +156,7 @@ export const SanctuaryCard: React.FC<SanctuaryCardProps> = ({
               </div>
 
               {/* Tactile Perspective Switcher */}
-              <div className="flex items-center p-0.5 rounded-lg bg-black/70 backdrop-blur-md pointer-events-auto text-[10px] font-mono-tech text-white border border-white/15 shadow-sm">
+              <div className="flex items-center p-1 rounded-xl bg-black/70 backdrop-blur-md pointer-events-auto text-[11px] font-mono-tech text-white border border-white/15 shadow-sm">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -164,7 +164,7 @@ export const SanctuaryCard: React.FC<SanctuaryCardProps> = ({
                     setActivePhoto('exterior');
                     triggerTactileFeedback('switch');
                   }}
-                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-lg transition-all cursor-pointer flex items-center justify-center ${
                     activePhoto === 'exterior'
                       ? 'bg-[#C85A32] text-white font-bold shadow-sm'
                       : 'text-white/70 hover:text-white'
@@ -179,7 +179,7 @@ export const SanctuaryCard: React.FC<SanctuaryCardProps> = ({
                     setActivePhoto('suite');
                     triggerTactileFeedback('switch');
                   }}
-                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-lg transition-all cursor-pointer flex items-center justify-center ${
                     activePhoto === 'suite'
                       ? 'bg-[#C85A32] text-white font-bold shadow-sm'
                       : 'text-white/70 hover:text-white'
@@ -260,7 +260,7 @@ export const SanctuaryCard: React.FC<SanctuaryCardProps> = ({
         <div className="p-4 sm:p-5 bg-white border-t border-[#162620]/8 flex items-center justify-between gap-3">
           <Link
             to={`/hotels/${hotel.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase font-bold text-[#162620] hover:text-[#C85A32] transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-mono-tech uppercase font-bold text-[#162620] hover:text-[#C85A32] transition-colors"
           >
             <span>Monograph</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -269,7 +269,7 @@ export const SanctuaryCard: React.FC<SanctuaryCardProps> = ({
           <button
             type="button"
             onClick={handleQuoteClick}
-            className="cc-tactile-press min-h-[38px] px-4 py-1.5 rounded-full bg-[#162620] hover:bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer flex items-center gap-1"
+            className="cc-tactile-press min-h-[44px] px-5 py-2 rounded-full bg-[#162620] hover:bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer flex items-center gap-1"
           >
             <span>Bespoke Quote</span>
           </button>

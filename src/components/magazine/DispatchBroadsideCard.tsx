@@ -105,7 +105,7 @@ export const DispatchBroadsideCard: React.FC<DispatchBroadsideCardProps> = ({
         <Link
           to={`/magazine/${article.slug}`}
           onClick={() => triggerTactileFeedback('switch')}
-          className="cc-tactile-press text-[#C85A32] inline-flex items-center gap-1 font-bold group-hover:translate-x-0.5 transition-transform"
+          className="cc-tactile-press min-h-[44px] text-[#C85A32] inline-flex items-center gap-1 font-bold group-hover:translate-x-0.5 transition-transform"
         >
           <span>Read Dispatch</span>
           <ArrowUpRight className="w-3.5 h-3.5" />

@@ -224,7 +224,7 @@ export const SanctuaryGalleryModal: React.FC<SanctuaryGalleryModalProps> = ({
           <button
             type="button"
             onClick={toggleZoom}
-            className="min-h-[40px] px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F4F0E8] transition-all cursor-pointer flex items-center gap-1.5"
+            className="min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#F4F0E8] transition-all cursor-pointer flex items-center gap-1.5"
             aria-label={isZoomed ? 'Reset zoom' : 'Zoom in on architectural details'}
           >
             {isZoomed ? <ZoomOut className="w-4 h-4 text-[#B88B4A]" /> : <ZoomIn className="w-4 h-4 text-[#B88B4A]" />}
@@ -234,7 +234,7 @@ export const SanctuaryGalleryModal: React.FC<SanctuaryGalleryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C85A32] text-white flex items-center justify-center transition-all cursor-pointer shadow-md"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-[#C85A32] text-white flex items-center justify-center transition-all cursor-pointer shadow-md"
             aria-label="Close fullscreen gallery"
           >
             <X className="w-5 h-5" />

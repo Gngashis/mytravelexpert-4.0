@@ -107,7 +107,7 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
             <button
               type="button"
               onClick={handleBookmarkToggle}
-              className={`min-h-[38px] px-4 py-1.5 rounded-full border font-mono-tech text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`min-h-[44px] px-5 py-2.5 rounded-full border font-mono-tech text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer ${
                 isSaved
                   ? 'bg-[#C85A32] text-white border-[#C85A32]'
                   : 'bg-white/10 text-[#F4F0E8] border-white/20 hover:bg-white/20'
@@ -119,7 +119,7 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
 
             <Link
               to="/hotels"
-              className="min-h-[38px] px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5"
+              className="min-h-[44px] px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Sanctuaries</span>
@@ -211,7 +211,7 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
                     setActivePhoto('exterior');
                     triggerTactileFeedback('switch');
                   }}
-                  className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
                     activePhoto === 'exterior'
                       ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
                       : 'text-[#4E5A55] hover:text-[#162620]'
@@ -225,7 +225,7 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
                     setActivePhoto('suite');
                     triggerTactileFeedback('switch');
                   }}
-                  className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
                     activePhoto === 'suite'
                       ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
                       : 'text-[#4E5A55] hover:text-[#162620]'
@@ -239,7 +239,7 @@ export const SanctuaryDetailMonograph: React.FC<SanctuaryDetailMonographProps> =
                 type="button"
                 aria-label="Open fullscreen visual archive"
                 onClick={() => openGalleryAt(activePhoto === 'exterior' ? 0 : 1)}
-                className="cc-tactile-press min-h-[40px] px-4 py-2 rounded-full bg-[#FAF8F3] hover:bg-[#162620] hover:text-[#F4F0E8] border border-[#162620]/14 text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
+                className="cc-tactile-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#FAF8F3] hover:bg-[#162620] hover:text-[#F4F0E8] border border-[#162620]/14 text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-[#B88B4A]" />
                 <span className="hidden sm:inline">Fullscreen Gallery (4 Views)</span>

@@ -262,7 +262,7 @@ export const SanctuaryJourneyNexus: React.FC = () => {
                   <div className="flex sm:flex-col items-center sm:items-end gap-2 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#162620]/8">
                     <Link
                       to={`/packages/${pkg.slug}`}
-                      className="flex-1 sm:flex-none min-h-[40px] px-4 py-1.5 rounded-xl bg-[#FAF8F3] hover:bg-[#162620] hover:text-white border border-[#162620]/14 text-xs font-mono-tech uppercase tracking-wider text-[#162620] transition-all flex items-center justify-center gap-1 text-center"
+                      className="flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#FAF8F3] hover:bg-[#162620] hover:text-white border border-[#162620]/14 text-xs font-mono-tech uppercase tracking-wider text-[#162620] transition-all flex items-center justify-center gap-1 text-center"
                     >
                       <span>Itinerary</span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
@@ -278,7 +278,7 @@ export const SanctuaryJourneyNexus: React.FC = () => {
                         });
                         triggerTactileFeedback('press');
                       }}
-                      className="flex-1 sm:flex-none min-h-[40px] px-4 py-1.5 rounded-xl bg-[#C85A32] hover:bg-[#b04b25] text-white text-xs font-mono-tech uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer text-center"
+                      className="flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#C85A32] hover:bg-[#b04b25] text-white text-xs font-mono-tech uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer text-center"
                     >
                       Enquire Both
                     </button>

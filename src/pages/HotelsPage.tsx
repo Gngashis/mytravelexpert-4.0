@@ -146,7 +146,7 @@ const SanctuaryIndexView: React.FC = () => {
                 setSelectedCity(c.value);
                 triggerTactileFeedback('switch');
               }}
-              className={`cc-tactile-press min-h-[40px] px-4 py-1.5 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center gap-1.5 ${
+              className={`cc-tactile-press min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center gap-1.5 ${
                 selectedCity === c.value
                   ? 'bg-[#C85A32] text-white border border-[#C85A32] shadow-sm'
                   : 'bg-[#080C0E]/70 border border-[#F4F0E8]/22 text-[#F4F0E8] hover:border-[#B88B4A]'
@@ -212,7 +212,7 @@ const SanctuaryIndexView: React.FC = () => {
                   setViewMode('exterior');
                   triggerTactileFeedback('switch');
                 }}
-                className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+                className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
                   viewMode === 'exterior'
                     ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
                     : 'text-[#4E5A55] hover:text-[#162620]'
@@ -226,7 +226,7 @@ const SanctuaryIndexView: React.FC = () => {
                   setViewMode('suite');
                   triggerTactileFeedback('switch');
                 }}
-                className={`min-h-[40px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+                className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
                   viewMode === 'suite'
                     ? 'bg-[#162620] text-[#F4F0E8] font-bold shadow-sm'
                     : 'text-[#4E5A55] hover:text-[#162620]'
@@ -243,7 +243,7 @@ const SanctuaryIndexView: React.FC = () => {
                 setIsSpotlightGalleryOpen(true);
                 triggerTactileFeedback('press');
               }}
-              className="cc-tactile-press min-h-[40px] px-4 py-2 rounded-full bg-[#FAF8F3] hover:bg-[#162620] hover:text-white border border-[#162620]/14 text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
+              className="cc-tactile-press min-h-[44px] px-5 py-2.5 rounded-full bg-[#FAF8F3] hover:bg-[#162620] hover:text-white border border-[#162620]/14 text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
             >
               <Maximize2 className="w-3.5 h-3.5 text-[#B88B4A]" />
               <span className="hidden sm:inline">Gallery (4 Views)</span>
@@ -413,7 +413,7 @@ const SanctuaryIndexView: React.FC = () => {
       </section>
 
       {/* SECTION 5: Comparative Specifications & Quality Disclosures Matrix */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-20">
+      <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-20 overflow-hidden">
         <SanctuarySpecsMatrix />
       </section>
 

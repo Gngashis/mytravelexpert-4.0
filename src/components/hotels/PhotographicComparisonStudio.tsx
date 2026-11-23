@@ -81,7 +81,7 @@ export const PhotographicComparisonStudio: React.FC = () => {
   const altitudePctB = Math.round((telemetryB.altitudeFt / maxAltitudeFt) * 100);
 
   return (
-    <div className="bg-[#080C0E] text-[#F4F0E8] rounded-[32px] p-6 sm:p-10 border border-white/10 shadow-2xl space-y-10">
+    <div className="w-full max-w-full overflow-hidden bg-[#080C0E] text-[#F4F0E8] rounded-[32px] p-6 sm:p-10 border border-white/10 shadow-2xl space-y-10">
       {/* Studio Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-white/12">
         <div className="space-y-2">
@@ -108,7 +108,7 @@ export const PhotographicComparisonStudio: React.FC = () => {
                 setPerspectiveMode('exterior');
                 triggerTactileFeedback('switch');
               }}
-              className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+              className={`min-h-[44px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
                 perspectiveMode === 'exterior'
                   ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-sm'
                   : 'text-[#F4F0E8]/70 hover:text-white'
@@ -122,7 +122,7 @@ export const PhotographicComparisonStudio: React.FC = () => {
                 setPerspectiveMode('suite');
                 triggerTactileFeedback('switch');
               }}
-              className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
+              className={`min-h-[44px] px-5 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-all cursor-pointer ${
                 perspectiveMode === 'suite'
                   ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-sm'
                   : 'text-[#F4F0E8]/70 hover:text-white'
@@ -136,7 +136,7 @@ export const PhotographicComparisonStudio: React.FC = () => {
             type="button"
             onClick={handleSwapSlots}
             aria-label="Swap comparison properties"
-            className="cc-tactile-press min-h-[40px] px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-mono-tech uppercase tracking-wider text-[#E9D7B7] flex items-center gap-1.5 cursor-pointer transition-all"
+            className="cc-tactile-press min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-mono-tech uppercase tracking-wider text-[#E9D7B7] flex items-center gap-1.5 cursor-pointer transition-all"
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#B88B4A]" />
             <span className="hidden sm:inline">Swap Slots</span>
@@ -152,7 +152,7 @@ export const PhotographicComparisonStudio: React.FC = () => {
             key={idx}
             type="button"
             onClick={() => handleApplyPreset(p.a, p.b)}
-            className="min-h-[36px] px-3.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[#F4F0E8]/85 text-xs transition-all cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[#F4F0E8]/85 text-xs transition-all cursor-pointer flex items-center"
           >
             {p.label}
           </button>
@@ -246,9 +246,9 @@ export const PhotographicComparisonStudio: React.FC = () => {
                     triggerTactileFeedback('press');
                   }}
                   aria-label={`Open visual archive for ${hotelA.name}`}
-                  className="pointer-events-auto w-9 h-9 rounded-full bg-black/60 backdrop-blur-md hover:bg-[#B88B4A] hover:text-[#080C0E] text-white flex items-center justify-center transition-all cursor-pointer border border-white/15"
+                  className="pointer-events-auto min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/60 backdrop-blur-md hover:bg-[#B88B4A] hover:text-[#080C0E] text-white flex items-center justify-center transition-all cursor-pointer border border-white/15"
                 >
-                  <Camera className="w-3.5 h-3.5" />
+                  <Camera className="w-4 h-4" />
                 </button>
               </div>
 
@@ -410,9 +410,9 @@ export const PhotographicComparisonStudio: React.FC = () => {
                     triggerTactileFeedback('press');
                   }}
                   aria-label={`Open visual archive for ${hotelB.name}`}
-                  className="pointer-events-auto w-9 h-9 rounded-full bg-black/60 backdrop-blur-md hover:bg-[#B88B4A] hover:text-[#080C0E] text-white flex items-center justify-center transition-all cursor-pointer border border-white/15"
+                  className="pointer-events-auto min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/60 backdrop-blur-md hover:bg-[#B88B4A] hover:text-[#080C0E] text-white flex items-center justify-center transition-all cursor-pointer border border-white/15"
                 >
-                  <Camera className="w-3.5 h-3.5" />
+                  <Camera className="w-4 h-4" />
                 </button>
               </div>
 
