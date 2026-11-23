@@ -15,7 +15,8 @@ import {
   ArrowLeft,
   Share2,
   Radio,
-  ShieldCheck
+  ShieldCheck,
+  FileText
 } from 'lucide-react';
 import { MAGAZINE_ARTICLES, PACKAGES, DESTINATIONS, buildWhatsAppUrl, MagazineArticle } from '../data/businessData';
 import { getImageMeta } from '../seo/routeMeta';
@@ -30,6 +31,15 @@ import { DispatchArticleBody } from '../components/magazine/DispatchArticleBody'
 export const MagazineIndexPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const categories = ['All', 'Destination Guides', 'Silk Route & Passes', 'Wildlife & Tea'];
+
+  const categoryCounts = useMemo(() => {
+    return {
+      All: MAGAZINE_ARTICLES.length,
+      'Destination Guides': MAGAZINE_ARTICLES.filter((a) => a.category === 'Destination Guides').length,
+      'Silk Route & Passes': MAGAZINE_ARTICLES.filter((a) => a.category === 'Silk Route & Passes').length,
+      'Wildlife & Tea': MAGAZINE_ARTICLES.filter((a) => a.category === 'Wildlife & Tea').length
+    };
+  }, []);
 
   const featuredArticle = MAGAZINE_ARTICLES[0];
   const filteredArticles =
@@ -46,7 +56,7 @@ export const MagazineIndexPage: React.FC = () => {
         description="In-depth seasonal reports, pass logistics, cultural heritage, and high-altitude dispatches compiled by our Bagdogra operations desk and local expedition directors."
         image="/images/himalayas/darjeeling_train.jpg"
         imageAlt="Darjeeling Himalayan Railway curving through misty mountain ridges"
-        telemetry="SEASON 2026 DISPATCHES · 4 VERIFIED FIELD MONOGRAPHS"
+        telemetry="ISSUE NO. 08 · HIMALAYAN EXPEDITION CYCLE · 4 MONOGRAPHS"
         conciergePrompt="Share the best season and route recommendations for visiting Sikkim, Darjeeling, and Zuluk"
       >
         <div className="flex flex-wrap gap-2 pt-2">
@@ -55,13 +65,18 @@ export const MagazineIndexPage: React.FC = () => {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`cc-tactile-press min-h-[42px] px-5 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
+              className={`cc-tactile-press min-h-[42px] px-5 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center gap-2 ${
                 selectedCategory === cat
                   ? 'bg-[#C85A32] text-[#FAF8F3] border border-[#C85A32] shadow-md'
                   : 'bg-[#080C0E]/70 border border-[#F4F0E8]/22 text-[#F4F0E8] hover:border-[#B88B4A]'
               }`}
             >
-              {cat}
+              <span>{cat}</span>
+              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                selectedCategory === cat ? 'bg-black/25 text-white' : 'bg-white/15 text-[#E9D7B7]'
+              }`}>
+                {categoryCounts[cat as keyof typeof categoryCounts] ?? 0}
+              </span>
             </button>
           ))}
         </div>
@@ -71,32 +86,37 @@ export const MagazineIndexPage: React.FC = () => {
         {/* Featured Full-Width Editorial Hero Dispatch */}
         {featuredArticle && (
           <div className="rounded-[32px] bg-[#162620] text-[#F4F0E8] p-6 sm:p-10 border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
-            <div className="lg:col-span-7 relative h-[360px] sm:h-[460px] rounded-2xl overflow-hidden border border-white/15">
+            <div className="lg:col-span-7 relative h-[360px] sm:h-[460px] rounded-2xl overflow-hidden border border-white/15 shadow-inner">
               <FadingVideo
                 src={featuredArticle.video}
                 poster={featuredArticle.image}
                 className="w-full h-full object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+
               <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
                 <span className="px-3.5 py-1.5 rounded-full bg-[#C85A32] text-white font-mono-tech text-xs uppercase tracking-wider font-bold shadow-md">
-                  LEAD EXPEDITION MONOGRAPH
+                  DISPATCH 01 // LEAD MONOGRAPH
                 </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white font-mono-tech text-xs">
+                <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-[#E9D7B7] font-mono-tech text-xs border border-white/10">
                   {featuredArticle.category}
                 </span>
               </div>
 
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono-tech text-white/90 bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl">
-                <span>{featuredArticle.read_time}</span>
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono-tech text-white/90 bg-black/65 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10">
+                <span className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#B88B4A]" />
+                  <span>{featuredArticle.read_time}</span>
+                </span>
                 <span>{featuredArticle.words} words</span>
               </div>
             </div>
 
             <div className="lg:col-span-5 space-y-5">
-              <div className="flex items-center gap-3 font-mono-tech text-xs text-[#B88B4A]">
+              <div className="flex items-center gap-2.5 font-mono-tech text-xs text-[#B88B4A]">
                 <span>Season {featuredArticle.published}</span>
                 <span>·</span>
-                <span>Field Report by {featuredArticle.author}</span>
+                <span className="text-[#E9D7B7]">Field Report by {featuredArticle.author}</span>
               </div>
 
               <Link to={`/magazine/${featuredArticle.slug}`}>
@@ -117,7 +137,7 @@ export const MagazineIndexPage: React.FC = () => {
               <div className="pt-2">
                 <Link
                   to={`/magazine/${featuredArticle.slug}`}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-widest font-bold transition-all shadow-md"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-widest font-bold transition-all shadow-md cc-tactile-press"
                 >
                   <span>Read Full Dispatch</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -145,11 +165,12 @@ export const MagazineIndexPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredArticles.map((art) => (
+            {filteredArticles.map((art, idx) => (
               <DispatchBroadsideCard
                 key={art.slug}
                 article={art}
                 featured={art.featured}
+                index={idx}
               />
             ))}
           </div>
@@ -165,6 +186,21 @@ export const MagazineIndexPage: React.FC = () => {
 export const MagazineDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const article = MAGAZINE_ARTICLES.find((a) => a.slug === slug);
+  const articleIndex = MAGAZINE_ARTICLES.findIndex((a) => a.slug === slug);
+
+  const prevArticle = useMemo(() => {
+    if (articleIndex <= 0) {
+      return MAGAZINE_ARTICLES[MAGAZINE_ARTICLES.length - 1];
+    }
+    return MAGAZINE_ARTICLES[articleIndex - 1];
+  }, [articleIndex]);
+
+  const nextArticle = useMemo(() => {
+    if (articleIndex === -1 || articleIndex >= MAGAZINE_ARTICLES.length - 1) {
+      return MAGAZINE_ARTICLES[0];
+    }
+    return MAGAZINE_ARTICLES[articleIndex + 1];
+  }, [articleIndex]);
 
   const [readingProgress, setReadingProgress] = useState(0);
 
@@ -215,6 +251,8 @@ export const MagazineDetailPage: React.FC = () => {
     return <NotFoundPage />;
   }
 
+  const currentPlate = String(articleIndex + 1).padStart(2, '0');
+
   return (
     <div className="min-h-screen bg-[#F4F0E8] cc-parchment-grain text-[#162620] pb-24">
       {/* Pinned Reading Progress Hairline */}
@@ -232,7 +270,7 @@ export const MagazineDetailPage: React.FC = () => {
       <section data-header-theme="dark" className="relative min-h-[65vh] pt-28 pb-16 px-4 sm:px-8 bg-[#080C0E] text-[#F4F0E8] flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <FadingVideo src={article.video} poster={article.image} className="w-full h-full object-cover opacity-60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-[#0E1318]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-[#0E1318]/65 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto w-full space-y-5">
@@ -241,6 +279,9 @@ export const MagazineDetailPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3">
             <span className="px-3.5 py-1 rounded-full bg-[#B88B4A] text-[#162620] font-mono-tech text-xs uppercase tracking-wider font-bold">
               {article.category}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-white/10 text-white font-mono-tech text-xs">
+              DISPATCH NO. {currentPlate}
             </span>
             <span className="px-3 py-1 rounded-full bg-white/10 text-white font-mono-tech text-xs">
               {article.read_time} ({article.words} words)
@@ -269,12 +310,84 @@ export const MagazineDetailPage: React.FC = () => {
       </section>
 
       {/* Article Body + Field Data */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-8 pt-14 space-y-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 pt-14 space-y-14">
         <DispatchArticleBody
           article={article}
           relatedPackages={relatedPackages}
           relatedDestinations={relatedDestinations}
         />
+
+        {/* Story-to-Story Navigation Deck (Monograph Continuity) */}
+        <div className="pt-10 border-t border-[#162620]/14 space-y-6">
+          <div className="flex items-center justify-between">
+            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-semibold">
+              CONTINUE READING FIELD MONOGRAPHS
+            </span>
+            <span className="font-mono-tech text-xs text-[#4E5A55]">
+              {articleIndex + 1} of {MAGAZINE_ARTICLES.length} Dispatches
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {/* Previous Dispatch */}
+            {prevArticle && (
+              <Link
+                to={`/magazine/${prevArticle.slug}`}
+                className="group p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 hover:border-[#B88B4A] hover:shadow-lg transition-all flex items-center gap-4"
+              >
+                <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-[#162620]">
+                  <img
+                    src={prevArticle.image}
+                    alt={prevArticle.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="font-mono-tech text-[10px] uppercase text-[#4E5A55] flex items-center gap-1">
+                    <ChevronLeft className="w-3 h-3 text-[#C85A32]" />
+                    <span>Previous Dispatch</span>
+                  </span>
+                  <h4 className="font-serif-display text-base font-semibold text-[#162620] group-hover:text-[#C85A32] transition-colors truncate mt-0.5">
+                    {prevArticle.title}
+                  </h4>
+                  <span className="font-mono-tech text-[11px] text-[#B88B4A]">
+                    {prevArticle.read_time}
+                  </span>
+                </div>
+              </Link>
+            )}
+
+            {/* Next Dispatch */}
+            {nextArticle && (
+              <Link
+                to={`/magazine/${nextArticle.slug}`}
+                className="group p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 hover:border-[#B88B4A] hover:shadow-lg transition-all flex items-center gap-4"
+              >
+                <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-[#162620]">
+                  <img
+                    src={nextArticle.image}
+                    alt={nextArticle.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="font-mono-tech text-[10px] uppercase text-[#4E5A55] flex items-center gap-1 justify-end">
+                    <span>Next Dispatch</span>
+                    <ChevronRight className="w-3 h-3 text-[#C85A32]" />
+                  </span>
+                  <h4 className="font-serif-display text-base font-semibold text-[#162620] group-hover:text-[#C85A32] transition-colors truncate mt-0.5 text-right">
+                    {nextArticle.title}
+                  </h4>
+                  <span className="font-mono-tech text-[11px] text-[#B88B4A] block text-right">
+                    {nextArticle.read_time}
+                  </span>
+                </div>
+              </Link>
+            )}
+          </div>
+        </div>
 
         {/* Return to Magazine */}
         <div className="pt-8 text-center border-t border-[#162620]/12">

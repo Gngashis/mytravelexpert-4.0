@@ -7,16 +7,15 @@ import {
   MapPin,
   CheckCircle2,
   ShieldCheck,
-  MessageSquare,
   BedDouble,
   ArrowUpRight,
-  Camera,
   Sparkles,
   Flame,
   Zap,
-  Coffee,
   Mountain,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Compass,
+  PhoneCall
 } from 'lucide-react';
 import { HOTELS, COMPANY_INFO, buildWhatsAppUrl, slugify, HotelProperty } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
@@ -37,7 +36,6 @@ export const handleDeskSanctuaryEnquiry = (payload: Parameters<typeof submitEnqu
 
 export const HotelsPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
-  const navigate = useNavigate();
   const normalizedSlug = slug ? slugify(decodeURIComponent(slug)) : undefined;
 
   const matchingHotelIndex = normalizedSlug
@@ -93,7 +91,14 @@ const SanctuaryIndexView: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const cities = ['All', 'Gangtok', 'Darjeeling', 'Pelling', 'Namchi'];
+  const cities = [
+    { label: 'All Regions', count: HOTELS.length, value: 'All' },
+    { label: 'Gangtok', count: HOTELS.filter((h) => h.city === 'Gangtok').length, value: 'Gangtok' },
+    { label: 'Darjeeling', count: HOTELS.filter((h) => h.city === 'Darjeeling').length, value: 'Darjeeling' },
+    { label: 'Pelling', count: HOTELS.filter((h) => h.city === 'Pelling').length, value: 'Pelling' },
+    { label: 'Namchi', count: HOTELS.filter((h) => h.city === 'Namchi').length, value: 'Namchi' }
+  ];
+
   const altitudeBands = [
     { id: 'All', label: 'All Altitudes (6)' },
     { id: 'glacial-ridge', label: 'Glacial Ridges 6,500+ ft' },
@@ -115,27 +120,28 @@ const SanctuaryIndexView: React.FC = () => {
     <div className="min-h-screen bg-[#F4F0E8] cc-parchment-grain text-[#162620] pb-24">
       {/* Masthead */}
       <CinematicPageMasthead
-        eyebrow="Partner Hospitality Atelier · 6 Verified Sanctuaries Across Sikkim & Darjeeling"
-        title={<>Himalayan Mountain Sanctuaries &amp; <em className="italic text-[#E9D7B7]">Partner Stays</em></>}
-        description="Curated partner accommodations across Gangtok, Darjeeling, Pelling, and Namchi—selected for mountain views, regional hospitality, and direct pre-arrival confirmation by our Bagdogra desk."
+        eyebrow="HOSPITALITY ATELIER · 6 VERIFIED MOUNTAIN PROPERTIES ACROSS SIKKIM & DARJEELING"
+        title={<>Himalayan Mountain Sanctuaries &amp; <em className="italic text-[#E9D7B7]">Contracted Stays</em></>}
+        description="Curated partner accommodations across Gangtok, Darjeeling, Pelling, and Namchi—selected for mountain views, regional hospitality, and direct pre-arrival telephone confirmation by our Bagdogra desk."
         image="/images/himalayas/pelling.jpg"
         imageAlt="Kanchenjunga mountain sunrise from luxury mountain sanctuary in Sikkim"
         telemetry="6 CONTRACTED SANCTUARIES · GANGTOK · DARJEELING · PELLING · NAMCHI"
         conciergePrompt="Recommend the best partner stay in Gangtok or Pelling with direct Kanchenjunga view"
       >
-        <div className="flex flex-wrap gap-2 pt-2">
+        <div className="flex flex-wrap items-center gap-2 pt-2">
           {cities.map((c) => (
             <button
-              key={c}
+              key={c.value}
               type="button"
-              onClick={() => setSelectedCity(c)}
-              className={`cc-tactile-press min-h-[40px] px-4 py-1.5 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold ${
-                selectedCity === c
+              onClick={() => setSelectedCity(c.value)}
+              className={`cc-tactile-press min-h-[40px] px-4 py-1.5 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer font-semibold flex items-center gap-1.5 ${
+                selectedCity === c.value
                   ? 'bg-[#C85A32] text-white border border-[#C85A32] shadow-sm'
                   : 'bg-[#080C0E]/70 border border-[#F4F0E8]/22 text-[#F4F0E8] hover:border-[#B88B4A]'
               }`}
             >
-              {c}
+              <span>{c.label}</span>
+              <span className="text-[10px] opacity-75">({c.count})</span>
             </button>
           ))}
         </div>
@@ -143,30 +149,40 @@ const SanctuaryIndexView: React.FC = () => {
 
       {/* Quality Assurance & Transparency Bar */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-4">
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#4E5A55] shadow-sm">
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#B88B4A] shrink-0" />
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs sm:text-sm text-[#4E5A55] shadow-sm">
+          <div className="flex items-start sm:items-center gap-3">
+            <ShieldCheck className="w-5 h-5 text-[#B88B4A] shrink-0 mt-0.5 sm:mt-0" />
             <span>
-              <strong>Contracted Partner Standard:</strong> Partner properties work directly with our Bagdogra operations desk. Seasonal heating provisions, power backups, and room categories are reconfirmed individually prior to guest arrival.
+              <strong>Contracted Partner Standard:</strong> Partner properties work directly with our Bagdogra operations desk. Seasonal heating schedules, power backups, and room categories are reconfirmed individually prior to guest arrival.
             </span>
           </div>
-          <span className="px-3.5 py-1.5 rounded-full bg-[#162620] text-[#F4F0E8] font-mono-tech text-xs font-semibold shrink-0">
-            6 Contracted Properties
-          </span>
+          <div className="flex items-center gap-2 shrink-0 font-mono-tech text-xs">
+            <span className="px-3 py-1 rounded-full bg-[#162620] text-[#F4F0E8] font-semibold">
+              6 Contracted Properties
+            </span>
+            <span className="px-3 py-1 rounded-full bg-[#B88B4A]/15 text-[#8C6D37] border border-[#B88B4A]/30 font-semibold">
+              Zero Hidden Markups
+            </span>
+          </div>
         </div>
       </section>
 
       {/* Runway Lookbook Motion Feature */}
       <VellRunwayLookbook mode="hotels" />
 
-      {/* SECTION 1: Sanctuary Spotlight Deck (Tactile Photo Deck) */}
+      {/* SECTION 1: Sanctuary Spotlight Deck (Architectural Presentation) */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 pb-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
-            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#B88B4A] font-bold block mb-2">
-              SANCTUARY SPOTLIGHT DECK · ARCHITECTURAL PRESENTATION
-            </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl text-[#162620]">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#B88B4A]/15 text-[#8C6D37] border border-[#B88B4A]/30 font-mono-tech text-[10px] font-bold uppercase tracking-widest">
+                PROPERTY 0{activeIndex + 1} OF 0{HOTELS.length}
+              </span>
+              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#C85A32] font-semibold">
+                ARCHITECTURAL SPOTLIGHT
+              </span>
+            </div>
+            <h2 className="font-serif-display text-3xl sm:text-5xl text-[#162620] leading-tight">
               {activeHotel.name}
             </h2>
             <p className="text-xs sm:text-sm text-[#4E5A55] font-mono-tech mt-1 flex items-center gap-1.5">
@@ -206,7 +222,7 @@ const SanctuaryIndexView: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Viewport Photo Frame (7 cols) */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="relative h-[380px] sm:h-[480px] rounded-3xl overflow-hidden bg-[#162620] border border-[#162620]/14 shadow-xl">
+            <div className="relative h-[400px] sm:h-[500px] rounded-[32px] overflow-hidden bg-[#0E1318] border border-[#162620]/14 shadow-2xl">
               <img
                 src={currentDisplayImage}
                 alt={`${activeHotel.name} — ${currentImgMeta.imageAlt}`}
@@ -214,29 +230,29 @@ const SanctuaryIndexView: React.FC = () => {
                 height={currentImgMeta.imageHeight}
                 className="w-full h-full object-cover transition-all duration-700 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080C0E]/90 via-[#080C0E]/20 to-transparent pointer-events-none" />
 
               {/* Plaque on bottom */}
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3 pointer-events-none">
-                <div className="bg-[#162620]/90 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 max-w-md pointer-events-auto">
-                  <span className="font-mono-tech text-[10px] uppercase font-bold text-[#B88B4A] block mb-0.5">
-                    {viewMode === 'suite' ? 'Interior Living Suite' : 'Exterior Facade & Ridge Horizon'}
+                <div className="bg-[#162620]/95 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/15 max-w-md pointer-events-auto shadow-lg">
+                  <span className="font-mono-tech text-[10px] uppercase font-bold text-[#B88B4A] block mb-0.5 tracking-wider">
+                    {viewMode === 'suite' ? 'Interior Living Suite' : 'Exterior Facade & Mountain Ridge Horizon'}
                   </span>
-                  <p className="text-xs text-[#F4F0E8] leading-tight line-clamp-2">
+                  <p className="text-xs sm:text-[13px] text-[#F4F0E8] leading-snug line-clamp-2 font-light">
                     {activeHotel.image_caption}
                   </p>
                 </div>
 
                 {/* Keyboard Indicator */}
-                <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white/80 font-mono-tech text-[11px] pointer-events-auto">
+                <span className="hidden sm:inline-block px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white/80 font-mono-tech text-[11px] pointer-events-auto border border-white/10 shadow-sm">
                   ← → Keys Navigate
                 </span>
               </div>
             </div>
 
-            {/* Carousel Navigation Strip */}
-            <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12">
-              <div className="flex items-center gap-2">
+            {/* Carousel Navigation Strip & Filmstrip */}
+            <div className="p-3 sm:p-4 rounded-2xl bg-[#FAF8F3] border border-[#162620]/12 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+              <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
                 <button
                   type="button"
                   onClick={() => setActiveIndex((prev) => (prev - 1 + HOTELS.length) % HOTELS.length)}
@@ -253,12 +269,24 @@ const SanctuaryIndexView: React.FC = () => {
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
-                <span className="font-mono-tech text-xs text-[#4E5A55] ml-2">
-                  Sanctuary 0{activeIndex + 1} of 0{HOTELS.length}
-                </span>
+                <div className="flex items-center gap-1.5 ml-2">
+                  {HOTELS.map((h, i) => (
+                    <button
+                      key={h.slug}
+                      type="button"
+                      onClick={() => setActiveIndex(i)}
+                      className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                        i === activeIndex
+                          ? 'w-8 bg-[#C85A32]'
+                          : 'w-2.5 bg-[#162620]/20 hover:bg-[#162620]/40'
+                      }`}
+                      aria-label={`Select sanctuary ${i + 1}: ${h.name}`}
+                    />
+                  ))}
+                </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                 <button
                   type="button"
                   onClick={() => {
@@ -285,7 +313,7 @@ const SanctuaryIndexView: React.FC = () => {
 
                 <Link
                   to={`/hotels/${activeHotel.slug}`}
-                  className="min-h-[40px] px-4 py-1.5 rounded-full bg-[#162620] hover:bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider font-bold transition flex items-center gap-1"
+                  className="min-h-[40px] px-4 py-1.5 rounded-full bg-[#162620] hover:bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider font-bold transition flex items-center gap-1 shadow-sm"
                 >
                   <span>Monograph</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -296,11 +324,11 @@ const SanctuaryIndexView: React.FC = () => {
 
           {/* Right: Architectural Dossier & Quick Actions (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-3xl bg-[#FAF8F3] border border-[#162620]/12 space-y-4 shadow-sm">
+            <div className="p-6 sm:p-7 rounded-[32px] bg-[#FAF8F3] border border-[#162620]/12 space-y-5 shadow-sm">
               <span className="font-mono-tech text-xs uppercase tracking-widest text-[#C85A32] font-bold block mb-1">
                 PROPERTY OVERVIEW · {activeTelemetry.altitudeBandLabel}
               </span>
-              <h3 className="font-serif-display text-2xl sm:text-3xl text-[#162620]">
+              <h3 className="font-serif-display text-2xl sm:text-3xl text-[#162620] leading-tight">
                 {activeHotel.name}
               </h3>
               <p className="text-sm text-[#4E5A55] leading-relaxed font-light">
@@ -308,7 +336,7 @@ const SanctuaryIndexView: React.FC = () => {
               </p>
 
               {/* Telemetry Grid */}
-              <div className="grid grid-cols-2 gap-2.5 pt-2 font-mono-tech text-xs">
+              <div className="grid grid-cols-2 gap-2.5 pt-1 font-mono-tech text-xs">
                 <div className="p-3 rounded-xl bg-white border border-[#162620]/10">
                   <span className="text-[#B88B4A] block uppercase font-bold text-[10px] mb-1">Mountain View</span>
                   <p className="truncate text-[#162620]">{activeTelemetry.mountainVista}</p>
@@ -347,14 +375,14 @@ const SanctuaryIndexView: React.FC = () => {
               )}
 
               {/* Action */}
-              <div className="pt-4 border-t border-[#162620]/10 flex items-center justify-between">
+              <div className="pt-4 border-t border-[#162620]/10 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     const formEl = document.getElementById('hotel-booking-form');
                     formEl?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="min-h-[44px] px-5 py-2 rounded-xl bg-[#162620] hover:bg-[#C85A32] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-sm"
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#162620] hover:bg-[#C85A32] text-white font-mono-tech text-xs uppercase tracking-wider font-bold transition-all shadow-sm cursor-pointer"
                 >
                   Reserve This Sanctuary
                 </button>
@@ -369,7 +397,7 @@ const SanctuaryIndexView: React.FC = () => {
                       priceLabel: 'Partner Sanctuary Stay'
                     })
                   }
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-white border border-[#162620]/14 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs uppercase tracking-wider font-semibold transition"
+                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white border border-[#162620]/14 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs uppercase tracking-wider font-semibold transition cursor-pointer"
                 >
                   Instant Quote
                 </button>
@@ -416,15 +444,16 @@ const SanctuaryIndexView: React.FC = () => {
           {/* Left: Sanctuary Cards Grid */}
           <div className="lg:col-span-7 space-y-6">
             <div id="hotel-cards-grid" className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {filteredHotels.map((hotel) => {
+              {filteredHotels.map((hotel, idx) => {
                 const isSelected = hotel.slug === activeHotel.slug;
-                const idx = HOTELS.findIndex((x) => x.slug === hotel.slug);
+                const origIdx = HOTELS.findIndex((x) => x.slug === hotel.slug);
                 return (
                   <SanctuaryCard
                     key={hotel.slug}
                     hotel={hotel}
                     isSelected={isSelected}
-                    onSelect={() => setActiveIndex(idx)}
+                    onSelect={() => setActiveIndex(origIdx >= 0 ? origIdx : idx)}
+                    index={idx}
                   />
                 );
               })}
