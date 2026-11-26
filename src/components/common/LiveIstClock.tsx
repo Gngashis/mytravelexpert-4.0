@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Clock } from 'lucide-react';
 
 interface LiveIstClockProps {
-  variant?: 'drawer-header' | 'drawer-footer' | 'footer' | 'inline';
+  /** Only two placements are used: INDEX drawer header + footer operations directory. */
+  variant?: 'drawer-header' | 'footer';
   className?: string;
   showSeconds?: boolean;
 }
@@ -12,7 +12,7 @@ interface LiveIstClockProps {
  * Configured strictly to the Asia/Kolkata timezone with Cloudline & Cedar typography.
  */
 export const LiveIstClock: React.FC<LiveIstClockProps> = ({
-  variant = 'inline',
+  variant = 'footer',
   className = '',
   showSeconds = true
 }) => {
@@ -54,19 +54,6 @@ export const LiveIstClock: React.FC<LiveIstClockProps> = ({
     );
   }
 
-  if (variant === 'drawer-footer') {
-    return (
-      <div
-        className={`inline-flex items-center gap-2 text-xs font-mono-tech text-[#E9D7B7]/80 ${className}`}
-        aria-label={`Bagdogra Operations Time: ${timeStr} Indian Standard Time`}
-      >
-        <Clock className="w-3.5 h-3.5 text-[#B88B4A] shrink-0" />
-        <span className="text-[#B88B4A] uppercase text-[10px] tracking-wider">Bagdogra Desk Time:</span>
-        <span className="tabular-nums font-medium text-[#FAF8F3]">{timeStr} IST</span>
-      </div>
-    );
-  }
-
   if (variant === 'footer') {
     return (
       <div
@@ -81,15 +68,16 @@ export const LiveIstClock: React.FC<LiveIstClockProps> = ({
     );
   }
 
-  // default 'inline'
+  // default: footer operations directory pill
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-[#E9D7B7] select-none ${className}`}
-      aria-label={`Indian Standard Time: ${timeStr}`}
+    <div
+      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#162620]/80 border border-[#B88B4A]/30 text-xs font-mono-tech text-[#E9D7B7] select-none ${className}`}
+      aria-label={`Current Operations Clock: ${timeStr} Indian Standard Time`}
     >
       <span className="w-1.5 h-1.5 rounded-full bg-[#C85A32] motion-safe:animate-pulse shrink-0" aria-hidden="true" />
-      <span className="tabular-nums font-medium text-[#FAF8F3]">{timeStr}</span>
-      <span className="text-[#B88B4A] text-[10px]">IST</span>
-    </span>
+      <span className="text-[#B88B4A] uppercase text-[10px] tracking-wider font-semibold">Live IST:</span>
+      <span className="tabular-nums font-semibold text-[#FAF8F3]">{timeStr}</span>
+      <span className="text-[10px] text-[#E9D7B7]/70 hidden sm:inline">· Asia/Kolkata</span>
+    </div>
   );
 };

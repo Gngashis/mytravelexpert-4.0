@@ -812,8 +812,6 @@ export const AtlasNavbar: React.FC = () => {
                   </span>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span>{COMPANY_INFO.address}</span>
-                    <span className="opacity-30 hidden sm:inline">·</span>
-                    <LiveIstClock variant="drawer-footer" />
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
