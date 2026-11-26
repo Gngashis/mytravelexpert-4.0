@@ -2,8 +2,6 @@ import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
-  Bookmark,
-  Car,
   CheckCircle2,
   Clock,
   MapPin,
@@ -19,12 +17,9 @@ import {
   COMPANY_INFO,
   DESTINATIONS,
   PACKAGES,
-  HOTELS,
-  TAXIS,
   MAGAZINE_ARTICLES,
   buildWhatsAppUrl
 } from '../data/businessData';
-import { toggleSavedPlace, isPlaceSaved } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { MagneticControl } from '../components/motion/MagneticControl';
@@ -36,6 +31,9 @@ import { CinematicRegionFeature } from '../components/codex-visual/CinematicRegi
 import { HimalayanAtmosphereBand } from '../components/home/HimalayanAtmosphereBand';
 import { ConciergeInvitationBand } from '../components/home/ConciergeInvitationBand';
 import { CinematicReveal } from '../components/home/CinematicReveal';
+import { PartnerStaysLedger } from '../components/home/PartnerStaysLedger';
+import { MountainFleetShowcase } from '../components/home/MountainFleetShowcase';
+import { JourneyCommandBar } from '../components/home/JourneyCommandBar';
 
 const EasternHimalayasMap = React.lazy(() =>
   import('../components/motionsites/EasternHimalayasMap').then((m) => ({ default: m.EasternHimalayasMap }))
@@ -123,12 +121,8 @@ export const HomePage: React.FC = () => {
     observer.observe(node);
     return () => observer.disconnect();
   }, [atlasSectionVisible]);
-  const [taxiFilter, setTaxiFilter] = useState<string>('All');
   const [destFilter, setDestFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars' | 'Northeast'>('All');
   const [showAllDestinations, setShowAllDestinations] = useState(false);
-  const [showAllHotels, setShowAllHotels] = useState(false);
-  const [showAllTaxis, setShowAllTaxis] = useState(false);
-  const [, setTick] = useState(0);
 
   const handleSelectMood = (idx: number) => {
     if (idx === activeMoodIdx) return;
@@ -140,13 +134,6 @@ export const HomePage: React.FC = () => {
   };
 
   const activeChapter = EMOTION_CHAPTERS[activeMoodIdx];
-
-  const handleBookmark = (e: React.MouseEvent, item: Parameters<typeof toggleSavedPlace>[0]) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleSavedPlace(item);
-    setTick((t) => t + 1);
-  };
 
   const filteredDestinations = DESTINATIONS.filter((d) => {
     if (destFilter === 'All') return true;
@@ -181,11 +168,6 @@ export const HomePage: React.FC = () => {
     return true;
   });
 
-  const filteredTaxis = TAXIS.filter((t) => {
-    if (taxiFilter === 'All') return true;
-    return t.category_tag === taxiFilter;
-  });
-
   return (
     <div className="bg-[#F4F0E8] cc-parchment-grain text-[#162620] max-w-full overflow-x-clip">
       {/* =====================================================================
@@ -201,6 +183,11 @@ export const HomePage: React.FC = () => {
         activeMoodIdx={activeMoodIdx}
         onSelectMood={handleSelectMood}
       />
+
+      {/* =====================================================================
+          F06: JOURNEY PLANNING COMMAND BAR (BELOW HERO, NEVER INSIDE IT)
+         ===================================================================== */}
+      <JourneyCommandBar />
 
       {/* =====================================================================
           ACT 2A: CINEMATIC HIMALAYAN FIELD GUIDE (INTEGRATED CODEX EDITORIAL)
@@ -587,198 +574,7 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 mt-10">
-            {HOTELS.map((hotel, idx) => {
-              const saved = isPlaceSaved(`hotel-${hotel.slug}`);
-              const hotelLoc = `${hotel.city}, ${hotel.state}`;
-              const imgMeta = getImageMeta(hotel.exterior_image);
-
-              if (idx === 0) {
-                return (
-                  <article
-                    key={hotel.slug}
-                    className="cc-editorial-card group lg:col-span-3 rounded-3xl bg-[#0E1318]/78 border border-[#B88B4A]/35 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl"
-                  >
-                    <div className="lg:col-span-7 relative min-h-[280px] lg:min-h-[380px] overflow-hidden">
-                      <img
-                        src={hotel.exterior_image || "/images/himalayas/sikkim.jpg"}
-                        alt={`${hotel.name} in ${hotel.city}, ${hotel.state} — ${imgMeta.imageAlt}`}
-                        width={imgMeta.imageWidth}
-                        height={imgMeta.imageHeight}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0E1318]/75 hidden lg:block" />
-                      <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#0E1318]/82 backdrop-blur-md border border-[#B88B4A]/45 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E9D7B7]">
-                        FLAGSHIP SANCTUARY · {hotelLoc}
-                      </span>
-                    </div>
-                    <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between gap-6">
-                      <div>
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#B88B4A]">
-                            01 / 06 · {hotel.category}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) =>
-                              handleBookmark(e, {
-                                id: `hotel-${hotel.slug}`,
-                                kind: "hotel",
-                                title: hotel.name,
-                                subtitle: hotelLoc,
-                                priceLabel: "Partner Stay",
-                                slugOrLink: `/hotels/${hotel.slug}`,
-                                image: hotel.exterior_image || "/images/himalayas/sikkim.jpg"
-                              })
-                            }
-                            aria-label={`Save ${hotel.name} to shortlist`}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                              saved ? "bg-[#C85A32] text-[#FAF8F3]" : "bg-[#162620] text-[#F4F0E8] hover:bg-[#C85A32]"
-                            }`}
-                          >
-                            <Bookmark className="w-4 h-4 fill-current" />
-                          </button>
-                        </div>
-                        <h3 className="font-serif-display text-3xl sm:text-4xl font-light text-[#F4F0E8] leading-tight mt-3">
-                          {hotel.name}
-                        </h3>
-                        <p className="text-sm sm:text-base text-[#F4F0E8]/78 mt-3 leading-relaxed font-light">
-                          {hotel.description}
-                        </p>
-                        <div className="mt-5 pt-4 border-t border-[#F4F0E8]/12 flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono-tech text-[#E9D7B7]/85">
-                          {hotel.amenities.slice(0, 4).map((amenity, i) => (
-                            <span key={i}>• {amenity}</span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-3 pt-2">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openQuickEnquiry({
-                              type: "hotel",
-                              title: hotel.name,
-                              subtitle: `${hotel.city}, ${hotel.state} · ${hotel.category}`,
-                              priceLabel: "Partner Stay",
-                              defaultDestination: hotel.city
-                            })
-                          }
-                          className="cc-btn-vermilion px-6 py-3 font-mono-tech text-xs uppercase cursor-pointer"
-                        >
-                          Request Stay
-                        </button>
-                        <Link
-                          to={`/hotels/${hotel.slug}`}
-                          className="min-h-[44px] px-4 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-xs font-mono-tech uppercase text-[#F4F0E8] inline-flex items-center gap-1.5"
-                        >
-                          Property Dossier <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              }
-
-              return (
-                <article
-                  key={hotel.slug}
-                  className={`cc-editorial-card group rounded-2xl bg-[#0E1318]/58 border border-[#F4F0E8]/14 overflow-hidden flex-col justify-between hover:border-[#B88B4A] ${
-                    idx >= 4 && !showAllHotels ? "hidden md:flex" : "flex"
-                  }`}
-                >
-                  <div>
-                    <div className="relative h-56 overflow-hidden">
-                      <img
-                        src={hotel.exterior_image || "/images/himalayas/sikkim.jpg"}
-                        alt={`${hotel.name} in ${hotel.city}, ${hotel.state} — ${imgMeta.imageAlt}`}
-                        width={imgMeta.imageWidth}
-                        height={imgMeta.imageHeight}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/92 via-[#0E1318]/25 to-transparent" />
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                        <span className="px-3 py-1 rounded-full bg-[#0E1318]/80 text-[#F4F0E8] font-mono-tech text-[11px] uppercase border border-[#B88B4A]/35">
-                          0{idx + 1} · {hotelLoc}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={(e) =>
-                            handleBookmark(e, {
-                              id: `hotel-${hotel.slug}`,
-                              kind: "hotel",
-                              title: hotel.name,
-                              subtitle: hotelLoc,
-                              priceLabel: "Partner Stay",
-                              slugOrLink: `/hotels/${hotel.slug}`,
-                              image: hotel.exterior_image || "/images/himalayas/sikkim.jpg"
-                            })
-                          }
-                          aria-label={`Save ${hotel.name} to shortlist`}
-                          className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                            saved ? "bg-[#C85A32] text-[#FAF8F3]" : "bg-[#0E1318]/80 text-[#F4F0E8] hover:bg-[#C85A32]"
-                          }`}
-                        >
-                          <Bookmark className="w-4 h-4 fill-current" />
-                        </button>
-                      </div>
-                      <div className="absolute bottom-3.5 left-4 right-4">
-                        <h3 className="font-serif-display text-2xl text-[#F4F0E8] leading-tight">{hotel.name}</h3>
-                      </div>
-                    </div>
-
-                    <div className="p-5">
-                      <p className="text-sm text-[#F4F0E8]/78 line-clamp-2 leading-relaxed font-light">
-                        {hotel.description}
-                      </p>
-                      <p className="mt-3 pt-3 border-t border-[#F4F0E8]/10 text-xs font-mono-tech text-[#B88B4A] truncate">
-                        {hotel.amenities.slice(0, 3).join(" · ")}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="px-5 py-4 border-t border-[#F4F0E8]/12 flex items-center justify-between gap-3">
-                    <Link
-                      to={`/hotels/${hotel.slug}`}
-                      className="text-xs font-mono-tech uppercase text-[#B88B4A] hover:text-[#F4F0E8] transition-colors"
-                    >
-                      Property Dossier →
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openQuickEnquiry({
-                          type: "hotel",
-                          title: hotel.name,
-                          subtitle: `${hotel.city}, ${hotel.state} · ${hotel.category}`,
-                          priceLabel: "Partner Stay",
-                          defaultDestination: hotel.city
-                        })
-                      }
-                      className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase font-semibold cursor-pointer"
-                    >
-                      Request Stay
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {HOTELS.length > 3 && (
-            <div className="mt-8 text-center md:hidden">
-              <button
-                type="button"
-                onClick={() => setShowAllHotels(!showAllHotels)}
-                className="w-full min-h-[44px] py-3 rounded-full border border-[#F4F0E8]/25 text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider cursor-pointer"
-              >
-                {showAllHotels ? 'Show Top 3 Stays' : `Show All ${HOTELS.length} Partner Stays`}
-              </button>
-            </div>
-          )}
+          <PartnerStaysLedger />
         </div>
       </section>
 
@@ -800,151 +596,9 @@ export const HomePage: React.FC = () => {
                 <Link to="/terms" className="underline underline-offset-4 hover:text-[#C85A32]">see Terms</Link>).
               </p>
             </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {['All', '4 Seater Cabs', '6 Seater Cabs', '8+ Seater Cabs'].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setTaxiFilter(cat)}
-                  className={`min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer ${
-                    taxiFilter === cat
-                      ? 'bg-[#162620] text-[#F4F0E8]'
-                      : 'bg-[#FAF8F3] text-[#162620] border border-[#162620]/16 hover:border-[#B88B4A]'
-                  }`}
-                >
-                  {cat === 'All' ? 'All 17 Vehicles' : cat}
-                </button>
-              ))}
-            </div>
           </div>
 
-          {/* Cinematic Bagdogra Fleet Hero Banner */}
-          <div className="mt-10 rounded-3xl overflow-hidden bg-[#0E1318] text-[#F4F0E8] border border-[#B88B4A]/30 grid grid-cols-1 lg:grid-cols-12 shadow-xl">
-            <div className="lg:col-span-5 relative min-h-[220px] overflow-hidden">
-              <img
-                src="/images/himalayas/suv_fleet.jpg"
-                alt="MyTravelExpert mountain SUV fleet on Eastern Himalayan highway"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0E1318]/80 hidden lg:block" />
-            </div>
-            <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
-              <div>
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#B88B4A]">
-                  BAGDOGRA (IXB) · NJP · GANGTOK · THIMPHU DISPATCH
-                </span>
-                <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#F4F0E8] mt-1.5">
-                  Hill-Trained Chauffeurs &amp; High-Clearance Alpine Fleet
-                </h3>
-              </div>
-              <div className="grid grid-cols-3 divide-x divide-[#F4F0E8]/14 border-y border-[#F4F0E8]/14 py-3.5">
-                <div className="pr-3">
-                  <span className="font-serif-display text-2xl sm:text-3xl text-[#E9D7B7] block leading-none">12</span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/68 mt-1 block">India Vehicles</span>
-                </div>
-                <div className="px-3">
-                  <span className="font-serif-display text-2xl sm:text-3xl text-[#E9D7B7] block leading-none">05</span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/68 mt-1 block">Bhutan Fleet</span>
-                </div>
-                <div className="pl-3">
-                  <span className="font-serif-display text-2xl sm:text-3xl text-[#C85A32] block leading-none">24h+</span>
-                  <Link to="/terms" className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/75 hover:text-[#E9D7B7] underline underline-offset-4 mt-1 block">Taxi Refund (Terms)</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            {filteredTaxis.slice(0, 6).map((taxi, idx) => (
-              <div
-                key={taxi.id}
-                className={`cc-editorial-card rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 p-6 flex-col justify-between hover:border-[#B88B4A] hover:shadow-xl ${
-                  idx >= 3 && !showAllTaxis ? "hidden md:flex" : "flex"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-[#162620]/10">
-                    <span className="cc-index-numeral text-3xl text-[#B88B4A] leading-none">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#F4F0E8] font-mono-tech text-[10px] uppercase tracking-wider text-[#162620] border border-[#162620]/12">
-                      {taxi.category_tag} · {taxi.region}
-                    </span>
-                  </div>
-
-                  <div className="mt-4">
-                    <h3 className="font-serif-display text-2xl text-[#162620] leading-tight">
-                      {taxi.name}
-                    </h3>
-                    <p className="text-xs text-[#4E5A55] mt-1 font-mono-tech">
-                      #{taxi.id} · {taxi.make} ({taxi.year})
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-3 divide-x divide-[#162620]/12 border-y border-[#162620]/12 py-3 my-4 text-center">
-                    <div className="pr-2">
-                      <span className="font-mono-tech text-[10px] uppercase text-[#4E5A55] block">Seats</span>
-                      <span className="font-serif-display text-xl text-[#162620] font-medium">{taxi.seats}</span>
-                    </div>
-                    <div className="px-2">
-                      <span className="font-mono-tech text-[10px] uppercase text-[#4E5A55] block">Bags</span>
-                      <span className="font-serif-display text-xl text-[#162620] font-medium">{taxi.bags}</span>
-                    </div>
-                    <div className="pl-2">
-                      <span className="font-mono-tech text-[10px] uppercase text-[#4E5A55] block">Hub</span>
-                      <span className="font-mono-tech text-[11px] text-[#162620] font-semibold truncate block mt-1">{taxi.hub.split("/")[0].trim()}</span>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-[#4E5A55] leading-relaxed">
-                    {taxi.features.slice(0, 3).join(" · ")}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-[#162620]/12 flex items-center justify-between">
-                  <Link to="/taxi" className="font-mono-tech text-xs uppercase text-[#162620] hover:text-[#C85A32] font-semibold">
-                    Route Planner →
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openQuickEnquiry({
-                        type: "taxi",
-                        title: `#${taxi.id} ${taxi.name} (${taxi.hub})`,
-                        subtitle: `${taxi.seats} Seats · ${taxi.bags} Bags`,
-                        priceLabel: "Chauffeured Mountain Cab"
-                      })
-                    }
-                    className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase font-semibold cursor-pointer"
-                  >
-                    Book Cab
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {filteredTaxis.length > 3 && (
-            <div className="mt-8 text-center md:hidden">
-              <button
-                type="button"
-                onClick={() => setShowAllTaxis(!showAllTaxis)}
-                className="w-full min-h-[44px] py-3 rounded-full border border-[#162620]/25 bg-[#FAF8F3] text-[#162620] font-mono-tech text-xs uppercase cursor-pointer"
-              >
-                {showAllTaxis ? 'Show Top 3 Vehicles' : 'Show All 6 Featured Vehicles'}
-              </button>
-            </div>
-          )}
-
-          <div className="mt-12 text-center">
-            <Link to="/taxi" className="cc-btn-cedar px-7 py-3.5 font-mono-tech text-xs uppercase">
-              <span>Explore All 17 Vehicles &amp; Luggage Fit Calculator</span>
-              <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
-            </Link>
-          </div>
+          <MountainFleetShowcase />
         </div>
       </section>
 
