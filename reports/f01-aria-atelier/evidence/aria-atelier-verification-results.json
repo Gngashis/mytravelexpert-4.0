@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-11-26T18:33:43.205Z",
+  "allPassed": true,
+  "totalTests": 9,
+  "passedCount": 9,
+  "failedCount": 0,
+  "testResults": [
+    {
+      "name": "01-desktop-first-open-salon",
+      "status": "PASS",
+      "details": {
+        "dialogFound": true,
+        "isCentered": true,
+        "width": 920,
+        "hasHeadline": true,
+        "headlineText": "Where shall we ascend?",
+        "circuitsCount": 4,
+        "hasTelemetry": true
+      }
+    },
+    {
+      "name": "02-desktop-itinerary-stream",
+      "status": "PASS",
+      "details": {
+        "messagesCount": 5,
+        "hasMap": true,
+        "hasElevation": true,
+        "hasDayCards": true
+      }
+    },
+    {
+      "name": "03-desktop-dual-pane-studio",
+      "status": "PASS",
+      "details": {
+        "width": 1353,
+        "isWide": true,
+        "hasStudioHeader": true,
+        "dayPillsCount": 6
+      }
+    },
+    {
+      "name": "05-tablet-layout",
+      "status": "PASS",
+      "details": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "overflow": false,
+        "dialogFound": true,
+        "dialogWidth": 728
+      }
+    },
+    {
+      "name": "06-mobile-greeting-no-clipping",
+      "status": "PASS",
+      "details": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zeroHorizontalOverflow": true,
+        "dragHandleFound": true,
+        "mastheadFound": true,
+        "mastheadHeight": 190,
+        "h2Visible": true,
+        "h2Text": "Where shall we ascend?",
+        "pVisible": true,
+        "pText": "I am Aria, stationed with our Bagdogra (IXB) operations desk. Tell me your travel dates, pace, or preferred Himalayan valley—I’ll craft a verified day-by-day expedition.",
+        "isClipped": false,
+        "smallTargetsCount": 0,
+        "smallTargets": []
+      }
+    },
+    {
+      "name": "07-mobile-conversation-flow",
+      "status": "PASS",
+      "details": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zeroOverflow": true,
+        "messagesCount": 5,
+        "hasMap": true
+      }
+    },
+    {
+      "name": "08-whatsapp-desk-invariants",
+      "status": "PASS",
+      "details": {
+        "hasDeskTitle": true,
+        "hasPhone": true
+      }
+    },
+    {
+      "name": "09-email-proposal-desk",
+      "status": "PASS",
+      "details": {
+        "hasEmail": true
+      }
+    },
+    {
+      "name": "10-keyboard-escape-close",
+      "status": "PASS",
+      "details": {
+        "escapeClosed": true
+      }
+    }
+  ]
+}
