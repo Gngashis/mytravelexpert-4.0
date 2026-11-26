@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Compass, Sparkles, ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
+import { MagneticControl } from './MagneticControl';
 import {
   isTactileSoundEnabled,
   toggleTactileSound,
@@ -400,23 +401,25 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  triggerTactileFeedback('click');
-                  openQuickEnquiry({
-                    type: 'custom',
-                    title: 'Bespoke Eastern Himalayan Journey',
-                    subtitle: 'Tailored itinerary, permits & mountain vehicle quotation from Bagdogra (IXB) Desk',
-                    priceLabel: 'Bespoke Quotation'
-                  });
-                }}
-                className="cc-btn-vermilion px-6 py-3 text-xs sm:text-sm uppercase cursor-pointer shadow-xl hover:scale-[1.03] active:scale-95 transition-all"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Plan a Journey</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
+              <MagneticControl maxDistance={8} strength={0.32} pressDepth={false}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerTactileFeedback('click');
+                    openQuickEnquiry({
+                      type: 'custom',
+                      title: 'Bespoke Eastern Himalayan Journey',
+                      subtitle: 'Tailored itinerary, permits & mountain vehicle quotation from Bagdogra (IXB) Desk',
+                      priceLabel: 'Bespoke Quotation'
+                    });
+                  }}
+                  className="cc-btn-vermilion px-6 py-3 text-xs sm:text-sm uppercase cursor-pointer shadow-xl hover:scale-[1.03] active:scale-95 transition-all"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Plan a Journey</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </MagneticControl>
 
               <Link
                 to="/packages"

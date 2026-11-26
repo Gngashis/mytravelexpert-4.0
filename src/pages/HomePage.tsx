@@ -27,6 +27,7 @@ import {
 import { toggleSavedPlace, isPlaceSaved } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
+import { MagneticControl } from '../components/motion/MagneticControl';
 import { PassApertureHero } from '../components/motion/PassApertureHero';
 import { ElevationRibbon } from '../components/motion/ElevationRibbon';
 import { DestinationTransitionEngine } from '../components/motion/DestinationTransitionEngine';
@@ -1022,20 +1023,22 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-[#F4F0E8]/12 space-y-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openQuickEnquiry({
-                        type: 'custom',
-                        title: 'Custom Eastern Himalayan & Bhutan Itinerary',
-                        subtitle: 'Prepared for direct WhatsApp & phone confirmation with our Bagdogra desk'
-                      })
-                    }
-                    className="cc-btn-vermilion w-full py-3.5 text-xs uppercase cursor-pointer"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    <span>Start Custom Trip Enquiry</span>
-                  </button>
+                  <MagneticControl maxDistance={8} strength={0.32} className="w-full block">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openQuickEnquiry({
+                          type: 'custom',
+                          title: 'Custom Eastern Himalayan & Bhutan Itinerary',
+                          subtitle: 'Prepared for direct WhatsApp & phone confirmation with our Bagdogra desk'
+                        })
+                      }
+                      className="cc-btn-vermilion w-full py-3.5 text-xs uppercase cursor-pointer"
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      <span>Start Custom Trip Enquiry</span>
+                    </button>
+                  </MagneticControl>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <a

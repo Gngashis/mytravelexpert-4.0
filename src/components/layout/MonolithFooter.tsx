@@ -13,6 +13,8 @@ import {
 import { COMPANY_INFO, DESTINATIONS, PACKAGES, HOTELS, buildWhatsAppUrl } from '../../data/businessData';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { HorizonSeal } from '../brand/HorizonSeal';
+import { MagneticControl } from '../motion/MagneticControl';
+import { LiveIstClock } from '../common/LiveIstClock';
 
 export const MonolithFooter: React.FC = () => {
   return (
@@ -56,20 +58,22 @@ export const MonolithFooter: React.FC = () => {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5 mt-9">
-            <button
-              type="button"
-              onClick={() =>
-                openQuickEnquiry({
-                  type: 'custom',
-                  title: 'Plan Your Himalayan Journey',
-                  subtitle: 'Direct confirmation with our Bagdogra (IXB) operations desk'
-                })
-              }
-              className="cc-btn-vermilion px-7 py-3.5 text-xs uppercase cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>Start Trip Enquiry</span>
-            </button>
+            <MagneticControl maxDistance={8} strength={0.32}>
+              <button
+                type="button"
+                onClick={() =>
+                  openQuickEnquiry({
+                    type: 'custom',
+                    title: 'Plan Your Himalayan Journey',
+                    subtitle: 'Direct confirmation with our Bagdogra (IXB) operations desk'
+                  })
+                }
+                className="cc-btn-vermilion px-7 py-3.5 text-xs uppercase cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Start Trip Enquiry</span>
+              </button>
+            </MagneticControl>
 
             <Link
               to="/packages"
@@ -167,6 +171,9 @@ export const MonolithFooter: React.FC = () => {
                   Mon–Sat: {COMPANY_INFO.operating_hours.mon_sat} · Sunday: {COMPANY_INFO.operating_hours.sunday}
                 </span>
               </p>
+              <div className="pt-1.5 flex items-center">
+                <LiveIstClock variant="footer" />
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -256,7 +263,9 @@ export const MonolithFooter: React.FC = () => {
 
         <div className="mt-14 pt-6 border-t border-[#F4F0E8]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-tech text-[#F4F0E8]/65">
           <span>© 2026 MyTravelExpert. All rights reserved. Jurisdiction: Siliguri, West Bengal.</span>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+            <LiveIstClock variant="inline" />
+            <span className="hidden sm:inline opacity-30">·</span>
             <span>Bespoke Himalayan Quotations · Zero Hidden Markups</span>
             <Link to="/terms" className="hover:text-[#B88B4A]">Terms</Link>
             <Link to="/privacy" className="hover:text-[#B88B4A]">Privacy</Link>

@@ -108,8 +108,9 @@ export const MagneticControl: React.FC<MagneticControlProps> = ({
       onMouseMove={handleMouseMove}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
       onMouseLeave={handleMouseLeave}
-      className={`inline-block will-change-transform ${className}`}
+      className={`${className.includes('block') || className.includes('w-full') ? '' : 'inline-block'} will-change-transform ${className}`}
       style={{
         transform,
         transition: isPressed

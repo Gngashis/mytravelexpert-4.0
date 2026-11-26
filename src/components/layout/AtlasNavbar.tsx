@@ -20,6 +20,7 @@ import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { MagneticControl } from '../motion/MagneticControl';
 import { UnifiedSearchModal } from '../search/UnifiedSearchModal';
 import { isTactileAudioEnabled, setTactileAudioEnabled, triggerTactileFeedback } from '../../utils/tactileFeedback';
+import { LiveIstClock } from '../common/LiveIstClock';
 
 interface DrawerNavItem {
   index: string;
@@ -335,7 +336,7 @@ export const AtlasNavbar: React.FC = () => {
       <header
         id="atlas-navbar"
         ref={headerRef}
-        className={`fixed z-60 transition-all duration-450 ${
+        className={`fixed z-[95] transition-all duration-450 ${
           drawerOpen
             ? 'top-0 left-0 right-0 bg-[#0E1318] text-[#F4F0E8] border-b border-[#F4F0E8]/12 py-3'
             : scrolled && !activePanel
@@ -352,35 +353,37 @@ export const AtlasNavbar: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 sm:gap-4 relative w-full">
           {/* Left: Menu Trigger + Slot-Roll Desktop Links */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <button
-              ref={indexTriggerRef}
-              type="button"
-              onClick={() => {
-                setActivePanel(null);
-                setPrevPanel(null);
-                setSavedDrawerOpen(false);
-                setDrawerOpen((prev) => !prev);
-              }}
-              aria-expanded={drawerOpen}
-              aria-controls="global-navigation-index"
-              aria-label="Toggle Navigation Index"
-              className={`min-h-[40px] sm:min-h-[42px] px-3 sm:px-4 rounded-full border flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer ${
-                drawerOpen
-                  ? 'bg-[#C85A32] border-[#C85A32] text-[#FAF8F3]'
-                  : useLightBar
-                    ? 'border-[#162620]/20 text-[#162620] hover:border-[#B88B4A]'
-                    : 'border-[#F4F0E8]/25 text-[#F4F0E8] hover:border-[#B88B4A]'
-              }`}
-            >
-              <span
-                className="relative w-3 h-3 flex items-center justify-center transition-transform duration-300"
-                style={{ transform: drawerOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
+            <MagneticControl maxDistance={5} strength={0.25} pressDepth={false}>
+              <button
+                ref={indexTriggerRef}
+                type="button"
+                onClick={() => {
+                  setActivePanel(null);
+                  setPrevPanel(null);
+                  setSavedDrawerOpen(false);
+                  setDrawerOpen((prev) => !prev);
+                }}
+                aria-expanded={drawerOpen}
+                aria-controls="global-navigation-index"
+                aria-label="Toggle Navigation Index"
+                className={`min-h-[40px] sm:min-h-[42px] px-3 sm:px-4 rounded-full border flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer ${
+                  drawerOpen
+                    ? 'bg-[#C85A32] border-[#C85A32] text-[#FAF8F3]'
+                    : useLightBar
+                      ? 'border-[#162620]/20 text-[#162620] hover:border-[#B88B4A]'
+                      : 'border-[#F4F0E8]/25 text-[#F4F0E8] hover:border-[#B88B4A]'
+                }`}
               >
-                <span className="absolute w-3 h-[1.5px] bg-current" />
-                <span className="absolute h-3 w-[1.5px] bg-current" />
-              </span>
-              <span>{drawerOpen ? 'Close' : 'Index'}</span>
-            </button>
+                <span
+                  className="relative w-3 h-3 flex items-center justify-center transition-transform duration-300"
+                  style={{ transform: drawerOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
+                >
+                  <span className="absolute w-3 h-[1.5px] bg-current" />
+                  <span className="absolute h-3 w-[1.5px] bg-current" />
+                </span>
+                <span>{drawerOpen ? 'Close' : 'Index'}</span>
+              </button>
+            </MagneticControl>
 
             <nav
               aria-label="Primary Navigation"
@@ -736,23 +739,28 @@ export const AtlasNavbar: React.FC = () => {
         )}
       </header>
 
-      {/* Full-Screen Architectural Index Drawer */}
+      {/* Full-Screen Architectural Index Drawer (F07 Opaque Navigation Overlay) */}
       <div
         id="global-navigation-index"
         aria-hidden={!drawerOpen}
         inert={!drawerOpen ? true : undefined}
         role="navigation"
         aria-label="Global navigation index"
-        className={`mte-nav-index fixed inset-0 z-55 bg-[#0E1318] text-[#F4F0E8] transition-[transform,opacity] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto ${
+        className={`mte-nav-index fixed inset-0 z-[90] bg-[#0E1318] text-[#F4F0E8] transition-[transform,opacity] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto ${
           drawerOpen ? 'mte-nav-index-open translate-y-0 opacity-100 pointer-events-auto' : '-translate-y-full opacity-0 pointer-events-none'
         }`}
+        style={{ backgroundColor: '#0E1318' }}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 pt-24 pb-24 min-h-screen flex flex-col justify-between">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start my-auto">
             <div className="lg:col-span-7 flex flex-col">
               <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#F4F0E8]/14 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A]">
-                <span>Index · 01 — 07</span>
-                <span className="hidden sm:inline">Cloudline &amp; Cedar · IXB Desk</span>
+                <div className="flex items-center gap-2.5">
+                  <span>Index · 01 — 07</span>
+                  <span className="hidden md:inline opacity-30">|</span>
+                  <span className="hidden md:inline text-[#F4F0E8]/60 text-[10px]">Cloudline &amp; Cedar · IXB Desk</span>
+                </div>
+                <LiveIstClock variant="drawer-header" />
               </div>
 
               <div className="flex flex-col divide-y divide-[#F4F0E8]/10" onMouseLeave={() => setHoveredIdx(null)}>
@@ -798,11 +806,15 @@ export const AtlasNavbar: React.FC = () => {
               </div>
 
               <div className="mt-8 pt-6 border-t border-[#F4F0E8]/12 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#F4F0E8]/75">
-                <div>
+                <div className="space-y-1">
                   <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#B88B4A]">
                     {COMPANY_INFO.office_label} · {COMPANY_INFO.operating_hours.mon_sat}
                   </span>
-                  <span>{COMPANY_INFO.address}</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>{COMPANY_INFO.address}</span>
+                    <span className="opacity-30 hidden sm:inline">·</span>
+                    <LiveIstClock variant="drawer-footer" />
+                  </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <button
@@ -868,7 +880,7 @@ export const AtlasNavbar: React.FC = () => {
 
       {/* Saved Places Shortlist Drawer */}
       {savedDrawerOpen && (
-        <div className="fixed inset-0 z-70 flex justify-end bg-black/65 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[110] flex justify-end bg-black/65 backdrop-blur-sm">
           <div className="w-full max-w-md bg-[#162620] text-[#F4F0E8] h-full border-l border-[#B88B4A]/30 p-6 flex flex-col justify-between overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-[#F4F0E8]/14">
