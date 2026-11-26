@@ -8,6 +8,7 @@ import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HorizonSeal } from './components/brand/HorizonSeal';
+import { AmbientDesktopCursor } from './components/motion/AmbientDesktopCursor';
 
 import { HomePage } from './pages/HomePage';
 
@@ -156,6 +157,7 @@ export const App: React.FC = () => {
         <MonolithFooter />
         <QuickEnquiryModal />
         <LiveChatWidget />
+        <AmbientDesktopCursor />
         <DevInspectorGate />
       </div>
     </BrowserRouter>
