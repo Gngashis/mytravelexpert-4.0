@@ -394,14 +394,25 @@ export function parseStructuredItinerary(text: string): StructuredItineraryData 
 
   if (days.length === 0) return null;
 
+  // Calibrate duration against actual parsed day items to eliminate off-by-one labeling defects
+  const actualDaysCount = days.length;
+  let resolvedNights = Math.max(1, actualDaysCount - 1);
+  if (nightsMatch) {
+    const parsedN = parseInt(nightsMatch[1], 10);
+    if (parsedN === actualDaysCount - 1 || parsedN === actualDaysCount) {
+      resolvedNights = parsedN;
+    }
+  }
+  const calibratedDurationLabel = `${resolvedNights} Night${resolvedNights > 1 ? 's' : ''} / ${actualDaysCount} Day${actualDaysCount > 1 ? 's' : ''}`;
+
   // 6. Assemble Waypoints for Schematic Map
   const waypoints = generateWaypointsFromDays(days);
 
   return {
     title,
-    durationLabel,
-    daysCount: days.length,
-    nightsCount: Math.max(1, days.length - 1),
+    durationLabel: calibratedDurationLabel,
+    daysCount: actualDaysCount,
+    nightsCount: resolvedNights,
     routeSummary,
     nightsDistribution,
     waypoints,
