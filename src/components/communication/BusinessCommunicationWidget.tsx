@@ -38,6 +38,7 @@ import { parseStructuredItinerary } from '../../services/conciergeItineraryExtra
 import { ItineraryCardView } from './concierge/ItineraryCardView';
 import { JourneyStudioView } from './concierge/JourneyStudioView';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
+import { lockBodyScroll } from '../../utils/scrollLock';
 import './AriaConcierge.css';
 
 interface ChatMessage {
@@ -193,6 +194,9 @@ export const BusinessCommunicationWidget: React.FC = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const lastOpenedViaEventRef = useRef<number>(0);
   const touchStartYRef = useRef<number | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const salonRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartYRef.current = e.touches[0].clientY;
@@ -261,18 +265,73 @@ export const BusinessCommunicationWidget: React.FC = () => {
     }
   }, [isOpen, activeTab]);
 
+  // Body scroll-lock (nesting-safe via shared counter), focus return to the
+  // trigger on close, and cleanup on unmount.
+  useEffect(() => {
+    if (!isOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        triggerRef.current?.focus({ preventScroll: true });
+      }
+      return;
+    }
+    wasOpenRef.current = true;
+    const unlock = lockBodyScroll();
+    return unlock;
+  }, [isOpen]);
+
+  // Note: the lock effect above also releases the lock on unmount, because
+  // React runs effect cleanups when the component unmounts.
+
+  // True when an overlay stacked ABOVE the concierge salon (INDEX drawer,
+  // shortlist, quick-enquiry, search, gallery) is currently open. Escape must
+  // dismiss only the topmost overlay, so the salon stays open in that case.
+  const higherOverlayOpen = (): boolean => {
+    const drawer = document.getElementById('global-navigation-index');
+    if (drawer) {
+      const cs = getComputedStyle(drawer);
+      if (cs.pointerEvents !== 'none' && parseFloat(cs.opacity || '0') > 0.5) return true;
+    }
+    const closeShortlist = document.querySelector('button[aria-label="Close shortlist drawer"]');
+    if (closeShortlist && (closeShortlist as HTMLElement).offsetParent !== null) return true;
+    if (document.querySelector('[aria-labelledby="quick-enquiry-title"]')) return true;
+    if (document.querySelector('[aria-label="Search Himalayan Atlas"]')) return true;
+    if (document.querySelector('button[aria-label="Close fullscreen gallery"]')) return true;
+    return false;
+  };
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (selectedModalMedia) {
           setSelectedModalMedia(null);
-        } else if (isOpen) {
+        } else if (isOpen && !higherOverlayOpen()) {
           setIsOpen(false);
+        }
+        return;
+      }
+      // Tab focus-trap while the salon is open (skipped when the media
+      // lightbox is on top, it manages its own focus).
+      if (e.key === 'Tab' && isOpen && !selectedModalMedia && salonRef.current) {
+        const focusable = salonRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
         }
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    // Capture phase: runs before other overlays' bubble-phase handlers so the
+    // DOM still shows any higher overlay as open when we check it.
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [isOpen, selectedModalMedia]);
 
   useEffect(() => {
@@ -613,6 +672,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
 
         <button
           type="button"
+          ref={triggerRef}
           onClick={toggleWidget}
           aria-label={
             isOpen
@@ -651,12 +711,10 @@ export const BusinessCommunicationWidget: React.FC = () => {
           />
 
           <div
+            ref={salonRef}
             role="dialog"
             aria-modal="true"
             aria-label="MyTravelExpert Private Travel Salon"
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') toggleWidget();
-            }}
             className={`fixed z-80 bg-[#F8F7F4] flex flex-col overflow-hidden font-sans shadow-[0_40px_120px_-20px_rgba(0,0,0,0.92)] border border-[#C89B54]/30 transition-all duration-300 atelier-salon-in inset-x-0 bottom-0 h-[95dvh] rounded-t-[28px] sm:rounded-[28px] ${
               isExpandedWindow
                 ? showDualPaneStudio

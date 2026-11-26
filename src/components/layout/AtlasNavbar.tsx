@@ -21,6 +21,7 @@ import { MagneticControl } from '../motion/MagneticControl';
 import { UnifiedSearchModal } from '../search/UnifiedSearchModal';
 import { isTactileAudioEnabled, setTactileAudioEnabled, triggerTactileFeedback } from '../../utils/tactileFeedback';
 import { LiveIstClock } from '../common/LiveIstClock';
+import { lockBodyScroll } from '../../utils/scrollLock';
 
 interface DrawerNavItem {
   index: string;
@@ -221,13 +222,12 @@ export const AtlasNavbar: React.FC = () => {
   useEffect(() => {
     if (drawerOpen) {
       drawerWasOpenRef.current = true;
-      const previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      const unlockScroll = lockBodyScroll();
       requestAnimationFrame(() => {
         document.querySelector<HTMLElement>('#global-navigation-index a[href]')?.focus({ preventScroll: true });
       });
       return () => {
-        document.body.style.overflow = previousOverflow;
+        unlockScroll();
       };
     }
     if (drawerWasOpenRef.current) {

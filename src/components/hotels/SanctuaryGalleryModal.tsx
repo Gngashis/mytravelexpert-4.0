@@ -17,6 +17,7 @@ import { HotelProperty } from '../../data/businessData';
 import { getSanctuaryTelemetry } from './sanctuaryData';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { triggerTactileFeedback } from '../motion/TactileFeedback';
+import { lockBodyScroll } from '../../utils/scrollLock';
 
 export interface GalleryPhoto {
   url: string;
@@ -128,15 +129,12 @@ export const SanctuaryGalleryModal: React.FC<SanctuaryGalleryModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
 
-  // Prevent background scroll when modal is open
+  // Prevent background scroll when modal is open (nesting-safe shared lock)
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!isOpen) return;
+    const unlockScroll = lockBodyScroll();
     return () => {
-      document.body.style.overflow = '';
+      unlockScroll();
     };
   }, [isOpen]);
 

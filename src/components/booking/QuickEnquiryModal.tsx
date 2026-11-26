@@ -24,6 +24,7 @@ import {
 import { COMPANY_INFO, PACKAGES, DESTINATIONS, buildWhatsAppUrl, formatINR } from '../../data/businessData';
 import { saveSubmission } from '../../data/storage';
 import { submitEnquiry } from '../../services/enquiryService';
+import { lockBodyScroll } from '../../utils/scrollLock';
 
 export interface QuickEnquiryPayload {
   type?: 'package' | 'destination' | 'hotel' | 'taxi' | 'custom';
@@ -109,8 +110,7 @@ export const QuickEnquiryModal: React.FC = () => {
   useEffect(() => {
     if (!isOpen) return;
 
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlockScroll = lockBodyScroll();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -148,7 +148,7 @@ export const QuickEnquiryModal: React.FC = () => {
     }, 40);
 
     return () => {
-      document.body.style.overflow = originalOverflow;
+      unlockScroll();
       window.removeEventListener('keydown', handleKeyDown);
       clearTimeout(focusTimer);
     };
