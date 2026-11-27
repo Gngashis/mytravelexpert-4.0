@@ -15,6 +15,7 @@ import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { HorizonSeal } from '../brand/HorizonSeal';
 import { MagneticControl } from '../motion/MagneticControl';
 import { LiveIstClock } from '../common/LiveIstClock';
+import { BagdograDeskStatus } from '../common/BagdograDeskStatus';
 
 export const MonolithFooter: React.FC = () => {
   return (
@@ -171,8 +172,9 @@ export const MonolithFooter: React.FC = () => {
                   Mon–Sat: {COMPANY_INFO.operating_hours.mon_sat} · Sunday: {COMPANY_INFO.operating_hours.sunday}
                 </span>
               </p>
-              <div className="pt-1.5 flex items-center">
+              <div className="pt-1.5 flex flex-wrap items-center gap-2.5">
                 <LiveIstClock variant="footer" />
+                <BagdograDeskStatus />
               </div>
             </div>
 
