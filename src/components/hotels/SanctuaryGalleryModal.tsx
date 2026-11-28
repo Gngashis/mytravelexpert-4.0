@@ -257,8 +257,15 @@ export const SanctuaryGalleryModal: React.FC<SanctuaryGalleryModalProps> = ({
           <ChevronLeft className="w-6 h-6" />
         </button>
 
-        {/* High-Resolution Photo Display */}
-        <div className="relative max-w-6xl max-h-[70vh] w-full h-full flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl">
+        {/* High-Resolution Photo Display with #037 Cinematic Depth-of-Field Bokeh Backdrop */}
+        <div className="relative max-w-6xl max-h-[70vh] w-full h-full flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl border border-[#B88B4A]/25">
+          {/* Optical Depth-of-Field Ambient Bokeh Layer */}
+          <img
+            src={currentPhoto.url}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35 saturate-125 pointer-events-none transition-opacity duration-500"
+          />
           <img
             key={currentPhoto.url}
             src={currentPhoto.url}
@@ -269,7 +276,7 @@ export const SanctuaryGalleryModal: React.FC<SanctuaryGalleryModalProps> = ({
                 : 'scale(1) translate(0px, 0px)',
               transition: isZoomed ? 'transform 0.1s ease-out' : 'transform 0.5s ease-out'
             }}
-            className="max-w-full max-h-[70vh] object-contain rounded-2xl filter drop-shadow-2xl"
+            className="relative z-10 max-w-full max-h-[70vh] object-contain rounded-2xl filter drop-shadow-[0_24px_56px_rgba(0,0,0,0.75)] mte-aperture-matchcut"
           />
 
           {/* Perspective Pill Badge */}

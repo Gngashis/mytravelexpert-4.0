@@ -241,7 +241,7 @@ export const QuickEnquiryModal: React.FC = () => {
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-2xl rounded-3xl bg-[#FAF8F3] text-[#162620] border-2 border-[#B88B4A]/30 shadow-[0_32px_90px_rgba(7,28,24,0.65)] overflow-hidden max-h-[92vh] flex flex-col"
+        className="mte-spatial-glass-light relative w-full max-w-2xl rounded-3xl text-[#162620] border-2 border-[#B88B4A]/35 shadow-[0_32px_90px_rgba(7,28,24,0.65)] overflow-hidden max-h-[92vh] flex flex-col"
       >
         {/* Top Cloudline & Cedar header */}
         <div className="bg-[#162620] text-[#F4F0E8] px-5 sm:px-7 py-5 flex items-start justify-between gap-4 border-b border-[#B88B4A]/35">

@@ -20,7 +20,7 @@ export const DispatchBroadsideCard: React.FC<DispatchBroadsideCardProps> = ({
   const numeralPlate = index !== undefined ? String(index + 1).padStart(2, '0') : null;
 
   return (
-    <article className="group bg-[#FAF8F3] rounded-[28px] p-6 border border-[#162620]/14 hover:border-[#B88B4A]/60 hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between space-y-6">
+    <article className="mte-depth-card group bg-[#FAF8F3] rounded-[28px] p-6 border border-[#162620]/14 hover:border-[#B88B4A]/60 hover:shadow-2xl transition-all duration-500 flex flex-col justify-between space-y-6">
       <div className="space-y-4">
         {/* Photo Viewport */}
         <div className="relative aspect-16/10 rounded-2xl overflow-hidden bg-[#162620] shadow-inner">

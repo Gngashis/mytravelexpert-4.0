@@ -72,9 +72,10 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
       data-header-theme="dark"
       className="relative min-h-[88vh] w-full bg-[#080C0E] text-[#F4F0E8] flex flex-col justify-between pt-28 pb-10 overflow-hidden"
     >
-      {/* Background Media with Cinema Aperture Overlay */}
+      {/* Background Media with Cinema Aperture Overlay + #046 Dawn God Rays */}
       <div className="absolute inset-0 z-0">
         <FadingVideo src={dest.video} poster={dest.image} />
+        <div aria-hidden="true" className="mte-dawn-rays opacity-75" />
         {/* Deep cinematic gradient veil */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-[#0E1318]/55 to-[#080C0E]/75" />
         {/* Subtle radial vignette */}
@@ -199,9 +200,9 @@ export const DestinationHeroCinematic: React.FC<DestinationHeroCinematicProps> =
         </div>
       </div>
 
-      {/* 4-Cell Architectural Telemetry Bar */}
+      {/* 4-Cell Architectural Telemetry Bar (#005 Spatial Glass) */}
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 w-full relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15 rounded-2xl bg-[#162620]/85 backdrop-blur-xl border border-[#B88B4A]/30 shadow-2xl">
+        <div className="mte-spatial-glass grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15 rounded-2xl">
           <div className="p-4 sm:p-5 flex flex-col justify-between">
             <span className="block font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#B88B4A] font-semibold">
               01 · ELEVATION / ALTITUDE
