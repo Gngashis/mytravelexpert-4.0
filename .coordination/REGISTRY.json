@@ -17,6 +17,15 @@
     "gemini-2",
     "qoder"
   ],
+  "rejectedEffects": {
+    "effect-035-holographic-material-shaders": {
+      "referenceUrl": "http://localhost:5174/effect/35",
+      "status": "REJECTED — REMOVED BY USER REQUEST",
+      "removedBy": "gemini-1",
+      "removedAt": "2026-11-28T23:55:00+05:30",
+      "policy": "Do not reintroduce holographic material shaders, iridescent surface wrappers, holographic badges, or merge branch agent/opencode/holographic-material into development. Effect #021 Claymorphism & Tactile 3D UI remains approved and active."
+    }
+  },
   "agents": {
     "antigravity-1": {
       "status": "active",
@@ -64,23 +73,20 @@
       ],
       "allowSharedDeps": false,
       "pid": null,
-      "sessionNote": "Gemini 1.app (gptclassic7@gmail.com) — lightweight CSS tactile 3D claymorphism system; AtlasNavbar.tsx & antigravity-2 files strictly untouched",
-      "updatedAt": "2026-11-28T22:30:00+05:30"
+      "sessionNote": "Gemini 1.app (gptclassic7@gmail.com) — Effect #035 Holographic Material Shaders completely removed by user request; Effect #021 Claymorphism & Tactile 3D UI, CinemaApertureHero, and AtlasNavbar strictly preserved",
+      "updatedAt": "2026-11-28T23:55:00+05:30"
     },
     "opencode": {
-      "status": "active",
-      "task": "Study Effect 035 and implement restrained reusable holographic expedition-card material with accessible fallback",
-      "branch": "agent/opencode/holographic-material",
-      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/opencode-holographic-material",
+      "status": "idle",
+      "task": null,
+      "branch": null,
+      "worktree": null,
       "baseCommit": "51d1941b5c8c90f6373937427e4021a9fa0cee13",
-      "ownedFiles": [
-        "src/components/motion/MomentumGallery.tsx",
-        "src/components/motion/HolographicMaterial.tsx"
-      ],
+      "ownedFiles": [],
       "allowSharedDeps": false,
-      "pid": 20422,
-      "sessionNote": "Active in dedicated worktree with isolated node_modules symlink resolution",
-      "updatedAt": "2026-11-28T17:01:32.935Z"
+      "pid": null,
+      "sessionNote": "Effect #035 holographic material assignment CANCELLED — REJECTED BY USER REQUEST (2026-11-28). Do not merge branch agent/opencode/holographic-material or reintroduce HolographicMaterial.tsx into canonical development.",
+      "updatedAt": "2026-11-28T23:55:00+05:30"
     },
     "github-copilot": {
       "status": "active",

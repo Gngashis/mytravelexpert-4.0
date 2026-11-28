@@ -5,7 +5,6 @@ import { HOTELS, HotelProperty } from '../../data/businessData';
 import { isPlaceSaved, toggleSavedPlace } from '../../data/storage';
 import { getImageMeta } from '../../seo/routeMeta';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
-import { HoloMaterialSurface } from '../motion/HoloMaterialSurface';
 
 /**
  * F04 — Partner Stays Ledger.
@@ -115,11 +114,7 @@ export const PartnerStaysLedger: React.FC = () => {
       </div>
 
       {/* Right 5 Columns: Sticky Selected Sanctuary Preview Plate */}
-      <HoloMaterialSurface
-        material="champagne-pearl"
-        tilt={false}
-        className="lg:col-span-5 lg:sticky lg:top-28 rounded-3xl overflow-hidden bg-[#0E1318]/80 border border-[#B88B4A]/30 shadow-2xl"
-      >
+      <aside className="lg:col-span-5 lg:sticky lg:top-28 rounded-3xl overflow-hidden bg-[#0E1318]/80 border border-[#B88B4A]/30 shadow-2xl">
         <div className="relative aspect-[16/10] bg-[#0E1318] overflow-hidden">
           <img
             key={activeHotel.exterior_image}
@@ -133,7 +128,7 @@ export const PartnerStaysLedger: React.FC = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/90 via-transparent to-transparent pointer-events-none" />
           <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-            <span className="mte-holo-badge">
+            <span className="px-3 py-1 rounded-full bg-[#0E1318]/80 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#E9D7B7]">
               Sanctuary {String(selectedIdx + 1).padStart(2, '0')} / {String(HOTELS.length).padStart(2, '0')}
             </span>
             <span className="px-2.5 py-1 rounded-full bg-[#B88B4A] text-[#0E1318] font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em]">
@@ -178,7 +173,7 @@ export const PartnerStaysLedger: React.FC = () => {
             </span>
           </div>
         </div>
-      </HoloMaterialSurface>
+      </aside>
     </div>
   );
 };

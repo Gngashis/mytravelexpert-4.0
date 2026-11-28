@@ -23,8 +23,6 @@ import {
 } from 'lucide-react';
 import { PACKAGES, HOTELS, TAXIS, COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
 import { getSavedPlaces } from '../../data/storage';
-import { HimalayanHoloShader } from '../motion/HimalayanHoloShader';
-import { HoloMaterialSurface } from '../motion/HoloMaterialSurface';
 import { decodeItineraryContext } from '../../services/aiConciergeService';
 import { matchAuthenticDestinationPhoto } from '../../services/conciergeItineraryExtractor';
 import { HimalayanAudioTour } from './HimalayanAudioTour';
@@ -895,25 +893,17 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
         {/* Sidebar: Summary & Enquiries & Saved Itineraries */}
         <aside className="min-w-0 w-full lg:col-span-5 space-y-6 no-print">
           {/* Official Handoff Card */}
-          <HoloMaterialSurface
-            material="obsidian-aurora"
-            className="rounded-[28px] border border-[#B88B4A]/30 bg-[#162620] text-[#FAF8F3] p-6 sm:p-7 space-y-5 shadow-lg relative overflow-hidden"
-          >
-            {/* Subtle Metallic Shader Layer */}
-            <HimalayanHoloShader material="antique-gold" opacity={0.45} />
-
-            <div className="flex items-center gap-2 relative z-10">
-              <span className="mte-holo-badge">
-                <ShieldCheck className="w-3.5 h-3.5" /> Official Desk Quotation
-              </span>
+          <div className="rounded-[28px] border border-[#B88B4A]/30 bg-[#162620] text-[#FAF8F3] p-6 sm:p-7 space-y-5 shadow-lg">
+            <div className="flex items-center gap-2 text-[#B88B4A] font-mono text-xs sm:text-sm uppercase tracking-[0.2em] font-bold">
+              <ShieldCheck className="w-4 h-4" /> Official Desk Quotation
             </div>
 
-            <div className="space-y-1 relative z-10">
+            <div className="space-y-1">
               <span className="text-xs sm:text-sm text-white/75">Next step</span>
               <h3 className="text-2xl font-serif text-white">Ready for desk review</h3>
             </div>
 
-            <div className="grid gap-2.5 text-xs sm:text-sm text-white/90 font-mono border-y border-white/10 py-3.5 relative z-10">
+            <div className="grid gap-2.5 text-xs sm:text-sm text-white/90 font-mono border-y border-white/10 py-3.5">
               <div className="flex justify-between">
                 <span>Party Size:</span>
                 <span className="text-white font-bold">{safeTravellers} Guests</span>
@@ -932,11 +922,11 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-sm text-white/85 leading-relaxed relative z-10">
+            <p className="text-sm text-white/85 leading-relaxed">
               This editable draft is not a booking or availability check. Connect with our Bagdogra desk to confirm current routes, permits, stays, vehicle options and an official quotation.
             </p>
 
-            <div className="grid gap-2.5 sm:grid-cols-2 relative z-10">
+            <div className="grid gap-2.5 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => window.open(whatsappMessage, '_blank', 'noopener,noreferrer')}
@@ -951,7 +941,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                 <Mail className="w-4 h-4" /> Email Quote
               </a>
             </div>
-          </HoloMaterialSurface>
+          </div>
 
           {/* Saved Itineraries Browser */}
           <div className="rounded-[28px] border border-[#162620]/10 bg-white p-6 space-y-4 shadow-sm">

@@ -4,7 +4,6 @@ import { ArrowUpRight, Car, Compass, Mountain, ShieldCheck } from 'lucide-react'
 import { TAXIS } from '../../data/businessData';
 import { getImageMeta } from '../../seo/routeMeta';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
-import { HoloMaterialSurface } from '../motion/HoloMaterialSurface';
 
 const FLEET_CATEGORIES = ['All', '4 Seater Cabs', '6 Seater Cabs', '8+ Seater Cabs'] as const;
 
@@ -66,13 +65,9 @@ export const MountainFleetShowcase: React.FC = () => {
         </div>
 
         {/* Luggage & Gradient Advisory Card */}
-        <HoloMaterialSurface
-          material="bronze-ridge"
-          tilt={false}
-          className="p-6 sm:p-7 rounded-3xl bg-[#0E1318] text-[#F4F0E8] border border-[#B88B4A]/30 shadow-xl space-y-4"
-        >
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#0E1318] text-[#F4F0E8] border border-[#B88B4A]/30 shadow-xl space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="mte-holo-badge">
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A]">
               Luggage &amp; Gradient Advisory
             </span>
             <Mountain className="w-4 h-4 text-[#E9D7B7] shrink-0" />
@@ -93,7 +88,7 @@ export const MountainFleetShowcase: React.FC = () => {
               100% Refund · 24+ Hrs Prior
             </span>
           </div>
-        </HoloMaterialSurface>
+        </div>
       </div>
 
       {/* Right 7 Columns: Category Filter Bar + Fleet Specification Ledger */}

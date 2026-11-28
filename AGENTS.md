@@ -9,6 +9,7 @@
 - **GitHub Copilot Readiness**: Native worktree creation repaired and operational; develops in dedicated worktree sessions under `gngashis-probable-broccoli`.
 - **Shared Dependencies**: Never run `bun install`/`bun add` in a symlinked worktree. Changes to `package.json`, `bun.lock`, `tsconfig.json`, `vite.config.ts`, `vercel.json`, or `index.html` require explicit `--allow-shared-deps` coordination (which isolates `node_modules`).
 - **Full Protocol**: See [GEMINI.md](./GEMINI.md) and `.coordination/REGISTRY.json`.
+- **Rejected Effects (Do Not Reintroduce)**: **Effect #035 — Holographic Material Shaders** (`http://localhost:5174/effect/35`) is `REJECTED — REMOVED BY USER REQUEST`. All holographic assignments (including `agent/opencode/holographic-material`) are permanently cancelled; do not reintroduce holographic shaders, wrappers, or badges. **Effect #021 — Claymorphism & Tactile 3D UI** (`src/styles/tactile-clay.css`) remains approved and preserved.
 - **Multi-Gate Integration**: A passing TypeScript check alone never authorizes integration. Dry-run with `node scripts/coord.mjs gates <agent-id> --authorize "<approver>"` and integrate only when explicitly authorized via `node scripts/coord.mjs integrate <agent-id> --authorize "<approver>" [--browser-verified "<evidence>"]`.
 
 ## 1. Universal Project Rules
@@ -72,7 +73,7 @@
 
 - **Antigravity 1**: Primary coordinator; multi-agent development coordination, integration gatekeeper, absorbed Qoder readiness scope.
 - **Antigravity 2**: Independent desktop application; active on Visual Editor toolbar removal in canonical tree.
-- **OpenCode**: Autonomous development worker; operates in isolated worktree `opencode-holographic-material`.
+- **OpenCode**: Autonomous development worker; previous Effect #035 holographic assignment (`agent/opencode/holographic-material`) is permanently cancelled by user request.
 - **Gemini 1**: Development worker; active on tactile claymorphism & 3D button interactions.
 - **GitHub Copilot**: Native desktop application; native worktree creation fully repaired, active in `gngashis-probable-broccoli` worktree.
 - **Historical Applications (Excluded)**: Qoder and Gemini 2 are excluded from active development. All previous worktrees, completed Phase 6 media deliveries, and settings are preserved.

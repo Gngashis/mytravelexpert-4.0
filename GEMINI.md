@@ -4,6 +4,7 @@
 **Primary Website**: `http://127.0.0.1:4560/`
 **Canonical Source**: `/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source`
 **Reference Website (Strictly Read-Only)**: `http://localhost:4300/` (`/Users/agng/Projects/MyTravelExpert-B`)
+**Rejected Effects (Do Not Reintroduce)**: Effect #035 — Holographic Material Shaders (`http://localhost:5174/effect/35`) is `REJECTED — REMOVED BY USER REQUEST`; all holographic assignments (including `agent/opencode/holographic-material`) are permanently cancelled. Effect #021 — Claymorphism & Tactile 3D UI (`src/styles/tactile-clay.css`) remains approved.
 
 ## Mandatory Parallel Coordination Protocol
 

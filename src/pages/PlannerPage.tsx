@@ -19,7 +19,6 @@ import { TravelStudioItineraryBuilder } from '../components/studio/TravelStudioI
 import { AiTravelPhotoStudio } from '../components/studio/AiTravelPhotoStudio';
 import { HimalayanAudioTour } from '../components/studio/HimalayanAudioTour';
 import { RouteIntelligenceModule } from '../components/interactive/RouteIntelligenceModule';
-import { HoloMaterialSurface } from '../components/motion/HoloMaterialSurface';
 
 const INSPIRATION_PROMPTS = [
   '5-day Sikkim & Darjeeling family trip with Tsomgo Lake, Nathula & Tiger Hill',
@@ -242,40 +241,35 @@ export const PlannerPage: React.FC = () => {
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {matchedRecommendations.map((pkg, idx) => (
-                  <HoloMaterialSurface
+                  <div
                     key={pkg.slug}
-                    material="antique-gold"
-                    tilt={true}
-                    maxTilt={3.5}
-                    className="rounded-2xl"
+                    className="rounded-2xl bg-[#0D1915]/80 border border-white/15 p-6 flex flex-col justify-between space-y-4 hover:border-[#B88B4A] transition-all group"
                   >
-                    <div className="rounded-2xl bg-[#0D1915]/80 border border-white/15 p-6 flex flex-col justify-between space-y-4 hover:border-[#B88B4A] transition-all group h-full">
-                      <div>
-                        <div className="flex items-center justify-between font-mono text-xs font-semibold text-[#B88B4A]">
-                          <span className="mte-holo-badge">MATCH #{idx + 1} · {pkg.duration}</span>
-                          <span className="text-white/70">{pkg.destination}</span>
-                        </div>
-                        <h4 className="font-serif text-xl sm:text-2xl text-white mt-2 group-hover:text-[#B88B4A] transition-colors">{pkg.name}</h4>
-                        <p className="text-sm text-white/80 line-clamp-3 mt-2 leading-relaxed">{pkg.overview}</p>
-                        <span className="inline-block mt-3 font-mono text-xs text-[#B88B4A]/90">
-                          Bespoke Himalayan Circuit tailored for your party
-                        </span>
+                    <div>
+                      <div className="flex items-center justify-between font-mono text-xs font-semibold text-[#B88B4A]">
+                        <span>MATCH #{idx + 1} · {pkg.duration}</span>
+                        <span className="text-white/70">{pkg.destination}</span>
                       </div>
-
-                      <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                        <span className="font-mono text-xs sm:text-sm font-medium text-white/70">
-                          Tailored Proposal
-                        </span>
-                        <Link
-                          to={`/packages/${pkg.slug}`}
-                          className="mte-clay-primary mte-clay-gold min-h-[44px] px-4 py-2 rounded-full bg-[#B88B4A] text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center gap-1.5 hover:bg-[#c99a55] transition"
-                        >
-                          <span>View Circuit</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
+                      <h4 className="font-serif text-xl sm:text-2xl text-white mt-2 group-hover:text-[#B88B4A] transition-colors">{pkg.name}</h4>
+                      <p className="text-sm text-white/80 line-clamp-3 mt-2 leading-relaxed">{pkg.overview}</p>
+                      <span className="inline-block mt-3 font-mono text-xs text-[#B88B4A]/90">
+                        Bespoke Himalayan Circuit tailored for your party
+                      </span>
                     </div>
-                  </HoloMaterialSurface>
+
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                      <span className="font-mono text-xs sm:text-sm font-medium text-white/70">
+                        Tailored Proposal
+                      </span>
+                      <Link
+                        to={`/packages/${pkg.slug}`}
+                        className="mte-clay-primary mte-clay-gold min-h-[44px] px-4 py-2 rounded-full bg-[#B88B4A] text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center gap-1.5 hover:bg-[#c99a55] transition"
+                      >
+                        <span>View Circuit</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
