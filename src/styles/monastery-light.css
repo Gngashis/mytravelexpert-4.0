@@ -1,0 +1,528 @@
+/* ==========================================================================
+   MYTRAVELEXPERT — KANCHENJUNGA NOIR × ALABASTER GALLERY (MASTER v3)
+   An architectural luxury Himalayan digital atelier:
+   - Deep Glacial Obsidian (#070A09) cinema openings & dark chapters
+   - Crisp Alabaster Gallery (#F8F7F4 / #FFFFFF) museum spreads
+   - Burnished Prayer-Wheel Brass (#C89B54 / #E2B974) metallic accents
+   - Cormorant Garamond + Instrument Serif sculptural editorial typography
+   ========================================================================== */
+
+:root {
+  --ml-paper: #F8F7F4;
+  --ml-stone: #EEEDE8;
+  --ml-limestone: #F1F0EB;
+  --ml-cream: #FFFFFF;
+  --ml-ink: #0B0F0E;
+  --ml-ink-soft: rgba(11, 15, 14, 0.72);
+  --ml-ink-faint: rgba(11, 15, 14, 0.48);
+  --ml-hairline: rgba(11, 15, 14, 0.11);
+
+  /* Burnished Brass & Luminous Gold Accents */
+  --ml-saffron: #A87C38;
+  --ml-saffron-hover: #8E672B;
+  --ml-brass: #C89B54;
+  --ml-gold: #E2B974;
+  --ml-bronze: #8A6A38;
+
+  /* Glacial Obsidian Cinema Chapters */
+  --ml-basalt: #070A09;
+  --ml-obsidian: #0E1412;
+  --ml-snow: #F8F7F4;
+  --ml-snow-soft: rgba(248, 247, 244, 0.78);
+  --ml-snow-faint: rgba(248, 247, 244, 0.48);
+  --ml-dark-hairline: rgba(248, 247, 244, 0.13);
+  --ml-alpenglow: #C89B54;
+  --ml-glacial: #8FA8A1;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+
+  /* Spring & Silk Motion Curves */
+  --ml-ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ml-ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ml-ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+.ml-home,
+.ml-page {
+  background-color: var(--ml-paper);
+  color: var(--ml-ink);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  position: relative;
+  overflow-x: clip;
+}
+
+.ml-home > section,
+.ml-page > section,
+.ml-page > div {
+  position: relative;
+  z-index: 2;
+}
+
+.ml-container {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.125rem, 4.5vw, 3.75rem);
+  padding-right: clamp(1.125rem, 4.5vw, 3.75rem);
+}
+
+/* Sculptural Editorial Typography */
+.ml-serif,
+.font-serif-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.ml-mono {
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-kicker {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ml-saffron);
+  font-weight: 600;
+}
+
+.ml-kicker-dark {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ml-gold);
+  font-weight: 600;
+}
+
+/* Tactile Architectural Buttons */
+.ml-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0.8rem 1.85rem;
+  border-radius: 9999px;
+  background-color: var(--ml-basalt);
+  color: var(--ml-snow);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--ml-basalt);
+  cursor: pointer;
+  transition:
+    background-color 280ms var(--ml-ease-silk),
+    border-color 280ms var(--ml-ease-silk),
+    color 280ms var(--ml-ease-silk),
+    transform 340ms var(--ml-ease-spring),
+    box-shadow 300ms ease;
+}
+
+.ml-btn-primary:hover {
+  background-color: var(--ml-brass);
+  border-color: var(--ml-brass);
+  color: var(--ml-basalt);
+  transform: translateY(-2.5px);
+  box-shadow: 0 18px 36px -12px rgba(200, 155, 84, 0.45);
+}
+
+.ml-btn-primary:active {
+  transform: translateY(0) scale(0.965);
+}
+
+.ml-btn-alpenglow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0.8rem 1.85rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #D9AF6B 0%, #B8863B 100%);
+  color: #070A09;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(226, 185, 116, 0.6);
+  cursor: pointer;
+  transition:
+    filter 240ms ease,
+    transform 340ms var(--ml-ease-spring),
+    box-shadow 300ms ease;
+}
+
+.ml-btn-alpenglow:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2.5px);
+  box-shadow: 0 18px 38px -10px rgba(200, 155, 84, 0.5);
+}
+
+.ml-btn-alpenglow:active {
+  transform: translateY(0) scale(0.965);
+}
+
+.ml-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.35rem 0.15rem;
+  border: none;
+  border-bottom: 1px solid var(--ml-ink);
+  background: transparent;
+  color: var(--ml-ink);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 240ms ease, border-color 240ms ease, transform 280ms var(--ml-ease-spring);
+}
+
+.ml-btn-quiet:hover {
+  color: var(--ml-saffron);
+  border-color: var(--ml-saffron);
+  transform: translateX(4px);
+}
+
+.ml-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1.45rem;
+  border-radius: 9999px;
+  background: rgba(248, 247, 244, 0.05);
+  border: 1px solid rgba(248, 247, 244, 0.18);
+  color: var(--ml-snow);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 240ms ease, background-color 240ms ease, transform 300ms var(--ml-ease-spring);
+}
+
+.ml-btn-outline-dark:hover {
+  border-color: var(--ml-gold);
+  background: rgba(200, 155, 84, 0.14);
+  transform: translateY(-2px);
+}
+
+.ml-btn-outline-dark:active {
+  transform: scale(0.97);
+}
+
+/* Museum Gallery Folio Card */
+.ml-folio-card {
+  background-color: var(--ml-cream);
+  border: 1px solid var(--ml-hairline);
+  border-radius: 18px;
+  transition:
+    transform 440ms var(--ml-ease-silk),
+    box-shadow 440ms var(--ml-ease-silk),
+    border-color 280ms ease;
+}
+
+.ml-folio-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(200, 155, 84, 0.55);
+  box-shadow: 0 28px 54px -24px rgba(7, 10, 9, 0.18);
+}
+
+/* Floating Glass-Obsidian Command Dock */
+.atelier-dock {
+  background: rgba(7, 10, 9, 0.76);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(248, 247, 244, 0.14);
+  box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.65);
+}
+
+/* Chapter Rail Progress Sweep */
+@keyframes atelierChapterProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.atelier-chapter-progress {
+  transform-origin: left center;
+  animation: atelierChapterProgress 9s linear forwards;
+}
+
+/* Slow Cinematic Ken Burns Optical Drift */
+@keyframes atelierKenBurns {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.atelier-ken-burns {
+  animation: atelierKenBurns 18s ease-out forwards;
+}
+
+/* Silk-Curtain Reveal for Editorial Plates */
+.ml-reveal-plate {
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--ml-obsidian);
+}
+
+.ml-reveal-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 960ms var(--ml-ease-silk), opacity 720ms var(--ml-ease-silk);
+}
+
+.ml-reveal-plate[data-revealed="false"] img {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+
+.ml-reveal-plate[data-revealed="true"] img {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.ml-reveal-plate:hover img {
+  transform: scale(1.04);
+}
+
+/* Momentum-Drag Circuit Deck */
+.ml-deck-viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  padding: 0.5rem 0 1.5rem;
+}
+
+.ml-deck-viewport:active {
+  cursor: grabbing;
+}
+
+.ml-deck-track {
+  display: flex;
+  gap: 1.75rem;
+  will-change: transform;
+}
+
+/* Editorial Ledger Row */
+.ml-ledger-row {
+  border-bottom: 1px solid var(--ml-hairline);
+  transition: background-color 260ms ease, padding-left 340ms var(--ml-ease-silk);
+}
+
+.ml-ledger-row:hover {
+  background-color: rgba(200, 155, 84, 0.06);
+}
+
+/* Entrance & Folio Route Transitions */
+@keyframes mlFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mlRouteEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ml-enter {
+  animation: mlFadeUp 760ms var(--ml-ease-silk) both;
+}
+
+.ml-enter-delay-1 {
+  animation: mlFadeUp 760ms var(--ml-ease-silk) 110ms both;
+}
+
+.ml-enter-delay-2 {
+  animation: mlFadeUp 840ms var(--ml-ease-silk) 210ms both;
+}
+
+.ml-route-enter {
+  animation: mlRouteEnter 340ms var(--ml-ease-silk) both;
+}
+
+/* Dedicated Mobile Art Direction: Horizontal Editorial Snap-Rail (< 768px) */
+@media (max-width: 767px) {
+  .ml-mobile-snap-rail {
+    display: flex !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding-left: clamp(1.125rem, 4.5vw, 3.75rem);
+    padding-right: clamp(1.125rem, 4.5vw, 3.75rem);
+    margin-left: calc(clamp(1.125rem, 4.5vw, 3.75rem) * -1);
+    margin-right: calc(clamp(1.125rem, 4.5vw, 3.75rem) * -1);
+    padding-bottom: 0.75rem;
+    scrollbar-width: none;
+  }
+  .ml-mobile-snap-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .ml-mobile-snap-rail > * {
+    flex: 0 0 82vw;
+    max-width: 340px;
+    scroll-snap-align: start;
+  }
+}
+
+/* Tactile Touch-Feedback Spring */
+.ml-touch-press {
+  transition: transform 220ms var(--ml-ease-spring), border-color 240ms ease, background-color 240ms ease;
+}
+
+.ml-touch-press:active {
+  transform: scale(0.975);
+}
+
+/* Aria Private Atelier Motion Choreography */
+@keyframes atelierBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes atelierSalonIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes atelierMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.atelier-backdrop-in {
+  animation: atelierBackdropIn 280ms var(--ml-ease-silk) both;
+}
+
+.atelier-salon-in {
+  animation: atelierSalonIn 380ms var(--ml-ease-silk) both;
+}
+
+.atelier-msg-in {
+  animation: atelierMsgIn 320ms var(--ml-ease-silk) both;
+}
+
+@keyframes atelierPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.atelier-panel-in {
+  animation: atelierPanelIn 280ms var(--ml-ease-silk) both;
+}
+
+@keyframes atelierPulseRing {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.12;
+    transform: scale(1.16);
+  }
+}
+
+.atelier-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atelierPulseRing 2.6s ease-in-out infinite;
+}
+
+.atelier-route-draw {
+  transition: stroke-dashoffset 420ms var(--ml-ease-silk), opacity 300ms ease;
+}
+
+/* Global Keyboard Focus-Visible Accessibility */
+.ml-page :is(a, button, input, select, textarea, [tabindex]):focus-visible,
+.ml-home :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ml-brass);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .ml-enter,
+  .ml-enter-delay-1,
+  .ml-enter-delay-2,
+  .ml-route-enter,
+  .atelier-ken-burns,
+  .atelier-chapter-progress,
+  .atelier-backdrop-in,
+  .atelier-salon-in,
+  .atelier-msg-in,
+  .atelier-panel-in,
+  .atelier-pulse-ring {
+    animation: none !important;
+  }
+  .ml-reveal-plate img,
+  .ml-folio-card,
+  .ml-btn-primary,
+  .ml-btn-alpenglow,
+  .ml-btn-quiet,
+  .ml-btn-outline-dark,
+  .ml-ledger-row,
+  .ml-touch-press,
+  .atelier-route-draw {
+    transition: none !important;
+    transform: none !important;
+  }
+}

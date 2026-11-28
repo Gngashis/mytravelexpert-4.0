@@ -31,6 +31,7 @@ import { CinematicRegionFeature } from '../components/codex-visual/CinematicRegi
 import { HimalayanAtmosphereBand } from '../components/home/HimalayanAtmosphereBand';
 import { ConciergeInvitationBand } from '../components/home/ConciergeInvitationBand';
 import { KanchenjungaManifestoBand } from '../components/home/KanchenjungaManifestoBand';
+import { HimalayanAscentChapter } from '../components/home/HimalayanAscentChapter';
 import { CinematicReveal } from '../components/home/CinematicReveal';
 import { PartnerStaysLedger } from '../components/home/PartnerStaysLedger';
 import { MountainFleetShowcase } from '../components/home/MountainFleetShowcase';
@@ -212,6 +213,11 @@ export const HomePage: React.FC = () => {
           ACT 2E: KANCHENJUNGA MANIFESTO PANORAMA (Transferred from 4300)
          ===================================================================== */}
       <KanchenjungaManifestoBand />
+
+      {/* =====================================================================
+          ACT 2F: HIMALAYAN VERTICAL ASCENT GEOGRAPHY & 3D CARTOGRAPHY (Transferred from 4300)
+         ===================================================================== */}
+      <HimalayanAscentChapter />
 
       {/* =====================================================================
           ACT 3: 15 EASTERN HIMALAYAN TERRITORIES (PARCHMENT EDITORIAL GRID)

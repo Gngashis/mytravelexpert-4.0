@@ -1,9 +1,9 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "primaryUrl": "http://127.0.0.1:4560/",
-  "referenceUrl": "http://localhost:4300/",
+  "referenceUrl": null,
   "canonicalSource": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source",
-  "referenceSource": "/Users/agng/Projects/MyTravelExpert-B",
+  "referenceSource": null,
   "targetBranch": "development",
   "lockTtlMinutes": 120,
   "activeRoster": [

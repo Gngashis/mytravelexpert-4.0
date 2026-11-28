@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, ArrowUpRight, Compass, Mail, ShieldCheck } from 'lucide-react';
 import { triggerTactileFeedback } from '../../utils/tactileFeedback';
+import { HimalayanHoloShader } from '../motion/HimalayanHoloShader';
+import { HoloMaterialSurface } from '../motion/HoloMaterialSurface';
 
 const CURATED_PROMPTS = [
   {
@@ -48,6 +50,8 @@ export const ConciergeInvitationBand: React.FC = () => {
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
         <div className="relative rounded-[32px] bg-[#080C0E] text-[#FAF8F3] border border-[#B88B4A]/36 overflow-hidden p-7 sm:p-12 lg:p-14 shadow-[0_32px_100px_rgba(8,12,14,0.34)]">
+          {/* Himalayan Holographic Shader Atmosphere */}
+          <HimalayanHoloShader material="obsidian-aurora" opacity={0.62} />
           {/* Subtle Warm Alpenglow Wash */}
           <div
             aria-hidden="true"
@@ -113,24 +117,30 @@ export const ConciergeInvitationBand: React.FC = () => {
             {/* Right 6 cols: 4 Interactive Expedition Prompt Cards */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {CURATED_PROMPTS.map((item, idx) => (
-                <button
+                <HoloMaterialSurface
                   key={item.label}
-                  type="button"
-                  onClick={() => launchConcierge(item.prompt)}
-                  className="mte-clay-card group text-left p-5 rounded-2xl bg-[#121C18]/90 hover:bg-[#162620] border border-[#FAF8F3]/12 hover:border-[#B88B4A]/60 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[144px]"
+                  material="antique-gold"
+                  tilt={true}
+                  className="rounded-2xl"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#B88B4A]">
-                      0{idx + 1} · {item.eyebrow}
-                    </span>
-                    <span className="w-7 h-7 rounded-full border border-[#FAF8F3]/16 group-hover:bg-[#C85A32] group-hover:border-[#C85A32] flex items-center justify-center transition-colors shrink-0">
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#FAF8F3]" />
-                    </span>
-                  </div>
-                  <p className="font-serif-display text-xl sm:text-2xl text-[#FAF8F3] leading-snug group-hover:text-[#E9D7B7] transition-colors">
-                    {item.label}
-                  </p>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => launchConcierge(item.prompt)}
+                    className="mte-clay-card group text-left p-5 rounded-2xl bg-[#121C18]/90 hover:bg-[#162620] border border-[#FAF8F3]/12 hover:border-[#B88B4A]/60 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[144px] w-full h-full"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#B88B4A]">
+                        0{idx + 1} · {item.eyebrow}
+                      </span>
+                      <span className="w-7 h-7 rounded-full border border-[#FAF8F3]/16 group-hover:bg-[#C85A32] group-hover:border-[#C85A32] flex items-center justify-center transition-colors shrink-0">
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#FAF8F3]" />
+                      </span>
+                    </div>
+                    <p className="font-serif-display text-xl sm:text-2xl text-[#FAF8F3] leading-snug group-hover:text-[#E9D7B7] transition-colors">
+                      {item.label}
+                    </p>
+                  </button>
+                </HoloMaterialSurface>
               ))}
             </div>
           </div>
