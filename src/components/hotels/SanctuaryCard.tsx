@@ -85,10 +85,10 @@ export const SanctuaryCard: React.FC<SanctuaryCardProps> = ({
     <>
       <article
         onClick={onSelect}
-        className={`group rounded-[28px] overflow-hidden bg-[#FAF8F3] border transition-all duration-500 flex flex-col justify-between cursor-pointer ${
+        className={`mte-depth-card group rounded-[28px] overflow-hidden bg-[#FAF8F3] border transition-all duration-500 flex flex-col justify-between cursor-pointer ${
           isSelected
             ? 'border-[#B88B4A] ring-2 ring-[#B88B4A]/40 shadow-2xl bg-[#FFFDF9]'
-            : 'border-[#162620]/12 hover:border-[#B88B4A]/60 hover:shadow-2xl hover:-translate-y-1'
+            : 'border-[#162620]/12 hover:border-[#B88B4A]/60 hover:shadow-2xl'
         }`}
       >
         <div>

@@ -1,0 +1,223 @@
+/* ==========================================================================
+   MYTRAVELEXPERT — ULTIMATE CINEMATIC VISUAL EFFECTS LAYER
+   Harmonized to Cloudline & Cedar (#F4F0E8, #162620, #080C0E, #B88B4A, #C85A32)
+   Strictly excludes rejected #035 holographic/iridescent shaders.
+   Preserves #021 tactile-clay.css & MagneticControl transforms.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Effect #005 — Spatial UI & Glassmorphism 2.0 (Smoked-Pine Refractive Glass)
+   -------------------------------------------------------------------------- */
+.mte-spatial-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(22, 38, 32, 0.88) 0%,
+    rgba(10, 16, 18, 0.92) 100%
+  );
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(184, 139, 74, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 248, 243, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 28px 72px rgba(4, 8, 10, 0.58);
+}
+
+.mte-spatial-glass-light {
+  background: linear-gradient(
+    160deg,
+    rgba(250, 248, 243, 0.92) 0%,
+    rgba(244, 240, 232, 0.88) 100%
+  );
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid rgba(22, 38, 32, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 24px 64px rgba(14, 19, 24, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   2. Effect #066 — Multi-Layer Depth Compositing (Editorial Spatial Cards)
+   -------------------------------------------------------------------------- */
+.mte-depth-card {
+  transform-style: preserve-3d;
+  perspective: 1100px;
+  will-change: transform;
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mte-depth-card:hover {
+    transform: translateY(-4px) rotateX(1.2deg) rotateY(-1.2deg);
+    box-shadow:
+      0 26px 56px rgba(14, 19, 24, 0.18),
+      0 4px 14px rgba(184, 139, 74, 0.12);
+  }
+
+  .mte-depth-card .mte-depth-float {
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mte-depth-card:hover .mte-depth-float {
+    transform: translateZ(14px) translateY(-1px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Effect #046 — Volumetric Dawn God Rays (Kanchenjunga Golden-Hour Shafts)
+   -------------------------------------------------------------------------- */
+@keyframes mteDawnRaysDrift {
+  0%, 100% {
+    opacity: 0.26;
+    transform: translate3d(-2%, -1%, 0) rotate(-14deg) scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: translate3d(2%, 1%, 0) rotate(-11deg) scale(1.04);
+  }
+}
+
+.mte-dawn-rays {
+  position: absolute;
+  inset: -25% -15%;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 195deg at 78% 12%,
+      transparent 0deg,
+      rgba(233, 215, 183, 0.16) 14deg,
+      transparent 28deg,
+      rgba(212, 163, 89, 0.14) 44deg,
+      transparent 60deg,
+      rgba(233, 215, 183, 0.1) 76deg,
+      transparent 98deg
+    );
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  animation: mteDawnRaysDrift 14s ease-in-out infinite;
+}
+
+@keyframes mteMistDrift {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+.mte-mist-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 32% at 24% 84%, rgba(244, 240, 232, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 28% at 78% 76%, rgba(233, 215, 183, 0.12), transparent 68%);
+  animation: mteMistDrift 18s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   4. Effect #074 — Cinematic Circular Aperture Match-Cut Reveal
+   -------------------------------------------------------------------------- */
+@keyframes mteApertureMatchCut {
+  0% {
+    clip-path: circle(14% at 50% 50%);
+    filter: brightness(0.82);
+    transform: scale(1.06);
+  }
+  100% {
+    clip-path: circle(105% at 50% 50%);
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+.mte-aperture-matchcut {
+  animation: mteApertureMatchCut 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --------------------------------------------------------------------------
+   5. Effect #017 — Vector SVG Seal Ink-Draw Animation
+   -------------------------------------------------------------------------- */
+@keyframes mteSealInkDraw {
+  from {
+    stroke-dashoffset: 180;
+    opacity: 0.35;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.mte-seal-ink path,
+.mte-seal-ink circle,
+.mte-seal-ink line {
+  stroke-dasharray: 180;
+  animation: mteSealInkDraw 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   6. Effect #011 — Native View Transitions API Route Cross-Dissolve
+   -------------------------------------------------------------------------- */
+@supports (view-transition-name: root) {
+  ::view-transition-old(root) {
+    animation: 260ms cubic-bezier(0.4, 0, 1, 1) both mteVtOut;
+  }
+  ::view-transition-new(root) {
+    animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) both mteVtIn;
+  }
+}
+
+@keyframes mteVtOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.4;
+    transform: scale(0.992);
+  }
+}
+
+@keyframes mteVtIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Strict Reduced-Motion Safeguard
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .mte-dawn-rays,
+  .mte-mist-layer,
+  .mte-aperture-matchcut,
+  .mte-seal-ink path,
+  .mte-seal-ink circle,
+  .mte-seal-ink line {
+    animation: none !important;
+  }
+
+  .mte-depth-card:hover,
+  .mte-depth-card:hover .mte-depth-float {
+    transform: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
