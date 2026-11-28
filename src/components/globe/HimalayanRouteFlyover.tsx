@@ -28,11 +28,11 @@ const HIMALAYAN_WAYPOINTS: HimalayanWaypoint[] = [
   },
   {
     id: 'darjeeling',
-    name: 'Darjeeling & Tiger Hill',
+    name: 'Darjeeling Ridge',
     region: 'Cloudline Tea Belt',
-    altitudeM: 2590,
+    altitudeM: 2042,
     coords: '27.0360° N, 88.2627° E',
-    summary: 'First-flush tea ridges, UNESCO steam railway, and Kanchenjunga dawn panorama.',
+    summary: 'First-flush tea ridges (2,042 m), UNESCO steam railway, and nearby Tiger Hill (2,590 m) dawn panorama.',
     t: 0.24,
     worldPos: [-16, 6.2, 12]
   },
