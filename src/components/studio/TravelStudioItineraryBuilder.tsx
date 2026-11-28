@@ -452,8 +452,9 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              aria-pressed={showAudioTour}
               onClick={() => setShowAudioTour(!showAudioTour)}
-              className={`min-h-[44px] px-4 rounded-xl border text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition cursor-pointer ${
+              className={`mte-clay-pill min-h-[44px] px-4 rounded-xl border text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition cursor-pointer ${
                 showAudioTour
                   ? 'bg-[#162620] border-[#B88B4A] text-[#B88B4A]'
                   : 'bg-[#FAF8F3] border-[#162620]/20 hover:bg-[#B88B4A]/10 text-[#162620]'
@@ -466,7 +467,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             <button
               type="button"
               onClick={handlePrintPdf}
-              className="min-h-[46px] px-4 rounded-xl border border-[#162620]/20 hover:bg-[#FAF8F3] text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 text-[#162620] transition cursor-pointer"
+              className="mte-clay-pill min-h-[46px] px-4 rounded-xl border border-[#162620]/20 hover:bg-[#FAF8F3] text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 text-[#162620] transition cursor-pointer"
               title="Print itinerary or save as PDF via high-resolution print stylesheet"
             >
               <FileDown className="w-4 h-4 text-[#B88B4A]" /> Print / Save as PDF
@@ -474,7 +475,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             <button
               type="button"
               onClick={saveCurrentItinerary}
-              className="min-h-[46px] px-4 rounded-xl bg-[#162620] text-[#FAF8F3] text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#20362e] transition shadow cursor-pointer"
+              className="mte-clay-primary mte-clay-cedar min-h-[46px] px-4 rounded-xl bg-[#162620] text-[#FAF8F3] text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 hover:bg-[#20362e] transition shadow cursor-pointer"
             >
               <Save className="w-4 h-4 text-[#B88B4A]" /> Save Draft
             </button>
@@ -541,7 +542,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               type="button"
               disabled={isGenerating}
               onClick={handleAIGenerateFull}
-              className="w-full min-h-[46px] px-4 rounded-xl bg-[#C85A32] text-white text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-[#af4a24] transition shadow cursor-pointer disabled:opacity-60"
+              className="mte-clay-primary mte-clay-vermilion w-full min-h-[46px] px-4 rounded-xl bg-[#C85A32] text-white text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-[#af4a24] transition shadow cursor-pointer disabled:opacity-60"
             >
               <Sparkles className="w-4 h-4" />
               {isGenerating ? 'Sequencing...' : 'AI Generate'}
@@ -566,7 +567,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => chooseDestination(scene.value)}
-                  className={`mte-studio-destination group relative isolate min-h-[126px] overflow-hidden rounded-xl border text-left transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
+                  className={`mte-studio-destination mte-clay-card group relative isolate min-h-[126px] overflow-hidden rounded-xl border text-left transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                     selected ? 'border-[#B88B4A] ring-2 ring-[#B88B4A]/30 shadow-[0_12px_28px_rgba(22,38,32,.15)]' : 'border-[#162620]/12 hover:border-[#B88B4A]/65'
                   }`}
                 >
@@ -875,7 +876,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
             <button
               type="button"
               onClick={addDay}
-              className="min-h-[48px] px-6 rounded-full border-2 border-dashed border-[#B88B4A]/40 hover:border-[#B88B4A] text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] inline-flex items-center gap-2 transition hover:bg-[#B88B4A]/5 cursor-pointer"
+              className="mte-clay-pill min-h-[48px] px-6 rounded-full border-2 border-dashed border-[#B88B4A]/40 hover:border-[#B88B4A] text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] inline-flex items-center gap-2 transition hover:bg-[#B88B4A]/5 cursor-pointer"
             >
               <Plus className="w-4 h-4 text-[#B88B4A]" /> Add Next Journey Day
             </button>
@@ -929,13 +930,13 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               <button
                 type="button"
                 onClick={() => window.open(whatsappMessage, '_blank', 'noopener,noreferrer')}
-                className="min-h-[48px] rounded-full bg-[#B88B4A] text-[#162620] inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#c99a55] transition cursor-pointer shadow"
+                className="mte-clay-primary mte-clay-gold min-h-[48px] rounded-full bg-[#B88B4A] text-[#162620] inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#c99a55] transition cursor-pointer shadow"
               >
                 <MessageSquare className="w-4 h-4" /> WhatsApp Quote
               </button>
               <a
                 href={emailMailto}
-                className="min-h-[48px] rounded-full bg-white/15 text-white inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-white/25 transition cursor-pointer"
+                className="mte-clay-primary mte-clay-obsidian min-h-[48px] rounded-full bg-white/15 text-white inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-white/25 transition cursor-pointer"
               >
                 <Mail className="w-4 h-4" /> Email Quote
               </a>

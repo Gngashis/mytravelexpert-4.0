@@ -1,0 +1,323 @@
+/* ============================================================================
+   MYTRAVELEXPERT — HIMALAYAN CLAYMORPHISM & TACTILE 3D INTERACTION SYSTEM
+   Adapted from Reference Effect #021 (Claymorphism & Tactile 3D UI) into the
+   Cloudline & Cedar / Kanchenjunga Noir luxury palette.
+
+   Architecture & Performance:
+   - Pure GPU-composited transform + layered specular/ambient box-shadows
+   - Zero WebGL, zero Three.js, zero React state re-renders, zero layout shift
+   - Responsive across mouse (:hover/:active), touch (touch-action: manipulation),
+     and keyboard (:focus-visible)
+   - Elastic spring-back curve: cubic-bezier(0.175, 0.885, 0.32, 1.275)
+   - Fast tactile press-down: 90ms cubic-bezier(0.2, 0.85, 0.3, 1)
+   - Full prefers-reduced-motion: reduce compliance
+   ============================================================================ */
+
+:root {
+  --mte-clay-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --mte-clay-press: cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+/* Shared tactile base — zero layout shift, crisp touch handling */
+.mte-clay-hero,
+.mte-clay-primary,
+.mte-clay-pill,
+.mte-clay-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  will-change: transform, box-shadow;
+  transition:
+    transform 240ms var(--mte-clay-spring),
+    box-shadow 220ms var(--mte-clay-spring),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    filter 180ms ease;
+}
+
+/* ============================================================================
+   TIER 1: HERO RESTRAINED TACTILE 3D (.mte-clay-hero)
+   Preserves exact approved 4300 resting hero appearance, dimensions & margins.
+   Engages soft 3D specular bevels, recessed shadow inversion & elastic squish
+   on hover/press without conflicting with outer MagneticControl transforms.
+   ============================================================================ */
+.mte-clay-hero:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0) scale(1.012);
+}
+
+.mte-clay-hero:active:not(:disabled) {
+  transform: translate3d(0, 1.5px, 0) scale(0.968, 0.948) !important;
+  transition-duration: 90ms;
+  transition-timing-function: var(--mte-clay-press);
+}
+
+.mte-clay-hero-gold:hover:not(:disabled) {
+  box-shadow:
+    0 16px 34px -10px rgba(200, 155, 84, 0.52),
+    0 4px 10px -2px rgba(7, 10, 9, 0.55),
+    inset 0 2px 3px rgba(255, 248, 232, 0.52),
+    inset 0 -3px 6px rgba(112, 74, 22, 0.45) !important;
+}
+
+.mte-clay-hero-gold:active:not(:disabled) {
+  box-shadow:
+    0 2px 6px rgba(7, 10, 9, 0.45),
+    inset 5px 5px 12px rgba(102, 66, 18, 0.65),
+    inset -4px -4px 10px rgba(247, 224, 174, 0.48) !important;
+}
+
+.mte-clay-hero-obsidian:hover:not(:disabled) {
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1.5px 2px rgba(248, 247, 244, 0.22),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.55);
+}
+
+.mte-clay-hero-obsidian:active:not(:disabled) {
+  box-shadow:
+    inset 5px 5px 12px rgba(0, 0, 0, 0.78),
+    inset -4px -4px 10px rgba(226, 185, 116, 0.16) !important;
+}
+
+.mte-clay-hero-ivory:hover:not(:disabled) {
+  box-shadow:
+    0 14px 28px -8px rgba(0, 0, 0, 0.58),
+    inset 0 2px 3px rgba(255, 255, 255, 0.75),
+    inset 0 -3px 6px rgba(115, 88, 42, 0.35);
+}
+
+.mte-clay-hero-ivory:active:not(:disabled) {
+  box-shadow:
+    inset 5px 5px 11px rgba(105, 76, 30, 0.48),
+    inset -4px -4px 9px rgba(255, 252, 244, 0.72) !important;
+}
+
+/* ============================================================================
+   TIER 2: PRIMARY JOURNEY & STUDIO CTAS (.mte-clay-primary)
+   Sculpted 3D clay volume at rest, buoyant hover lift, tactile squish +
+   recessed cavity shadow inversion on press, elastic spring-back on release.
+   ============================================================================ */
+.mte-clay-primary:hover:not(:disabled) {
+  transform: translate3d(0, -2.5px, 0) scale(1.015);
+}
+
+.mte-clay-primary:active:not(:disabled) {
+  transform: translate3d(0, 1.5px, 0) scale(0.962, 0.942);
+  transition-duration: 90ms;
+  transition-timing-function: var(--mte-clay-press);
+}
+
+/* Gold / Aged Brass Clay */
+.mte-clay-gold {
+  box-shadow:
+    0 12px 24px -8px rgba(14, 19, 24, 0.45),
+    0 4px 10px -2px rgba(184, 139, 74, 0.32),
+    inset 0 2px 3px rgba(255, 246, 224, 0.52),
+    inset 0 -3px 6px rgba(114, 78, 26, 0.42);
+}
+
+.mte-clay-gold:hover:not(:disabled) {
+  box-shadow:
+    0 18px 32px -10px rgba(14, 19, 24, 0.52),
+    0 6px 16px -3px rgba(200, 155, 84, 0.44),
+    inset 0 2.5px 4px rgba(255, 248, 232, 0.62),
+    inset 0 -3px 7px rgba(114, 78, 26, 0.46);
+}
+
+.mte-clay-gold:active:not(:disabled) {
+  box-shadow:
+    0 2px 5px rgba(14, 19, 24, 0.28),
+    inset 5px 5px 12px rgba(102, 68, 20, 0.64),
+    inset -4px -4px 10px rgba(248, 226, 178, 0.45);
+}
+
+/* Thangka Vermilion Clay */
+.mte-clay-vermilion {
+  box-shadow:
+    0 12px 26px -8px rgba(200, 90, 50, 0.48),
+    0 4px 10px -2px rgba(14, 19, 24, 0.32),
+    inset 0 2px 3px rgba(255, 220, 204, 0.42),
+    inset 0 -3px 6px rgba(116, 40, 14, 0.48);
+}
+
+.mte-clay-vermilion:hover:not(:disabled) {
+  box-shadow:
+    0 18px 34px -8px rgba(200, 90, 50, 0.58),
+    0 6px 14px -2px rgba(14, 19, 24, 0.36),
+    inset 0 2.5px 4px rgba(255, 228, 214, 0.52),
+    inset 0 -3px 7px rgba(116, 40, 14, 0.52);
+}
+
+.mte-clay-vermilion:active:not(:disabled) {
+  box-shadow:
+    0 2px 6px rgba(116, 40, 14, 0.32),
+    inset 5px 6px 12px rgba(108, 34, 10, 0.68),
+    inset -4px -4px 10px rgba(250, 168, 134, 0.36);
+}
+
+/* Deodar Cedar Clay */
+.mte-clay-cedar {
+  box-shadow:
+    0 12px 26px -8px rgba(8, 14, 12, 0.42),
+    0 4px 10px -2px rgba(22, 38, 32, 0.28),
+    inset 0 1.5px 2.5px rgba(244, 240, 232, 0.2),
+    inset 0 -3px 6px rgba(6, 12, 10, 0.58);
+}
+
+.mte-clay-cedar:hover:not(:disabled) {
+  box-shadow:
+    0 18px 34px -10px rgba(8, 14, 12, 0.52),
+    0 6px 14px -3px rgba(184, 139, 74, 0.24),
+    inset 0 2px 3px rgba(244, 240, 232, 0.28),
+    inset 0 -3px 7px rgba(6, 12, 10, 0.62);
+}
+
+.mte-clay-cedar:active:not(:disabled) {
+  box-shadow:
+    0 2px 5px rgba(8, 14, 12, 0.3),
+    inset 5px 5px 12px rgba(5, 10, 8, 0.78),
+    inset -4px -4px 10px rgba(184, 139, 74, 0.22);
+}
+
+/* Ivory Parchment Clay */
+.mte-clay-ivory {
+  box-shadow:
+    0 10px 22px -8px rgba(8, 12, 14, 0.38),
+    0 3px 8px -2px rgba(8, 12, 14, 0.22),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(138, 124, 98, 0.34);
+}
+
+.mte-clay-ivory:hover:not(:disabled) {
+  box-shadow:
+    0 16px 30px -8px rgba(8, 12, 14, 0.46),
+    inset 0 2px 3px rgba(255, 252, 244, 0.9),
+    inset 0 -3px 6px rgba(124, 92, 38, 0.36);
+}
+
+.mte-clay-ivory:active:not(:disabled) {
+  box-shadow:
+    0 2px 4px rgba(8, 12, 14, 0.2),
+    inset 5px 5px 11px rgba(108, 92, 64, 0.48),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.82);
+}
+
+/* Obsidian Glass Clay */
+.mte-clay-obsidian {
+  box-shadow:
+    0 10px 24px -8px rgba(0, 0, 0, 0.56),
+    inset 0 1.5px 2px rgba(250, 248, 243, 0.18),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.52);
+}
+
+.mte-clay-obsidian:hover:not(:disabled) {
+  box-shadow:
+    0 16px 30px -10px rgba(0, 0, 0, 0.66),
+    inset 0 2px 3px rgba(233, 215, 183, 0.26),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.58);
+}
+
+.mte-clay-obsidian:active:not(:disabled) {
+  box-shadow:
+    inset 5px 5px 12px rgba(0, 0, 0, 0.78),
+    inset -4px -4px 9px rgba(233, 215, 183, 0.16);
+}
+
+/* ============================================================================
+   TIER 3: FILTER, TAB & SELECTION PILLS (.mte-clay-pill)
+   Medium tactile squish for category filters, studio tabs, bookmarks, and
+   journey configuration pills.
+   ============================================================================ */
+.mte-clay-pill {
+  box-shadow:
+    0 6px 14px -6px rgba(14, 19, 24, 0.24),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -2px 4px rgba(14, 19, 24, 0.22);
+}
+
+.mte-clay-pill:hover:not(:disabled) {
+  transform: translate3d(0, -1.5px, 0) scale(1.012);
+  box-shadow:
+    0 10px 20px -6px rgba(14, 19, 24, 0.32),
+    inset 0 1.5px 2.5px rgba(255, 255, 255, 0.3),
+    inset 0 -2.5px 5px rgba(14, 19, 24, 0.26);
+}
+
+.mte-clay-pill:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale(0.958, 0.942);
+  transition-duration: 85ms;
+  transition-timing-function: var(--mte-clay-press);
+  box-shadow:
+    inset 4px 4px 9px rgba(10, 16, 14, 0.45),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.2);
+}
+
+.mte-clay-pill[aria-pressed="true"] {
+  box-shadow:
+    0 8px 18px -6px rgba(14, 19, 24, 0.36),
+    inset 0 2px 3px rgba(255, 248, 232, 0.42),
+    inset 0 -2.5px 5px rgba(14, 19, 24, 0.32);
+}
+
+/* ============================================================================
+   TIER 4: SOFT ORGANIC INTERACTIVE CARDS (.mte-clay-card)
+   Restrained tactile 3D surface for concierge prompt cards & starting
+   landscape destination selectors.
+   ============================================================================ */
+.mte-clay-card {
+  box-shadow:
+    0 12px 26px -12px rgba(7, 10, 9, 0.46),
+    inset 0 1.5px 2px rgba(250, 248, 243, 0.14),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.36);
+}
+
+.mte-clay-card:hover:not(:disabled) {
+  transform: translate3d(0, -3px, 0) scale(1.008);
+  box-shadow:
+    0 20px 38px -14px rgba(7, 10, 9, 0.58),
+    0 0 0 1px rgba(184, 139, 74, 0.32),
+    inset 0 2px 3px rgba(233, 215, 183, 0.2),
+    inset 0 -3px 7px rgba(0, 0, 0, 0.42);
+}
+
+.mte-clay-card:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale(0.978, 0.968);
+  transition-duration: 95ms;
+  transition-timing-function: var(--mte-clay-press);
+  box-shadow:
+    0 4px 12px -4px rgba(7, 10, 9, 0.36),
+    inset 6px 6px 14px rgba(0, 0, 0, 0.58),
+    inset -4px -4px 10px rgba(233, 215, 183, 0.12);
+}
+
+/* ============================================================================
+   KEYBOARD & REDUCED MOTION ACCESSIBILITY
+   ============================================================================ */
+.mte-clay-hero:disabled,
+.mte-clay-primary:disabled,
+.mte-clay-pill:disabled,
+.mte-clay-card:disabled {
+  transform: none !important;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mte-clay-hero,
+  .mte-clay-primary,
+  .mte-clay-pill,
+  .mte-clay-card {
+    transition: box-shadow 120ms ease, background-color 120ms ease, border-color 120ms ease !important;
+    will-change: auto;
+  }
+
+  .mte-clay-hero:hover:not(:disabled),
+  .mte-clay-hero:active:not(:disabled),
+  .mte-clay-primary:hover:not(:disabled),
+  .mte-clay-primary:active:not(:disabled),
+  .mte-clay-pill:hover:not(:disabled),
+  .mte-clay-pill:active:not(:disabled),
+  .mte-clay-card:hover:not(:disabled),
+  .mte-clay-card:active:not(:disabled) {
+    transform: none !important;
+  }
+}

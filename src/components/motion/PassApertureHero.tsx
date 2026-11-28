@@ -274,6 +274,7 @@ export const PassApertureHero: React.FC<PassApertureHeroProps> = ({
     <section
       ref={stageRef}
       id="hero-stage"
+      data-hero-option="B"
       data-header-theme="dark"
       aria-label="Eastern Himalayas Cinematic Opening"
       className={`relative w-full bg-[#080C0E] text-[#F4F0E8] ${

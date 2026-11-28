@@ -23,17 +23,17 @@ import {
 import { getImageMeta } from '../seo/routeMeta';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { MagneticControl } from '../components/motion/MagneticControl';
-import { PassApertureHero } from '../components/motion/PassApertureHero';
+import { CinemaApertureHero } from '../components/home/CinemaApertureHero';
 import { ElevationRibbon } from '../components/motion/ElevationRibbon';
 import { DestinationTransitionEngine } from '../components/motion/DestinationTransitionEngine';
 import { MomentumGallery } from '../components/motion/MomentumGallery';
 import { CinematicRegionFeature } from '../components/codex-visual/CinematicRegionFeature';
 import { HimalayanAtmosphereBand } from '../components/home/HimalayanAtmosphereBand';
 import { ConciergeInvitationBand } from '../components/home/ConciergeInvitationBand';
+import { KanchenjungaManifestoBand } from '../components/home/KanchenjungaManifestoBand';
 import { CinematicReveal } from '../components/home/CinematicReveal';
 import { PartnerStaysLedger } from '../components/home/PartnerStaysLedger';
 import { MountainFleetShowcase } from '../components/home/MountainFleetShowcase';
-import { JourneyCommandBar } from '../components/home/JourneyCommandBar';
 
 const EasternHimalayasMap = React.lazy(() =>
   import('../components/motionsites/EasternHimalayasMap').then((m) => ({ default: m.EasternHimalayasMap }))
@@ -170,24 +170,9 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-[#F4F0E8] cc-parchment-grain text-[#162620] max-w-full overflow-x-clip">
-      {/* =====================================================================
-          ACT 1: THE PASS APERTURE HERO (NOCTURNAL SLATE #0E1318)
-         ===================================================================== */}
-      <PassApertureHero
-        moods={EMOTION_CHAPTERS.map((c) => ({
-          id: c.id,
-          label: c.label,
-          region: c.region,
-          altitude: c.altitude
-        }))}
-        activeMoodIdx={activeMoodIdx}
-        onSelectMood={handleSelectMood}
+      <CinemaApertureHero
+        onOpenConcierge={() => window.dispatchEvent(new CustomEvent('mte-open-concierge', { detail: { tab: 'chat' } }))}
       />
-
-      {/* =====================================================================
-          F06: JOURNEY PLANNING COMMAND BAR (BELOW HERO, NEVER INSIDE IT)
-         ===================================================================== */}
-      <JourneyCommandBar />
 
       {/* =====================================================================
           ACT 2A: CINEMATIC HIMALAYAN FIELD GUIDE (INTEGRATED CODEX EDITORIAL)
@@ -222,6 +207,11 @@ export const HomePage: React.FC = () => {
       <CinematicReveal>
         <ConciergeInvitationBand />
       </CinematicReveal>
+
+      {/* =====================================================================
+          ACT 2E: KANCHENJUNGA MANIFESTO PANORAMA (Transferred from 4300)
+         ===================================================================== */}
+      <KanchenjungaManifestoBand />
 
       {/* =====================================================================
           ACT 3: 15 EASTERN HIMALAYAN TERRITORIES (PARCHMENT EDITORIAL GRID)

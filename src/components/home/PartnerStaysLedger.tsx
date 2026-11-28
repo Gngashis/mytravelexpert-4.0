@@ -80,7 +80,7 @@ export const PartnerStaysLedger: React.FC = () => {
                     onClick={(e) => handleBookmark(e, hotel)}
                     aria-label={`Save ${hotel.name} to shortlist`}
                     aria-pressed={saved}
-                    className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                    className={`mte-clay-pill w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                       saved
                         ? 'bg-[#C85A32] border-[#C85A32] text-[#FAF8F3]'
                         : 'border-[#F4F0E8]/25 text-[#F4F0E8]/80 hover:border-[#B88B4A] hover:text-[#E9D7B7]'
@@ -101,7 +101,7 @@ export const PartnerStaysLedger: React.FC = () => {
                         defaultDestination: hotel.city
                       });
                     }}
-                    className="min-h-[44px] px-4 py-2 rounded-full bg-[#F4F0E8] hover:bg-[#B88B4A] text-[#162620] hover:text-[#0E1318] font-mono-tech text-xs uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors cursor-pointer font-semibold"
+                    className="mte-clay-primary mte-clay-ivory min-h-[44px] px-4 py-2 rounded-full bg-[#F4F0E8] hover:bg-[#B88B4A] text-[#162620] hover:text-[#0E1318] font-mono-tech text-xs uppercase tracking-[0.1em] inline-flex items-center gap-1.5 transition-colors cursor-pointer font-semibold"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Enquire</span>
@@ -163,7 +163,7 @@ export const PartnerStaysLedger: React.FC = () => {
           <div className="pt-2 flex items-center justify-between gap-3">
             <Link
               to={`/hotels/${activeHotel.slug}`}
-              className="min-h-[44px] px-4 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-xs font-mono-tech uppercase text-[#F4F0E8] inline-flex items-center gap-1.5 transition-colors"
+              className="mte-clay-pill min-h-[44px] px-4 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-xs font-mono-tech uppercase text-[#F4F0E8] inline-flex items-center gap-1.5 transition-colors"
             >
               <span>Full Property Details</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />

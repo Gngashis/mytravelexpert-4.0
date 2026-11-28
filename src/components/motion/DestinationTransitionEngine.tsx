@@ -314,9 +314,9 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
               <img
                 src={outgoing.imageUrl}
                 alt={outgoing.name}
-                width={1800} height={1200} decoding="async" className="w-full h-full object-cover object-center"
+                width={1800} height={1200} decoding="async" className="absolute inset-0 z-10 w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-black/40" />
+              <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#0E1318] via-transparent to-black/40" />
             </div>
           )}
 
@@ -335,9 +335,9 @@ export const DestinationTransitionEngine: React.FC<DestinationTransitionEnginePr
             <img
               src={current.imageUrl}
               alt={current.name}
-              width={1800} height={1200} decoding="async" className="w-full h-full object-cover object-center"
+              width={1800} height={1200} decoding="async" className="absolute inset-0 z-10 w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-black/40" />
+            <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#0E1318] via-transparent to-black/40" />
           </div>
 
           {/* In-Scene Live Telemetry Badge (Top Left) */}

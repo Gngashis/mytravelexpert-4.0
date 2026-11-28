@@ -9,14 +9,12 @@ import { LiveChatWidget } from './components/LiveChatWidget';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HorizonSeal } from './components/brand/HorizonSeal';
 import { AmbientDesktopCursor } from './components/motion/AmbientDesktopCursor';
+import { RouteTransitionStage } from './components/motion/MonasteryMotion';
 
 import { HomePage } from './pages/HomePage';
 
 const UnderDevelopmentPage = lazy(() =>
   import('./pages/UnderDevelopmentPage').then((m) => ({ default: m.UnderDevelopmentPage }))
-);
-const VisualComponentInspector = lazy(() =>
-  import('./components/dev/VisualComponentInspector').then((m) => ({ default: m.VisualComponentInspector }))
 );
 
 /**
@@ -102,21 +100,6 @@ const AnimatedRoutes: React.FC = () => {
   );
 };
 
-/**
- * Dev-only visual inspector is strictly restricted to explicit opt-in (?dev-inspector=1)
- * and never rendered on customer-facing sessions.
- */
-const DevInspectorGate: React.FC = () => {
-  const { search } = useLocation();
-  const enabled = typeof window !== 'undefined' && new URLSearchParams(search).get('dev-inspector') === '1';
-  if (!enabled) return null;
-  return (
-    <Suspense fallback={null}>
-      <VisualComponentInspector />
-    </Suspense>
-  );
-};
-
 export const App: React.FC = () => {
   if (IS_UNDER_DEVELOPMENT) {
     return (
@@ -150,7 +133,9 @@ export const App: React.FC = () => {
         <main id="main" className="flex-1 min-h-screen">
           <ErrorBoundary>
             <Suspense fallback={<Loading />}>
-              <AnimatedRoutes />
+              <RouteTransitionStage>
+                <AnimatedRoutes />
+              </RouteTransitionStage>
             </Suspense>
           </ErrorBoundary>
         </main>
@@ -158,7 +143,6 @@ export const App: React.FC = () => {
         <QuickEnquiryModal />
         <LiveChatWidget />
         <AmbientDesktopCursor />
-        <DevInspectorGate />
       </div>
     </BrowserRouter>
   );

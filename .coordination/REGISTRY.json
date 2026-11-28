@@ -1,0 +1,122 @@
+{
+  "version": "2.1.0",
+  "primaryUrl": "http://127.0.0.1:4560/",
+  "referenceUrl": "http://localhost:4300/",
+  "canonicalSource": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source",
+  "referenceSource": "/Users/agng/Projects/MyTravelExpert-B",
+  "targetBranch": "development",
+  "lockTtlMinutes": 120,
+  "activeRoster": [
+    "antigravity-1",
+    "antigravity-2",
+    "opencode",
+    "gemini-1",
+    "github-copilot"
+  ],
+  "excludedRoster": [
+    "gemini-2",
+    "qoder"
+  ],
+  "agents": {
+    "antigravity-1": {
+      "status": "active",
+      "task": "Five-agent development coordination & roster reconciliation",
+      "branch": null,
+      "worktree": null,
+      "baseCommit": "51d1941",
+      "ownedFiles": [],
+      "allowSharedDeps": false,
+      "pid": null,
+      "sessionNote": "Active coordinator; completed Copilot connectivity repair and absorbed Qoder development readiness work per 2026-11-28 update",
+      "updatedAt": "2026-11-28T22:58:00+05:30"
+    },
+    "antigravity-2": {
+      "status": "active",
+      "task": "Remove unwanted Visual Editor toolbar",
+      "branch": "development",
+      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source",
+      "baseCommit": "51d1941",
+      "ownedFiles": [
+        "src/components/dev/VisualComponentInspector.tsx",
+        "src/App.tsx",
+        "api/dev-inspector-queue.ts"
+      ],
+      "allowSharedDeps": false,
+      "pid": null,
+      "sessionNote": "Active Visual Editor removal in canonical source; preserved untouched",
+      "updatedAt": "2026-11-28T19:55:00+05:30"
+    },
+    "gemini-1": {
+      "status": "active",
+      "task": "Premium Claymorphism & Tactile 3D Button Interactions (Effect #021 adaptation) + restored hero",
+      "branch": "development",
+      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source",
+      "baseCommit": "51d1941",
+      "ownedFiles": [
+        "src/styles/tactile-clay.css",
+        "src/index.css",
+        "src/components/home/CinemaApertureHero.tsx",
+        "src/components/home/PartnerStaysLedger.tsx",
+        "src/components/home/MountainFleetShowcase.tsx",
+        "src/components/home/ConciergeInvitationBand.tsx",
+        "src/pages/PlannerPage.tsx",
+        "src/components/studio/TravelStudioItineraryBuilder.tsx"
+      ],
+      "allowSharedDeps": false,
+      "pid": null,
+      "sessionNote": "Gemini 1.app (gptclassic7@gmail.com) — lightweight CSS tactile 3D claymorphism system; AtlasNavbar.tsx & antigravity-2 files strictly untouched",
+      "updatedAt": "2026-11-28T22:30:00+05:30"
+    },
+    "opencode": {
+      "status": "active",
+      "task": "Study Effect 035 and implement restrained reusable holographic expedition-card material with accessible fallback",
+      "branch": "agent/opencode/holographic-material",
+      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/opencode-holographic-material",
+      "baseCommit": "51d1941b5c8c90f6373937427e4021a9fa0cee13",
+      "ownedFiles": [
+        "src/components/motion/MomentumGallery.tsx",
+        "src/components/motion/HolographicMaterial.tsx"
+      ],
+      "allowSharedDeps": false,
+      "pid": 20422,
+      "sessionNote": "Active in dedicated worktree with isolated node_modules symlink resolution",
+      "updatedAt": "2026-11-28T17:01:32.935Z"
+    },
+    "github-copilot": {
+      "status": "active",
+      "task": "Transfer superior non-hero animations, effects and interactions from Website 4300",
+      "branch": "gngashis-probable-broccoli",
+      "worktree": "/Users/agng/.copilot/copilot-worktrees/source/gngashis-probable-broccoli",
+      "baseCommit": "51d1941",
+      "ownedFiles": [],
+      "allowSharedDeps": false,
+      "pid": null,
+      "sessionNote": "Native worktree creation repaired; actively running session 21b24bcb-3f1b-49b5-a010-af1ec3684028 in isolated worktree",
+      "updatedAt": "2026-11-28T22:58:00+05:30"
+    },
+    "gemini-2": {
+      "status": "excluded",
+      "task": null,
+      "branch": null,
+      "worktree": null,
+      "baseCommit": null,
+      "ownedFiles": [],
+      "allowSharedDeps": false,
+      "pid": null,
+      "sessionNote": "Excluded from active MyTravelExpert development per 2026-11-28 roster update",
+      "updatedAt": "2026-11-28T22:58:00+05:30"
+    },
+    "qoder": {
+      "status": "excluded",
+      "task": null,
+      "branch": "agent/p6-media-art",
+      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/p6-qoder-media",
+      "baseCommit": "d9626c8",
+      "ownedFiles": [],
+      "allowSharedDeps": false,
+      "pid": null,
+      "sessionNote": "Excluded from active MyTravelExpert development per 2026-11-28 roster update; historical work preserved and multi-agent readiness absorbed by Antigravity 1",
+      "updatedAt": "2026-11-28T22:58:00+05:30"
+    }
+  }
+}

@@ -680,7 +680,7 @@ export const QuickEnquiryModal: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="cc-btn-vermilion px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold disabled:opacity-50"
+                  className="cc-btn-vermilion mte-clay-primary mte-clay-vermilion px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold disabled:opacity-50"
                 >
                   {isSubmitting ? 'Registering with Bagdogra Desk...' : 'Stage & Dispatch Request'} <ArrowRight className="w-4 h-4" />
                 </button>
@@ -726,7 +726,7 @@ export const QuickEnquiryModal: React.FC = () => {
                   href={buildWhatsAppUrl(buildEnquirySummary())}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cc-btn-vermilion min-h-[48px] px-5 py-3 text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer font-bold"
+                  className="cc-btn-vermilion mte-clay-primary mte-clay-vermilion min-h-[48px] px-5 py-3 text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer font-bold"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Continue on WhatsApp</span>

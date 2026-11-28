@@ -1,5 +1,16 @@
 # Shared Agent Instructions for MyTravelExpert Project
 
+## 0. Five-Agent Live Coordination (Mandatory — Hardened v2.1)
+
+- **Active Development Roster**: **Antigravity 1**, **Antigravity 2**, **OpenCode**, **Gemini 1**, and **GitHub Copilot**.
+- **Excluded Workers**: **Qoder** and **Gemini 2** are excluded from active development (historical work and configurations preserved).
+- **Primary Website**: `http://127.0.0.1:4560/` | **Read-Only Reference**: `http://localhost:4300/` (no additional localhost preview servers permitted).
+- **Before any edit**: Run `node scripts/coord.mjs status`, then claim isolated ownership with `node scripts/coord.mjs claim <agent-id> <task-slug> <files...> --desc "<task>"` (use `extend` if more files become needed).
+- **GitHub Copilot Readiness**: Native worktree creation repaired and operational; develops in dedicated worktree sessions under `gngashis-probable-broccoli`.
+- **Shared Dependencies**: Never run `bun install`/`bun add` in a symlinked worktree. Changes to `package.json`, `bun.lock`, `tsconfig.json`, `vite.config.ts`, `vercel.json`, or `index.html` require explicit `--allow-shared-deps` coordination (which isolates `node_modules`).
+- **Full Protocol**: See [GEMINI.md](./GEMINI.md) and `.coordination/REGISTRY.json`.
+- **Multi-Gate Integration**: A passing TypeScript check alone never authorizes integration. Dry-run with `node scripts/coord.mjs gates <agent-id> --authorize "<approver>"` and integrate only when explicitly authorized via `node scripts/coord.mjs integrate <agent-id> --authorize "<approver>" [--browser-verified "<evidence>"]`.
+
 ## 1. Universal Project Rules
 
 - **Read this file first:** All AI agents must read and follow these universal instructions before any file operation.
@@ -59,8 +70,12 @@
 
 ## 7. Application-Specific Notes
 
-- **Qoder:** Full filesystem access, MCP server access, capable of browser automation with user permission, Git CLI operations, task automation, and GitHub CLI (needs authentication).
-- **ZCode, OpenCode, Antigravity, Cline:** Integration status unverified from codebase alone; manual verification required to confirm permissions and MCP availability.
+- **Antigravity 1**: Primary coordinator; multi-agent development coordination, integration gatekeeper, absorbed Qoder readiness scope.
+- **Antigravity 2**: Independent desktop application; active on Visual Editor toolbar removal in canonical tree.
+- **OpenCode**: Autonomous development worker; operates in isolated worktree `opencode-holographic-material`.
+- **Gemini 1**: Development worker; active on tactile claymorphism & 3D button interactions.
+- **GitHub Copilot**: Native desktop application; native worktree creation fully repaired, active in `gngashis-probable-broccoli` worktree.
+- **Historical Applications (Excluded)**: Qoder and Gemini 2 are excluded from active development. All previous worktrees, completed Phase 6 media deliveries, and settings are preserved.
 
 ---
 

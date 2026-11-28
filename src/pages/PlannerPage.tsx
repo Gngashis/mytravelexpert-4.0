@@ -18,6 +18,7 @@ import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { TravelStudioItineraryBuilder } from '../components/studio/TravelStudioItineraryBuilder';
 import { AiTravelPhotoStudio } from '../components/studio/AiTravelPhotoStudio';
 import { HimalayanAudioTour } from '../components/studio/HimalayanAudioTour';
+import { RouteIntelligenceModule } from '../components/interactive/RouteIntelligenceModule';
 
 const INSPIRATION_PROMPTS = [
   '5-day Sikkim & Darjeeling family trip with Tsomgo Lake, Nathula & Tiger Hill',
@@ -98,9 +99,9 @@ export const PlannerPage: React.FC = () => {
               type="button"
               aria-pressed={activeTab === 'studio'}
               onClick={() => setActiveTab('studio')}
-              className={`col-span-2 min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:col-auto sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
+              className={`mte-clay-pill col-span-2 min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:col-auto sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                 activeTab === 'studio'
-                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
+                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md'
                   : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
@@ -111,9 +112,9 @@ export const PlannerPage: React.FC = () => {
               type="button"
               aria-pressed={activeTab === 'photo-studio'}
               onClick={() => setActiveTab('photo-studio')}
-              className={`min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
+              className={`mte-clay-pill min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                 activeTab === 'photo-studio'
-                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
+                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md'
                   : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
@@ -124,9 +125,9 @@ export const PlannerPage: React.FC = () => {
               type="button"
               aria-pressed={activeTab === 'audio-tour'}
               onClick={() => setActiveTab('audio-tour')}
-              className={`min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
+              className={`mte-clay-pill min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                 activeTab === 'audio-tour'
-                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
+                  ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md'
                   : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
               }`}
             >
@@ -137,7 +138,7 @@ export const PlannerPage: React.FC = () => {
               type="button"
               aria-pressed={activeTab === 'matcher'}
               onClick={() => setActiveTab('matcher')}
-              className={`min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
+              className={`mte-clay-pill min-h-[46px] w-full min-w-0 px-3 py-2.5 sm:w-auto sm:px-5 rounded-full font-mono text-[10px] sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B88B4A] ${
                 activeTab === 'matcher'
                   ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-md scale-102'
                   : 'bg-white/10 text-[#FAF8F3]/80 hover:bg-white/20 hover:text-white border border-white/10'
@@ -204,7 +205,8 @@ export const PlannerPage: React.FC = () => {
                     key={r}
                     type="button"
                     onClick={() => setRegionFilter(r)}
-                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
+                    aria-pressed={regionFilter === r}
+                    className={`mte-clay-pill min-h-[40px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
                       regionFilter === r
                         ? 'bg-[#B88B4A] text-[#162620] font-bold shadow-sm'
                         : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -217,8 +219,9 @@ export const PlannerPage: React.FC = () => {
                   <button
                     key={d}
                     type="button"
+                    aria-pressed={durationFilter === d}
                     onClick={() => setDurationFilter(d)}
-                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
+                    className={`mte-clay-pill min-h-[40px] px-3.5 py-1.5 rounded-full font-mono text-xs sm:text-sm font-medium transition cursor-pointer ${
                       durationFilter === d
                         ? 'bg-[#C85A32] text-white font-bold shadow-sm'
                         : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -260,7 +263,7 @@ export const PlannerPage: React.FC = () => {
                       </span>
                       <Link
                         to={`/packages/${pkg.slug}`}
-                        className="min-h-[44px] px-4 py-2 rounded-full bg-[#B88B4A] text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center gap-1.5 hover:bg-[#c99a55] transition"
+                        className="mte-clay-primary mte-clay-gold min-h-[44px] px-4 py-2 rounded-full bg-[#B88B4A] text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center gap-1.5 hover:bg-[#c99a55] transition"
                       >
                         <span>View Circuit</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -425,6 +428,11 @@ export const PlannerPage: React.FC = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* SOURCE-BACKED ROUTE INTELLIGENCE MODULE (Transferred from 4300) */}
+      <section id="route-intelligence" className="max-w-7xl mx-auto px-4 sm:px-8 mt-14 scroll-mt-24">
+        <RouteIntelligenceModule />
       </section>
     </div>
   );

@@ -78,7 +78,7 @@ export const MountainFleetShowcase: React.FC = () => {
             before dispatch.
           </p>
           <div className="pt-1 flex flex-wrap items-center gap-3">
-            <Link to="/taxi" className="cc-btn-vermilion text-xs py-2.5 px-5 inline-flex items-center gap-2">
+            <Link to="/taxi" className="cc-btn-vermilion mte-clay-primary mte-clay-vermilion text-xs py-2.5 px-5 inline-flex items-center gap-2">
               <Compass className="w-3.5 h-3.5" />
               <span>All {TAXIS.length} Vehicles &amp; Fit Tool</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export const MountainFleetShowcase: React.FC = () => {
                   setCategory(cat);
                   setHoveredId(null);
                 }}
-                className={`min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-[0.12em] whitespace-nowrap transition-all cursor-pointer border ${
+                className={`mte-clay-pill min-h-[44px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-[0.12em] whitespace-nowrap transition-all cursor-pointer border ${
                   active
                     ? 'bg-[#162620] border-[#B88B4A] text-[#F4F0E8] font-semibold shadow-sm'
                     : 'bg-[#FAF8F3] border-[#162620]/16 text-[#162620]/80 hover:border-[#B88B4A] hover:text-[#162620]'
@@ -169,7 +169,7 @@ export const MountainFleetShowcase: React.FC = () => {
                         priceLabel: 'Chauffeured Mountain Cab'
                       })
                     }
-                    className="min-h-[44px] px-4 py-2 rounded-full bg-[#162620] hover:bg-[#B88B4A] text-[#F4F0E8] hover:text-[#0E1318] font-mono-tech text-xs uppercase tracking-[0.12em] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="mte-clay-primary mte-clay-cedar min-h-[44px] px-4 py-2 rounded-full bg-[#162620] hover:bg-[#B88B4A] text-[#F4F0E8] hover:text-[#0E1318] font-mono-tech text-xs uppercase tracking-[0.12em] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <Car className="w-3.5 h-3.5" />
                     <span>Book Cab</span>
@@ -182,7 +182,7 @@ export const MountainFleetShowcase: React.FC = () => {
         </div>
 
         <div className="pt-2 text-center lg:text-left">
-          <Link to="/taxi" className="cc-btn-cedar px-7 py-3.5 font-mono-tech text-xs uppercase inline-flex items-center gap-2">
+          <Link to="/taxi" className="cc-btn-cedar mte-clay-primary mte-clay-cedar px-7 py-3.5 font-mono-tech text-xs uppercase inline-flex items-center gap-2">
             <span>Explore All {TAXIS.length} Vehicles &amp; Luggage Fit Calculator</span>
             <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
           </Link>

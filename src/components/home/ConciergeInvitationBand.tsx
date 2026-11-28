@@ -78,7 +78,7 @@ export const ConciergeInvitationBand: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => launchConcierge()}
-                  className="cc-btn-vermilion px-6 py-3 font-mono-tech text-xs uppercase cursor-pointer"
+                  className="cc-btn-vermilion mte-clay-primary mte-clay-vermilion px-6 py-3 font-mono-tech text-xs uppercase cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Open Aria Concierge</span>
@@ -88,7 +88,7 @@ export const ConciergeInvitationBand: React.FC = () => {
                 <Link
                   to="/planner"
                   onClick={() => triggerTactileFeedback('light')}
-                  className="min-h-[46px] px-5 py-2.5 rounded-full bg-[#162620]/85 hover:bg-[#1E332B] border border-[#B88B4A]/35 font-mono-tech text-xs uppercase tracking-wider text-[#FAF8F3] inline-flex items-center gap-2 transition-colors"
+                  className="mte-clay-primary mte-clay-cedar min-h-[46px] px-5 py-2.5 rounded-full bg-[#162620]/85 hover:bg-[#1E332B] border border-[#B88B4A]/35 font-mono-tech text-xs uppercase tracking-wider text-[#FAF8F3] inline-flex items-center gap-2 transition-colors"
                 >
                   <Compass className="w-4 h-4 text-[#B88B4A]" />
                   <span>Itinerary Studio</span>
@@ -97,7 +97,7 @@ export const ConciergeInvitationBand: React.FC = () => {
                 <Link
                   to="/contact"
                   onClick={() => triggerTactileFeedback('light')}
-                  className="min-h-[46px] px-4 py-2.5 rounded-full border border-[#FAF8F3]/20 hover:border-[#B88B4A] font-mono-tech text-xs uppercase tracking-wider text-[#FAF8F3]/85 hover:text-[#FAF8F3] inline-flex items-center gap-1.5 transition-colors"
+                  className="mte-clay-primary mte-clay-obsidian min-h-[46px] px-4 py-2.5 rounded-full border border-[#FAF8F3]/20 hover:border-[#B88B4A] font-mono-tech text-xs uppercase tracking-wider text-[#FAF8F3]/85 hover:text-[#FAF8F3] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#B88B4A]" />
                   <span>Written Desk</span>
@@ -117,7 +117,7 @@ export const ConciergeInvitationBand: React.FC = () => {
                   key={item.label}
                   type="button"
                   onClick={() => launchConcierge(item.prompt)}
-                  className="cc-tactile-press group text-left p-5 rounded-2xl bg-[#121C18]/90 hover:bg-[#162620] border border-[#FAF8F3]/12 hover:border-[#B88B4A]/60 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[144px]"
+                  className="mte-clay-card group text-left p-5 rounded-2xl bg-[#121C18]/90 hover:bg-[#162620] border border-[#FAF8F3]/12 hover:border-[#B88B4A]/60 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[144px]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#B88B4A]">
