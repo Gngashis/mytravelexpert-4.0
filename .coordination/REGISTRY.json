@@ -12,10 +12,10 @@
     "opencode",
     "gemini-1",
     "github-copilot",
-    "codex"
+    "codex",
+    "gemini-2"
   ],
   "excludedRoster": [
-    "gemini-2",
     "qoder"
   ],
   "rejectedEffects": {
@@ -53,11 +53,12 @@
       ],
       "allowSharedDeps": false,
       "pid": null,
-      "sessionNote": "Active Visual Editor removal in canonical source; preserved untouched | Temporarily suspended for exclusive Codex visual handoff (Visual Editor toolbar removal (app shell files)). Branch, worktree, task and ownedFiles preserved; resume only after Codex integration or explicit user approval.",
+      "sessionNote": "Active Visual Editor removal in canonical source; preserved untouched | Temporarily suspended for exclusive Codex visual handoff (Visual Editor toolbar removal (app shell files)). Branch, worktree, task and ownedFiles preserved; resume only after Gemini 2 integration or explicit user approval.",
       "updatedAt": "2026-11-28T19:27:52.154Z",
       "handoffStatus": "temporarily-suspended-for-codex",
       "suspendedAt": "2026-11-28T19:27:52.154Z",
-      "suspendedBy": "opencode"
+      "suspendedBy": "opencode",
+      "suspendedFor": "gemini-2-cinematic-effects"
     },
     "gemini-1": {
       "status": "suspended",
@@ -77,11 +78,12 @@
       ],
       "allowSharedDeps": false,
       "pid": null,
-      "sessionNote": "Gemini 1.app (gptclassic7@gmail.com) — Effect #035 Holographic Material Shaders completely removed by user request; Effect #021 Claymorphism & Tactile 3D UI, CinemaApertureHero, and AtlasNavbar strictly preserved | Temporarily suspended for exclusive Codex visual handoff (Claymorphism/tactile hero and homepage frontend files). Branch, worktree, task and ownedFiles preserved; resume only after Codex integration or explicit user approval.",
+      "sessionNote": "Gemini 1.app (gptclassic7@gmail.com) — Effect #035 Holographic Material Shaders completely removed by user request; Effect #021 Claymorphism & Tactile 3D UI, CinemaApertureHero, and AtlasNavbar strictly preserved | Temporarily suspended for the exclusive frontend assignment (now Gemini 2 cinematic effects). Branch, worktree, task and ownedFiles preserved; resume only after Gemini 2 integration or explicit user approval.",
       "updatedAt": "2026-11-28T19:27:52.154Z",
       "handoffStatus": "temporarily-suspended-for-codex",
       "suspendedAt": "2026-11-28T19:27:52.154Z",
-      "suspendedBy": "opencode"
+      "suspendedBy": "opencode",
+      "suspendedFor": "gemini-2-cinematic-effects"
     },
     "opencode": {
       "status": "active",
@@ -106,23 +108,29 @@
       "ownedFiles": [],
       "allowSharedDeps": false,
       "pid": null,
-      "sessionNote": "Native worktree creation repaired; actively running session 21b24bcb-3f1b-49b5-a010-af1ec3684028 in isolated worktree | Temporarily suspended for exclusive Codex visual handoff (Overlapping non-hero visual transfer from Website 4300). Branch, worktree, task and ownedFiles preserved; resume only after Codex integration or explicit user approval.",
+      "sessionNote": "Native worktree creation repaired; actively running session 21b24bcb-3f1b-49b5-a010-af1ec3684028 in isolated worktree | Temporarily suspended for the exclusive frontend assignment (now Gemini 2 cinematic effects). Branch, worktree, task and ownedFiles preserved; resume only after Gemini 2 integration or explicit user approval.",
       "updatedAt": "2026-11-28T19:27:52.154Z",
       "handoffStatus": "temporarily-suspended-for-codex",
       "suspendedAt": "2026-11-28T19:27:52.154Z",
-      "suspendedBy": "opencode"
+      "suspendedBy": "opencode",
+      "suspendedFor": "gemini-2-cinematic-effects"
     },
     "gemini-2": {
-      "status": "excluded",
-      "task": null,
-      "branch": null,
-      "worktree": null,
-      "baseCommit": null,
-      "ownedFiles": [],
+      "status": "active",
+      "task": "Ultimate Cinematic Visual Effects Integration: implement the best cinematic effects from the Ultimate Web Effects Museum across the MyTravelExpert frontend, with incremental Git checkpoints and a persistent implementation progress log",
+      "branch": "agent/gemini-2/cinematic-effects",
+      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/gemini-2-cinematic-effects",
+      "baseCommit": "046596d099090042633d090bfd3e47fda4a1ab78",
+      "ownedFiles": [
+        "src",
+        "public",
+        "CINEMATIC-EFFECTS-PROGRESS.md"
+      ],
       "allowSharedDeps": false,
-      "pid": null,
-      "sessionNote": "Excluded from active MyTravelExpert development per 2026-11-28 roster update",
-      "updatedAt": "2026-11-28T22:58:00+05:30"
+      "pid": 53975,
+      "sessionNote": "Exclusive frontend implementation owner. Gemini 2 app (/Applications/Gemini 2.app), profile user2, native session c_73d4dd60328193b5. Worktree gemini-2-cinematic-effects on agent/gemini-2/cinematic-effects.",
+      "updatedAt": "2026-11-28T19:56:39.190Z",
+      "assignment": "Ultimate Cinematic Visual Effects Integration"
     },
     "qoder": {
       "status": "excluded",
@@ -137,57 +145,106 @@
       "updatedAt": "2026-11-28T22:58:00+05:30"
     },
     "codex": {
-      "status": "active",
-      "task": "Complete MyTravelExpert Visual Renaissance: cinematic editorial frontend transformation, incremental Git checkpoints, persistent progress log",
-      "branch": "agent/codex/visual-renaissance",
-      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/codex-visual-renaissance",
-      "baseCommit": "e3f0c6cc2b0bf56e04ea20d10999c01b25cb545f",
-      "ownedFiles": [
-        "src",
-        "public",
-        "VISUAL-TRANSFORMATION-PROGRESS.md"
-      ],
+      "status": "idle",
+      "task": null,
+      "branch": null,
+      "worktree": null,
+      "baseCommit": null,
+      "ownedFiles": [],
       "allowSharedDeps": false,
-      "pid": 52230,
-      "sessionNote": "Exclusive frontend owner for the Visual Renaissance. Native Codex session 01a2238f-a3ce-77c0-a510-079f3a10e5de; worktree codex-visual-renaissance on agent/codex/visual-renaissance.",
-      "updatedAt": "2026-11-28T19:28:07.371Z",
-      "nativeSessionId": "01a2238f-a3ce-77c0-a510-079f3a10e5de",
-      "nativeSessionFile": "/Users/agng/.codex/sessions/2026/11/29/rollout-2026-11-29T00-39-05-01a2238f-a3ce-77c0-a510-079f3a10e5de.jsonl",
-      "nativeSessionTitle": "Transform MyTravelExpert website",
-      "registeredBy": "opencode",
-      "registeredAt": "2026-11-28T19:28:07.371Z"
+      "pid": null,
+      "sessionNote": "Registered worker, idle. Visual Renaissance cancelled 2026-11-29; commits 2e40b95/de4c368 (undo a7d3406) preserved on agent/codex/visual-renaissance, never merged. Not excluded.",
+      "updatedAt": "2026-11-28T19:56:28.212Z",
+      "cancelledAssignment": "codex-visual-renaissance"
     }
   },
   "handoff": {
-    "id": "codex-visual-renaissance-2026-11-29",
+    "id": "gemini-2-cinematic-effects-2026-11-29",
     "status": "active",
-    "codexAgentId": "codex",
-    "authorizedBy": "User explicit authorization (2026-11-29 session handoff)",
+    "gemini2AgentId": "gemini-2",
+    "authorizedBy": "User explicit authorization (2026-11-29 transfer from Codex)",
     "executedBy": "opencode",
-    "executedAt": "2026-11-28T19:27:52.154Z",
-    "reason": "Antigravity quota exhausted; Codex CLI was blocked by an unregistered agent entry and overlapping frontend reservations.",
-    "nativeSessionId": "01a2238f-a3ce-77c0-a510-079f3a10e5de",
-    "nativeSessionFile": "/Users/agng/.codex/sessions/2026/11/29/rollout-2026-11-29T00-39-05-01a2238f-a3ce-77c0-a510-079f3a10e5de.jsonl",
-    "nativeSessionTitle": "Transform MyTravelExpert website",
+    "executedAt": "2026-11-28T19:56:39.189Z",
+    "reason": "User cancelled the Codex Visual Renaissance and authorized Gemini 2 to implement the best cinematic effects from the Ultimate Web Effects Museum.",
+    "application": "Gemini 2",
+    "applicationPath": "/Applications/Gemini 2.app",
+    "bundleId": "com.google.GeminiMacOS",
+    "profile": "user2",
+    "profileHome": "/Users/agng/.gemini/users/user2",
+    "nativeSessionId": "c_73d4dd60328193b5",
+    "nativeConversationId": "c_321172371c13eb86",
+    "processId": 4345,
     "scope": [
       "src",
       "public",
-      "VISUAL-TRANSFORMATION-PROGRESS.md"
+      "CINEMATIC-EFFECTS-PROGRESS.md"
     ],
     "suspendedAgents": [
       "antigravity-2",
       "gemini-1",
       "github-copilot"
     ],
-    "preservation": {
-      "tag": "checkpoint/codex-handoff-2026-11-29",
-      "checkpointDir": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/coordination-checkpoints/2026-11-29-codex-handoff",
-      "copilotStash": "9d4f7e020c9fc0d3e82c30ca7bc704d3750e7c9f"
-    },
-    "policy": "Temporary exclusive frontend ownership for Codex. Suspended workers keep worktrees, branches, tasks and ownedFiles metadata; no release, no force, no discard, no push. Do not resume suspended visual workers until Codex integration or explicit user approval.",
-    "claimedAt": "2026-11-28T19:28:07.371Z",
+    "releasedAgent": "codex",
+    "releasedAssignmentRef": "cancelledAssignments.codex-visual-renaissance",
+    "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/gemini-2-cinematic-effects",
+    "branch": "agent/gemini-2/cinematic-effects",
+    "baseCommit": "046596d099090042633d090bfd3e47fda4a1ab78",
+    "claimedAt": "2026-11-28T19:56:31.704Z",
     "claimExitStatus": 0,
-    "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/codex-visual-renaissance",
-    "branch": "agent/codex/visual-renaissance"
+    "preservation": {
+      "tag": "checkpoint/codex-cancelled-2026-11-29",
+      "checkpointDir": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/coordination-checkpoints/2026-11-29-gemini2-handoff"
+    },
+    "policy": "Exclusive frontend implementation ownership for Gemini 2. Suspended workers keep worktrees, branches, tasks and ownedFiles metadata; no release, no force, no discard, no push. Do not resume suspended visual workers until Gemini 2 integrates or the user explicitly approves. Do not restore Effect #035. Do not alter Gemini 2 LUKE reporting exclusion."
+  },
+  "cancelledAssignments": {
+    "codex-visual-renaissance": {
+      "agentId": "codex",
+      "status": "CANCELLED — assignment concluded, work preserved, ownership released to gemini-2",
+      "cancelledAt": "2026-11-28T19:56:26.776Z",
+      "cancelledBy": "opencode",
+      "authorizedBy": "User explicit authorization (2026-11-29 Gemini 2 transfer)",
+      "assignment": {
+        "status": "active",
+        "task": "Complete MyTravelExpert Visual Renaissance: cinematic editorial frontend transformation, incremental Git checkpoints, persistent progress log",
+        "branch": "agent/codex/visual-renaissance",
+        "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/codex-visual-renaissance",
+        "baseCommit": "e3f0c6cc2b0bf56e04ea20d10999c01b25cb545f",
+        "ownedFiles": [
+          "src",
+          "public",
+          "VISUAL-TRANSFORMATION-PROGRESS.md"
+        ],
+        "allowSharedDeps": false,
+        "pid": 52230,
+        "sessionNote": "Exclusive frontend owner for the Visual Renaissance. Native Codex session 01a2238f-a3ce-77c0-a510-079f3a10e5de; worktree codex-visual-renaissance on agent/codex/visual-renaissance.",
+        "updatedAt": "2026-11-28T19:28:07.371Z",
+        "nativeSessionId": "01a2238f-a3ce-77c0-a510-079f3a10e5de",
+        "nativeSessionFile": "/Users/agng/.codex/sessions/2026/11/29/rollout-2026-11-29T00-39-05-01a2238f-a3ce-77c0-a510-079f3a10e5de.jsonl",
+        "nativeSessionTitle": "Transform MyTravelExpert website",
+        "registeredBy": "opencode",
+        "registeredAt": "2026-11-28T19:28:07.371Z"
+      },
+      "commits": {
+        "visual": [
+          "2e40b95",
+          "de4c368"
+        ],
+        "undo": "a7d3406",
+        "mergedIntoDevelopment": false
+      },
+      "preservation": {
+        "tag": "checkpoint/codex-cancelled-2026-11-29",
+        "checkpointDir": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/coordination-checkpoints/2026-11-29-gemini2-handoff",
+        "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/codex-visual-renaissance",
+        "branch": "agent/codex/visual-renaissance",
+        "nativeSessionId": "01a2238f-a3ce-77c0-a510-079f3a10e5de",
+        "nativeSessionFile": "/Users/agng/.codex/sessions/2026/11/29/rollout-2026-11-29T00-39-05-01a2238f-a3ce-77c0-a510-079f3a10e5de.jsonl",
+        "pidAtCancellation": 52230,
+        "pidAlive": false,
+        "worktreeClean": true
+      },
+      "policy": "Codex is NOT excluded. Registered worker retained (idle) and may be reassigned later. No commits merged, no push, no discard."
+    }
   }
 }

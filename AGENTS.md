@@ -2,8 +2,9 @@
 
 ## 0. Five-Agent Live Coordination (Mandatory — Hardened v2.1)
 
-- **Active Development Roster**: **Antigravity 1**, **Antigravity 2**, **OpenCode**, **Gemini 1**, and **GitHub Copilot**.
-- **Excluded Workers**: **Qoder** and **Gemini 2** are excluded from active development (historical work and configurations preserved).
+- **Active Development Roster**: **Antigravity 1**, **Antigravity 2**, **OpenCode**, **Gemini 1**, **GitHub Copilot**, **Gemini 2**, and **Codex CLI** (registered; idle after cancellation).
+- **Excluded Workers**: **Qoder** remains excluded from active development (historical work and configurations preserved). **Gemini 2** was reactivated on 2026-11-29 by explicit user authorization for the Ultimate Cinematic Visual Effects Integration.
+- **Current Exclusive Frontend Assignment**: **Gemini 2** owns `src`, `public`, and `CINEMATIC-EFFECTS-PROGRESS.md` in the isolated worktree `/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/gemini-2-cinematic-effects` (branch `agent/gemini-2/cinematic-effects`). The Codex Visual Renaissance is cancelled and its lock released (commits `2e40b95`, `de4c368`, undo `a7d3406` preserved, never merged).
 - **Primary Website**: `http://127.0.0.1:4560/` | **Read-Only Reference**: `http://localhost:4300/` (no additional localhost preview servers permitted).
 - **Before any edit**: Run `node scripts/coord.mjs status`, then claim isolated ownership with `node scripts/coord.mjs claim <agent-id> <task-slug> <files...> --desc "<task>"` (use `extend` if more files become needed).
 - **GitHub Copilot Readiness**: Native worktree creation repaired and operational; develops in dedicated worktree sessions under `gngashis-probable-broccoli`.
@@ -76,7 +77,7 @@
 - **OpenCode**: Autonomous development worker; previous Effect #035 holographic assignment (`agent/opencode/holographic-material`) is permanently cancelled by user request.
 - **Gemini 1**: Development worker; active on tactile claymorphism & 3D button interactions.
 - **GitHub Copilot**: Native desktop application; native worktree creation fully repaired, active in `gngashis-probable-broccoli` worktree.
-- **Historical Applications (Excluded)**: Qoder and Gemini 2 are excluded from active development. All previous worktrees, completed Phase 6 media deliveries, and settings are preserved.
+- **Historical Applications (Excluded)**: Qoder remains excluded from active development. Gemini 2 is active again as of 2026-11-29. All previous worktrees, completed Phase 6 media deliveries, and settings are preserved.
 
 ---
 

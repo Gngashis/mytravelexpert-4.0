@@ -1,6 +1,7 @@
 # MyTravelExpert — Five-Agent Parallel Development Instructions (v2.1 Hardened)
 
-**Active Applications**: Antigravity 1, Antigravity 2, OpenCode, Gemini 1, GitHub Copilot (Gemini 2 and Qoder excluded)
+**Active Applications**: Antigravity 1, Antigravity 2, OpenCode, Gemini 1, GitHub Copilot, Gemini 2, Codex CLI (Qoder excluded)
+**Current Exclusive Frontend Owner**: Gemini 2 — `src`, `public`, `CINEMATIC-EFFECTS-PROGRESS.md` (worktree `gemini-2-cinematic-effects`, branch `agent/gemini-2/cinematic-effects`). Codex Visual Renaissance cancelled; commits preserved, lock released.
 **Primary Website**: `http://127.0.0.1:4560/`
 **Canonical Source**: `/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source`
 **Reference Website (Strictly Read-Only)**: `http://localhost:4300/` (`/Users/agng/Projects/MyTravelExpert-B`)
@@ -8,7 +9,7 @@
 
 ## Mandatory Parallel Coordination Protocol
 
-Before editing any file, every active agent (**Antigravity 1**, **Antigravity 2**, **OpenCode**, **Gemini 1**, **GitHub Copilot**) MUST:
+Before editing any file, every active agent (**Antigravity 1**, **Antigravity 2**, **OpenCode**, **Gemini 1**, **GitHub Copilot**, **Gemini 2**, **Codex CLI**) MUST:
 
 1. **Check Active Assignments & Stale Locks**:
    ```bash
@@ -21,7 +22,7 @@ Before editing any file, every active agent (**Antigravity 1**, **Antigravity 2*
    ```bash
    node scripts/coord.mjs claim <agent-id> <task-slug> <file1> [file2 ...] --desc "Task description"
    ```
-   - Valid active `<agent-id>`: `antigravity-1`, `antigravity-2`, `opencode`, `gemini-1`, `github-copilot`. (Historical: `gemini-2`, `qoder` are excluded from active claims).
+   - Valid active `<agent-id>`: `antigravity-1`, `antigravity-2`, `opencode`, `gemini-1`, `github-copilot`, `gemini-2`, `codex`. (Historical: `qoder` remains excluded from active claims).
    - All paths are normalized to repo-relative POSIX paths; both exact file overlaps and directory/file ancestor-descendant overlaps are blocked atomically.
    - Need another file mid-task? Extend your lock atomically instead of editing outside scope:
      ```bash
