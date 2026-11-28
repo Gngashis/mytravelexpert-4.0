@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.2.1",
   "primaryUrl": "http://127.0.0.1:4560/",
   "referenceUrl": null,
   "canonicalSource": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source",
@@ -11,7 +11,8 @@
     "antigravity-2",
     "opencode",
     "gemini-1",
-    "github-copilot"
+    "github-copilot",
+    "codex"
   ],
   "excludedRoster": [
     "gemini-2",
@@ -40,7 +41,7 @@
       "updatedAt": "2026-11-28T22:58:00+05:30"
     },
     "antigravity-2": {
-      "status": "active",
+      "status": "suspended",
       "task": "Remove unwanted Visual Editor toolbar",
       "branch": "development",
       "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source",
@@ -52,11 +53,14 @@
       ],
       "allowSharedDeps": false,
       "pid": null,
-      "sessionNote": "Active Visual Editor removal in canonical source; preserved untouched",
-      "updatedAt": "2026-11-28T19:55:00+05:30"
+      "sessionNote": "Active Visual Editor removal in canonical source; preserved untouched | Temporarily suspended for exclusive Codex visual handoff (Visual Editor toolbar removal (app shell files)). Branch, worktree, task and ownedFiles preserved; resume only after Codex integration or explicit user approval.",
+      "updatedAt": "2026-11-28T19:27:52.154Z",
+      "handoffStatus": "temporarily-suspended-for-codex",
+      "suspendedAt": "2026-11-28T19:27:52.154Z",
+      "suspendedBy": "opencode"
     },
     "gemini-1": {
-      "status": "active",
+      "status": "suspended",
       "task": "Premium Claymorphism & Tactile 3D Button Interactions (Effect #021 adaptation) + restored hero",
       "branch": "development",
       "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/source",
@@ -73,23 +77,28 @@
       ],
       "allowSharedDeps": false,
       "pid": null,
-      "sessionNote": "Gemini 1.app (gptclassic7@gmail.com) — Effect #035 Holographic Material Shaders completely removed by user request; Effect #021 Claymorphism & Tactile 3D UI, CinemaApertureHero, and AtlasNavbar strictly preserved",
-      "updatedAt": "2026-11-28T23:55:00+05:30"
+      "sessionNote": "Gemini 1.app (gptclassic7@gmail.com) — Effect #035 Holographic Material Shaders completely removed by user request; Effect #021 Claymorphism & Tactile 3D UI, CinemaApertureHero, and AtlasNavbar strictly preserved | Temporarily suspended for exclusive Codex visual handoff (Claymorphism/tactile hero and homepage frontend files). Branch, worktree, task and ownedFiles preserved; resume only after Codex integration or explicit user approval.",
+      "updatedAt": "2026-11-28T19:27:52.154Z",
+      "handoffStatus": "temporarily-suspended-for-codex",
+      "suspendedAt": "2026-11-28T19:27:52.154Z",
+      "suspendedBy": "opencode"
     },
     "opencode": {
-      "status": "idle",
-      "task": null,
-      "branch": null,
-      "worktree": null,
-      "baseCommit": "51d1941b5c8c90f6373937427e4021a9fa0cee13",
-      "ownedFiles": [],
+      "status": "active",
+      "task": "Independent verification report for OpenCode model registry and native inference",
+      "branch": "agent/opencode/ai-model-independent-acceptance",
+      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/opencode-ai-model-independent-acceptance",
+      "baseCommit": "e3f0c6cc2b0bf56e04ea20d10999c01b25cb545f",
+      "ownedFiles": [
+        "OPENCODE_AI_MODEL_INDEPENDENT_ACCEPTANCE_REPORT.md"
+      ],
       "allowSharedDeps": false,
-      "pid": null,
-      "sessionNote": "Effect #035 holographic material assignment CANCELLED — REJECTED BY USER REQUEST (2026-11-28). Do not merge branch agent/opencode/holographic-material or reintroduce HolographicMaterial.tsx into canonical development.",
-      "updatedAt": "2026-11-28T23:55:00+05:30"
+      "pid": 47358,
+      "sessionNote": null,
+      "updatedAt": "2026-11-28T18:55:46.636Z"
     },
     "github-copilot": {
-      "status": "active",
+      "status": "suspended",
       "task": "Transfer superior non-hero animations, effects and interactions from Website 4300",
       "branch": "gngashis-probable-broccoli",
       "worktree": "/Users/agng/.copilot/copilot-worktrees/source/gngashis-probable-broccoli",
@@ -97,8 +106,11 @@
       "ownedFiles": [],
       "allowSharedDeps": false,
       "pid": null,
-      "sessionNote": "Native worktree creation repaired; actively running session 21b24bcb-3f1b-49b5-a010-af1ec3684028 in isolated worktree",
-      "updatedAt": "2026-11-28T22:58:00+05:30"
+      "sessionNote": "Native worktree creation repaired; actively running session 21b24bcb-3f1b-49b5-a010-af1ec3684028 in isolated worktree | Temporarily suspended for exclusive Codex visual handoff (Overlapping non-hero visual transfer from Website 4300). Branch, worktree, task and ownedFiles preserved; resume only after Codex integration or explicit user approval.",
+      "updatedAt": "2026-11-28T19:27:52.154Z",
+      "handoffStatus": "temporarily-suspended-for-codex",
+      "suspendedAt": "2026-11-28T19:27:52.154Z",
+      "suspendedBy": "opencode"
     },
     "gemini-2": {
       "status": "excluded",
@@ -123,6 +135,59 @@
       "pid": null,
       "sessionNote": "Excluded from active MyTravelExpert development per 2026-11-28 roster update; historical work preserved and multi-agent readiness absorbed by Antigravity 1",
       "updatedAt": "2026-11-28T22:58:00+05:30"
+    },
+    "codex": {
+      "status": "active",
+      "task": "Complete MyTravelExpert Visual Renaissance: cinematic editorial frontend transformation, incremental Git checkpoints, persistent progress log",
+      "branch": "agent/codex/visual-renaissance",
+      "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/codex-visual-renaissance",
+      "baseCommit": "e3f0c6cc2b0bf56e04ea20d10999c01b25cb545f",
+      "ownedFiles": [
+        "src",
+        "public",
+        "VISUAL-TRANSFORMATION-PROGRESS.md"
+      ],
+      "allowSharedDeps": false,
+      "pid": 52230,
+      "sessionNote": "Exclusive frontend owner for the Visual Renaissance. Native Codex session 01a2238f-a3ce-77c0-a510-079f3a10e5de; worktree codex-visual-renaissance on agent/codex/visual-renaissance.",
+      "updatedAt": "2026-11-28T19:28:07.371Z",
+      "nativeSessionId": "01a2238f-a3ce-77c0-a510-079f3a10e5de",
+      "nativeSessionFile": "/Users/agng/.codex/sessions/2026/11/29/rollout-2026-11-29T00-39-05-01a2238f-a3ce-77c0-a510-079f3a10e5de.jsonl",
+      "nativeSessionTitle": "Transform MyTravelExpert website",
+      "registeredBy": "opencode",
+      "registeredAt": "2026-11-28T19:28:07.371Z"
     }
+  },
+  "handoff": {
+    "id": "codex-visual-renaissance-2026-11-29",
+    "status": "active",
+    "codexAgentId": "codex",
+    "authorizedBy": "User explicit authorization (2026-11-29 session handoff)",
+    "executedBy": "opencode",
+    "executedAt": "2026-11-28T19:27:52.154Z",
+    "reason": "Antigravity quota exhausted; Codex CLI was blocked by an unregistered agent entry and overlapping frontend reservations.",
+    "nativeSessionId": "01a2238f-a3ce-77c0-a510-079f3a10e5de",
+    "nativeSessionFile": "/Users/agng/.codex/sessions/2026/11/29/rollout-2026-11-29T00-39-05-01a2238f-a3ce-77c0-a510-079f3a10e5de.jsonl",
+    "nativeSessionTitle": "Transform MyTravelExpert website",
+    "scope": [
+      "src",
+      "public",
+      "VISUAL-TRANSFORMATION-PROGRESS.md"
+    ],
+    "suspendedAgents": [
+      "antigravity-2",
+      "gemini-1",
+      "github-copilot"
+    ],
+    "preservation": {
+      "tag": "checkpoint/codex-handoff-2026-11-29",
+      "checkpointDir": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/coordination-checkpoints/2026-11-29-codex-handoff",
+      "copilotStash": "9d4f7e020c9fc0d3e82c30ca7bc704d3750e7c9f"
+    },
+    "policy": "Temporary exclusive frontend ownership for Codex. Suspended workers keep worktrees, branches, tasks and ownedFiles metadata; no release, no force, no discard, no push. Do not resume suspended visual workers until Codex integration or explicit user approval.",
+    "claimedAt": "2026-11-28T19:28:07.371Z",
+    "claimExitStatus": 0,
+    "worktree": "/Users/agng/Projects/MyTravelExpert-Primary-Cinematic/worktrees/codex-visual-renaissance",
+    "branch": "agent/codex/visual-renaissance"
   }
 }
