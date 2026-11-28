@@ -11,7 +11,8 @@ import {
   BookOpen,
   Compass,
   Globe as GlobeIcon,
-  Camera
+  Camera,
+  Mountain
 } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -41,6 +42,9 @@ const EasternHimalayasMap = React.lazy(() =>
 );
 const HimalayanGatewayGlobe = React.lazy(() =>
   import('../components/motionsites/HimalayanGatewayGlobe').then((m) => ({ default: m.HimalayanGatewayGlobe }))
+);
+const HimalayanRouteFlyover = React.lazy(() =>
+  import('../components/globe/HimalayanRouteFlyover').then((m) => ({ default: m.HimalayanRouteFlyover }))
 );
 
 const EMOTION_CHAPTERS = [
@@ -99,7 +103,7 @@ export const HomePage: React.FC = () => {
 
   const [activeMoodIdx, setActiveMoodIdx] = useState(0);
   const [mistSweeping, setMistSweeping] = useState(false);
-  const [interactiveMapTab, setInteractiveMapTab] = useState<'atlas' | 'globe'>('atlas');
+  const [interactiveMapTab, setInteractiveMapTab] = useState<'atlas' | 'globe' | 'flyover'>('atlas');
   const [atlasSectionVisible, setAtlasSectionVisible] = useState(false);
   const atlasSectionRef = useRef<HTMLElement | null>(null);
 
@@ -484,6 +488,19 @@ export const HomePage: React.FC = () => {
                 <GlobeIcon className="w-3.5 h-3.5" />
                 <span>3D Corridor Radar</span>
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAtlasSectionVisible(true);
+                  setInteractiveMapTab('flyover');
+                }}
+                className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer transition-colors ${
+                  interactiveMapTab === 'flyover' ? 'bg-[#C85A32] text-[#FAF8F3]' : 'text-[#F4F0E8]/75 hover:text-[#F4F0E8]'
+                }`}
+              >
+                <Mountain className="w-3.5 h-3.5" />
+                <span>3D Pass Flyover</span>
+              </button>
             </div>
           </div>
 
@@ -497,7 +514,13 @@ export const HomePage: React.FC = () => {
                   </div>
                 }
               >
-                {interactiveMapTab === 'atlas' ? <EasternHimalayasMap /> : <HimalayanGatewayGlobe />}
+                {interactiveMapTab === 'atlas' ? (
+                  <EasternHimalayasMap />
+                ) : interactiveMapTab === 'globe' ? (
+                  <HimalayanGatewayGlobe />
+                ) : (
+                  <HimalayanRouteFlyover />
+                )}
               </Suspense>
             ) : (
               <div className="h-[480px] flex flex-col items-center justify-center text-[#F4F0E8]/70 font-mono-tech text-xs gap-3">

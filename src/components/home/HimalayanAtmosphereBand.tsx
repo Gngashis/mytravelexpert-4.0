@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Mountain, Sparkles, Compass } from 'lucide-react';
 import { triggerTactileFeedback } from '../../utils/tactileFeedback';
+import { useGpuProfile, useInViewport } from '../../utils/gpuTier';
 
 interface AltitudeStratum {
   id: string;
@@ -13,6 +14,8 @@ interface AltitudeStratum {
   subtitle: string;
   atmosphere: string;
   glow: string;
+  particleColor: string;
+  particleMode: 'mist' | 'dawn' | 'incense' | 'snow';
   image: string;
   href: string;
   packageHref: string;
@@ -30,7 +33,9 @@ const STRATA: AltitudeStratum[] = [
     subtitle: 'Jaldapara · Gorumara · Murti Riverbank',
     atmosphere:
       'Dawn fog lifting over elephant grass, slow tea-river crossings, and private forest lodges two hours east of Bagdogra.',
-    glow: 'rgba(116, 168, 124, 0.22)',
+    glow: 'rgba(116, 168, 124, 0.24)',
+    particleColor: 'rgba(218, 236, 220, 0.42)',
+    particleMode: 'mist',
     image: '/images/himalayas/dooars.jpg',
     href: '/destinations/dooars-the-gateway-to-wildlife',
     packageHref: '/packages/dooars-tour-package-3n-4d',
@@ -46,7 +51,9 @@ const STRATA: AltitudeStratum[] = [
     subtitle: 'Tiger Hill · Batasia Loop · Kurseong · Mirik',
     atmosphere:
       'Golden alpenglow across Kanchenjunga before 5:30 AM, heritage estate verandas, and the UNESCO mountain railway winding through cedar mist.',
-    glow: 'rgba(184, 139, 74, 0.24)',
+    glow: 'rgba(212, 163, 89, 0.28)',
+    particleColor: 'rgba(233, 215, 183, 0.48)',
+    particleMode: 'dawn',
     image: '/images/himalayas/darjeeling_tea_garden_view.jpg',
     href: '/destinations/darjeeling-queen-of-the-himalayas',
     packageHref: '/packages/darjeeling-4n-5d',
@@ -62,7 +69,9 @@ const STRATA: AltitudeStratum[] = [
     subtitle: 'Paro Taktsang · Thimphu · Punakha · Dochula',
     atmosphere:
       'Overland crossings from Phuentsholing into tranquil cypress valleys, riverside fortresses, and seamless official SDF & entry permit preparation.',
-    glow: 'rgba(200, 90, 50, 0.22)',
+    glow: 'rgba(200, 90, 50, 0.24)',
+    particleColor: 'rgba(244, 224, 196, 0.42)',
+    particleMode: 'incense',
     image: '/images/himalayas/punakha.jpg',
     href: '/destinations/thimphu-paro-punakha',
     packageHref: '/packages/bhutan-phuentsholing-thimphu-paro-5n-6d',
@@ -78,7 +87,9 @@ const STRATA: AltitudeStratum[] = [
     subtitle: 'Gurudongmar · Yumthang · Lachung · Zuluk',
     atmosphere:
       'Where rhododendron valleys yield to wind-carved snowfields and mirror-still high-altitude lakes—executed with acclimatized pacing and Army/PAP permits.',
-    glow: 'rgba(164, 198, 214, 0.24)',
+    glow: 'rgba(164, 198, 214, 0.28)',
+    particleColor: 'rgba(244, 248, 252, 0.65)',
+    particleMode: 'snow',
     image: '/images/himalayas/lachen.jpg',
     href: '/destinations/gangtok-nathula-lachung-lachen-pelling-zuluk',
     packageHref: '/packages/gangtok-lachung-lachen',
@@ -87,15 +98,87 @@ const STRATA: AltitudeStratum[] = [
 ];
 
 /**
- * Wave 8A Homepage Visual Centerpiece: Four Altitudes, Four Worlds.
- * Interactive obsidian-to-alpenglow elevation strata showcase with kinetic depth.
+ * Experience B — Living Himalayan Atmosphere:
+ * Combines #041 Multi-Layer Parallax + #046 Volumetric Dawn God Rays +
+ * #013 Adaptive Environmental Particles + #074 Circular Aperture Match-Cut.
  */
 export const HimalayanAtmosphereBand: React.FC = () => {
   const [activeIdx, setActiveIdx] = useState(1);
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const gpu = useGpuProfile();
+  const inView = useInViewport(sectionRef, '200px 0px');
   const current = STRATA[activeIdx];
+
+  // #013 Adaptive environmental mist/dawn/snow particles (pauses offscreen & under reduced-motion)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || gpu.reducedMotion || !inView) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let rafId = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const count = Math.max(18, Math.round(52 * gpu.particleScale));
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.clientWidth,
+      y: Math.random() * canvas.clientHeight,
+      r: current.particleMode === 'snow' ? 1.1 + Math.random() * 2.1 : 1.0 + Math.random() * 2.6,
+      vx: current.particleMode === 'snow' ? -0.25 + Math.random() * 0.5 : 0.15 + Math.random() * 0.35,
+      vy: current.particleMode === 'snow' ? 0.35 + Math.random() * 0.75 : -0.18 - Math.random() * 0.28,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    const render = (now: number) => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = current.particleColor;
+
+      for (const p of particles) {
+        const sway = Math.sin(now * 0.0012 + p.phase) * 0.35;
+        p.x += p.vx + sway;
+        p.y += p.vy;
+        if (p.x > w + 10) p.x = -10;
+        if (p.x < -10) p.x = w + 10;
+        if (p.y > h + 10) p.y = -10;
+        if (p.y < -10) p.y = h + 10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(render);
+    };
+
+    rafId = requestAnimationFrame(render);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+    };
+  }, [current.particleColor, current.particleMode, gpu.particleScale, gpu.reducedMotion, inView]);
+
+  const handleStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (gpu.reducedMotion || gpu.isTouch) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setPointer({ x: nx, y: ny });
+  };
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Four Himalayan Altitude Strata"
       className="relative py-20 sm:py-28 bg-[#080C0E] text-[#FAF8F3] overflow-hidden border-y border-[#B88B4A]/22"
     >
@@ -185,24 +268,65 @@ export const HimalayanAtmosphereBand: React.FC = () => {
             })}
           </div>
 
-          {/* Right 7 cols: Full-Bleed Architectural Stratum Cinema Frame */}
-          <div className="lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[420px] sm:min-h-[490px] border border-[#B88B4A]/32 bg-[#0E1318] shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
+          {/* Right 7 cols: Full-Bleed Multi-Layer Parallax + Volumetric Dawn Rays + Mist Particles */}
+          <div
+            onMouseMove={handleStageMove}
+            onMouseLeave={() => setPointer({ x: 0, y: 0 })}
+            className="lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[420px] sm:min-h-[490px] border border-[#B88B4A]/32 bg-[#0E1318] shadow-[0_32px_90px_rgba(0,0,0,0.65)]"
+          >
+            {/* Layer 1 (#041 Parallax + #074 Circular Aperture Match-Cut) */}
             <img
               key={current.image}
               src={current.image}
               alt={`${current.title} — ${current.subtitle}`}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out scale-100"
+              className="absolute inset-0 w-full h-full object-cover mte-aperture-matchcut"
+              style={{
+                transform: gpu.reducedMotion
+                  ? 'scale(1.03)'
+                  : `scale(1.07) translate3d(${(-pointer.x * 12).toFixed(1)}px, ${(-pointer.y * 8).toFixed(1)}px, 0)`,
+                transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)'
+              }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080C0E]/95 via-[#080C0E]/32 to-[#080C0E]/25" />
+
+            {/* Layer 2 (#046 Volumetric Dawn God Rays + Atmospheric Mist) */}
+            <div aria-hidden="true" className="mte-dawn-rays" />
+            <div
+              aria-hidden="true"
+              className="mte-mist-layer"
+              style={{
+                transform: gpu.reducedMotion
+                  ? undefined
+                  : `translate3d(${(pointer.x * 8).toFixed(1)}px, ${(pointer.y * 5).toFixed(1)}px, 0)`
+              }}
+            />
+
+            {/* Layer 3 (#013 Adaptive Environmental Particles) */}
+            {!gpu.reducedMotion && (
+              <canvas
+                ref={canvasRef}
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full pointer-events-none opacity-85"
+              />
+            )}
+
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080C0E]/95 via-[#080C0E]/32 to-[#080C0E]/25 pointer-events-none" />
 
             {/* Subtle Architectural Reticle Corners */}
             <div aria-hidden="true" className="pointer-events-none absolute top-4 left-4 w-5 h-5 border-t border-l border-[#E9D7B7]/45" />
             <div aria-hidden="true" className="pointer-events-none absolute top-4 right-4 w-5 h-5 border-t border-r border-[#E9D7B7]/45" />
 
-            {/* Top Telemetry Bar */}
-            <div className="absolute top-5 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
+            {/* Layer 4: Floating Telemetry Bar (Inverse micro-parallax) */}
+            <div
+              className="absolute top-5 left-5 right-5 flex flex-wrap items-center justify-between gap-2"
+              style={{
+                transform: gpu.reducedMotion
+                  ? undefined
+                  : `translate3d(${(pointer.x * 4).toFixed(1)}px, ${(pointer.y * 3).toFixed(1)}px, 0)`,
+                transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)'
+              }}
+            >
               <span className="px-3.5 py-1.5 rounded-full bg-[#080C0E]/78 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E9D7B7]">
                 {current.altitudeLabel} · {current.zone}
               </span>

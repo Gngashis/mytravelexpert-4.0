@@ -12,6 +12,8 @@ import {
   Wind
 } from 'lucide-react';
 import { triggerTactileFeedback } from '../../utils/tactileFeedback';
+import { HimalayanWeatherPreview } from './HimalayanWeatherPreview';
+import { HimalayanNightSkyModal } from './HimalayanNightSkyModal';
 
 interface SeasonalAcclimatizationMatrixProps {
   destinationName: string;
@@ -29,6 +31,7 @@ export const SeasonalAcclimatizationMatrix: React.FC<SeasonalAcclimatizationMatr
   country
 }) => {
   const [activeTab, setActiveTab] = useState<'seasons' | 'acclimatization' | 'packing'>('seasons');
+  const [nightSkyOpen, setNightSkyOpen] = useState(false);
 
   const isHighAltitude =
     (altitude && (altitude.includes('5,') || altitude.includes('4,') || altitude.includes('3,'))) ||
@@ -100,9 +103,14 @@ export const SeasonalAcclimatizationMatrix: React.FC<SeasonalAcclimatizationMatr
         </div>
       </div>
 
-      {/* Tab 1: 12-Month Window Matrix */}
+      {/* Tab 1: 12-Month Window Matrix + #040 Weather Preview & #064 Night Sky */}
       {activeTab === 'seasons' && (
         <div className="space-y-6">
+          <HimalayanWeatherPreview
+            cityName={cityName}
+            showNightSkyOption={true}
+            onOpenNightSky={() => setNightSkyOpen(true)}
+          />
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
             {months.map((item) => {
               const isPeak = item.status === 'Peak';
@@ -275,6 +283,13 @@ export const SeasonalAcclimatizationMatrix: React.FC<SeasonalAcclimatizationMatr
           </div>
         </div>
       )}
+
+      <HimalayanNightSkyModal
+        isOpen={nightSkyOpen}
+        onClose={() => setNightSkyOpen(false)}
+        locationName={cityName}
+        altitude={altitude}
+      />
     </div>
   );
 };
