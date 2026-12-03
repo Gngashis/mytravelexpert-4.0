@@ -10,6 +10,10 @@ export const AdminPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
+  React.useEffect(() => {
+    document.title = 'Administrator Studio | MyTravelExpert';
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);

@@ -333,7 +333,7 @@ export const VisualEditorOverlay: React.FC = () => {
       )}
 
       {/* Top Studio Bar */}
-      <div className="fixed top-0 inset-x-0 z-[9995] bg-[#0E1318]/95 backdrop-blur-md border-b border-[#B88B4A]/40 text-[#F4F0E8] px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-xl">
+      <div className="fixed top-0 inset-x-0 h-12 z-[9995] bg-[#0E1318]/95 backdrop-blur-md border-b border-[#B88B4A]/40 text-[#F4F0E8] px-3 sm:px-5 flex flex-nowrap overflow-x-auto items-center justify-between gap-2 shadow-xl">
         <div className="flex items-center gap-2 sm:gap-3">
           <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#B88B4A] font-semibold">
             MTE Studio
