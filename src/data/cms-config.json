@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "theme": {
+    "bgPrimary": "",
+    "bgDark": "",
+    "accentGold": "",
+    "accentVermilion": "",
+    "textPrimary": "",
+    "textMuted": "",
+    "fontDisplay": "",
+    "fontBody": "",
+    "fontMono": "",
+    "baseFontSizePx": 0,
+    "sectionSpacingScale": 1,
+    "borderRadiusScale": 1
+  },
+  "effects": {
+    "animationsEnabled": true,
+    "animationSpeed": 1,
+    "parallaxIntensity": 1,
+    "revealEnabled": true,
+    "ambientCursorEnabled": true,
+    "elevationRibbonEnabled": true,
+    "tactileAudioDefault": false
+  },
+  "navigation": {
+    "ctaLabel": "",
+    "ctaPath": "",
+    "footerTagline": "",
+    "extraLinks": []
+  },
+  "homeSections": {
+    "order": [
+      "hero",
+      "emotion-chapters",
+      "region-feature",
+      "atlas-map",
+      "atmosphere-band",
+      "partner-stays",
+      "mountain-fleet",
+      "manifesto",
+      "concierge-invitation"
+    ],
+    "hidden": [],
+    "styles": {},
+    "customSections": []
+  },
+  "customPages": [],
+  "domOverrides": {}
+}

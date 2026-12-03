@@ -162,5 +162,32 @@ for (const [alias, target] of Object.entries(ROUTE_ALIASES)) {
   writeFileSync(join(dist, alias, 'index.html'), html);
 }
 
+// Prerender /admin (noindex) and any custom CMS pages
+const adminMeta: RouteMeta = {
+  title: 'Administrator Studio | MyTravelExpert',
+  description: 'Protected live website editor for MyTravelExpert.',
+  noindex: true
+};
+mkdirSync(join(dist, '/admin'), { recursive: true });
+writeFileSync(join(dist, '/admin', 'index.html'), render('/admin', adminMeta));
+
+try {
+  const cmsRaw = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/cms-config.json', import.meta.url)), 'utf8'));
+  if (Array.isArray(cmsRaw?.customPages)) {
+    for (const cp of cmsRaw.customPages) {
+      if (cp?.slug) {
+        const p = `/${String(cp.slug).replace(/^\/+|\/+$/g, '')}`;
+        mkdirSync(join(dist, p), { recursive: true });
+        writeFileSync(
+          join(dist, p, 'index.html'),
+          render(p, { title: `${cp.title || 'Page'} | MyTravelExpert`, description: cp.description || '' })
+        );
+      }
+    }
+  }
+} catch {
+  // ignore
+}
+
 writeFileSync(join(dist, '404.html'), render('/404', NOT_FOUND));
 console.log(`prerendered ${routes.length} canonical routes + hotel aliases + 404.html`);

@@ -28,7 +28,8 @@ function buildValidRouteSet(): Set<string> {
     '/about',
     '/contact',
     '/terms',
-    '/privacy'
+    '/privacy',
+    '/admin'
   ]);
 
   try {

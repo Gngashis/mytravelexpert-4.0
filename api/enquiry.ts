@@ -18,6 +18,7 @@ import {
   checkStorageHealth,
   EnquiryRecord
 } from './_lib/enquiryStore';
+import { validateEnquirySubmission } from '../src/data/schemas/enquiry';
 
 export interface EnquiryPayload {
   customerName: string;
@@ -36,6 +37,7 @@ export interface EnquiryPayload {
   honeypot?: string;
   website?: string;
   botField?: string;
+  idempotencyKey?: string;
 }
 
 export interface EnquiryResponse {
@@ -87,6 +89,8 @@ export default async function handler(req: any, res?: any) {
   }
 
   const method = (isWebStandard ? req.method : req.method || 'GET').toUpperCase();
+
+  if (method === 'OPTIONS') return sendJsonResponse(204, {});
 
   // GET: Health & Configuration Status Check
   if (method === 'GET') {
@@ -159,15 +163,16 @@ export default async function handler(req: any, res?: any) {
     });
   }
 
-  // 3. Anti-Bot Honeypot Defense
-  const honeypotVal = body.honeypot || body.website || body.botField;
-  if (honeypotVal && honeypotVal.trim().length > 0) {
+  // Shared runtime schema also safely handles non-object JSON and the UI's `honeypot` field.
+  const validation = validateEnquirySubmission(body);
+  if (!validation.ok) {
     return sendJsonResponse(400, {
       ok: false,
       serverAccepted: false,
-      error: 'Bot submission rejected by spam defense.'
+      error: validation.error
     });
   }
+  body = validation.value;
 
   // 4. Strict Field Validation
   const customerName = cleanInput(body.customerName || '', 100);
@@ -221,7 +226,9 @@ export default async function handler(req: any, res?: any) {
 
   // 6. Durable Server-side Transactional Storage
   try {
-    const saveResult = await saveEnquiryTransactional(sanitizedEnquiry);
+    const saveResult = await saveEnquiryTransactional(sanitizedEnquiry, {
+      idempotencyKey: body.idempotencyKey
+    });
 
     // Minimal privacy-safe operational logging (Zero PII leak in serverless logs)
     console.info(

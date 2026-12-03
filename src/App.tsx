@@ -10,8 +10,15 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HorizonSeal } from './components/brand/HorizonSeal';
 import { AmbientDesktopCursor } from './components/motion/AmbientDesktopCursor';
 import { RouteTransitionStage } from './components/motion/MonasteryMotion';
+import { CmsProvider, useCms } from './cms/CmsContext';
 
 import { HomePage } from './pages/HomePage';
+
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+const CustomCmsPage = lazy(() => import('./pages/CustomCmsPage').then((m) => ({ default: m.CustomCmsPage })));
+const VisualEditorOverlay = lazy(() =>
+  import('./cms/VisualEditorOverlay').then((m) => ({ default: m.VisualEditorOverlay }))
+);
 
 const UnderDevelopmentPage = lazy(() =>
   import('./pages/UnderDevelopmentPage').then((m) => ({ default: m.UnderDevelopmentPage }))
@@ -94,8 +101,48 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/under-development" element={<UnderDevelopmentPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="*" element={<CustomCmsPage />} />
       </Routes>
+    </div>
+  );
+};
+
+const VisualEditorLoader: React.FC = () => {
+  const { isAuthenticated } = useCms();
+  if (!isAuthenticated) return null;
+  return (
+    <Suspense fallback={null}>
+      <VisualEditorOverlay />
+    </Suspense>
+  );
+};
+
+const AppShell: React.FC = () => {
+  const { config } = useCms();
+  return (
+    <div className="mte-app min-h-screen flex flex-col bg-[#F4F0E8] text-[#162620] selection:bg-[#C85A32] selection:text-[#FAF8F3]">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#162620] focus:text-[#FAF8F3] focus:px-4 focus:py-2 focus:rounded-lg shadow-lg"
+      >
+        Skip to content
+      </a>
+      <AtlasNavbar />
+      <main id="main" className="flex-1 min-h-screen">
+        <ErrorBoundary>
+          <Suspense fallback={<Loading />}>
+            <RouteTransitionStage>
+              <AnimatedRoutes />
+            </RouteTransitionStage>
+          </Suspense>
+        </ErrorBoundary>
+      </main>
+      <MonolithFooter />
+      <QuickEnquiryModal />
+      <LiveChatWidget />
+      {config.effects.ambientCursorEnabled && <AmbientDesktopCursor />}
+      <VisualEditorLoader />
     </div>
   );
 };
@@ -120,30 +167,11 @@ export const App: React.FC = () => {
 
   return (
     <BrowserRouter>
-      <Seo />
-      <ScrollToTop />
-      <div className="mte-app min-h-screen flex flex-col bg-[#F4F0E8] text-[#162620] selection:bg-[#C85A32] selection:text-[#FAF8F3]">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#162620] focus:text-[#FAF8F3] focus:px-4 focus:py-2 focus:rounded-lg shadow-lg"
-        >
-          Skip to content
-        </a>
-        <AtlasNavbar />
-        <main id="main" className="flex-1 min-h-screen">
-          <ErrorBoundary>
-            <Suspense fallback={<Loading />}>
-              <RouteTransitionStage>
-                <AnimatedRoutes />
-              </RouteTransitionStage>
-            </Suspense>
-          </ErrorBoundary>
-        </main>
-        <MonolithFooter />
-        <QuickEnquiryModal />
-        <LiveChatWidget />
-        <AmbientDesktopCursor />
-      </div>
+      <CmsProvider>
+        <Seo />
+        <ScrollToTop />
+        <AppShell />
+      </CmsProvider>
     </BrowserRouter>
   );
 };

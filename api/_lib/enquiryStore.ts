@@ -11,9 +11,9 @@
  *    when remote PostgreSQL credentials are not provisioned.
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import {
   generateNotificationEmailHtml,
   generateNotificationEmailText
@@ -36,7 +36,8 @@ export interface EnquiryRecord {
   hotelTier?: string;
   pickupHub?: string;
   specialRequests?: string;
-  status: 'received' | 'notified' | 'processing';
+  /** `received` means persisted, not that a notification was delivered. */
+  status: 'received';
   createdAt: string;
   updatedAt: string;
 }
@@ -49,11 +50,13 @@ export interface NotificationOutboxRecord {
   subject: string;
   bodyText: string;
   bodyHtml?: string;
-  status: 'pending' | 'accepted' | 'delivered' | 'failed';
+  /** `accepted` means provider acceptance only; delivery requires a verified provider webhook. */
+  status: 'pending' | 'sending' | 'accepted' | 'delivered' | 'failed';
   attempts: number;
   maxAttempts: number;
   lastAttemptAt?: string;
   lastError?: string;
+  providerMessageId?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -93,40 +96,46 @@ export function setMockEmailFailure(shouldFail: boolean) {
 const DATA_DIR = resolve(process.cwd(), '.data');
 const JOURNAL_PATH = resolve(DATA_DIR, 'mte-enquiry-journal.json');
 
+let mutationQueue: Promise<void> = Promise.resolve();
+
+async function withMutationLock<T>(operation: () => Promise<T> | T): Promise<T> {
+  const previous = mutationQueue;
+  let release!: () => void;
+  mutationQueue = new Promise<void>((resolve) => { release = resolve; });
+  await previous;
+  try {
+    return await operation();
+  } finally {
+    release();
+  }
+}
+
 interface JournalData {
   enquiries: EnquiryRecord[];
   outbox: NotificationOutboxRecord[];
 }
 
 function loadJournal(): JournalData {
+  if (!existsSync(JOURNAL_PATH)) return { enquiries: [], outbox: [] };
   try {
-    if (!existsSync(DATA_DIR)) {
-      mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!existsSync(JOURNAL_PATH)) {
-      const initial: JournalData = { enquiries: [], outbox: [] };
-      writeFileSync(JOURNAL_PATH, JSON.stringify(initial, null, 2), 'utf-8');
-      return initial;
-    }
-    const raw = readFileSync(JOURNAL_PATH, 'utf-8');
-    return JSON.parse(raw);
-  } catch (err) {
-    console.error('[ENQUIRY_STORE] Journal load error, returning memory fallback', err);
-    return { enquiries: [], outbox: [] };
+    const parsed = JSON.parse(readFileSync(JOURNAL_PATH, 'utf-8')) as Partial<JournalData>;
+    if (!Array.isArray(parsed.enquiries) || !Array.isArray(parsed.outbox)) throw new Error('invalid-shape');
+    return { enquiries: parsed.enquiries, outbox: parsed.outbox };
+  } catch {
+    // Never hide a damaged ledger behind an empty in-memory fallback.
+    throw new Error('Local enquiry journal is unreadable; refusing to overwrite it.');
   }
 }
 
 function saveJournal(data: JournalData): void {
   try {
-    if (!existsSync(DATA_DIR)) {
-      mkdirSync(DATA_DIR, { recursive: true });
-    }
-    const tempPath = `${JOURNAL_PATH}.tmp.${Date.now()}`;
-    writeFileSync(tempPath, JSON.stringify(data, null, 2), 'utf-8');
-    writeFileSync(JOURNAL_PATH, JSON.stringify(data, null, 2), 'utf-8');
-  } catch (err) {
-    console.error('[ENQUIRY_STORE] Journal save error', err);
-    throw new Error('Durable file storage write failure');
+    if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+    const tempPath = `${JOURNAL_PATH}.tmp.${randomBytes(6).toString('hex')}`;
+    writeFileSync(tempPath, JSON.stringify(data, null, 2), { encoding: 'utf-8', mode: 0o600, flag: 'wx' });
+    chmodSync(tempPath, 0o600);
+    renameSync(tempPath, JOURNAL_PATH);
+  } catch {
+    throw new Error('Local enquiry journal write failed.');
   }
 }
 
@@ -137,8 +146,9 @@ export function computeIdempotencyKey(data: {
   destination?: string;
   travelDate?: string;
   enquiryType: string;
-}): string {
+}, explicitKey?: string): string {
   const normPhone = data.phone.replace(/\D/g, '');
+  if (explicitKey) return createHash('sha256').update(`${normPhone}|${explicitKey}`).digest('hex');
   const normName = data.customerName.trim().toLowerCase();
   const normItem = (data.itemTitle || data.destination || '').trim().toLowerCase();
   const normDate = (data.travelDate || '').trim().toLowerCase();
@@ -147,29 +157,26 @@ export function computeIdempotencyKey(data: {
 }
 
 export function checkStorageHealth(): StorageHealth {
-  const hasPgUrl = Boolean(process.env.DATABASE_URL || process.env.POSTGRES_URL);
-  const journal = loadJournal();
-
-  if (hasPgUrl) {
+  try {
+    const journal = loadJournal();
     return {
-      status: 'healthy',
-      provider: 'postgresql',
-      isLiveDurable: true,
-      message: 'Managed PostgreSQL connection string detected.',
+      status: 'unconfigured',
+      provider: 'file-journal',
+      isLiveDurable: false,
+      message: 'No PostgreSQL adapter is implemented. The private file journal is local/test-only; production writes are disabled.',
       totalEnquiriesCount: journal.enquiries.length,
       outboxPendingCount: journal.outbox.filter((o) => o.status === 'pending').length
     };
+  } catch {
+    return {
+      status: 'error',
+      provider: 'file-journal',
+      isLiveDurable: false,
+      message: 'The local enquiry journal is unavailable; no new enquiry will be acknowledged.',
+      totalEnquiriesCount: 0,
+      outboxPendingCount: 0
+    };
   }
-
-  return {
-    status: 'unconfigured',
-    provider: 'file-journal',
-    isLiveDurable: false,
-    message:
-      'Managed PostgreSQL credentials (DATABASE_URL / POSTGRES_URL) not provisioned. Active file journal durable storage operational for local preview & tests. Live deployment is BLOCKED PENDING CONFIGURATION.',
-    totalEnquiriesCount: journal.enquiries.length,
-    outboxPendingCount: journal.outbox.filter((o) => o.status === 'pending').length
-  };
 }
 
 /**
@@ -177,14 +184,16 @@ export function checkStorageHealth(): StorageHealth {
  */
 export async function saveEnquiryTransactional(
   input: Omit<EnquiryRecord, 'id' | 'idempotencyKey' | 'receivedAt' | 'status' | 'createdAt' | 'updatedAt'>,
-  options: { explicitId?: string; isTest?: boolean } = {}
+  options: { explicitId?: string; idempotencyKey?: string; isTest?: boolean } = {}
 ): Promise<SaveEnquiryResult> {
-  // Test failure simulation check
   if (mockStorageFailure) {
-    throw new Error('Database connection failed: mock simulated database error (ECONNREFUSED)');
+    throw new Error('Local enquiry journal is unavailable.');
   }
-
-  const idempotencyKey = computeIdempotencyKey(input);
+  if (!options.isTest && (process.env.VERCEL === '1' || process.env.NODE_ENV === 'production')) {
+    throw new Error('Production enquiry persistence is not configured; no enquiry was stored.');
+  }
+  return withMutationLock(async () => {
+  const idempotencyKey = computeIdempotencyKey(input, options.idempotencyKey);
   const now = new Date().toISOString();
   const journal = loadJournal();
 
@@ -205,7 +214,7 @@ export async function saveEnquiryTransactional(
 
   // 2. Generate Reference ID (MTE-YYMMDD-XXXX)
   const datePrefix = now.slice(2, 10).replace(/-/g, '');
-  const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+  const randomSuffix = randomBytes(4).toString('hex').toUpperCase();
   const referenceNumber = options.explicitId || `MTE-${datePrefix}-${randomSuffix}`;
 
   const newEnquiry: EnquiryRecord = {
@@ -220,8 +229,7 @@ export async function saveEnquiryTransactional(
 
   // 3. Prepare Email Outbox Job
   const outboxId = `OUT-${datePrefix}-${randomSuffix}`;
-  const subject = `[New Lead ${newEnquiry.id}] ${newEnquiry.itemTitle || newEnquiry.destination || 'Eastern Himalayas Enquiry'} — ${newEnquiry.customerName}`;
-  const bodyText = generateNotificationEmailText({
+  const templateData = {
     referenceNumber: newEnquiry.id,
     enquiryType: newEnquiry.enquiryType,
     customerName: newEnquiry.customerName,
@@ -237,31 +245,16 @@ export async function saveEnquiryTransactional(
     pickupHub: newEnquiry.pickupHub,
     specialRequests: newEnquiry.specialRequests,
     receivedAt: now
-  });
-  const bodyHtml = generateNotificationEmailHtml({
-    referenceNumber: newEnquiry.id,
-    enquiryType: newEnquiry.enquiryType,
-    customerName: newEnquiry.customerName,
-    phone: newEnquiry.phone,
-    email: newEnquiry.email,
-    itemTitle: newEnquiry.itemTitle,
-    destination: newEnquiry.destination,
-    travelDate: newEnquiry.travelDate,
-    duration: newEnquiry.duration,
-    adults: newEnquiry.adults,
-    children: newEnquiry.children,
-    hotelTier: newEnquiry.hotelTier,
-    pickupHub: newEnquiry.pickupHub,
-    specialRequests: newEnquiry.specialRequests,
-    receivedAt: now
-  });
+  };
+  const bodyText = generateNotificationEmailText(templateData);
+  const bodyHtml = generateNotificationEmailHtml(templateData);
 
   const outboxRecord: NotificationOutboxRecord = {
     id: outboxId,
     enquiryId: newEnquiry.id,
     channel: 'email',
     recipient: 'infomytravelexpert4306@gmail.com',
-    subject,
+    subject: `[New Lead ${newEnquiry.id}] ${newEnquiry.itemTitle || newEnquiry.destination || 'Eastern Himalayas Enquiry'} — ${newEnquiry.customerName}`.replace(/[\r\n]+/g, ' ').slice(0, 220),
     bodyText,
     bodyHtml,
     status: 'pending',
@@ -276,7 +269,7 @@ export async function saveEnquiryTransactional(
   journal.outbox.push(outboxRecord);
   saveJournal(journal);
 
-  // 5. Attempt Immediate Outbox Dispatch (with fallback)
+  // Dispatch after the durable ledger write: provider failure must not lose the enquiry.
   const dispatchRes = await dispatchOutboxJob(outboxRecord.id, { isTest: options.isTest });
   outboxRecord.status = dispatchRes.status;
   if (dispatchRes.error) outboxRecord.lastError = dispatchRes.error;
@@ -289,6 +282,7 @@ export async function saveEnquiryTransactional(
     enquiry: newEnquiry,
     outboxRecord
   };
+  });
 }
 
 /**

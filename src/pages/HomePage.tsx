@@ -36,6 +36,8 @@ import { HimalayanAscentChapter } from '../components/home/HimalayanAscentChapte
 import { CinematicReveal } from '../components/home/CinematicReveal';
 import { PartnerStaysLedger } from '../components/home/PartnerStaysLedger';
 import { MountainFleetShowcase } from '../components/home/MountainFleetShowcase';
+import { useCms } from '../cms/CmsContext';
+import { CustomSectionRenderer } from '../cms/CustomSectionRenderer';
 
 const EasternHimalayasMap = React.lazy(() =>
   import('../components/motionsites/EasternHimalayasMap').then((m) => ({ default: m.EasternHimalayasMap }))
@@ -775,6 +777,19 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+      <HomeCustomSections />
     </div>
+  );
+};
+
+const HomeCustomSections: React.FC = () => {
+  const { config } = useCms();
+  if (!config.homeSections.customSections.length) return null;
+  return (
+    <>
+      {config.homeSections.customSections.map((sec) => (
+        <CustomSectionRenderer key={sec.id} section={sec} />
+      ))}
+    </>
   );
 };
