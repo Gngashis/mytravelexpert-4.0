@@ -17,7 +17,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import {
   generateNotificationEmailHtml,
   generateNotificationEmailText
-} from './emailTemplate';
+} from './emailTemplate.js';
 
 export interface EnquiryRecord {
   id: string; // MTE-YYMMDD-XXXX

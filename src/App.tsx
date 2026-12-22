@@ -8,8 +8,6 @@ import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
 import { LiveChatWidget } from './components/LiveChatWidget';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HorizonSeal } from './components/brand/HorizonSeal';
-import { AmbientDesktopCursor } from './components/motion/AmbientDesktopCursor';
-import { RouteTransitionStage } from './components/motion/MonasteryMotion';
 import { CmsProvider, useCms } from './cms/CmsContext';
 
 import { HomePage } from './pages/HomePage';
@@ -55,22 +53,21 @@ const ScrollToTop: React.FC = () => {
 
 const Loading: React.FC = () => (
   <div
-    className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#F4F0E8] text-[#162620]"
+    className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#070A09] text-[#F8F7F4]"
     role="status"
     aria-label="Loading Himalayan Experience"
   >
-    <HorizonSeal size={48} variant="dark" animated />
-    <span className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#4E5A55]">
+    <HorizonSeal size={48} variant="brass" animated />
+    <span className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#E2B974]/85">
       Ascending to the Cloudline…
     </span>
   </div>
 );
 
-const AnimatedRoutes: React.FC = () => {
+const AppRoutes: React.FC = () => {
   const location = useLocation();
   return (
-    <div key={location.pathname} className="cc-route-enter">
-      <Routes location={location}>
+    <Routes location={location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/home-preview" element={<Navigate to="/" replace />} />
         <Route
@@ -104,7 +101,6 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<CustomCmsPage />} />
       </Routes>
-    </div>
   );
 };
 
@@ -119,9 +115,8 @@ const VisualEditorLoader: React.FC = () => {
 };
 
 const AppShell: React.FC = () => {
-  const { config } = useCms();
   return (
-    <div className="mte-app min-h-screen flex flex-col bg-[#F4F0E8] text-[#162620] selection:bg-[#C85A32] selection:text-[#FAF8F3]">
+    <div className="mte-app min-h-screen flex flex-col bg-[#070A09] text-[#F8F7F4] selection:bg-[#C85A32] selection:text-[#FAF8F3]">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#162620] focus:text-[#FAF8F3] focus:px-4 focus:py-2 focus:rounded-lg shadow-lg"
@@ -132,16 +127,13 @@ const AppShell: React.FC = () => {
       <main id="main" className="flex-1 min-h-screen">
         <ErrorBoundary>
           <Suspense fallback={<Loading />}>
-            <RouteTransitionStage>
-              <AnimatedRoutes />
-            </RouteTransitionStage>
+            <AppRoutes />
           </Suspense>
         </ErrorBoundary>
       </main>
       <MonolithFooter />
       <QuickEnquiryModal />
       <LiveChatWidget />
-      {config.effects.ambientCursorEnabled && <AmbientDesktopCursor />}
       <VisualEditorLoader />
     </div>
   );

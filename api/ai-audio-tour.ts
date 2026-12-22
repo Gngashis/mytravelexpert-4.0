@@ -13,7 +13,7 @@
  */
 
 import { GoogleGenAI } from '@google/genai';
-import { enforceSecurity } from './_lib/security';
+import { enforceSecurity } from './_lib/security.js';
 
 export interface AudioTourRequest {
   destination?: string;

@@ -6,8 +6,8 @@
  * transactional outbox with exponential backoff and maximum retry limits.
  */
 
-import { enforceSecurity } from './_lib/security';
-import { processPendingOutboxJobs } from './_lib/enquiryStore';
+import { enforceSecurity } from './_lib/security.js';
+import { processPendingOutboxJobs } from './_lib/enquiryStore.js';
 
 export default async function handler(req: any, res?: any) {
   const isWebStandard = typeof req.json === 'function' || typeof req.text === 'function';

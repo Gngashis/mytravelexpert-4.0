@@ -1,19 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import {
   X,
-  Calendar,
-  Users,
-  MapPin,
-  Phone,
-  User,
   MessageSquare,
   ShieldCheck,
-  CheckCircle2,
-  Sparkles,
-  Car,
-  Building2,
-  Compass,
-  ArrowRight,
   Copy,
   Check,
   Mail,
@@ -21,8 +10,7 @@ import {
   ExternalLink,
   AlertTriangle
 } from 'lucide-react';
-import { COMPANY_INFO, PACKAGES, DESTINATIONS, buildWhatsAppUrl, formatINR } from '../../data/businessData';
-import { saveSubmission } from '../../data/storage';
+import { COMPANY_INFO, PACKAGES, DESTINATIONS, buildWhatsAppUrl } from '../../data/businessData';
 import { submitEnquiry } from '../../services/enquiryService';
 import { lockBodyScroll } from '../../utils/scrollLock';
 
@@ -46,7 +34,6 @@ export function openQuickEnquiry(payload: QuickEnquiryPayload = {}) {
 export const QuickEnquiryModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [payload, setPayload] = useState<QuickEnquiryPayload>({});
-  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [draftId, setDraftId] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -56,8 +43,7 @@ export const QuickEnquiryModal: React.FC = () => {
   const [duration, setDuration] = useState('5 Days / 4 Nights');
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
-  const [hotelTier, setHotelTier] = useState<'Standard' | 'Deluxe Partner' | 'Premier Resort'>('Deluxe Partner');
-  const [pickupHub, setPickupHub] = useState<'Bagdogra Airport (IXB)' | 'NJP Railway Station' | 'Paro Airport (PBH)' | 'Siliguri'>('Bagdogra Airport (IXB)');
+  const [pickupHub, setPickupHub] = useState('Bagdogra Airport (IXB)');
 
   const [travellerName, setTravellerName] = useState('');
   const [travellerPhone, setTravellerPhone] = useState('');
@@ -66,6 +52,7 @@ export const QuickEnquiryModal: React.FC = () => {
   const [validationError, setValidationError] = useState('');
   const [submissionError, setSubmissionError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const modalRef = useRef<HTMLDivElement>(null);
@@ -90,26 +77,23 @@ export const QuickEnquiryModal: React.FC = () => {
         const found = PACKAGES.find(
           (p) => p.name.toLowerCase() === detail.title?.toLowerCase() || p.slug === detail.title
         );
-        if (found) setSelectedPackageSlug(found.slug);
+        setSelectedPackageSlug(found ? found.slug : '');
       } else {
         setSelectedPackageSlug('');
       }
       if (detail.notes) setSpecialRequests(detail.notes);
+      setValidationError('');
+      setSubmissionError('');
       setSubmitted(false);
-      setStep(1);
       setIsOpen(true);
     };
 
     window.addEventListener('mte:open-enquiry', handleOpen);
-    return () => {
-      window.removeEventListener('mte:open-enquiry', handleOpen);
-    };
+    return () => window.removeEventListener('mte:open-enquiry', handleOpen);
   }, []);
 
-  // Body scroll lock & focus trap & Escape key
   useEffect(() => {
     if (!isOpen) return;
-
     const unlockScroll = lockBodyScroll();
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -118,7 +102,6 @@ export const QuickEnquiryModal: React.FC = () => {
         closeModal();
         return;
       }
-
       if (e.key === 'Tab' && modalRef.current) {
         const focusable = modalRef.current.querySelectorAll<HTMLElement>(
           'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -126,7 +109,6 @@ export const QuickEnquiryModal: React.FC = () => {
         if (focusable.length === 0) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last.focus();
@@ -138,66 +120,67 @@ export const QuickEnquiryModal: React.FC = () => {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-
-    // Initial focus into modal
-    const focusTimer = setTimeout(() => {
-      if (modalRef.current) {
-        const firstInput = modalRef.current.querySelector<HTMLElement>('input, select, textarea, button');
-        firstInput?.focus();
-      }
+    const focusTimer = window.setTimeout(() => {
+      modalRef.current?.querySelector<HTMLElement>('input, select, textarea, button')?.focus();
     }, 40);
 
     return () => {
       unlockScroll();
       window.removeEventListener('keydown', handleKeyDown);
-      clearTimeout(focusTimer);
+      window.clearTimeout(focusTimer);
     };
-  }, [isOpen, step]);
+  }, [isOpen, submitted]);
 
   if (!isOpen) return null;
 
   const selectedPkg = PACKAGES.find((p) => p.slug === selectedPackageSlug);
 
-  const buildEnquirySummary = () => {
-    const lines = [
-      `Namaste MyTravelExpert Bagdogra Desk!`,
-      `I would like to request a confirmed Himalayan travel quote:`,
+  const buildEnquirySummary = () =>
+    [
+      'Namaste MyTravelExpert Desk!',
+      'I would like to request a travel quote:',
       payload.title ? `• Selected Item: ${payload.title}` : null,
       selectedPkg ? `• Tour Package: ${selectedPkg.name} (${selectedPkg.duration})` : null,
-      `• Region / Circuit: ${destination}`,
+      `• Destination / Region: ${destination}`,
       `• Duration: ${duration}`,
-      `• Preferred Travel Date: ${travelDate || 'Flexible / Upcoming Season'}`,
+      `• Preferred Travel Date: ${travelDate || 'Flexible'}`,
       `• Travellers: ${adults} Adults${children > 0 ? `, ${children} Children` : ''}`,
-      `• Preferred Stay Tier: ${hotelTier}`,
-      `• Arrival Pickup Hub: ${pickupHub}`,
+      `• Pickup Hub: ${pickupHub}`,
       travellerName ? `• Name: ${travellerName}` : null,
       travellerPhone ? `• Phone / WhatsApp: ${travellerPhone}` : null,
       travellerEmail ? `• Email: ${travellerEmail}` : null,
-      specialRequests ? `• Notes / Custom Requests: ${specialRequests}` : null,
-      `Please confirm permit requirements, hotel availability, and custom itinerary quotation.`
-    ].filter(Boolean);
-    return lines.join('\n');
-  };
+      specialRequests ? `• Notes: ${specialRequests}` : null
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-  const handleDispatchWhatsApp = (e: React.FormEvent) => {
+  const handleSubmitEnquiry = (e: React.FormEvent) => {
     e.preventDefault();
     const phoneDigits = travellerPhone.replace(/\D/g, '');
+    if (!travellerName.trim()) {
+      setValidationError('Please enter your name.');
+      return;
+    }
     if (phoneDigits.length < 10 || phoneDigits.length > 15) {
       setValidationError('Please enter a valid 10 to 15 digit mobile or WhatsApp number.');
       return;
     }
-    if (travellerEmail.trim() && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(travellerEmail.trim())) {
-      setValidationError('Please enter a valid email address (e.g., name@domain.com).');
+    if (
+      travellerEmail.trim() &&
+      !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(travellerEmail.trim())
+    ) {
+      setValidationError('Please enter a valid email address (e.g. name@domain.com).');
       return;
     }
+
     setValidationError('');
     setSubmissionError('');
     setIsSubmitting(true);
 
     submitEnquiry({
-      customerName: travellerName || 'Himalayan Traveller',
-      phone: travellerPhone,
-      email: travellerEmail,
+      customerName: travellerName.trim(),
+      phone: travellerPhone.trim(),
+      email: travellerEmail.trim(),
       enquiryType: payload.type === 'taxi' ? 'taxi' : payload.type === 'hotel' ? 'hotel' : 'package',
       itemTitle: payload.title || destination,
       destination,
@@ -205,32 +188,35 @@ export const QuickEnquiryModal: React.FC = () => {
       travelDate: travelDate || 'Flexible',
       adults,
       children,
-      hotelTier,
       pickupHub,
       specialRequests
-    }).then((res) => {
-      setIsSubmitting(false);
-      if (res.ok && res.serverAccepted) {
-        setDraftId(res.leadId);
-        setSubmitted(true);
-        setStep(3);
-        try {
-          window.open(res.whatsappUrl, '_blank', 'noopener,noreferrer');
-        } catch {
-          // Popup blocked or not supported; user is on Step 3 with direct links & copy
+    })
+      .then((res) => {
+        setIsSubmitting(false);
+        if (res.ok && res.serverAccepted) {
+          setDraftId(res.leadId);
+          setWhatsappUrl(res.whatsappUrl || buildWhatsAppUrl(buildEnquirySummary()));
+          setSubmitted(true);
+          try {
+            window.open(res.whatsappUrl || buildWhatsAppUrl(buildEnquirySummary()), '_blank', 'noopener,noreferrer');
+          } catch {
+            // Popup blocked; confirmation screen provides direct WhatsApp button
+          }
+        } else {
+          setSubmissionError(
+            res.error || 'Could not confirm enquiry with desk server. Please retry or use WhatsApp directly.'
+          );
         }
-      } else {
-        setSubmissionError(res.error || 'Server registration could not be confirmed. Please retry or connect with our desk directly.');
-      }
-    }).catch((err) => {
-      setIsSubmitting(false);
-      setSubmissionError('Network error connecting to booking server. Please retry or contact our Bagdogra desk directly.');
-    });
+      })
+      .catch(() => {
+        setIsSubmitting(false);
+        setSubmissionError('Network error connecting to booking server. Please retry or contact us via WhatsApp.');
+      });
   };
 
   return (
     <div
-      className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-6 bg-[#0B2621]/80 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-[#070A09]/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-enquiry-title"
@@ -241,554 +227,285 @@ export const QuickEnquiryModal: React.FC = () => {
     >
       <div
         ref={modalRef}
-        className="mte-spatial-glass-light relative w-full max-w-2xl rounded-3xl text-[#162620] border-2 border-[#B88B4A]/35 shadow-[0_32px_90px_rgba(7,28,24,0.65)] overflow-hidden max-h-[92vh] flex flex-col"
+        className="relative w-full max-w-xl rounded-3xl bg-[#FAF8F3] text-[#162620] border border-[#162620]/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
       >
-        {/* Top Cloudline & Cedar header */}
-        <div className="bg-[#162620] text-[#F4F0E8] px-5 sm:px-7 py-5 flex items-start justify-between gap-4 border-b border-[#B88B4A]/35">
+        {/* Header */}
+        <div className="bg-[#162620] text-[#FAF8F3] px-5 sm:px-6 py-4 flex items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E1318]/65 border border-[#B88B4A]/35 text-[#B88B4A] font-mono-tech text-[10px] uppercase tracking-[0.2em] mb-2">
-              <Sparkles className="w-3.5 h-3.5" /> Bagdogra (IXB) Mountain Desk · Bespoke Quotation
-            </div>
-            <h2 id="quick-enquiry-title" className="font-serif-display text-2xl sm:text-3xl font-light leading-tight text-[#F4F0E8]">
-              {payload.title ? `Enquire: ${payload.title}` : 'Plan Your Himalayan Journey'}
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E9D7B7] mb-1">
+              <ShieldCheck className="w-3.5 h-3.5" /> Bagdogra Operations Desk · Custom Trip Quote
+            </span>
+            <h2 id="quick-enquiry-title" className="font-serif-display text-2xl sm:text-3xl font-light text-white leading-tight">
+              {payload.title ? `Enquire: ${payload.title}` : 'Plan Your Trip'}
             </h2>
-            <p id="quick-enquiry-desc" className="text-xs sm:text-sm text-[#F4F0E8]/80 mt-1">
-              {payload.subtitle || 'Customise dates, travellers, and pickup hub — prepared for direct Bagdogra desk confirmation.'}
+            <p id="quick-enquiry-desc" className="text-xs sm:text-sm text-[#FAF8F3]/80 mt-0.5">
+              {payload.subtitle || 'Share your travel details and get a clear written quote on WhatsApp or email.'}
             </p>
           </div>
           <button
             type="button"
             onClick={closeModal}
-            aria-label="Close booking modal"
-            className="w-11 h-11 rounded-full bg-[#F4F0E8]/10 hover:bg-[#F4F0E8]/20 border border-[#F4F0E8]/15 flex items-center justify-center text-[#F4F0E8] transition shrink-0 cursor-pointer"
+            aria-label="Close enquiry modal"
+            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Selected context banner if opened from a specific card */}
-        {payload.title && (
-          <div className="bg-[#F4F0E8] border-b border-[#B88B4A]/25 px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#162620]">
-              {payload.type === 'taxi' ? (
-                <Car className="w-4 h-4 text-[#C85A32]" />
-              ) : payload.type === 'hotel' ? (
-                <Building2 className="w-4 h-4 text-[#C85A32]" />
-              ) : (
-                <Compass className="w-4 h-4 text-[#C85A32]" />
-              )}
-              <span className="font-semibold">{payload.title}</span>
-            </div>
-            {payload.priceLabel && (
-              <span className="px-3 py-1 rounded-full bg-[#C85A32] text-[#F4F0E8] font-mono-tech text-xs font-semibold">
-                {payload.priceLabel}
-              </span>
-            )}
-          </div>
-        )}
-
-        {/* Step Indicator */}
-        <div className="px-5 sm:px-7 pt-4 pb-2 flex items-center justify-between border-b border-[#162620]/10 bg-[#FAF8F3]">
-          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
-                step === 1
-                  ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
-                  : 'bg-[#F4F0E8] text-[#162620] hover:bg-[#162620]/10'
-              }`}
-            >
-              <span className="w-5 h-5 rounded-full bg-[#F4F0E8]/20 flex items-center justify-center font-mono-tech text-xs font-bold">1</span>
-              Trip Parameters
-            </button>
-            <button
-              type="button"
-              onClick={() => setStep(2)}
-              className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
-                step === 2
-                  ? 'bg-[#C85A32] text-[#F4F0E8] shadow-sm'
-                  : 'bg-[#F4F0E8] text-[#162620] hover:bg-[#C85A32]/10'
-              }`}
-            >
-              <span className="w-5 h-5 rounded-full bg-[#F4F0E8]/20 flex items-center justify-center font-mono-tech text-xs font-bold">2</span>
-              Traveller Details
-            </button>
-            {submitted && (
-              <button
-                type="button"
-                onClick={() => setStep(3)}
-                className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${
-                  step === 3
-                    ? 'bg-[#162620] text-[#F4F0E8] shadow-sm'
-                    : 'bg-[#F4F0E8] text-[#162620] hover:bg-[#162620]/10'
-                }`}
-              >
-                <span className="w-5 h-5 rounded-full bg-[#C85A32] text-[#F4F0E8] flex items-center justify-center font-mono-tech text-xs font-bold">3</span>
-                Dispatch &amp; Confirm
-              </button>
-            )}
-          </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono-tech text-[#B88B4A] font-bold">
-            <ShieldCheck className="w-4 h-4 text-[#B88B4A]" /> Zero Hidden Markups
-          </span>
-        </div>
-
-        {/* Form Body */}
-        <form onSubmit={handleDispatchWhatsApp} className="p-5 sm:p-7 overflow-y-auto space-y-5 flex-1">
-          {step === 1 ? (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="quick-modal-dest" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Destination / Circuit
-                  </label>
-                  <div className="relative">
-                    <MapPin className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <select
-                      id="quick-modal-dest"
-                      aria-label="Destination or Circuit"
-                      value={destination}
-                      onChange={(e) => setDestination(e.target.value)}
-                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620] focus:outline-none focus:border-[#C85A32]"
-                    >
-                      <option value="Sikkim & Darjeeling">Sikkim & Darjeeling Grand Circuit</option>
-                      <option value="North Sikkim (Lachung & Lachen)">North Sikkim (Lachung, Yumthang & Gurudongmar)</option>
-                      <option value="Bhutan (Phuentsholing, Thimphu & Paro)">Bhutan Overland / Paro Kingdom</option>
-                      <option value="Darjeeling, Kalimpong & Kurseong">Darjeeling, Kalimpong, Kurseong & Mirik</option>
-                      <option value="Zuluk & Old Silk Route">Zuluk & Old Silk Route (East Sikkim)</option>
-                      <option value="Dooars Wildlife (Gorumara & Jaldapara)">Dooars Wildlife Safari Circuit</option>
-                      {DESTINATIONS.map((d) => (
-                        <option key={d.slug} value={d.name}>
-                          {d.name} ({d.city})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+        {/* Body */}
+        <form onSubmit={handleSubmitEnquiry} className="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+          {submitted ? (
+            <div className="space-y-4 py-1">
+              <div className="p-4 rounded-2xl bg-white border border-[#B88B4A]/40 space-y-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#15803D]">
+                  Enquiry Logged · Reference #{draftId || 'READY'}
                 </div>
-
-                <div>
-                  <label htmlFor="quick-modal-pkg" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Pin to a Published Package – optional
-                  </label>
-                  <select
-                    id="quick-modal-pkg"
-                    aria-label="Pin to a Published Package"
-                    value={selectedPackageSlug}
-                    onChange={(e) => setSelectedPackageSlug(e.target.value)}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620] focus:outline-none focus:border-[#C85A32]"
-                  >
-                    <option value="">Custom / Tailor-Made Itinerary</option>
-                    {PACKAGES.map((p) => (
-                      <option key={p.slug} value={p.slug}>
-                        {p.name} ({p.duration})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label htmlFor="quick-modal-date" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Preferred Travel Date
-                  </label>
-                  <div className="relative">
-                    <Calendar className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="date"
-                      id="quick-modal-date"
-                      aria-label="Preferred Travel Date"
-                      value={travelDate}
-                      onChange={(e) => setTravelDate(e.target.value)}
-                      className="w-full min-h-[46px] pl-10 pr-3 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="quick-modal-duration" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Duration
-                  </label>
-                  <select
-                    id="quick-modal-duration"
-                    aria-label="Duration"
-                    value={duration}
-                    onChange={(e) => setDuration(e.target.value)}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620]"
-                  >
-                    <option value="3 Days / 2 Nights">3 Days / 2 Nights</option>
-                    <option value="4 Days / 3 Nights">4 Days / 3 Nights</option>
-                    <option value="5 Days / 4 Nights">5 Days / 4 Nights</option>
-                    <option value="6 Days / 5 Nights">6 Days / 5 Nights</option>
-                    <option value="7 Days / 6 Nights">7 Days / 6 Nights</option>
-                    <option value="8+ Days Custom Expedition">8+ Days Custom</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="quick-modal-hub" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Arrival Gateway Hub
-                  </label>
-                  <select
-                    id="quick-modal-hub"
-                    aria-label="Arrival Gateway Hub"
-                    value={pickupHub}
-                    onChange={(e) => setPickupHub(e.target.value as any)}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620]"
-                  >
-                    <option value="Bagdogra Airport (IXB)">Bagdogra Airport (IXB)</option>
-                    <option value="NJP Railway Station">NJP Railway Station</option>
-                    <option value="Paro Airport (PBH)">Paro Airport (PBH)</option>
-                    <option value="Siliguri">Siliguri Town</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Adults (12+ yrs)
-                  </label>
-                  <div className="flex items-center justify-between rounded-xl bg-white border border-[#B88B4A]/30 px-2 py-1 min-h-[46px]">
-                    <button
-                      type="button"
-                      onClick={() => setAdults(Math.max(1, adults - 1))}
-                      className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#162620]/15 text-[#162620] font-bold cursor-pointer"
-                    >
-                      -
-                    </button>
-                    <span className="font-mono-tech text-base font-bold text-[#162620] flex items-center gap-1.5">
-                      <Users className="w-4 h-4 text-[#C85A32]" /> {adults}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setAdults(Math.min(24, adults + 1))}
-                      className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#162620]/15 text-[#162620] font-bold cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Children
-                  </label>
-                  <div className="flex items-center justify-between rounded-xl bg-white border border-[#B88B4A]/30 px-2 py-1 min-h-[46px]">
-                    <button
-                      type="button"
-                      onClick={() => setChildren(Math.max(0, children - 1))}
-                      className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#162620]/15 text-[#162620] font-bold cursor-pointer"
-                    >
-                      -
-                    </button>
-                    <span className="font-mono-tech text-base font-bold text-[#162620]">{children}</span>
-                    <button
-                      type="button"
-                      onClick={() => setChildren(Math.min(12, children + 1))}
-                      className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#162620]/15 text-[#162620] font-bold cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="quick-modal-stay" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Stay Category
-                  </label>
-                  <select
-                    id="quick-modal-stay"
-                    aria-label="Stay Category"
-                    value={hotelTier}
-                    onChange={(e) => setHotelTier(e.target.value as any)}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base font-medium text-[#162620]"
-                  >
-                    <option value="Standard">Standard Mountain Stay</option>
-                    <option value="Deluxe Partner">Deluxe Partner Hotel</option>
-                    <option value="Premier Resort">Premier Resort / Heritage</option>
-                  </select>
-                </div>
-              </div>
-
-              {selectedPkg && (
-                <div className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#B88B4A]/30 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="text-xs font-mono-tech uppercase tracking-wider text-[#162620] font-semibold">
-                      Selected Circuit ({adults} Adults{children > 0 ? `, ${children} Children` : ''})
-                    </div>
-                    <div className="text-base sm:text-lg font-bold text-[#162620]">
-                      {selectedPkg.name}
-                    </div>
-                  </div>
-                  <span className="text-xs sm:text-sm font-mono-tech px-3 py-1 rounded-full bg-[#162620]/10 text-[#162620] font-bold">
-                    {selectedPkg.duration}
-                  </span>
-                </div>
-              )}
-
-              <div className="flex items-center justify-between pt-2">
-                <a
-                  href={`tel:${COMPANY_INFO.phone_primary}`}
-                  className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#162620] hover:text-[#C85A32]"
-                >
-                  <Phone className="w-4 h-4" /> Call Desk: {COMPANY_INFO.phone_display}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  className="btn-himalayan-coral px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold"
-                >
-                  Continue to Traveller Details <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </>
-          ) : step === 2 ? (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="quick-modal-name" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    Your Full Name *
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="text"
-                      id="quick-modal-name"
-                      aria-label="Your Full Name"
-                      required
-                      placeholder="e.g. Aarav Sen"
-                      value={travellerName}
-                      onChange={(e) => setTravellerName(e.target.value)}
-                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="quick-modal-phone" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                    WhatsApp / Mobile Number *
-                  </label>
-                  <div className="relative">
-                    <Phone className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="tel"
-                      id="quick-modal-phone"
-                      aria-label="WhatsApp or Mobile Number"
-                      required
-                      pattern="^[+]?[0-9\s\-()]{10,18}$"
-                      title="Enter a 10 to 15 digit phone number"
-                      placeholder="+91 98XXXXXXXX"
-                      value={travellerPhone}
-                      onChange={(e) => {
-                        setTravellerPhone(e.target.value);
-                        if (validationError) setValidationError('');
-                      }}
-                      className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="quick-modal-email" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                  Email Address (Optional — for PDF Itinerary Quote)
-                </label>
-                <input
-                  type="email"
-                  id="quick-modal-email"
-                  aria-label="Email Address"
-                  pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
-                  title="Enter a valid email address (e.g. name@domain.com)"
-                  placeholder="you@example.com"
-                  value={travellerEmail}
-                  onChange={(e) => {
-                    setTravellerEmail(e.target.value);
-                    if (validationError) setValidationError('');
-                  }}
-                  className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
-                />
-              </div>
-
-              {validationError && (
-                <div role="alert" className="p-3.5 rounded-xl bg-[#FFF3EE] border border-[#C85A32] text-sm font-medium text-[#162620]">
-                  {validationError}
-                </div>
-              )}
-
-              <div>
-                <label htmlFor="quick-modal-notes" className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#162620] mb-1.5">
-                  Special Requests / Permit or Room Notes
-                </label>
-                <div className="relative">
-                  <MessageSquare className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-3.5 pointer-events-none" />
-                  <textarea
-                    rows={3}
-                    id="quick-modal-notes"
-                    aria-label="Special Requests or Permit Notes"
-                    placeholder="Mention Nathula / Gurudongmar permit needs, child ages, senior citizen preferences, or specific vehicle requests..."
-                    value={specialRequests}
-                    onChange={(e) => setSpecialRequests(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#B88B4A]/30 text-sm sm:text-base text-[#162620]"
-                  />
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#C85A32]/40 text-xs sm:text-sm text-[#162620] leading-relaxed">
-                <strong>Transparent Booking Process:</strong> Submitting formats your itinerary request for direct confirmation with our Bagdogra operations desk via WhatsApp (<span className="font-mono-tech font-semibold">{COMPANY_INFO.phone_display}</span>), direct call, or email. Per Terms &amp; Conditions §1–2, bookings are confirmed upon deposit/payment after permit &amp; room verification; applicable GST is added to final invoicing.
-              </div>
-
-              {submissionError && (
-                <div className="p-4 rounded-2xl bg-[#FFF1F0] border-2 border-[#D9383A] text-[#14211D] space-y-2 animate-fadeIn" role="alert">
-                  <div className="flex items-center gap-2 text-[#D9383A] font-mono-tech text-xs uppercase font-bold">
-                    <AlertTriangle className="w-4 h-4" />
-                    Enquiry Registration Incomplete
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#14211D] leading-relaxed">
-                    {submissionError}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="px-4 py-2 rounded-full bg-[#D9383A] text-white font-mono-tech text-xs uppercase tracking-wider font-bold hover:brightness-110 cursor-pointer disabled:opacity-50"
-                    >
-                      {isSubmitting ? 'Retrying...' : 'Retry Registration'}
-                    </button>
-                    <a
-                      href={buildWhatsAppUrl(buildEnquirySummary())}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-full bg-[#162620] text-white font-mono-tech text-xs uppercase tracking-wider font-bold hover:brightness-110 cursor-pointer inline-flex items-center gap-1.5"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      Connect via WhatsApp ({COMPANY_INFO.phone_display})
-                    </a>
-                  </div>
-                </div>
-              )}
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#162620]/20 text-xs sm:text-sm font-semibold text-[#162620] hover:bg-[#F4F0E8] cursor-pointer"
-                >
-                  ← Back to Trip Parameters
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="cc-btn-vermilion mte-clay-primary mte-clay-vermilion px-6 py-3 text-sm sm:text-base uppercase tracking-wider cursor-pointer font-bold disabled:opacity-50"
-                >
-                  {isSubmitting ? 'Registering with Bagdogra Desk...' : 'Stage & Dispatch Request'} <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </>
-          ) : (
-            <div className="space-y-5 py-2">
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#F4F0E8] border border-[#B88B4A]/30 space-y-2.5">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="px-3 py-1 rounded-full bg-[#162620] text-[#B88B4A] font-mono-tech text-xs font-bold">
-                    Bagdogra Ledger Ref: #{draftId || 'READY'}
-                  </span>
-                  <span className="font-mono-tech text-xs text-[#B88B4A] font-semibold">
-                    Bagdogra Travel Desk · Verified
-                  </span>
-                </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl text-[#162620]">
-                  Enquiry received — Reference #{draftId || 'READY'}
-                </h3>
-                <p className="text-sm sm:text-base text-[#162620] leading-relaxed">
-                  Your enquiry has been durably recorded in our Bagdogra operations ledger (Ref: <strong>#{draftId}</strong>). Our trip coordinator will review hotel room allocations, vehicle permits, and seasonal logistics, then connect directly with you.
+                <p className="text-sm text-[#4E5A55] leading-relaxed">
+                  Thank you, <strong className="text-[#162620]">{travellerName}</strong>. Our local team has received your enquiry and will respond promptly.
                 </p>
               </div>
 
-              {/* Formatted Summary Box */}
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#162620] font-bold">
-                    Compiled Itinerary Summary
-                  </span>
-                  <span className="text-xs text-[#B88B4A] font-mono-tech font-semibold">
-                    Ready to send or copy
-                  </span>
-                </div>
-                <div className="p-4 rounded-xl bg-[#162620] text-[#F4F0E8] font-mono-tech text-xs sm:text-sm leading-relaxed max-h-44 overflow-y-auto whitespace-pre-wrap select-all border border-[#B88B4A]/40 shadow-inner">
-                  {buildEnquirySummary()}
-                </div>
+              <div className="p-3.5 rounded-xl bg-[#162620] text-[#F4F0E8] text-xs font-mono-tech leading-relaxed max-h-40 overflow-y-auto whitespace-pre-wrap select-all">
+                {buildEnquirySummary()}
               </div>
 
-              {/* Delivery Actions */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <a
-                  href={buildWhatsAppUrl(buildEnquirySummary())}
+                  href={whatsappUrl || buildWhatsAppUrl(buildEnquirySummary())}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cc-btn-vermilion mte-clay-primary mte-clay-vermilion min-h-[48px] px-5 py-3 text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer font-bold"
+                  className="min-h-[46px] px-5 py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold flex items-center justify-center gap-2 transition"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Continue on WhatsApp</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
-
                 <button
                   type="button"
                   onClick={() => {
                     navigator.clipboard.writeText(buildEnquirySummary());
                     setCopied(true);
-                    setTimeout(() => setCopied(false), 3000);
+                    setTimeout(() => setCopied(false), 2500);
                   }}
-                  className="min-h-[48px] px-5 py-3 rounded-full bg-[#F4F0E8] border-2 border-[#162620]/20 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="min-h-[46px] px-4 py-2.5 rounded-full bg-white border border-[#162620]/20 text-sm font-semibold text-[#162620] flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="w-4 h-4 text-[#B88B4A]" />
-                      <span className="text-[#B88B4A]">Copied to Clipboard!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4 text-[#C85A32]" />
-                      <span>Copy Text to Clipboard</span>
-                    </>
-                  )}
+                  {copied ? <Check className="w-4 h-4 text-[#15803D]" /> : <Copy className="w-4 h-4 text-[#C85A32]" />}
+                  <span>{copied ? 'Copied!' : 'Copy Details'}</span>
                 </button>
-
-                <a
-                  href={`tel:${COMPANY_INFO.phone}`}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FAF8F3] border border-[#162620]/20 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
-                >
-                  <PhoneCall className="w-4 h-4 text-[#B88B4A]" />
-                  <span>Call Desk: {COMPANY_INFO.phone_display}</span>
-                </a>
-
-                <a
-                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Himalayan Tour Enquiry - ' + destination)}&body=${encodeURIComponent(buildEnquirySummary())}`}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FAF8F3] border border-[#162620]/20 hover:border-[#B88B4A] text-[#162620] font-mono-tech text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
-                >
-                  <Mail className="w-4 h-4 text-[#C85A32]" />
-                  <span>Email Dispatch Desk</span>
-                </a>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#162620]/10">
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  className="text-xs text-[#0F2922]/70 hover:text-[#0F2922] underline cursor-pointer"
-                >
-                  ← Edit Traveller Details
-                </button>
+              <div className="flex items-center justify-between pt-2 border-t border-[#162620]/10 text-xs">
+                <div className="flex items-center gap-4">
+                  <a href={`tel:${COMPANY_INFO.phone_primary}`} className="inline-flex items-center gap-1 font-medium text-[#162620] hover:text-[#C85A32]">
+                    <PhoneCall className="w-3.5 h-3.5" /> {COMPANY_INFO.phone_display}
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Travel Enquiry - ' + destination)}&body=${encodeURIComponent(buildEnquirySummary())}`}
+                    className="inline-flex items-center gap-1 font-medium text-[#162620] hover:text-[#C85A32]"
+                  >
+                    <Mail className="w-3.5 h-3.5" /> Email
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="min-h-[44px] px-6 py-2 rounded-full bg-[#0F2922] text-[#FBF9F4] text-xs font-semibold hover:bg-[#0F2922]/90 cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#162620] text-white font-semibold cursor-pointer"
                 >
-                  Done / Close
+                  Done
                 </button>
               </div>
             </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label htmlFor="quick-modal-name" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    Your Full Name *
+                  </label>
+                  <input
+                    id="quick-modal-name"
+                    type="text"
+                    required
+                    placeholder="e.g. Aarav Sen"
+                    value={travellerName}
+                    onChange={(e) => setTravellerName(e.target.value)}
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="quick-modal-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    WhatsApp / Phone Number *
+                  </label>
+                  <input
+                    id="quick-modal-phone"
+                    type="tel"
+                    required
+                    placeholder="+91 98XXXXXXXX"
+                    value={travellerPhone}
+                    onChange={(e) => {
+                      setTravellerPhone(e.target.value);
+                      if (validationError) setValidationError('');
+                    }}
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label htmlFor="quick-modal-dest" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    Destination / Region
+                  </label>
+                  <select
+                    id="quick-modal-dest"
+                    value={destination}
+                    onChange={(e) => setDestination(e.target.value)}
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                  >
+                    <option value="Sikkim & Darjeeling">Sikkim &amp; Darjeeling</option>
+                    <option value="North Sikkim (Lachung & Lachen)">North Sikkim (Lachung &amp; Lachen)</option>
+                    <option value="Bhutan (Phuentsholing, Thimphu & Paro)">Bhutan Cultural Tour</option>
+                    <option value="Meghalaya - The Abode of Clouds">Meghalaya (Shillong &amp; Cherrapunji)</option>
+                    {DESTINATIONS.map((d) => (
+                      <option key={d.slug} value={d.name}>
+                        {d.name.split(' - ')[0]} ({d.state_region})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="quick-modal-email" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    Email (Optional)
+                  </label>
+                  <input
+                    id="quick-modal-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={travellerEmail}
+                    onChange={(e) => {
+                      setTravellerEmail(e.target.value);
+                      if (validationError) setValidationError('');
+                    }}
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="col-span-2 sm:col-span-1">
+                  <label htmlFor="quick-modal-date" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    Travel Date
+                  </label>
+                  <input
+                    id="quick-modal-date"
+                    type="date"
+                    value={travelDate}
+                    onChange={(e) => setTravelDate(e.target.value)}
+                    className="w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620]"
+                  />
+                </div>
+                <div className="col-span-2 sm:col-span-1">
+                  <label htmlFor="quick-modal-duration" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    Duration
+                  </label>
+                  <select
+                    id="quick-modal-duration"
+                    value={duration}
+                    onChange={(e) => setDuration(e.target.value)}
+                    className="w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620]"
+                  >
+                    <option value="3 Days / 2 Nights">2N / 3D</option>
+                    <option value="4 Days / 3 Nights">3N / 4D</option>
+                    <option value="5 Days / 4 Nights">4N / 5D</option>
+                    <option value="6 Days / 5 Nights">5N / 6D</option>
+                    <option value="7 Days / 6 Nights">6N / 7D</option>
+                    <option value="8+ Days Custom">8+ Days</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="quick-modal-adults" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    Adults
+                  </label>
+                  <input
+                    id="quick-modal-adults"
+                    type="number"
+                    min={1}
+                    max={30}
+                    value={adults}
+                    onChange={(e) => setAdults(Math.max(1, Number(e.target.value) || 1))}
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="quick-modal-children" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    Children
+                  </label>
+                  <input
+                    id="quick-modal-children"
+                    type="number"
+                    min={0}
+                    max={20}
+                    value={children}
+                    onChange={(e) => setChildren(Math.max(0, Number(e.target.value) || 0))}
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="quick-modal-notes" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                  Hotel Tier, Pickup Hub &amp; Special Notes (Optional)
+                </label>
+                <textarea
+                  id="quick-modal-notes"
+                  rows={2}
+                  placeholder="Mention pickup airport/station (Bagdogra / NJP / Guwahati), permit questions, or hotel preferences..."
+                  value={specialRequests}
+                  onChange={(e) => setSpecialRequests(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                />
+              </div>
+
+              {validationError && (
+                <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                  {validationError}
+                </div>
+              )}
+
+              {submissionError && (
+                <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 space-y-2">
+                  <div className="flex items-center gap-1.5 font-semibold">
+                    <AlertTriangle className="w-4 h-4" /> {submissionError}
+                  </div>
+                  <a
+                    href={buildWhatsAppUrl(buildEnquirySummary())}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#15803D] underline"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" /> Message directly on WhatsApp ({COMPANY_INFO.phone_display})
+                  </a>
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="flex-1 min-h-[46px] px-6 py-2.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50"
+                >
+                  {isSubmitting ? 'Sending...' : 'Send Quote Request & Open WhatsApp'}
+                </button>
+                <a
+                  href={`tel:${COMPANY_INFO.phone_primary}`}
+                  className="min-h-[46px] px-5 py-2.5 rounded-full bg-white border border-[#162620]/20 hover:border-[#B88B4A] text-[#162620] text-sm font-semibold inline-flex items-center justify-center gap-2 transition"
+                >
+                  <PhoneCall className="w-4 h-4 text-[#C85A32]" />
+                  <span>Call Desk</span>
+                </a>
+              </div>
+            </>
           )}
         </form>
       </div>

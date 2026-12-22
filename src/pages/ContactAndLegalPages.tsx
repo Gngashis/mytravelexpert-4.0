@@ -6,23 +6,23 @@ import {
   MapPin,
   Clock,
   ShieldCheck,
-  MessageSquare,
+  MessageCircle,
   CheckCircle2,
   Scale,
   Lock,
-  ArrowUpRight
+  ArrowRight
 } from 'lucide-react';
 import { COMPANY_INFO, VERIFIED_POLICIES, buildWhatsAppUrl } from '../data/businessData';
 import { submitEnquiry } from '../services/enquiryService';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
-import { HimalayanManifestoPage } from '../components/brand-story/HimalayanManifestoPage';
+import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 
 const SERVICE_CHIPS = [
-  'Himalayan Tour Package (16 Circuits)',
-  'Partner Hotel Booking (Sikkim & Darjeeling)',
+  'Tour Package Enquiry',
+  'Meghalaya / North East Custom Trip',
+  'Hotel Stay Inquiry',
   'Bagdogra (IXB) / NJP Cab Transfer',
-  'Cross-Border Bhutan Permit & Tour',
-  'Custom Group / Family Expedition'
+  'Bhutan / Sikkim Permit Help'
 ];
 
 export const ContactPage: React.FC = () => {
@@ -35,7 +35,7 @@ export const ContactPage: React.FC = () => {
   const [hpField, setHpField] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [contactError, setContactError] = useState('');
-  const [submittedRecord, setSubmittedRecord] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
+  const [submittedRecord, setSubmittedRecord] = useState<{ id: string; whatsappUrl: string } | null>(null);
 
   const toggleChip = (chip: string) => {
     setSelectedChips((prev) => (prev.includes(chip) ? prev.filter((c) => c !== chip) : [...prev, chip]));
@@ -72,118 +72,130 @@ export const ContactPage: React.FC = () => {
       .then((res) => {
         setSubmitting(false);
         if (res.ok && res.serverAccepted) {
-          setSubmittedRecord({
-            id: res.leadId,
-            whatsappUrl: res.whatsappUrl,
-            serverAccepted: true
-          });
+          setSubmittedRecord({ id: res.leadId, whatsappUrl: res.whatsappUrl });
         } else {
-          setContactError(res.error || 'Server registration could not be confirmed. Please retry or contact our desk directly.');
+          setContactError(res.error || 'Could not confirm enquiry with desk server. Please retry or use WhatsApp directly.');
         }
       })
       .catch(() => {
         setSubmitting(false);
-        setContactError('Network error connecting to booking server. Please retry or connect via WhatsApp.');
+        setContactError('Network error connecting to booking server. Please retry or message us on WhatsApp.');
       });
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-24 pb-24 overflow-x-hidden max-w-full">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-12">
-        <Breadcrumbs />
-        
-        {/* Split-Screen Enquiry Studio — Cloudline & Cedar */}
-        <div className="rounded-[32px] bg-[#162620] text-[#FAF8F3] p-4 sm:p-6 border border-[#B88B4A]/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch shadow-2xl relative overflow-hidden">
-          {/* Subtle Ambient Glow */}
-          <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#B88B4A]/10 blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-20">
+      {/* Header Banner */}
+      <section data-header-theme="dark" className="bg-[#162620] text-[#FAF8F3] pt-32 pb-14 border-b border-white/10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-4">
+          <Breadcrumbs variant="dark" />
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#E9D7B7]">
+              Bagdogra Operations Desk
+            </p>
+            <h1 className="font-serif-display text-4xl sm:text-5xl font-light text-white leading-tight">
+              Contact MyTravelExpert
+            </h1>
+            <p className="text-sm sm:text-base text-[#FAF8F3]/85 leading-relaxed">
+              Reach our local team directly by WhatsApp, phone, or the message form below. Operating near Bagdogra Airport (IXB) and NJP Station.
+            </p>
+          </div>
+        </div>
+      </section>
 
-          {/* Left Framed Panel */}
-          <div className="lg:col-span-5 relative min-h-[440px] rounded-[24px] overflow-hidden border border-white/15 flex flex-col justify-between p-6 sm:p-8 bg-[#0D1915]">
-            <div className="absolute inset-0 z-0">
-              <img
-                src="/images/himalayas/kanchenjunga_sunrise.jpg"
-                alt="Golden dawn light across the snow-covered Mount Kanchenjunga massif"
-                width={1376}
-                height={768}
-                className="w-full h-full object-cover opacity-45 mix-blend-luminosity scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1915] via-[#0D1915]/60 to-[#0D1915]/40" />
-            </div>
-
-            <div className="relative z-10">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#B88B4A] text-[#162620] font-mono text-xs uppercase tracking-wider font-bold shadow-sm">
-                BAGDOGRA (IXB) &amp; NJP OPERATIONS DESK
-              </span>
-            </div>
-
-            <div className="relative z-10 space-y-4">
-              <h1 className="font-serif text-3xl sm:text-5xl leading-[1.08] text-white">
-                Contact MyTravelExpert — Bagdogra Travel Desk
-              </h1>
-              <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-                {COMPANY_INFO.footer_promise} Operating from our Bagdogra office near IXB Airport and NJP Railway Station, we coordinate permits, hotel rooms, and mountain vehicles directly.
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-12 space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left 5 Columns: Clear Contact Info */}
+          <div className="lg:col-span-5 rounded-3xl bg-[#162620] text-[#FAF8F3] p-6 sm:p-8 space-y-6 shadow-md">
+            <div>
+              <h2 className="font-serif-display text-2xl sm:text-3xl text-white">
+                Bagdogra Travel Desk
+              </h2>
+              <p className="text-sm text-[#FAF8F3]/80 mt-2 leading-relaxed">
+                {COMPANY_INFO.footer_promise}
               </p>
+            </div>
 
-              <div className="pt-3 border-t border-white/15 space-y-2.5 font-mono text-xs sm:text-sm text-white/90">
-                <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
-                  <span>{COMPANY_INFO.address}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[#B88B4A] shrink-0" />
-                  <a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-[#B88B4A] transition-colors">
-                    {COMPANY_INFO.phone}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#B88B4A] shrink-0" />
-                  <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#B88B4A] transition-colors">
-                    {COMPANY_INFO.email}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#B88B4A] shrink-0" />
-                  <span>
-                    Mon–Sat: {COMPANY_INFO.operating_hours.mon_sat} IST · Sunday: {COMPANY_INFO.operating_hours.sunday}
-                  </span>
-                </div>
+            <div className="space-y-4 text-sm text-[#FAF8F3]/90 pt-4 border-t border-white/15">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#E9D7B7] shrink-0 mt-0.5" />
+                <span>{COMPANY_INFO.address}</span>
               </div>
+              <div className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-[#E9D7B7] shrink-0" />
+                <a href={`tel:${COMPANY_INFO.phone_primary}`} className="font-semibold hover:text-[#E9D7B7]">
+                  {COMPANY_INFO.phone_display}
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-[#E9D7B7] shrink-0" />
+                <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#E9D7B7] break-all">
+                  {COMPANY_INFO.email}
+                </a>
+              </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#E9D7B7] shrink-0 mt-0.5" />
+                <span>
+                  Mon–Sat: {COMPANY_INFO.operating_hours.mon_sat} · Sunday: {COMPANY_INFO.operating_hours.sunday}
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/15 space-y-2.5">
+              <a
+                href={buildWhatsAppUrl('Hello MyTravelExpert! I would like to speak with your travel desk.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[48px] px-6 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp Now</span>
+              </a>
+              <a
+                href={`tel:${COMPANY_INFO.phone_primary}`}
+                className="w-full min-h-[46px] px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#E9D7B7]" />
+                <span>Call {COMPANY_INFO.phone_display}</span>
+              </a>
             </div>
           </div>
 
-          {/* Right Split-Screen Form Panel */}
-          <div className="lg:col-span-7 bg-[#111F1A] rounded-[24px] p-6 sm:p-10 border border-white/10 flex flex-col justify-center relative z-10">
-            <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#B88B4A] block mb-2 font-bold">
-              DIRECT TRAVEL DESK &amp; CUSTOM QUOTES
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white mb-6">Send Us a Message</h2>
+          {/* Right 7 Columns: Clean Light Form */}
+          <div className="lg:col-span-7 rounded-3xl bg-white border border-[#162620]/12 p-6 sm:p-8 shadow-xs">
+            <h2 className="font-serif-display text-2xl sm:text-3xl text-[#162620] mb-1">
+              Send Us a Message
+            </h2>
+            <p className="text-sm text-[#4E5A55] mb-6">
+              Share your destination, travel dates, and group size for a custom quotation.
+            </p>
 
             {submittedRecord ? (
-              <div className="space-y-5 py-6">
-                <div className="p-5 rounded-2xl bg-[#B88B4A]/15 border border-[#B88B4A]/35 space-y-2">
-                  <div className="flex items-center gap-2 text-[#B88B4A] font-mono text-xs sm:text-sm uppercase font-bold">
+              <div className="space-y-4 py-4">
+                <div className="p-5 rounded-2xl bg-[#FAF8F3] border border-[#B88B4A]/40 space-y-2">
+                  <div className="flex items-center gap-2 text-[#15803D] text-xs uppercase font-bold">
                     <ShieldCheck className="w-4 h-4" />
-                    Enquiry received — Reference #{submittedRecord.id}
+                    Enquiry Received — Reference #{submittedRecord.id}
                   </div>
-                  <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-                    Thank you, <strong>{fullName}</strong>. Your enquiry has been registered in our Bagdogra trip coordination log. Our operations team will review your requirements and respond promptly. You can also connect directly via WhatsApp for instant communication.
+                  <p className="text-sm sm:text-base text-[#4E5A55] leading-relaxed">
+                    Thank you, <strong className="text-[#162620]">{fullName}</strong>. Our Bagdogra team has logged your enquiry and will respond shortly.
                   </p>
                 </div>
 
                 <a
                   href={submittedRecord.whatsappUrl}
                   target="_blank"
-                  rel="noreferrer"
-                  className="w-full min-h-[48px] py-4 px-6 rounded-full bg-[#B88B4A] text-[#162620] font-mono text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:bg-[#c99a55] transition shadow-md"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold flex items-center justify-center gap-2 transition"
                 >
-                  <MessageSquare className="w-4 h-4" />
-                  Continue on WhatsApp ({COMPANY_INFO.phone})
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Continue on WhatsApp ({COMPANY_INFO.phone_display})</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={() => setSubmittedRecord(null)}
-                  className="w-full py-2 text-xs sm:text-sm font-mono text-white/70 hover:text-white cursor-pointer transition-colors"
+                  className="w-full py-2 text-xs font-medium text-[#4E5A55] hover:text-[#162620] cursor-pointer"
                 >
                   Send Another Enquiry
                 </button>
@@ -201,10 +213,11 @@ export const ContactPage: React.FC = () => {
                   aria-hidden="true"
                   className="hidden"
                 />
+
                 <div>
-                  <label className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-white/80 font-bold mb-2">
-                    Select Services You Need (Interactive Multi-Select Chips)
-                  </label>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-2">
+                    How can we help?
+                  </span>
                   <div className="flex flex-wrap gap-2">
                     {SERVICE_CHIPS.map((chip) => {
                       const active = selectedChips.includes(chip);
@@ -213,10 +226,10 @@ export const ContactPage: React.FC = () => {
                           key={chip}
                           type="button"
                           onClick={() => toggleChip(chip)}
-                          className={`min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm font-mono font-medium transition cursor-pointer ${
+                          className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
                             active
-                              ? 'bg-[#B88B4A] text-[#162620] font-bold border border-[#B88B4A] shadow-xs'
-                              : 'bg-white/5 text-white/80 border border-white/15 hover:bg-white/10'
+                              ? 'bg-[#162620] text-white'
+                              : 'bg-[#FAF8F3] text-[#162620] border border-[#162620]/15 hover:border-[#B88B4A]'
                           }`}
                         >
                           {active ? '✓ ' : '+ '}
@@ -227,160 +240,226 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                   <div>
-                    <label htmlFor="contact-form-name" className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-white/80 font-bold mb-1.5">
+                    <label htmlFor="contact-form-name" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
                       Full Name *
                     </label>
                     <input
                       type="text"
                       id="contact-form-name"
-                      aria-label="Full Name"
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-base focus:outline-none focus:border-[#B88B4A] focus:ring-1 focus:ring-[#B88B4A] transition"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-form-email" className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-white/80 font-bold mb-1.5">
+                    <label htmlFor="contact-form-email" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
                       Email Address *
                     </label>
                     <input
                       type="email"
                       id="contact-form-email"
-                      aria-label="Email Address"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-base focus:outline-none focus:border-[#B88B4A] focus:ring-1 focus:ring-[#B88B4A] transition"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-form-phone" className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-white/80 font-bold mb-1.5">
-                      Phone Number (Optional)
+                    <label htmlFor="contact-form-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                      Phone / WhatsApp (Optional)
                     </label>
                     <input
                       type="tel"
                       id="contact-form-phone"
-                      aria-label="Phone Number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98XXX XXXXX"
-                      className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-base focus:outline-none focus:border-[#B88B4A] focus:ring-1 focus:ring-[#B88B4A] transition"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-form-subject" className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-white/80 font-bold mb-1.5">
-                      Subject (Optional)
+                    <label htmlFor="contact-form-subject" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                      Destination / Subject (Optional)
                     </label>
                     <input
                       type="text"
                       id="contact-form-subject"
-                      aria-label="Subject"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      placeholder="e.g., December Sikkim Family Tour"
-                      className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-base focus:outline-none focus:border-[#B88B4A] focus:ring-1 focus:ring-[#B88B4A] transition"
+                      placeholder="e.g., Meghalaya or Sikkim Family Tour"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="contact-form-message" className="block font-mono text-xs sm:text-sm uppercase tracking-wider text-white/80 font-bold mb-1.5">
-                    Message *
+                  <label htmlFor="contact-form-message" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                    Message &amp; Trip Details *
                   </label>
                   <textarea
                     rows={4}
                     id="contact-form-message"
-                    aria-label="Message"
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell us your preferred travel dates, number of adults/children, and pickup point (IXB / NJP)..."
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-base focus:outline-none focus:border-[#B88B4A] focus:ring-1 focus:ring-[#B88B4A] transition"
+                    placeholder="Share your preferred travel dates, number of guests, and pickup location..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
                   />
                 </div>
 
                 {contactError && (
-                  <div role="alert" className="p-4 rounded-xl bg-red-900/30 border border-red-500/50 text-white text-xs sm:text-sm space-y-2.5">
-                    <div className="font-bold text-red-400">Enquiry Registration Incomplete</div>
-                    <p>{contactError}</p>
+                  <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 space-y-1.5">
+                    <p className="font-semibold">{contactError}</p>
                     <a
-                      href={buildWhatsAppUrl(`Hello MyTravelExpert! My name is ${fullName || "Traveller"}. ${message}`)}
+                      href={buildWhatsAppUrl(`Hello MyTravelExpert! My name is ${fullName || 'Traveller'}. ${message}`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[#B88B4A] hover:underline font-bold"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#15803D] underline"
                     >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      <span>Or message our Bagdogra Desk directly on WhatsApp ({COMPANY_INFO.phone}) →</span>
+                      <MessageCircle className="w-3.5 h-3.5" /> Or message directly on WhatsApp →
                     </a>
                   </div>
                 )}
-                <p className="text-xs text-white/65 leading-relaxed">
-                  By sending this enquiry, you agree to our{" "}
-                  <Link to="/privacy" className="text-[#B88B4A] underline">Privacy Policy</Link> and{" "}
-                  <Link to="/terms" className="text-[#B88B4A] underline">Terms &amp; Cancellation Rules</Link>.
-                  Enquiries are logged with our Bagdogra desk for bespoke quotation only; no payment is collected online.
+
+                <p className="text-xs text-[#4E5A55]">
+                  By submitting, you agree to our{' '}
+                  <Link to="/privacy" className="text-[#C85A32] underline">Privacy Policy</Link> and{' '}
+                  <Link to="/terms" className="text-[#C85A32] underline">Terms &amp; Cancellation Rules</Link>.
                 </p>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full min-h-[48px] py-4 px-6 rounded-full bg-[#B88B4A] text-[#162620] hover:bg-[#c99a55] transition-all font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full min-h-[48px] py-3 px-6 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                 >
-                  <span>{submitting ? 'Registering with Bagdogra Desk...' : 'Send Enquiry to Bagdogra Desk'}</span>
+                  <span>{submitting ? 'Sending Enquiry...' : 'Send Enquiry to Bagdogra Desk'}</span>
                   <CheckCircle2 className="w-4 h-4" />
                 </button>
               </form>
             )}
           </div>
         </div>
+      </div>
+    </div>
+  );
+};
 
-        {/* Operational Facts & Direct Links */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
-          {COMPANY_INFO.published_stats.map((st) => (
-            <div key={st.label} className="bg-white rounded-2xl p-6 border border-[#162620]/10 shadow-xs">
-              <span className="font-mono text-3xl font-bold text-[#B88B4A]">{st.value}</span>
-              <h3 className="font-serif text-xl text-[#162620] mt-1">{st.label}</h3>
-              <p className="text-xs text-[#162620]/70 mt-1">{st.detail}</p>
-            </div>
-          ))}
+export const AboutPage: React.FC = () => {
+  return (
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-20">
+      {/* Clean Welcoming About Hero */}
+      <section data-header-theme="dark" className="bg-[#162620] text-[#FAF8F3] pt-32 pb-16 border-b border-white/10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-5">
+          <Breadcrumbs variant="dark" />
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#E9D7B7]">
+              About Us · Local Travel Specialists Since Bagdogra (IXB)
+            </p>
+            <h1 className="font-serif-display text-4xl sm:text-5xl font-light text-white leading-tight">
+              Friendly Local Travel Experts for Sikkim, Darjeeling, Bhutan &amp; North East India
+            </h1>
+            <p className="text-base sm:text-lg text-[#FAF8F3]/85 leading-relaxed">
+              Operating directly from Bagdogra near IXB Airport and New Jalpaiguri (NJP), MyTravelExpert plans comfortable custom tour packages, partner stays, hill cabs, and official border permits without guesswork.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-12 space-y-14">
+        {/* Who We Are & Published Stats */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-6 space-y-4">
+            <h2 className="font-serif-display text-3xl text-[#162620]">Why Guests Choose Our Local Team</h2>
+            <p className="text-base text-[#4E5A55] leading-relaxed">
+              Every mountain route we organize passes through familiar local corridors near Bagdogra Airport (IXB) and New Jalpaiguri (NJP), as well as Guwahati (GAU) for North East India trips. Instead of acting as an impersonal portal, our operations office coordinates airport pickups, verified hill drivers, room categories, and restricted area permits directly.
+            </p>
+            <ul className="space-y-2.5 pt-2 text-sm sm:text-base text-[#162620]">
+              {COMPANY_INFO.regions_covered.map((reg) => (
+                <li key={reg} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-[#15803D] shrink-0 mt-0.5" />
+                  <span>{reg}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {COMPANY_INFO.published_stats.map((st) => (
+              <div key={st.label} className="rounded-2xl bg-white border border-[#162620]/12 p-6 shadow-xs">
+                <div className="font-serif-display text-4xl font-medium text-[#C85A32]">{st.value}</div>
+                <div className="text-sm font-semibold text-[#162620] mt-1">{st.label}</div>
+                <p className="text-xs text-[#4E5A55] mt-1 leading-relaxed">{st.detail}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
+        {/* Direct Links & Office Info */}
+        <div className="rounded-3xl bg-[#162620] text-[#FAF8F3] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <h2 className="font-serif-display text-3xl text-white">Plan Your Trip With Clear Written Quotes</h2>
+            <p className="text-sm sm:text-base text-[#FAF8F3]/80 leading-relaxed">
+              Office: {COMPANY_INFO.address} · Open Mon–Sat, {COMPANY_INFO.operating_hours.mon_sat} (Sunday Closed).
+            </p>
+            <p className="text-xs text-[#FAF8F3]/75">
+              Cancellation terms: 90% package refund 15+ days prior · 50% at 7–14 days · 100% cab refund 24+ hours prior.{' '}
+              <Link to="/terms" className="text-[#E9D7B7] underline">Read full Terms</Link>
+            </p>
+          </div>
+          <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
+            <a
+              href={buildWhatsAppUrl('Hello MyTravelExpert! I would like to discuss a custom mountain holiday.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[46px] px-6 py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold inline-flex items-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp Desk</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => openQuickEnquiry({ type: 'custom', title: 'Custom Himalayan Trip Quote' })}
+              className="min-h-[46px] px-6 py-2.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white text-sm font-semibold cursor-pointer"
+            >
+              Request Quote
+            </button>
+          </div>
+        </div>
+
+        {/* Quick Navigation Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Link to="/packages" className="p-5 rounded-2xl bg-white border border-[#162620]/10 hover:border-[#B88B4A] transition flex items-center justify-between group shadow-xs">
-            <span className="font-serif text-lg text-[#162620] group-hover:text-[#B88B4A] transition-colors">Explore 16 Tour Packages</span>
-            <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
-          </Link>
-          <Link to="/destinations" className="p-5 rounded-2xl bg-white border border-[#162620]/10 hover:border-[#B88B4A] transition flex items-center justify-between group shadow-xs">
-            <span className="font-serif text-lg text-[#162620] group-hover:text-[#B88B4A] transition-colors">15 Himalayan Destinations</span>
-            <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
-          </Link>
-          <Link to="/hotels" className="p-5 rounded-2xl bg-white border border-[#162620]/10 hover:border-[#B88B4A] transition flex items-center justify-between group shadow-xs">
-            <span className="font-serif text-lg text-[#162620] group-hover:text-[#B88B4A] transition-colors">6 Partner Hotels &amp; Stays</span>
-            <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
-          </Link>
-          <Link to="/taxi" className="p-5 rounded-2xl bg-white border border-[#162620]/10 hover:border-[#B88B4A] transition flex items-center justify-between group shadow-xs">
-            <span className="font-serif text-lg text-[#162620] group-hover:text-[#B88B4A] transition-colors">17 Mountain Taxis &amp; Cabs</span>
-            <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
-          </Link>
+          {[
+            { label: 'Explore 15 Destinations', to: '/destinations' },
+            { label: 'Browse 16 Tour Packages', to: '/packages' },
+            { label: 'Partner Hotels (6 Stays)', to: '/hotels' },
+            { label: 'Contact Bagdogra Desk', to: '/contact' }
+          ].map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="p-5 rounded-2xl bg-white border border-[#162620]/12 hover:border-[#B88B4A] transition flex items-center justify-between text-base font-medium text-[#162620]"
+            >
+              <span>{item.label}</span>
+              <ArrowRight className="w-4 h-4 text-[#C85A32]" />
+            </Link>
+          ))}
         </div>
       </div>
     </div>
   );
 };
 
-export const AboutPage: React.FC = () => <HimalayanManifestoPage />;
-
 export const TermsPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-28 pb-24">
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-32 pb-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
         <Breadcrumbs />
         <div className="bg-[#162620] text-[#FAF8F3] rounded-[28px] p-8 border border-[#B88B4A]/30 shadow-xl">
@@ -459,7 +538,7 @@ export const TermsPage: React.FC = () => {
 
 export const PrivacyPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-28 pb-24">
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-32 pb-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
         <Breadcrumbs />
         <div className="bg-[#162620] text-[#FAF8F3] rounded-[28px] p-8 border border-[#B88B4A]/30 shadow-xl">
@@ -475,8 +554,7 @@ export const PrivacyPage: React.FC = () => {
         <div className="bg-white rounded-[28px] p-6 sm:p-9 border border-[#162620]/10 space-y-5 text-base text-[#162620]/85 leading-relaxed shadow-sm">
           <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">1. Information We Collect</h2>
           <p>
-            When you send a tour package, partner hotel, mountain taxi or general enquiry, we may receive your name, email address, phone number, travel dates, passenger counts, and permit documentation
-            details required by state/border authorities in Sikkim, West Bengal, and Bhutan.
+            When you send a tour package, partner hotel, mountain taxi or general enquiry, we may receive your name, email address, phone number, travel dates, passenger counts, and permit documentation details required by state/border authorities in Sikkim, West Bengal, and Bhutan.
           </p>
 
           <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">2. How We Use &amp; Share Your Data</h2>
@@ -486,7 +564,7 @@ export const PrivacyPage: React.FC = () => {
 
           <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">3. Security, Session Storage &amp; Your Privacy Rights</h2>
           <p>
-            When you submit an enquiry form, your trip request is registered with our Bagdogra operations desk endpoint so a coordinator can follow up, and a formatted summary is prepared for optional WhatsApp or email continuation. Active AI Concierge conversations are temporarily stored in your browser&apos;s <code className="font-mono text-xs bg-[#FAF8F3] px-1.5 py-0.5 rounded">sessionStorage</code> so your trip context persists while you browse; it clears automatically when you reset the chat or close the browser tab. Please do not enter passport numbers, Aadhaar numbers, or payment credentials inside the AI chat box. To access, correct, or delete enquiry details you have submitted, contact our Bagdogra desk at{' '}
+            When you submit an enquiry form, your trip request is registered with our Bagdogra operations desk endpoint so a coordinator can follow up, and a formatted summary is prepared for optional WhatsApp or email continuation. Please do not enter passport numbers, Aadhaar numbers, or payment credentials inside free-text boxes. To access, correct, or delete enquiry details you have submitted, contact our Bagdogra desk at{' '}
             <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#B88B4A] underline font-semibold">
               {COMPANY_INFO.email}
             </a>{' '}

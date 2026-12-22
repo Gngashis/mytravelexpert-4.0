@@ -365,270 +365,42 @@ export const TaxiPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pt-24 pb-24 max-w-full overflow-x-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <Breadcrumbs className="mb-5 pt-2" />
-        {/* MotionSites Cross-Border (#15) Animated SVG Route Network Hero */}
-        <section className="rounded-[32px] bg-gradient-to-br from-[#0F2922] via-[#14211D] to-[#0D7A6F] text-[#F4F0E8] p-6 sm:p-10 mb-10 border border-[#B88B4A]/30 relative overflow-hidden shadow-xl">
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-24 max-w-full overflow-x-hidden">
+      {/* Clean Welcoming Mountain Cab & Airport Pickup Header */}
+      <section data-header-theme="dark" className="bg-[#162620] text-[#FAF8F3] pt-32 pb-12 mb-10 border-b border-white/10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-6">
+          <Breadcrumbs variant="dark" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-[#C85A32] block font-semibold">
-                CROSS-BORDER TRANSIT TELEMETRY · 17 FLEET VEHICLES
-              </span>
-              <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#F4F0E8]">
-                Bagdogra (IXB), Sikkim, Darjeeling &amp; Bhutan Fleet.
+            <div className="lg:col-span-8 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#E9D7B7]">
+                Private Mountain Cabs · {TAXIS.length} Vehicles
+              </p>
+              <h1 className="font-serif-display text-4xl sm:text-5xl font-light text-white leading-tight">
+                Bagdogra (IXB), NJP, Sikkim, Darjeeling &amp; Bhutan Cabs
               </h1>
-              <p className="text-base sm:text-lg text-[#F4F0E8]/90 leading-relaxed font-light">
-                From airport arrivals at Bagdogra (IXB) and NJP Railway Station to high-altitude 4WD passes (Nathula,
-                Zero Point, Zuluk 32-hairpins) and cross-border Thimphu transfers. Every vehicle is operated by hill-experienced
-                mountain drivers with a 100% full refund on cancellations made 24+ hours before pickup.
+              <p className="text-sm sm:text-base text-[#FAF8F3]/85 leading-relaxed max-w-2xl">
+                Reliable private cars, SUVs, and Tempo Travellers with experienced hill drivers. Airport and railway station pickups include a 100% refund on cancellations made 24+ hours before pickup.
               </p>
-              <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="p-3.5 rounded-2xl bg-[#F4F0E8]/10 border border-[#B88B4A]/35">
-                  <span className="font-mono-tech text-2xl font-bold text-[#C85A32]">{indiaFleetCount}</span>
-                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#F4F0E8]/85 mt-0.5">
-                    India Fleet (IXB / NJP / Sikkim)
-                  </p>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-[#F4F0E8]/10 border border-[#B88B4A]/35">
-                  <span className="font-mono-tech text-2xl font-bold text-[#B88B4A]">{bhutanFleetCount}</span>
-                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#F4F0E8]/85 mt-0.5">
-                    Thimphu (Bhutan) Fleet
-                  </p>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-[#F4F0E8]/10 border border-[#B88B4A]/35">
-                  <span className="font-mono-tech text-2xl font-bold text-[#C85A32]">24h+</span>
-                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#F4F0E8]/85 mt-0.5">
-                    100% Cancellation Refund
-                  </p>
-                </div>
+            </div>
+            <div className="lg:col-span-4 grid grid-cols-3 gap-3">
+              <div className="p-4 rounded-2xl bg-white/10 border border-white/15">
+                <span className="font-serif-display text-2xl font-medium text-[#E9D7B7] block">{indiaFleetCount}</span>
+                <span className="text-xs text-white/80">India Vehicles</span>
+              </div>
+              <div className="p-4 rounded-2xl bg-white/10 border border-white/15">
+                <span className="font-serif-display text-2xl font-medium text-[#E9D7B7] block">{bhutanFleetCount}</span>
+                <span className="text-xs text-white/80">Bhutan Vehicles</span>
+              </div>
+              <div className="p-4 rounded-2xl bg-white/10 border border-white/15">
+                <span className="font-serif-display text-2xl font-medium text-[#E9D7B7] block">24h+</span>
+                <span className="text-xs text-white/80">100% Refund</span>
               </div>
             </div>
-
-            {/* Extracted Cross-Border (#15) 4-Path SVG <animateMotion> Corridor Map */}
-            <div className="lg:col-span-6 bg-[#162620]/90 rounded-[24px] p-5 border border-[#B88B4A]/35 max-w-full overflow-hidden">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B88B4A] font-bold">
-                  CORRIDOR ROUTE MAP (ILLUSTRATIVE) · IXB / NJP → SIKKIM &amp; BHUTAN
-                </span>
-                <span className="font-mono-tech text-xs text-[#C85A32] flex items-center gap-1.5 font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-[#C85A32]" />
-                  4 Primary Hill Corridors
-                </span>
-              </div>
-
-              <svg viewBox="0 0 600 300" className="w-full h-auto rounded-xl bg-[#162620] border border-[#162620]/12" role="img" aria-label="Illustrative corridor map from Bagdogra and NJP to Darjeeling, Gangtok, Lachung, and Bhutan">
-                <defs>
-                  <linearGradient id="routeStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#D96B27" stopOpacity="0.45" />
-                    <stop offset="50%" stopColor="#D96B27" stopOpacity="0.95" />
-                    <stop offset="100%" stopColor="#0D7A6F" stopOpacity="0.95" />
-                  </linearGradient>
-                </defs>
-
-                <g stroke="rgba(255,255,255,0.06)" strokeWidth="1">
-                  <line x1="0" y1="75" x2="600" y2="75" />
-                  <line x1="0" y1="150" x2="600" y2="150" />
-                  <line x1="0" y1="225" x2="600" y2="225" />
-                  <line x1="150" y1="0" x2="150" y2="300" />
-                  <line x1="300" y1="0" x2="300" y2="300" />
-                  <line x1="450" y1="0" x2="450" y2="300" />
-                </g>
-
-                <path
-                  id="corridor-darjeeling"
-                  d="M 90 250 C 110 190, 125 145, 160 110"
-                  fill="none"
-                  stroke="url(#routeStroke)"
-                  strokeWidth="2.5"
-                  strokeDasharray="5 4"
-                />
-                <path
-                  id="corridor-gangtok"
-                  d="M 90 250 C 175 210, 230 155, 290 95"
-                  fill="none"
-                  stroke="url(#routeStroke)"
-                  strokeWidth="2.5"
-                />
-                <path
-                  id="corridor-lachung"
-                  d="M 290 95 C 305 65, 320 45, 345 35"
-                  fill="none"
-                  stroke="url(#routeStroke)"
-                  strokeWidth="2"
-                  strokeDasharray="4 4"
-                />
-                <path
-                  id="corridor-bhutan"
-                  d="M 90 250 C 240 255, 380 215, 510 135"
-                  fill="none"
-                  stroke="url(#routeStroke)"
-                  strokeWidth="2.5"
-                />
-
-                <circle r="4.5" fill="#D96B27">
-                  <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
-                    <mpath href="#corridor-darjeeling" />
-                  </animateMotion>
-                </circle>
-                <circle r="5" fill="#FBF9F4">
-                  <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
-                    <mpath href="#corridor-gangtok" />
-                  </animateMotion>
-                </circle>
-                <circle r="4" fill="#D96B27">
-                  <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto">
-                    <mpath href="#corridor-lachung" />
-                  </animateMotion>
-                </circle>
-                <circle r="5" fill="#0D7A6F">
-                  <animateMotion dur="7.5s" repeatCount="indefinite" rotate="auto">
-                    <mpath href="#corridor-bhutan" />
-                  </animateMotion>
-                </circle>
-
-                <g fontFamily="JetBrains Mono, monospace" fontSize="11" fill="#FBF9F4">
-                  <circle cx="90" cy="250" r="7" fill="#D96B27" />
-                  <text x="55" y="275" fill="#D96B27" fontWeight="bold">
-                    BAGDOGRA (IXB) / NJP
-                  </text>
-
-                  <circle cx="160" cy="110" r="5.5" fill="#FBF9F4" />
-                  <text x="105" y="96">
-                    DARJEELING
-                  </text>
-
-                  <circle cx="290" cy="95" r="6" fill="#FBF9F4" />
-                  <text x="240" y="118">
-                    GANGTOK
-                  </text>
-
-                  <circle cx="345" cy="35" r="5" fill="#D96B27" />
-                  <text x="360" y="39" fill="#D96B27">
-                    NATHULA / LACHUNG
-                  </text>
-
-                  <circle cx="510" cy="135" r="6.5" fill="#0D7A6F" />
-                  <text x="430" y="160" fill="#0D7A6F">
-                    THIMPHU / PARO (BHUTAN)
-                  </text>
-                </g>
-              </svg>
-            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* MotionSites Cross-Border (#15) Section 2: Info Card with World Map & SVG Dynamic Routing */}
-        <section
-          className="rounded-[32px] p-8 sm:p-14 mb-12 text-[#162620] relative overflow-hidden shadow-xl border border-[#162620]/14"
-          style={{
-            background: 'linear-gradient(135deg, #F3EFE6 0%, #E2DBD0 48%, #F3EFE6 100%)'
-          }}
-        >
-          <div className="relative z-10 max-w-xl mb-8">
-            <span className="font-mono-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-[#B88B4A] block mb-1 font-bold">
-              CROSS-BORDER LOGISTICS &amp; TRANSIT
-            </span>
-            <h2 className="font-serif-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-[#162620] leading-[0.92]">
-              MOUNTAIN CORRIDORS
-            </h2>
-            <p className="text-lg sm:text-xl text-[#162620] mt-2 font-medium">
-              High-clearance 4WD traction · Hill-certified mountain chauffeurs.
-            </p>
-          </div>
-
-          <div className="relative aspect-[435/220] sm:aspect-[435/190] w-full max-w-5xl mx-auto rounded-2xl overflow-hidden bg-white/45 backdrop-blur-sm border border-[#162620]/14 my-4 shadow-lg">
-            <img
-              src="/media/cross-border/03_prompt_asset_b6d561167283e799453232309bd13dd78b2d1afa.png"
-              alt="Regional transit network backdrop connecting Bagdogra, Sikkim, Darjeeling, and Bhutan"
-              width={866}
-              height={440}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover opacity-65 mix-blend-multiply"
-            />
-
-            <svg
-              viewBox="0 0 299.037 142.509"
-              aria-hidden="true"
-              className="absolute left-[8%] top-[14%] w-[84%] h-[74%] pointer-events-none select-none"
-            >
-              <defs>
-                <path id="cb-path-1" d="M128.161 74.6764C79.9989 130.001 71.9994 46.0005 20.9815 111.737" />
-                <path id="cb-path-2" d="M216.999 9.99985C260.499 12.4998 222.499 71.9998 291.999 58.9998" />
-                <path id="cb-path-3" d="M130.102 70.9998C144.499 -32.0002 183.852 70.2739 219.999 3.99985" />
-                <path id="cb-path-4" d="M14.4999 16.9998C111 20.9998 -53.0003 73.4998 21.4999 107" />
-              </defs>
-
-              <use href="#cb-path-1" fill="none" stroke="#0D7A6F" strokeWidth="2.5" />
-              <use href="#cb-path-2" fill="none" stroke="#D96B27" strokeWidth="2.5" />
-              <use href="#cb-path-3" fill="none" stroke="#0D7A6F" strokeWidth="2.5" />
-              <use href="#cb-path-4" fill="none" stroke="#D96B27" strokeWidth="2.5" />
-
-              <polygon points="0,-4 8,0 0,4" fill="#D96B27">
-                <animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto">
-                  <mpath href="#cb-path-1" />
-                </animateMotion>
-              </polygon>
-              <polygon points="0,-4 8,0 0,4" fill="#0D7A6F">
-                <animateMotion dur="5.2s" repeatCount="indefinite" rotate="auto">
-                  <mpath href="#cb-path-2" />
-                </animateMotion>
-              </polygon>
-              <polygon points="0,-4 8,0 0,4" fill="#D96B27">
-                <animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto">
-                  <mpath href="#cb-path-3" />
-                </animateMotion>
-              </polygon>
-              <polygon points="0,-4 8,0 0,4" fill="#0D7A6F">
-                <animateMotion dur="6.1s" repeatCount="indefinite" rotate="auto">
-                  <mpath href="#cb-path-4" />
-                </animateMotion>
-              </polygon>
-
-              {[
-                [9.519, 15.519],
-                [289.519, 59.518],
-                [220.519, 9.519],
-                [125.518, 78.519],
-                [19.519, 104.519]
-              ].map(([cx, cy], i) => (
-                <g key={i}>
-                  <circle cx={cx} cy={cy} r="6.5" fill="#D96B27" />
-                  <circle cx={cx} cy={cy} r="2.8" fill="#FBF9F4" />
-                </g>
-              ))}
-            </svg>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#14211D]/20">
-            <div>
-              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#162620] block leading-none">
-                {indiaFleetCount} India · {bhutanFleetCount} Bhutan
-              </span>
-              <p className="text-sm sm:text-base text-[#162620] font-medium mt-1 leading-relaxed">
-                17 mountain vehicles across Bagdogra (IXB), Siliguri, Darjeeling, Gangtok &amp; Thimphu
-              </p>
-            </div>
-            <div>
-              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#162620] block leading-none">
-                14,140 FT
-              </span>
-              <p className="text-sm sm:text-base text-[#162620] font-medium mt-1 leading-relaxed">
-                Highest motorable pass corridors · Nathula, Zero Point &amp; Zuluk Loops
-              </p>
-            </div>
-            <div>
-              <span className="font-serif-display text-4xl sm:text-5xl font-bold text-[#162620] block leading-none">
-                100%
-              </span>
-              <p className="text-sm sm:text-base text-[#162620] font-medium mt-1 leading-relaxed">
-                Full cancellation refund · For notices 24+ hours before dispatch
-              </p>
-            </div>
-          </div>
-        </section>
-
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-10">
         {/* Interactive Luggage & Mountain Vehicle Fit Guide */}
         <LuggageFitCalculator />
 

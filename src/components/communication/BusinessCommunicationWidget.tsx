@@ -64,31 +64,50 @@ interface ChatMessage {
 
 const CONCIERGE_STORAGE_KEY = 'mte:concierge-session:v1';
 
-const WELCOME_INSPIRATIONS = [
+const WELCOME_SUGGESTIONS = [
   {
-    kicker: 'Darjeeling & Sikkim · 5N/6D',
-    altitude: '2,042 m — 3,780 m',
-    title: 'Kanchenjunga Dawn & Tea Ridges',
-    subtitle: 'Tiger Hill, Toy Train heritage, Gangtok & Tsomgo glacial lake',
-    image: '/images/himalayas/darjeeling_kanchenjunga_view.jpg',
-    prompt: 'Plan a 5N/6D Sikkim & Darjeeling Circuit with Tiger Hill, Gangtok, and Tsomgo Lake'
-  },
-  {
-    kicker: 'North Sikkim · High Passes',
-    altitude: '2,700 m — 5,425 m',
-    title: 'Glacial Valleys of Lachung & Lachen',
-    subtitle: 'Yumthang Valley of Flowers, acclimatised pacing & 4x4 mountain fleet',
+    title: 'Plan a Sikkim holiday',
+    subtitle: 'Gangtok, Tsomgo Lake & North Sikkim valleys',
     image: '/images/himalayas/sikkim.jpg',
-    prompt: 'Plan a 6N/7D North Sikkim expedition to Lachung, Yumthang Valley, and Lachen with acclimatization pacing'
+    prompt: 'Plan a 5-day Sikkim holiday covering Gangtok, Tsomgo Lake, and scenic viewpoints with Bagdogra pickup.'
   },
   {
-    kicker: 'Kingdom of Bhutan · Overland',
-    altitude: '2,334 m — 3,120 m',
-    title: 'Paro Taktsang & Royal Dzongs',
-    subtitle: 'Bagdogra to Phuentsholing, Thimphu, Dochula Pass & Tiger’s Nest',
+    title: 'Discover Darjeeling',
+    subtitle: 'Tea estates, Tiger Hill dawn & Toy Train',
+    image: '/images/himalayas/darjeeling_kanchenjunga_view.jpg',
+    prompt: 'Create a 4-day Darjeeling heritage itinerary with Tiger Hill sunrise, tea estates, and Batasia Loop.'
+  },
+  {
+    title: 'Explore Bhutan',
+    subtitle: 'Paro Taktsang, Thimphu & Punakha Dzong',
     image: '/images/himalayas/bhutan.jpg',
-    prompt: 'Plan a 5N/6D Kingdom of Bhutan cultural journey covering Phuentsholing, Thimphu, and Paro Taktsang'
+    prompt: 'Plan a 5N/6D Kingdom of Bhutan cultural journey from Phuentsholing with SDF rules for Indian travellers.'
+  },
+  {
+    title: 'Create a personalised itinerary',
+    subtitle: 'Custom day-by-day Himalayan route pacing',
+    image: '/images/himalayas/kanchenjunga_sunrise.jpg',
+    prompt: 'Help me design a personalised 6-day Darjeeling and Sikkim itinerary with comfortable driving times.'
+  },
+  {
+    title: 'Plan a family vacation',
+    subtitle: 'Relaxed pacing, scenic stays & kids-friendly stops',
+    image: '/images/himalayas/pelling.jpg',
+    prompt: 'Plan a relaxed 5-day family holiday with children across Darjeeling and Gangtok with partner hotel suggestions.'
+  },
+  {
+    title: 'Arrange a private mountain journey',
+    subtitle: 'Bagdogra (IXB) / NJP pickups & hill SUVs',
+    image: '/images/himalayas/zuluk.jpg',
+    prompt: 'Suggest the best private mountain cab and transfer plan from Bagdogra Airport (IXB) to Gangtok and Darjeeling.'
   }
+] as const;
+
+const COMPOSER_SHORTCUTS = [
+  { label: '5 days', snippet: 'for 5 days' },
+  { label: 'Family', snippet: 'for a family with children' },
+  { label: 'IXB pickup', snippet: 'with Bagdogra Airport (IXB) pickup' },
+  { label: 'Permits', snippet: 'including permit requirements' }
 ] as const;
 
 const createWelcomeMessage = (): ChatMessage => ({
@@ -187,11 +206,12 @@ export const BusinessCommunicationWidget: React.FC = () => {
   const [emailBody, setEmailBody] = useState('');
   const [emailPartySize, setEmailPartySize] = useState('2-4 Travellers');
   const [emailVehiclePref, setEmailVehiclePref] = useState('Innova Crysta / Luxury SUV');
+  const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
 
   const chatEndRef = useRef<HTMLDivElement>(null);
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const shouldAutoScrollRef = useRef<boolean>(true);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const lastOpenedViaEventRef = useRef<number>(0);
   const touchStartYRef = useRef<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -645,146 +665,172 @@ export const BusinessCommunicationWidget: React.FC = () => {
   const isFreshWelcome = messages.length <= 1;
   const showDualPaneStudio = isExpandedWindow && Boolean(latestItinerary);
 
+  const handleCopyAssistantMessage = (id: string, text: string) => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        setCopiedMessageId(id);
+        setTimeout(() => setCopiedMessageId((cur) => (cur === id ? null : cur)), 1800);
+      }).catch(() => {});
+    }
+  };
+
+  const handleComposerChange = (value: string) => {
+    setInputMessage(value);
+    const el = inputRef.current;
+    if (el) {
+      el.style.height = 'auto';
+      el.style.height = `${Math.min(el.scrollHeight, 136)}px`;
+    }
+  };
+
+  const handleAppendShortcut = (snippet: string) => {
+    const trimmed = inputMessage.trim();
+    const next = trimmed ? `${trimmed} ${snippet}` : `Plan a Himalayan trip ${snippet}`;
+    handleComposerChange(next);
+    inputRef.current?.focus();
+  };
+
+  const handleComposerKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (inputMessage.trim() && !isTyping) {
+        handleSendMessage();
+        if (inputRef.current) inputRef.current.style.height = 'auto';
+      }
+    }
+  };
+
   return (
     <>
       {/* ========================================================================= */}
-      {/* 1. HAUTE-HORLOGERIE FLOATING ATELIER PORTAL                               */}
+      {/* 1. REFINED FLOATING DOCK: WHATSAPP QUICK + ARIA AI CONCIERGE              */}
       {/* ========================================================================= */}
-      <div className="fixed bottom-20 lg:bottom-6 right-3.5 sm:right-6 z-65 flex items-center gap-3">
-        {!isOpen && (
+      {!isOpen && (
+        <div className="fixed bottom-4 sm:bottom-6 right-3.5 sm:right-6 z-[85] flex items-center gap-2.5">
+          <a
+            href={buildDirectWhatsAppUrl('Hello MyTravelExpert! I would like to enquire about a trip.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat directly on WhatsApp"
+            title="WhatsApp Direct"
+            className="ml-touch-press h-11 sm:h-12 px-3.5 sm:px-4 rounded-full bg-[#146C34] hover:bg-[#11592B] text-white shadow-[0_12px_30px_-10px_rgba(20,108,52,0.65)] border border-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E] flex items-center justify-center gap-2"
+          >
+            <MessageSquare className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline text-xs font-semibold tracking-wide">WhatsApp</span>
+          </a>
+
           <button
             type="button"
+            ref={triggerRef}
             onClick={toggleWidget}
-            className="hidden md:flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-full bg-[#070A09]/92 text-[#F8F7F4] shadow-[0_20px_50px_-12px_rgba(7,10,9,0.85)] border border-[#C89B54]/45 backdrop-blur-xl cursor-pointer transition-all duration-300 hover:border-[#E2B974] hover:-translate-y-0.5 select-none"
+            aria-label="Open Aria, your personal Himalayan AI travel concierge"
+            aria-expanded={isOpen}
+            className="ml-touch-press group h-12 sm:h-[52px] pl-2.5 pr-4 sm:pr-5 rounded-full bg-[#0C1512]/96 hover:bg-[#13221D] text-[#FAF8F3] shadow-[0_18px_42px_-12px_rgba(7,10,9,0.85)] border border-[#C89B54]/60 hover:border-[#E2B974] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B974] flex items-center gap-2.5 cursor-pointer backdrop-blur-md"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E2B974] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C89B54]" />
+            <span className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#1C3029] to-[#09110E] border border-[#E2B974]/65 flex items-center justify-center shrink-0">
+              <span className="ml-serif text-base font-medium text-[#E2B974] leading-none">A</span>
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0C1512]" />
             </span>
-            <span className="ml-serif text-base tracking-wide text-[#F8F7F4]">
-              Aria <em className="italic text-[#E2B974] font-light">Atelier</em>
-            </span>
-            <span className="ml-mono text-[10px] uppercase tracking-[0.16em] text-[#F8F7F4]/70 border-l border-white/15 pl-2.5">
-              IXB Desk
+            <span className="flex flex-col items-start leading-tight">
+              <span className="text-[13px] font-semibold tracking-wide text-[#FAF8F3] flex items-center gap-1.5">
+                <span>Ask Aria</span>
+                <Sparkles className="w-3 h-3 text-[#E2B974]" />
+              </span>
+              <span className="hidden sm:block text-[10px] text-[#E2B974]/85 font-medium tracking-wide">
+                AI Travel Concierge
+              </span>
             </span>
           </button>
-        )}
-
-        <button
-          type="button"
-          ref={triggerRef}
-          onClick={toggleWidget}
-          aria-label={
-            isOpen
-              ? 'Close MyTravelExpert communication desk (Private Travel Salon)'
-              : 'Open MyTravelExpert communication desk (Private Travel Salon)'
-          }
-          aria-expanded={isOpen}
-          className="aria-trigger ml-touch-press min-h-[58px] min-w-[58px] w-[58px] h-[58px] rounded-full bg-[#070A09] text-[#F8F7F4] shadow-[0_20px_48px_-8px_rgba(7,10,9,0.85),0_0_28px_rgba(200,155,84,0.32)] border border-[#C89B54] hover:border-[#E2B974] hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B974] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070A09] transition-all duration-300 flex items-center justify-center cursor-pointer relative"
-        >
-          {isOpen ? (
-            <X className="w-5 h-5 text-[#F8F7F4]" />
-          ) : (
-            <div className="relative flex items-center justify-center">
-              <div className="w-9 h-9 rounded-full border border-[#C89B54]/65 flex items-center justify-center bg-gradient-to-br from-[#16201C] to-[#070A09]">
-                <span className="ml-serif text-xl font-medium text-[#E2B974] leading-none select-none">A</span>
-              </div>
-              <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 ring-2 ring-[#070A09]" />
-              </span>
-            </div>
-          )}
-        </button>
-      </div>
+        </div>
+      )}
 
       {/* ========================================================================= */}
-      {/* 2. PRIVATE HIMALAYAN EXPEDITION ATELIER (FULL-CANVAS STUDIO + SHEET)      */}
+      {/* 2. ARIA LUXURY HIMALAYAN DIGITAL TRAVEL STUDIO (ABOVE ALL NAVIGATION)     */}
       {/* ========================================================================= */}
       {isOpen && (
         <>
-          {/* Atmospheric Obsidian Scrim Backdrop */}
+          {/* Refined Obsidian Scrim Backdrop (above AtlasNavbar z-[95]) */}
           <div
             aria-hidden="true"
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-75 bg-[#070A09]/68 backdrop-blur-md atelier-backdrop-in"
+            className="fixed inset-0 z-[110] bg-[#070C0A]/72 backdrop-blur-md atelier-backdrop-in"
           />
 
           <div
             ref={salonRef}
             role="dialog"
             aria-modal="true"
-            aria-label="MyTravelExpert Private Travel Salon"
-            className={`fixed z-80 bg-[#F8F7F4] flex flex-col overflow-hidden font-sans shadow-[0_40px_120px_-20px_rgba(0,0,0,0.92)] border border-[#C89B54]/30 transition-all duration-300 atelier-salon-in inset-x-0 bottom-0 h-[95dvh] rounded-t-[28px] sm:rounded-[28px] ${
+            aria-label="Aria — Your Personal Himalayan Travel Concierge"
+            className={`fixed z-[120] bg-[#FAF8F3] flex flex-col overflow-hidden ml-sans shadow-[0_36px_110px_-24px_rgba(0,0,0,0.88)] border border-[#C89B54]/30 transition-all duration-300 atelier-salon-in inset-x-0 bottom-0 h-[94dvh] rounded-t-[24px] sm:rounded-[24px] ${
               isExpandedWindow
                 ? showDualPaneStudio
-                  ? 'sm:inset-5 lg:inset-7 xl:inset-9 sm:h-auto sm:max-w-[1380px] sm:mx-auto'
-                  : 'sm:inset-y-6 lg:inset-y-8 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[92vw] sm:max-w-[920px] sm:h-auto'
-                : 'sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[540px] sm:h-[760px] sm:max-h-[86vh]'
+                  ? 'sm:top-1/2 sm:-translate-y-1/2 sm:bottom-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[94vw] sm:max-w-[1380px] sm:h-[min(88vh,840px)]'
+                  : 'sm:top-1/2 sm:-translate-y-1/2 sm:bottom-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[92vw] sm:max-w-[940px] sm:h-[min(86vh,780px)]'
+                : 'sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[460px] sm:h-[700px] sm:max-h-[86vh]'
             }`}
           >
-            {/* Mobile Tactile Drag Handle */}
+            {/* Mobile Drag Handle */}
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="sm:hidden flex items-center justify-center pt-2.5 pb-1.5 bg-[#070A09] shrink-0 cursor-grab active:cursor-grabbing select-none"
+              className="sm:hidden flex items-center justify-center pt-2.5 pb-1 bg-[#0B1310] shrink-0 cursor-grab active:cursor-grabbing select-none"
               title="Swipe down to close"
               aria-label="Swipe down to dismiss"
             >
-              <div className="w-11 h-1 rounded-full bg-white/30" />
+              <div className="w-10 h-1 rounded-full bg-white/25" />
             </div>
 
             {/* --------------------------------------------------------------------- */}
-            {/* ARCHITECTURAL MINIMALIST ATELIER HEADER                               */}
+            {/* REFINED LUXURY STUDIO HEADER                                          */}
             {/* --------------------------------------------------------------------- */}
-            <header className="px-4 sm:px-6 py-3 sm:py-3.5 bg-[#070A09] text-[#F8F7F4] border-b border-white/10 shrink-0 flex flex-wrap items-center justify-between gap-3">
-              {/* Left Identity */}
+            <header className="px-4 sm:px-6 py-3 bg-[#0B1310] text-[#FAF8F3] border-b border-[#C89B54]/20 shrink-0 flex flex-wrap items-center justify-between gap-2.5">
+              {/* Left Brand Identity */}
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#1C2722] to-[#0B100E] border border-[#C89B54]/70 flex items-center justify-center text-[#E2B974] ml-serif text-lg shrink-0">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#1C3029] to-[#0A120F] border border-[#E2B974]/60 flex items-center justify-center text-[#E2B974] ml-serif text-lg shrink-0">
                   A
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="ml-serif text-lg sm:text-xl tracking-wide text-[#F8F7F4] truncate">
-                      Aria <em className="italic text-[#E2B974] font-light">Atelier</em>
+                    <span className="ml-serif text-lg sm:text-[21px] tracking-wide text-[#FAF8F3] truncate leading-none">
+                      Aria <span className="text-[#E2B974] italic font-light">Concierge</span>
                     </span>
-                    <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full ml-mono text-[9.5px] uppercase tracking-[0.14em] bg-white/8 text-[#E2B974] border border-white/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      {isOfflineEngine ? 'Desk Archive' : 'IXB Live'}
+                    <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/8 text-[#E2B974] border border-white/10">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      {isOfflineEngine ? 'Desk Archive' : 'Live AI'}
                     </span>
                   </div>
-                  <p className="ml-mono text-[10px] uppercase tracking-[0.14em] text-[#F8F7F4]/58 truncate">
+                  <p className="text-[11px] text-[#FAF8F3]/60 truncate mt-0.5">
                     {currentTripContext.destination
                       ? `${currentTripContext.destination}${currentTripContext.durationDays ? ` · ${currentTripContext.durationDays} Days` : ''}`
-                      : 'MyTravelExpert · Bagdogra (IXB) Private Salon'}
+                      : 'MyTravelExpert · Bagdogra (IXB) Himalayan Desk'}
                   </p>
                 </div>
               </div>
 
-              {/* Center Segmented Mode Switcher */}
+              {/* Center Mode Switcher */}
               <nav
                 aria-label="Concierge channels"
-                className="order-3 sm:order-2 w-full sm:w-auto flex items-center p-1 rounded-full bg-white/6 border border-white/10 ml-mono text-[11px]"
+                className="order-3 sm:order-2 w-full sm:w-auto flex items-center p-1 rounded-full bg-white/7 border border-white/10 text-xs"
               >
                 <button
                   type="button"
                   onClick={() => setActiveTab('chat')}
-                  className={`flex-1 sm:flex-initial min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  className={`flex-1 sm:flex-initial min-h-[38px] sm:min-h-[34px] px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center gap-1.5 font-medium ${
                     activeTab === 'chat'
-                      ? 'bg-[#C89B54] text-[#070A09] font-bold shadow-xs'
-                      : 'text-[#F8F7F4]/75 hover:text-[#F8F7F4]'
+                      ? 'bg-[#E2B974] text-[#0B1310] font-semibold'
+                      : 'text-[#FAF8F3]/75 hover:text-[#FAF8F3]'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Atelier</span>
+                  <span>Concierge</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('whatsapp')}
-                  className={`flex-1 sm:flex-initial min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  className={`flex-1 sm:flex-initial min-h-[38px] sm:min-h-[34px] px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center gap-1.5 font-medium ${
                     activeTab === 'whatsapp'
-                      ? 'bg-[#C89B54] text-[#070A09] font-bold shadow-xs'
-                      : 'text-[#F8F7F4]/75 hover:text-[#F8F7F4]'
+                      ? 'bg-[#E2B974] text-[#0B1310] font-semibold'
+                      : 'text-[#FAF8F3]/75 hover:text-[#FAF8F3]'
                   }`}
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
@@ -793,14 +839,14 @@ export const BusinessCommunicationWidget: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('email')}
-                  className={`flex-1 sm:flex-initial min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  className={`flex-1 sm:flex-initial min-h-[38px] sm:min-h-[34px] px-3.5 py-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center gap-1.5 font-medium ${
                     activeTab === 'email'
-                      ? 'bg-[#C89B54] text-[#070A09] font-bold shadow-xs'
-                      : 'text-[#F8F7F4]/75 hover:text-[#F8F7F4]'
+                      ? 'bg-[#E2B974] text-[#0B1310] font-semibold'
+                      : 'text-[#FAF8F3]/75 hover:text-[#FAF8F3]'
                   }`}
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>Proposal</span>
+                  <span>Quotation</span>
                 </button>
               </nav>
 
@@ -810,9 +856,9 @@ export const BusinessCommunicationWidget: React.FC = () => {
                   <button
                     type="button"
                     onClick={clearChat}
-                    title="Reset conversation"
-                    aria-label="Reset conversation"
-                    className="min-w-[44px] min-h-[44px] rounded-full text-[#F8F7F4]/65 hover:text-[#F8F7F4] hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
+                    title="Start new conversation"
+                    aria-label="Start new conversation"
+                    className="min-w-[40px] min-h-[40px] rounded-full text-[#FAF8F3]/65 hover:text-[#FAF8F3] hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -821,9 +867,9 @@ export const BusinessCommunicationWidget: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsExpandedWindow((prev) => !prev)}
-                  title={isExpandedWindow ? 'Switch to compact window' : 'Expand to full atelier studio'}
-                  aria-label={isExpandedWindow ? 'Switch to compact window' : 'Expand to full atelier studio'}
-                  className="hidden sm:flex min-w-[44px] min-h-[44px] rounded-full text-[#F8F7F4]/65 hover:text-[#F8F7F4] hover:bg-white/10 transition items-center justify-center cursor-pointer"
+                  title={isExpandedWindow ? 'Compact view' : 'Expand studio view'}
+                  aria-label={isExpandedWindow ? 'Compact view' : 'Expand studio view'}
+                  className="hidden sm:flex min-w-[40px] min-h-[40px] rounded-full text-[#FAF8F3]/65 hover:text-[#FAF8F3] hover:bg-white/10 transition items-center justify-center cursor-pointer"
                 >
                   {isExpandedWindow ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
                 </button>
@@ -831,8 +877,8 @@ export const BusinessCommunicationWidget: React.FC = () => {
                 <button
                   type="button"
                   onClick={toggleWidget}
-                  aria-label="Close salon dialog"
-                  className="min-w-[44px] min-h-[44px] rounded-full text-[#F8F7F4]/70 hover:text-[#F8F7F4] hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
+                  aria-label="Close Aria concierge"
+                  className="min-w-[40px] min-h-[40px] rounded-full text-[#FAF8F3]/75 hover:text-[#FAF8F3] hover:bg-white/10 transition flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -852,126 +898,83 @@ export const BusinessCommunicationWidget: React.FC = () => {
                       : 'flex-1'
                   }`}
                 >
-                  {/* Scrollable Stage */}
-                  <div
-                    ref={chatScrollRef}
-                    onScroll={handleChatScroll}
-                    className="flex-1 overflow-y-auto"
-                    role="log"
-                    aria-live="polite"
-                    aria-relevant="additions text"
-                    aria-label="Conversation with Aria, senior travel concierge"
-                  >
-                    {/* IMMERSIVE PHOTOGRAPHIC WELCOME SALON (Fresh Session) */}
-                    {isFreshWelcome ? (
-                      <div className="pb-6">
-                        {/* Full-Bleed Himalayan Cinema Masthead */}
-                        <div className="relative min-h-[220px] sm:min-h-[260px] h-auto w-full bg-[#070A09] overflow-hidden flex flex-col justify-end p-5 sm:p-8 aria-masthead">
-                          <img
-                            src="/images/himalayas/kanchenjunga_sunrise.jpg"
-                            alt="Alpenglow across Mount Kanchenjunga at sunrise"
-                            className="absolute inset-0 w-full h-full object-cover object-[60%_30%] opacity-60 atelier-ken-burns pointer-events-none"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#070A09] via-[#070A09]/55 to-[#070A09]/30 pointer-events-none" />
+                  {/* Scrollable Stage Wrapper (anchors ↓ Latest cleanly above composer) */}
+                  <div className="relative flex-1 min-h-0 flex flex-col">
+                    <div
+                      ref={chatScrollRef}
+                      onScroll={handleChatScroll}
+                      className="flex-1 overflow-y-auto aria-scroll"
+                      role="log"
+                      aria-live="polite"
+                      aria-relevant="additions text"
+                      aria-label="Conversation with Aria, your Himalayan travel concierge"
+                    >
+                      {/* ZERO-SCROLL EDITORIAL WELCOME STUDIO (Fresh Session) */}
+                      {isFreshWelcome ? (
+                        <div className="aria-welcome-surface min-h-full flex flex-col justify-center px-4 sm:px-7 py-4 sm:py-5">
+                          <div className="max-w-[760px] mx-auto w-full space-y-4 sm:space-y-5">
+                            {/* Refined Centered Welcome Header */}
+                            <div className="text-center space-y-2 max-w-xl mx-auto">
+                              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#162620]/8 border border-[#C89B54]/35 text-[11px] font-medium text-[#7A5B2C]">
+                                <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
+                                <span>Aria — Your Personal Himalayan Travel Concierge</span>
+                              </div>
 
-                          <div className="relative z-10 max-w-2xl space-y-2 py-1">
-                            <span className="ml-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E2B974] block">
-                              27.7025° N · 88.1475° E · Private Expedition Atelier
-                            </span>
-                            <h2 className="ml-serif text-2xl sm:text-4xl lg:text-5xl text-[#F8F7F4] leading-[1.08] sm:leading-[0.98] font-light">
-                              Where shall we <em className="italic text-[#E2B974]">ascend?</em>
-                            </h2>
-                            <p className="text-xs sm:text-sm text-[#F8F7F4]/80 font-light max-w-xl leading-relaxed">
-                              I am Aria, stationed with our Bagdogra (IXB) operations desk. Tell me your travel dates,
-                              pace, or preferred Himalayan valley—I’ll craft a verified day-by-day expedition.
-                            </p>
+                              <h2 className="ml-serif text-[28px] sm:text-[38px] text-[#0E1A16] leading-[1.06] font-light tracking-[-0.015em]">
+                                Every journey begins with a{' '}
+                                <em className="italic text-[#9A6B2F]">conversation.</em>
+                              </h2>
+
+                              <p className="text-[13.5px] sm:text-[14.5px] text-[#3F4E48] leading-relaxed">
+                                Tell me your travel dreams, and together we’ll create your perfect Himalayan escape.
+                              </p>
+                            </div>
+
+                            {/* 6 Compact Visual Suggestion Cards — Spacious 2-Column Grid (Zero Truncation) */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                              {WELCOME_SUGGESTIONS.map((item) => (
+                                <button
+                                  key={item.title}
+                                  type="button"
+                                  onClick={() => handleSendMessage(undefined, item.prompt)}
+                                  className="ml-touch-press group flex items-center gap-3 p-2.5 rounded-2xl bg-white hover:bg-[#0E1A16] text-left border border-[#162620]/10 hover:border-[#C89B54]/60 shadow-[0_2px_10px_-4px_rgba(14,26,22,0.08)] hover:shadow-md cursor-pointer"
+                                >
+                                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden shrink-0 bg-[#0E1A16]">
+                                    <img
+                                      src={item.image}
+                                      alt=""
+                                      loading="lazy"
+                                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                  </div>
+                                  <div className="min-w-0 flex-1">
+                                    <div className="text-[13px] sm:text-[13.5px] font-semibold text-[#0E1A16] group-hover:text-[#FAF8F3] leading-snug">
+                                      {item.title}
+                                    </div>
+                                    <div className="text-[11px] sm:text-[11.5px] text-[#55635D] group-hover:text-[#E9D7B7]/85 leading-snug mt-0.5">
+                                      {item.subtitle}
+                                    </div>
+                                  </div>
+                                  <ArrowUpRight className="w-4 h-4 text-[#9A6B2F] group-hover:text-[#E2B974] shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+                                </button>
+                              ))}
+                            </div>
                           </div>
                         </div>
-
-                        {/* Curated Photographic Inspirations */}
-                        <div className="px-4 sm:px-8 pt-6 space-y-5">
-                          <div className="flex items-center justify-between">
-                            <span className="ml-mono text-[10.5px] uppercase tracking-[0.2em] text-[#8A6A38] font-semibold">
-                              Signature Starting Circuits
-                            </span>
-                            <span className="ml-mono text-[10px] text-[#0B0F0E]/50">
-                              Tap to craft live itinerary
-                            </span>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                            {WELCOME_INSPIRATIONS.map((item) => (
-                              <button
-                                key={item.title}
-                                type="button"
-                                onClick={() => handleSendMessage(undefined, item.prompt)}
-                                className="ml-touch-press group relative rounded-2xl overflow-hidden bg-[#070A09] text-left aspect-[16/10] sm:aspect-[4/5] min-h-[140px] flex flex-col justify-between p-4 shadow-md border border-[#0B0F0E]/12 hover:border-[#C89B54] transition-all cursor-pointer"
-                              >
-                                <img
-                                  src={item.image}
-                                  alt={item.title}
-                                  loading="lazy"
-                                  className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#070A09] via-[#070A09]/40 to-[#070A09]/20 pointer-events-none" />
-
-                                <div className="relative z-10 flex items-center justify-between gap-2">
-                                  <span className="px-2.5 py-0.5 rounded-full bg-[#070A09]/70 backdrop-blur-md border border-white/15 ml-mono text-[9.5px] uppercase tracking-[0.14em] text-[#E2B974]">
-                                    {item.altitude}
-                                  </span>
-                                  <span className="w-7 h-7 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-[#F8F7F4] group-hover:bg-[#C89B54] group-hover:text-[#070A09] transition-colors">
-                                    <ArrowUpRight className="w-3.5 h-3.5" />
-                                  </span>
-                                </div>
-
-                                <div className="relative z-10 space-y-1">
-                                  <span className="ml-mono text-[9.5px] uppercase tracking-[0.16em] text-[#E2B974]/90 block">
-                                    {item.kicker}
-                                  </span>
-                                  <h3 className="ml-serif text-xl sm:text-2xl text-[#F8F7F4] leading-tight">
-                                    {item.title}
-                                  </h3>
-                                  <p className="text-[11.5px] text-[#F8F7F4]/78 font-light line-clamp-2 leading-snug">
-                                    {item.subtitle}
-                                  </p>
-                                </div>
-                              </button>
-                            ))}
-                          </div>
-
-                          {/* Quiet Concierge Inquiries */}
-                          <div className="flex flex-wrap items-center gap-2 pt-1">
-                            {[
-                              'What permits are required for Nathula Pass?',
-                              'Recommend boutique tea estate stays in Darjeeling',
-                              'Best 4x4 fleet vehicle for North Sikkim roads'
-                            ].map((q) => (
-                              <button
-                                key={q}
-                                type="button"
-                                onClick={() => handleSendMessage(undefined, q)}
-                                className="ml-touch-press min-h-[44px] px-3.5 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#070A09] text-[#0B0F0E] hover:text-[#F8F7F4] border border-[#0B0F0E]/12 hover:border-[#C89B54] text-xs transition-all cursor-pointer shadow-2xs flex items-center"
-                              >
-                                {q}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
+                      ) : (
                       /* EDITORIAL CONVERSATION STREAM */
-                      <div className="px-4 sm:px-7 py-5 sm:py-6 space-y-6 max-w-3xl mx-auto">
+                      <div className="px-4 sm:px-7 py-5 sm:py-6 space-y-6 max-w-[760px] mx-auto">
                         {messages.map((m, mIdx) => (
                           <div
                             key={m.id}
                             className={`flex flex-col atelier-msg-in ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
                           >
                             {m.sender === 'user' ? (
-                              <div className="max-w-[88%] sm:max-w-[78%] rounded-[22px] rounded-br-md px-4 sm:px-5 py-3 sm:py-3.5 bg-[#070A09] text-[#F8F7F4] shadow-md text-[14.5px] sm:text-[15.5px] leading-relaxed">
+                              <div className="max-w-[88%] sm:max-w-[78%] rounded-[20px] rounded-br-sm px-4 sm:px-5 py-3 bg-[#0E1A16] text-[#FAF8F3] shadow-[0_6px_20px_-8px_rgba(14,26,22,0.45)] text-[14.5px] sm:text-[15px] leading-relaxed">
                                 <ConciergeRichText text={m.text} isUser={true} />
                                 <span
                                   aria-hidden="true"
-                                  className="block text-[10px] mt-1.5 ml-mono text-[#F8F7F4]/50 text-right"
+                                  className="block text-[10px] mt-1.5 text-[#FAF8F3]/45 text-right"
                                 >
                                   {m.timestamp}
                                 </span>
@@ -980,28 +983,41 @@ export const BusinessCommunicationWidget: React.FC = () => {
                               <div className="w-full space-y-2.5">
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="flex items-center gap-2">
-                                    <span className="w-5 h-5 rounded-full bg-[#070A09] border border-[#C89B54]/70 flex items-center justify-center text-[#E2B974] ml-serif text-[11px]">
+                                    <span className="w-6 h-6 rounded-full bg-[#0E1A16] border border-[#C89B54]/65 flex items-center justify-center text-[#E2B974] ml-serif text-xs">
                                       A
                                     </span>
-                                    <span className="ml-mono text-[10.5px] uppercase tracking-[0.16em] text-[#8A6A38] font-semibold">
-                                      Aria · Bagdogra Desk
+                                    <span className="text-xs font-semibold text-[#162620] tracking-wide">
+                                      Aria
                                     </span>
-                                    <span className="ml-mono text-[10px] text-[#0B0F0E]/40">
-                                      {m.timestamp}
+                                    <span className="text-[11px] text-[#5C6B65]">
+                                      · {m.timestamp}
                                     </span>
                                   </div>
-                                  {m.providerUsed && (
-                                    <span className="ml-mono text-[9.5px] uppercase tracking-[0.12em] text-[#0B0F0E]/50">
-                                      {m.providerUsed === 'local-expert-engine' ||
-                                      m.providerUsed === 'client-fallback' ||
-                                      m.providerUsed === 'local-fallback'
-                                        ? 'Verified Desk Archive'
-                                        : 'Live Atelier'}
-                                    </span>
-                                  )}
+                                  <div className="flex items-center gap-2">
+                                    {m.text && !isTyping && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleCopyAssistantMessage(m.id, m.text)}
+                                        aria-label="Copy Aria response"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] text-[#5C6B65] hover:text-[#0E1A16] hover:bg-[#162620]/6 transition cursor-pointer"
+                                      >
+                                        {copiedMessageId === m.id ? (
+                                          <>
+                                            <Check className="w-3 h-3 text-emerald-600" />
+                                            <span className="text-emerald-700 font-medium">Copied</span>
+                                          </>
+                                        ) : (
+                                          <>
+                                            <Copy className="w-3 h-3" />
+                                            <span>Copy</span>
+                                          </>
+                                        )}
+                                      </button>
+                                    )}
+                                  </div>
                                 </div>
 
-                                <div className="pl-3.5 sm:pl-4 border-l-2 border-[#C89B54]/45 text-[15px] sm:text-[15.5px] text-[#0B0F0E] leading-[1.7] space-y-3">
+                                <div className="pl-4 border-l-2 border-[#C89B54]/45 text-[14.5px] sm:text-[15.5px] text-[#14201B] leading-[1.72] space-y-3">
                                   <div className="relative">
                                     <ConciergeRichText text={m.text} isUser={false} />
                                     {isTyping && mIdx === messages.length - 1 && (
@@ -1233,54 +1249,73 @@ export const BusinessCommunicationWidget: React.FC = () => {
                         <div ref={chatEndRef} />
                       </div>
                     )}
+                    </div>
+
+                    {showScrollBottomPill && !isFreshWelcome && (
+                      <button
+                        type="button"
+                        onClick={scrollToBottom}
+                        aria-label="Scroll to latest message"
+                        className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-[#0E1A16]/95 text-[#FAF8F3] text-[11px] font-semibold tracking-wide shadow-lg border border-[#C89B54]/50 hover:bg-[#C89B54] hover:text-[#0E1A16] transition cursor-pointer backdrop-blur-sm"
+                      >
+                        ↓ Latest
+                      </button>
+                    )}
                   </div>
 
-                  {showScrollBottomPill && !isFreshWelcome && (
-                    <button
-                      type="button"
-                      onClick={scrollToBottom}
-                      className="absolute bottom-28 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-full bg-[#070A09] text-[#F8F7F4] ml-mono text-[11px] uppercase tracking-[0.12em] shadow-xl border border-[#C89B54]/45 hover:bg-[#C89B54] hover:text-[#070A09] transition cursor-pointer"
-                    >
-                      ↓ Latest
-                    </button>
-                  )}
+                  {/* World-Class Multiline Composer Dock */}
+                  <div className="px-3.5 sm:px-6 pt-2.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] bg-[#FAF8F3] border-t border-[#162620]/10 shrink-0">
+                    {/* Quick Context Shortcuts */}
+                    <div className="max-w-[760px] mx-auto flex items-center gap-1.5 overflow-x-auto pb-2 no-scrollbar">
+                      {COMPOSER_SHORTCUTS.map((sc) => (
+                        <button
+                          key={sc.label}
+                          type="button"
+                          onClick={() => handleAppendShortcut(sc.snippet)}
+                          className="shrink-0 px-2.5 py-1 rounded-full bg-white hover:bg-[#0E1A16] text-[#3F4E48] hover:text-[#FAF8F3] border border-[#162620]/12 hover:border-[#C89B54]/60 text-[11px] font-medium transition-colors cursor-pointer"
+                        >
+                          + {sc.label}
+                        </button>
+                      ))}
+                    </div>
 
-                  {/* Floating Atelier Composer Dock */}
-                  <div className="px-3.5 sm:px-6 pt-3 pb-[max(0.85rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-[#F8F7F4] via-[#F8F7F4] to-[#F8F7F4]/90 border-t border-[#0B0F0E]/10 shrink-0">
                     <form
-                      onSubmit={handleSendMessage}
-                      className="max-w-3xl mx-auto flex items-center gap-2 p-1.5 pl-4 rounded-full bg-[#FFFFFF] border border-[#0B0F0E]/15 focus-within:border-[#C89B54] focus-within:ring-2 focus-within:ring-[#C89B54]/20 shadow-[0_10px_30px_-12px_rgba(7,10,9,0.16)] transition-all"
+                      onSubmit={(e) => {
+                        handleSendMessage(e);
+                        if (inputRef.current) inputRef.current.style.height = 'auto';
+                      }}
+                      className="max-w-[760px] mx-auto flex items-end gap-2 p-2 pl-4 rounded-2xl bg-white border border-[#162620]/15 focus-within:border-[#C89B54] shadow-[0_8px_28px_-12px_rgba(14,26,22,0.16)] transition-colors"
                     >
-                      <input
+                      <textarea
                         ref={inputRef}
-                        type="text"
-                        aria-label="Message the travel concierge"
+                        rows={1}
+                        aria-label="Message Aria, your Himalayan travel concierge"
                         value={inputMessage}
-                        onChange={(e) => setInputMessage(e.target.value)}
-                        placeholder="Describe your Himalayan journey, dates, or permits…"
-                        className="flex-1 min-w-0 min-h-[44px] bg-transparent text-[16px] sm:text-[15px] text-[#0B0F0E] placeholder:text-[#0B0F0E]/45 focus:outline-none"
+                        onChange={(e) => handleComposerChange(e.target.value)}
+                        onKeyDown={handleComposerKeyDown}
+                        placeholder="Ask Aria to plan your Himalayan trip…"
+                        className="flex-1 min-w-0 min-h-[40px] max-h-[136px] py-2 bg-transparent text-[15px] text-[#0E1A16] placeholder:text-[#5C6B65]/70 resize-none focus:outline-none leading-normal"
                       />
                       <button
                         type="submit"
-                        aria-label="Send message to concierge"
+                        aria-label="Send message to Aria"
                         disabled={!inputMessage.trim() || isTyping}
-                        className="ml-touch-press min-h-[44px] min-w-[44px] px-4 rounded-full bg-[#070A09] hover:bg-[#C89B54] text-[#E2B974] hover:text-[#070A09] disabled:opacity-30 transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                        className="ml-touch-press h-10 w-10 sm:w-auto sm:px-4 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
                       >
                         <Send className="w-4 h-4" />
-                        <span className="hidden sm:inline ml-mono text-[11px] uppercase tracking-[0.14em] font-bold">
-                          Send
-                        </span>
+                        <span className="hidden sm:inline text-xs font-semibold">Send</span>
                       </button>
                     </form>
 
-                    <div className="max-w-3xl mx-auto flex items-center justify-between text-[11px] text-[#0B0F0E]/60 ml-mono px-2 pt-2">
-                      <span className="flex items-center gap-1.5 truncate">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#8E672B] shrink-0" />
-                        <span className="truncate">Bagdogra (IXB) Desk · Zero Published Tariffs</span>
+                    <div className="max-w-[760px] mx-auto flex items-center justify-between text-[11px] text-[#5C6B65] px-1 pt-2">
+                      <span className="flex items-center gap-1.5 min-w-0">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" />
+                        <span className="sm:hidden">Bagdogra (IXB) Local Desk</span>
+                        <span className="hidden sm:inline">Enter to send · Shift+Enter for new line · Bagdogra (IXB) Desk</span>
                       </span>
                       <a
                         href={`/planner?ctx=${encodeItineraryContext(currentTripContext)}`}
-                        className="text-[#8E672B] hover:text-[#0B0F0E] inline-flex items-center gap-1 font-semibold shrink-0 ml-3 min-h-[44px] py-2"
+                        className="text-[#8E672B] hover:text-[#0E1A16] inline-flex items-center gap-1 font-semibold shrink-0 ml-3"
                       >
                         <span>Travel Studio</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1612,7 +1647,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-90 flex items-center justify-center p-3 sm:p-6 bg-[#070A09]/90 backdrop-blur-lg atelier-backdrop-in"
+          className="fixed inset-0 z-[130] flex items-center justify-center p-3 sm:p-6 bg-[#070A09]/90 backdrop-blur-lg atelier-backdrop-in"
           onClick={() => setSelectedModalMedia(null)}
         >
           <div

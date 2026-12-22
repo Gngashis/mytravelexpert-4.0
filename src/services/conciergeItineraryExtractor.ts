@@ -229,16 +229,35 @@ export function parseStructuredItinerary(text: string): StructuredItineraryData 
 
   const lines = text.split('\n');
 
-  // 1. Title Extraction
+  // 1. Title Extraction (prefer top heading / bold header in first 3 lines; ignore conversational closings)
   let title = 'Himalayan Bespoke Itinerary';
-  const titleMatch = text.match(/^\s*(?:\*\*)?(?:#+\s*)?([^\n*#]+?(?:Classic|Itinerary|Tour|Circuit|Package|Explorer|Special|Journey|Adventure)[^\n*#]*)(?:\*\*)?/im);
-  if (titleMatch && titleMatch[1].trim().length > 6) {
-    title = titleMatch[1].trim();
+  const topLines = lines.map((l) => l.trim()).filter(Boolean).slice(0, 3);
+  const topHeading = topLines.find((line) => {
+    const clean = line.replace(/^[#*\-\s]+|[*\s]+$/g, '').trim();
+    return (
+      clean.length >= 6 &&
+      clean.length <= 72 &&
+      !/^day\s*1\b/i.test(clean) &&
+      !/^(feel free|let me know|would you like|please let me|happy to)/i.test(clean) &&
+      (/^#{1,3}\s/.test(line) || /^\*\*[^*]+\*\*$/.test(line))
+    );
+  });
+  if (topHeading) {
+    title = topHeading.replace(/^[#*\-\s]+|[*\s]+$/g, '').trim();
   } else {
-    // Extract first bold line if present
-    const firstBold = text.match(/\*\*([^*]+)\*\*/);
-    if (firstBold && firstBold[1].length < 60) {
-      title = firstBold[1].trim();
+    const titleMatch = text.match(/^\s*(?:\*\*)?(?:#+\s*)?([^\n*#]+?(?:Classic|Itinerary|Tour|Circuit|Package|Explorer|Special|Journey|Adventure|Highlights|Holiday|Escape)[^\n*#]*)(?:\*\*)?/im);
+    if (
+      titleMatch &&
+      titleMatch[1].trim().length > 6 &&
+      titleMatch[1].trim().length <= 72 &&
+      !/^(feel free|let me know|would you like|please let me|happy to)/i.test(titleMatch[1].trim())
+    ) {
+      title = titleMatch[1].trim();
+    } else {
+      const firstBold = text.match(/\*\*([^*]+)\*\*/);
+      if (firstBold && firstBold[1].length >= 6 && firstBold[1].length < 64 && !/^day\s*1\b/i.test(firstBold[1].trim())) {
+        title = firstBold[1].trim();
+      }
     }
   }
 

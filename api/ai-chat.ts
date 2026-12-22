@@ -22,7 +22,7 @@ import {
   SENIOR_SAFE_NORTH_SIKKIM_ITINERARY,
   detectTravelerProfile,
   AUTHORITATIVE_PARTNER_HOTELS
-} from '../src/services/conciergeDomainValidator';
+} from '../src/services/conciergeDomainValidator.js';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -699,11 +699,16 @@ async function callOpenRouter(
 /**
  * 3. Tertiary Engine: Google Gemini AI Studio (gemini-3.5-flash-lite free tier)
  */
+let geminiAuthFailedUntil = 0;
+
 async function callGeminiFree(
   messages: ChatMessage[],
   userQuery: string,
   onDelta?: (delta: string) => void
 ): Promise<ProviderResult> {
+  if (Date.now() < geminiAuthFailedUntil) {
+    throw new Error('Gemini fallback temporarily bypassed after auth error (401/403)');
+  }
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
   if (!apiKey) throw new Error('GEMINI_API_KEY not configured');
 
@@ -743,6 +748,10 @@ async function callGeminiFree(
 
         if (!res.ok) {
           const errText = await res.text().catch(() => '');
+          if (res.status === 401 || res.status === 403) {
+            geminiAuthFailedUntil = Date.now() + 10 * 60 * 1000;
+            throw new Error(`GEMINI_AUTH_DISABLED HTTP ${res.status}`);
+          }
           throw new Error(`Gemini stream (${model}) HTTP ${res.status}: ${errText.slice(0, 150)}`);
         }
 
@@ -816,6 +825,10 @@ async function callGeminiFree(
 
         if (!res.ok) {
           const errText = await res.text().catch(() => '');
+          if (res.status === 401 || res.status === 403) {
+            geminiAuthFailedUntil = Date.now() + 10 * 60 * 1000;
+            throw new Error(`GEMINI_AUTH_DISABLED HTTP ${res.status}`);
+          }
           throw new Error(`Gemini generateContent (${model}) HTTP ${res.status}: ${errText.slice(0, 150)}`);
         }
 
@@ -825,8 +838,11 @@ async function callGeminiFree(
           return { text: sanitizeZeroPricing(text.trim()), model, ttftMs: Date.now() - t0 };
         }
       }
-    } catch (err) {
+    } catch (err: any) {
       lastError = err;
+      if (String(err?.message || '').includes('GEMINI_AUTH_DISABLED')) {
+        break;
+      }
     } finally {
       clearTimeout(timeoutId);
     }

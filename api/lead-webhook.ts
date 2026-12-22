@@ -6,7 +6,7 @@
  * enquiry handler (/api/enquiry).
  */
 
-import enquiryHandler from './enquiry';
+import enquiryHandler from './enquiry.js';
 
 export default async function handler(req: any, res?: any) {
   return enquiryHandler(req, res);

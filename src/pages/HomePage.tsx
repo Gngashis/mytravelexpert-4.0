@@ -1,150 +1,86 @@
-import React, { useState, useEffect, useRef, Suspense } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  ArrowUpRight,
+  ArrowRight,
+  Building2,
+  Car,
   CheckCircle2,
+  ChevronDown,
   Clock,
+  Compass,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
-  BookOpen,
-  Compass,
-  Globe as GlobeIcon,
-  Camera,
-  Mountain
+  ShieldCheck
 } from 'lucide-react';
 import {
   COMPANY_INFO,
   DESTINATIONS,
+  HOTELS,
   PACKAGES,
-  MAGAZINE_ARTICLES,
+  TAXIS,
   buildWhatsAppUrl
 } from '../data/businessData';
 import { getImageMeta } from '../seo/routeMeta';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
-import { MagneticControl } from '../components/motion/MagneticControl';
 import { CinemaApertureHero } from '../components/home/CinemaApertureHero';
-import { ElevationRibbon } from '../components/motion/ElevationRibbon';
-import { DestinationTransitionEngine } from '../components/motion/DestinationTransitionEngine';
-import { MomentumGallery } from '../components/motion/MomentumGallery';
-import { CinematicRegionFeature } from '../components/codex-visual/CinematicRegionFeature';
-import { HimalayanAtmosphereBand } from '../components/home/HimalayanAtmosphereBand';
 import { ConciergeInvitationBand } from '../components/home/ConciergeInvitationBand';
-import { KanchenjungaManifestoBand } from '../components/home/KanchenjungaManifestoBand';
-import { HimalayanAscentChapter } from '../components/home/HimalayanAscentChapter';
-import { CinematicReveal } from '../components/home/CinematicReveal';
-import { PartnerStaysLedger } from '../components/home/PartnerStaysLedger';
-import { MountainFleetShowcase } from '../components/home/MountainFleetShowcase';
+import { submitEnquiry } from '../services/enquiryService';
 import { useCms } from '../cms/CmsContext';
 import { CustomSectionRenderer } from '../cms/CustomSectionRenderer';
 
-const EasternHimalayasMap = React.lazy(() =>
-  import('../components/motionsites/EasternHimalayasMap').then((m) => ({ default: m.EasternHimalayasMap }))
-);
-const HimalayanGatewayGlobe = React.lazy(() =>
-  import('../components/motionsites/HimalayanGatewayGlobe').then((m) => ({ default: m.HimalayanGatewayGlobe }))
-);
-const HimalayanRouteFlyover = React.lazy(() =>
-  import('../components/globe/HimalayanRouteFlyover').then((m) => ({ default: m.HimalayanRouteFlyover }))
-);
+const FEATURED_PACKAGE_SLUGS = [
+  'sikkim-darj-via-pelling-5n-6d',
+  'darjeeling-4n-5d',
+  'gangtok-lachung-lachen',
+  'bhutan-phuentsholing-thimphu-paro-5n-6d',
+  'zuluk-namchi-darjeeling',
+  'dooars-tour-package-3n-4d'
+];
 
-const EMOTION_CHAPTERS = [
+const HOME_FAQS = [
   {
-    id: 0,
-    label: 'Tea & Heritage',
-    region: 'Darjeeling · Kurseong · Mirik',
-    altitude: '2,042 M',
-    duration: '4N / 5D',
-    title: 'Misty Tea Ridges & Colonial Heritage',
-    desc: 'First-flush dawn light over Tiger Hill, the UNESCO Darjeeling Himalayan Railway through Batasia Loop, and serene pine trails in Kurseong and Mirik.',
-    image: '/images/himalayas/darjeeling_train.jpg',
-    destPath: '/destinations/darjeeling-queen-of-the-himalayas',
-    pkgPath: '/packages/darjeeling-4n-5d'
+    q: 'How do I book a tour package or mountain cab with MyTravelExpert?',
+    a: 'Choose a destination or package, or message us directly on WhatsApp at +91 8001247778. You can also submit the quick enquiry form on this page. Our Bagdogra team confirms availability, stays, cab details, and a clear written quote before you confirm.'
   },
   {
-    id: 1,
-    label: 'Glacial Passes',
-    region: 'Gangtok · Lachen · Lachung · Nathu La',
-    altitude: '5,430 M',
-    duration: '6N / 7D',
-    title: 'Sacred Alpine Lakes & High Passes',
-    desc: 'Climb from Gangtok into North Sikkim’s rhododendron valleys, Yumthang Valley of Flowers, and sacred Gurudongmar Lake with full PAP permit coordination.',
-    image: '/images/himalayas/lachen.jpg',
-    destPath: '/destinations/gangtok-nathula-lachung-lachen-pelling-zuluk',
-    pkgPath: '/packages/gangtok-lachung-lachen'
+    q: 'What permits are required for Sikkim, Nathula Pass, North Sikkim, or Bhutan?',
+    a: 'Indian visitors visiting Nathula Pass, Tsomgo Lake, North Sikkim (Lachen/Lachung/Gurudongmar), or Zuluk need a Protected Area Permit (PAP) arranged with Voter ID, Passport, or Driving License (note: Aadhaar card is not accepted by military checkpoints for Sikkim PAP). Nathula Pass is closed on Mondays. For Bhutan, Indian nationals need a Passport or Voter ID and pay Nu/INR 1,200 per adult per night SDF. Our team handles permit coordination for you.'
   },
   {
-    id: 2,
-    label: 'Monastic Stillness',
-    region: 'Paro · Thimphu · Punakha · Pelling',
-    altitude: '3,120 M',
-    duration: '5N / 6D',
-    title: 'Cliffside Dzongs & Quiet Mountain Valleys',
-    desc: 'Cross into the Kingdom of Bhutan for Paro Taktsang (Tiger’s Nest), Dochula’s 108 chortens, and Punakha Dzong, or trace West Sikkim’s ancient monasteries.',
-    image: '/images/himalayas/bhutan.jpg',
-    destPath: '/destinations/thimphu-paro-punakha',
-    pkgPath: '/packages/bhutan-phuentsholing-thimphu-paro-5n-6d'
+    q: 'Where do your airport and railway station pickups start?',
+    a: 'For Darjeeling, Sikkim, Zuluk, Dooars, and overland Bhutan tours, pickups start directly at Bagdogra Airport (IXB), New Jalpaiguri Railway Station (NJP), or Siliguri. For Assam and Meghalaya itineraries, transfers operate via Guwahati Airport (GAU) and Guwahati Junction.'
   },
   {
-    id: 3,
-    label: 'Wild Corridors',
-    region: 'Zuluk Silk Route · Dooars · Assam',
-    altitude: '180–3,000 M',
-    duration: '3N / 4D',
-    title: '32 Silk Route Hairpins & Rhino Sanctuaries',
-    desc: 'Experience the legendary switchbacks of Zuluk and Thambi View Point, descending into Gorumara and Jaldapara’s emerald wildlife corridors.',
-    image: '/images/himalayas/zuluk.jpg',
-    destPath: '/destinations/zuluk-silk-route-adventure-himalayan-views',
-    pkgPath: '/packages/dooars-tour-package-3n-4d'
+    q: 'What is your cancellation and refund policy?',
+    a: 'Taxi bookings cancelled 24+ hours before pickup qualify for a 100% refund (<24 hours and no-shows are non-refundable). Tour packages carry a 90% refund if cancelled 15+ days prior and a 50% refund 7–14 days prior. Approved refunds are processed within 7–10 business days to the original payment method.'
+  },
+  {
+    q: 'Can you customize the itinerary for families, senior citizens, or couples?',
+    a: 'Yes. Every itinerary on our website can be adjusted for your travel dates, pace, preferred room category, and group size. Tell us your requirements in the enquiry form or on WhatsApp.'
   }
 ];
 
 export const HomePage: React.FC = () => {
-  const navigate = useNavigate();
-
-  const [activeMoodIdx, setActiveMoodIdx] = useState(0);
-  const [mistSweeping, setMistSweeping] = useState(false);
-  const [interactiveMapTab, setInteractiveMapTab] = useState<'atlas' | 'globe' | 'flyover'>('atlas');
-  const [atlasSectionVisible, setAtlasSectionVisible] = useState(false);
-  const atlasSectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const node = atlasSectionRef.current;
-    if (!node || atlasSectionVisible) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setAtlasSectionVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setAtlasSectionVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '350px 0px' }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [atlasSectionVisible]);
-  const [destFilter, setDestFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars' | 'Northeast'>('All');
+  const [destFilter, setDestFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Northeast'>('All');
   const [showAllDestinations, setShowAllDestinations] = useState(false);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
-  const handleSelectMood = (idx: number) => {
-    if (idx === activeMoodIdx) return;
-    setMistSweeping(true);
-    window.setTimeout(() => {
-      setActiveMoodIdx(idx);
-      setMistSweeping(false);
-    }, 180);
-  };
-
-  const activeChapter = EMOTION_CHAPTERS[activeMoodIdx];
+  // Simple homepage enquiry form state
+  const [eqName, setEqName] = useState('');
+  const [eqPhone, setEqPhone] = useState('');
+  const [eqEmail, setEqEmail] = useState('');
+  const [eqDest, setEqDest] = useState('Darjeeling & Sikkim');
+  const [eqMessage, setEqMessage] = useState('');
+  const [eqHp, setEqHp] = useState('');
+  const [eqSubmitting, setEqSubmitting] = useState(false);
+  const [eqError, setEqError] = useState('');
+  const [eqSuccess, setEqSuccess] = useState<{ id: string; whatsappUrl: string } | null>(null);
 
   const filteredDestinations = DESTINATIONS.filter((d) => {
     if (destFilter === 'All') return true;
-    if (destFilter === 'Sikkim')
+    if (destFilter === 'Sikkim') {
       return (
         d.state_region.includes('Sikkim') ||
         d.slug.includes('sikkim') ||
@@ -155,202 +91,131 @@ export const HomePage: React.FC = () => {
         d.slug.includes('zuluk') ||
         d.slug.includes('ravangla')
       );
-    if (destFilter === 'Darjeeling')
-      return (
-        d.slug.includes('darjeeling') ||
-        d.slug.includes('kalimpong') ||
-        d.slug.includes('kurseong') ||
-        d.slug.includes('mirik')
-      );
-    if (destFilter === 'Bhutan')
-      return (
-        d.state_region.includes('Bhutan') ||
-        d.slug.includes('thimphu') ||
-        d.slug.includes('paro') ||
-        d.slug.includes('bhutan')
-      );
-    if (destFilter === 'Dooars') return d.slug.includes('dooars');
-    if (destFilter === 'Northeast')
+    }
+    if (destFilter === 'Darjeeling') {
+      return d.state_region === 'West Bengal';
+    }
+    if (destFilter === 'Bhutan') {
+      return d.country === 'Bhutan' || d.state_region.includes('Bhutan') || d.slug.includes('thimphu');
+    }
+    if (destFilter === 'Northeast') {
       return ['Assam', 'Meghalaya', 'Arunachal Pradesh'].includes(d.state_region);
+    }
     return true;
   });
 
+  const visibleDestinations =
+    destFilter === 'All' && !showAllDestinations
+      ? filteredDestinations.slice(0, 6)
+      : filteredDestinations;
+
+  const featuredPackages = FEATURED_PACKAGE_SLUGS.map((slug) =>
+    PACKAGES.find((p) => p.slug === slug)
+  ).filter((p): p is (typeof PACKAGES)[number] => Boolean(p));
+
+  const handleHomeEnquirySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const digits = eqPhone.replace(/\D/g, '');
+    if (!eqName.trim()) {
+      setEqError('Please enter your name.');
+      return;
+    }
+    if (digits.length < 10 || digits.length > 15) {
+      setEqError('Please enter a valid 10 to 15 digit mobile or WhatsApp number.');
+      return;
+    }
+    if (eqEmail.trim() && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(eqEmail.trim())) {
+      setEqError('Please enter a valid email address.');
+      return;
+    }
+
+    setEqError('');
+    setEqSubmitting(true);
+
+    submitEnquiry({
+      customerName: eqName.trim(),
+      phone: eqPhone.trim(),
+      email: eqEmail.trim() || undefined,
+      enquiryType: 'custom',
+      itemTitle: `Homepage Trip Enquiry — ${eqDest}`,
+      destination: eqDest,
+      specialRequests: eqMessage.trim() || 'Requested callback/quote via homepage enquiry form.',
+      ...(eqHp ? { honeypot: eqHp } : {})
+    } as Parameters<typeof submitEnquiry>[0])
+      .then((res) => {
+        setEqSubmitting(false);
+        if (res.ok && res.serverAccepted) {
+          setEqSuccess({ id: res.leadId, whatsappUrl: res.whatsappUrl });
+        } else {
+          setEqError(res.error || 'Could not save enquiry right now. Please message us on WhatsApp directly.');
+        }
+      })
+      .catch(() => {
+        setEqSubmitting(false);
+        setEqError('Network error sending enquiry. Please contact us on WhatsApp directly.');
+      });
+  };
+
   return (
-    <div className="bg-[#F4F0E8] cc-parchment-grain text-[#162620] max-w-full overflow-x-clip">
-      <CinemaApertureHero
-        onOpenConcierge={() => window.dispatchEvent(new CustomEvent('mte-open-concierge', { detail: { tab: 'chat' } }))}
-      />
+    <div className="bg-[#FAF8F3] text-[#162620] max-w-full overflow-x-clip">
+      {/* 1. CLEAN FIRST SCREEN HERO */}
+      <CinemaApertureHero />
 
-      {/* =====================================================================
-          ACT 2A: CINEMATIC HIMALAYAN FIELD GUIDE (INTEGRATED CODEX EDITORIAL)
-         ===================================================================== */}
-      <CinematicReveal>
-        <CinematicRegionFeature
-          activeIndex={activeMoodIdx}
-          onSelectIndex={handleSelectMood}
-        />
-      </CinematicReveal>
-
-      {/* =====================================================================
-          ACT 2B: FOUR ALTITUDES, FOUR WORLDS — WAVE 8A ATMOSPHERIC SHOWCASE
-         ===================================================================== */}
-      <CinematicReveal>
-        <HimalayanAtmosphereBand />
-      </CinematicReveal>
-
-      {/* =====================================================================
-          ACT 2C: ALTITUDE TELEMETRY & ZERO-FLASH DESTINATION TRANSITION ENGINE
-         ===================================================================== */}
-      <section className="py-16 sm:py-24 bg-[#F4F0E8] text-[#162620] border-b border-[#162620]/14">
-        <CinematicReveal className="max-w-[1440px] mx-auto px-5 sm:px-10 space-y-12">
-          <ElevationRibbon />
-          <DestinationTransitionEngine />
-        </CinematicReveal>
-      </section>
-
-      {/* =====================================================================
-          ACT 2D: ARIA AI EXPEDITION CONCIERGE EDITORIAL SALON
-         ===================================================================== */}
-      <CinematicReveal>
-        <ConciergeInvitationBand />
-      </CinematicReveal>
-
-      {/* =====================================================================
-          ACT 2E: KANCHENJUNGA MANIFESTO PANORAMA (Transferred from 4300)
-         ===================================================================== */}
-      <KanchenjungaManifestoBand />
-
-      {/* =====================================================================
-          ACT 2F: HIMALAYAN VERTICAL ASCENT GEOGRAPHY & 3D CARTOGRAPHY (Transferred from 4300)
-         ===================================================================== */}
-      <HimalayanAscentChapter />
-
-      {/* =====================================================================
-          ACT 3: 15 EASTERN HIMALAYAN TERRITORIES (PARCHMENT EDITORIAL GRID)
-         ===================================================================== */}
-      <section id="destinations" className="scroll-mt-24 py-20 sm:py-28 bg-[#F4F0E8] text-[#162620] border-b border-[#162620]/14">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#162620]/14">
-            <div>
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#C85A32] font-semibold">
-                02 · Territory Index · Eastern Himalayas &amp; Northeast
-              </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl font-light text-[#162620] mt-2 leading-[1.06]">
-                {DESTINATIONS.length} Eastern Himalayan Destinations
+      {/* 2. EXPLORE DESTINATIONS */}
+      <section id="destinations" className="scroll-mt-24 py-16 sm:py-20 bg-[#FAF8F3] border-b border-[#162620]/10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+                Explore Regions
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-5xl font-light text-[#162620] mt-2 leading-tight">
+                Destinations Across the Himalayas &amp; North East
               </h2>
-              <p className="text-sm sm:text-base text-[#4E5A55] mt-2 max-w-xl leading-relaxed">
-                Alpine valleys of Sikkim, heritage Darjeeling tea ridges, Zuluk’s Old Silk Route, Dooars wildlife reserves, Bhutan, and Northeast frontiers.
+              <p className="text-sm sm:text-base text-[#4E5A55] mt-2 leading-relaxed">
+                Pick a region below to read travel guides, key sights, best visiting seasons, and tour options.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {(['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars', 'Northeast'] as const).map((tab) => (
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter destinations by region">
+              {[
+                { id: 'All', label: `All (${DESTINATIONS.length})` },
+                { id: 'Sikkim', label: 'Sikkim' },
+                { id: 'Darjeeling', label: 'Darjeeling & Dooars' },
+                { id: 'Bhutan', label: 'Bhutan' },
+                { id: 'Northeast', label: 'Meghalaya & North East' }
+              ].map((tab) => (
                 <button
-                  key={tab}
+                  key={tab.id}
                   type="button"
-                  aria-pressed={destFilter === tab}
-                  aria-controls="home-destination-grid"
+                  aria-pressed={destFilter === tab.id}
                   onClick={() => {
-                    setDestFilter(tab);
+                    setDestFilter(tab.id as typeof destFilter);
                     setShowAllDestinations(false);
                   }}
-                  className={`min-h-[42px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider transition-all cursor-pointer ${
-                    destFilter === tab
-                      ? 'bg-[#162620] text-[#F4F0E8] border border-[#162620]'
-                      : 'bg-[#FAF8F3] text-[#162620] border border-[#162620]/16 hover:border-[#B88B4A]'
+                  className={`min-h-[40px] px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                    destFilter === tab.id
+                      ? 'bg-[#162620] text-[#FAF8F3]'
+                      : 'bg-white text-[#162620] border border-[#162620]/15 hover:border-[#B88B4A]'
                   }`}
                 >
-                  {tab === 'All' ? `All (${DESTINATIONS.length})` : tab}
+                  {tab.label}
                 </button>
               ))}
             </div>
           </div>
 
-          <div id="home-destination-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 mt-10">
-            {filteredDestinations.map((dest, idx) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleDestinations.map((dest) => {
               const imgMeta = getImageMeta(dest.image);
-              const isLeadFeature = idx === 0 && filteredDestinations.length > 1;
-              if (isLeadFeature) {
-                return (
-                  <article
-                    key={dest.slug}
-                    className="cc-editorial-card group lg:col-span-2 rounded-3xl bg-[#0E1318] text-[#F4F0E8] border border-[#B88B4A]/32 overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-2xl"
-                  >
-                    <div className="md:col-span-7 relative min-h-[280px] md:min-h-[380px] overflow-hidden">
-                      <img
-                        src={dest.image}
-                        alt={`${dest.name} — ${imgMeta.imageAlt}`}
-                        width={imgMeta.imageWidth}
-                        height={imgMeta.imageHeight}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-black/20" />
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0E1318]/80 backdrop-blur-md border border-[#B88B4A]/40 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E9D7B7]">
-                        LEAD TERRITORY · {dest.state_region}
-                      </span>
-                      <span className="cc-index-numeral absolute bottom-3 left-5 text-6xl text-[#F4F0E8]/25 select-none">
-                        01
-                      </span>
-                    </div>
-                    <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
-                      <div>
-                        <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#B88B4A] block">
-                          {dest.altitude || "Eastern Himalayas"} · {dest.package_count > 0 ? `${dest.package_count} Circuits` : "Bespoke"}
-                        </span>
-                        <h3 className="font-serif-display text-3xl sm:text-4xl font-light text-[#F4F0E8] leading-[1.08] mt-2">
-                          {dest.name}
-                        </h3>
-                        <p className="text-sm text-[#F4F0E8]/78 mt-3 leading-relaxed font-light line-clamp-3">
-                          {dest.overview}
-                        </p>
-                        <ul className="mt-5 divide-y divide-[#F4F0E8]/10 border-y border-[#F4F0E8]/10">
-                          {dest.attractions.slice(0, 3).map((hl: string, i: number) => (
-                            <li key={i} className="py-2 flex items-center justify-between text-xs text-[#F4F0E8]/85">
-                              <span className="truncate pr-2">{hl}</span>
-                              <span className="font-mono-tech text-[10px] text-[#B88B4A]">0{i + 1}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="flex items-center gap-2.5 pt-2">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openQuickEnquiry({
-                              type: "destination",
-                              title: dest.name,
-                              subtitle: `${dest.state_region} · ${dest.altitude || "Himalayan Hub"}`,
-                              priceLabel: "Bespoke Quotation",
-                              defaultDestination: dest.name
-                            })
-                          }
-                          className="cc-btn-vermilion px-5 py-2.5 font-mono-tech text-[11px] uppercase cursor-pointer"
-                        >
-                          Enquire Hub
-                        </button>
-                        <Link
-                          to={`/destinations/${dest.slug}`}
-                          className="min-h-[44px] px-4 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-xs font-mono-tech uppercase text-[#F4F0E8] inline-flex items-center gap-1"
-                        >
-                          Dossier <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              }
-
+              const shortName = dest.name.split(' - ')[0].split(' – ')[0];
               return (
                 <article
                   key={dest.slug}
-                  className={`cc-editorial-card group rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 overflow-hidden flex-col justify-between hover:border-[#B88B4A] hover:shadow-xl ${
-                    idx >= 6 && !showAllDestinations ? "hidden md:flex" : "flex"
-                  }`}
+                  className="group rounded-2xl bg-white border border-[#162620]/12 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#B88B4A]/60 transition-all"
                 >
                   <div>
-                    <div className="relative h-64 overflow-hidden bg-[#0E1318]">
+                    <Link to={`/destinations/${dest.slug}`} className="block relative h-56 overflow-hidden bg-[#0E1318]">
                       <img
                         src={dest.image}
                         alt={`${dest.name} — ${imgMeta.imageAlt}`}
@@ -358,425 +223,645 @@ export const HomePage: React.FC = () => {
                         height={imgMeta.imageHeight}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/92 via-[#0E1318]/20 to-transparent" />
-
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                        <span className="px-2.5 py-1 rounded-full bg-[#0E1318]/78 text-[#F4F0E8] font-mono-tech text-[11px] uppercase tracking-wider border border-[#F4F0E8]/15">
-                          {String(idx + 1).padStart(2, "0")} · {dest.state_region}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/80 via-transparent to-black/20" />
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span className="px-3 py-1 rounded-full bg-[#0E1318]/80 text-white text-xs font-medium">
+                          {dest.state_region}
                         </span>
-                        <span className="px-2.5 py-1 rounded-full bg-[#C85A32] text-[#FAF8F3] font-mono-tech text-[11px] font-semibold">
-                          {dest.package_count > 0 ? `${dest.package_count} ${dest.package_count === 1 ? "Circuit" : "Circuits"}` : "Bespoke"}
-                        </span>
+                        {dest.package_count > 0 && (
+                          <span className="px-3 py-1 rounded-full bg-[#C85A32] text-white text-xs font-semibold">
+                            {dest.package_count} {dest.package_count === 1 ? 'Package' : 'Packages'}
+                          </span>
+                        )}
                       </div>
-
-                      <div className="absolute bottom-3.5 left-4 right-4 text-[#F4F0E8]">
-                        <span className="font-mono-tech text-[11px] text-[#B88B4A] block">
-                          {dest.altitude || "Eastern Himalayas"}
-                        </span>
-                        <h3 className="font-serif-display text-2xl leading-tight mt-0.5">{dest.name}</h3>
+                      <div className="absolute bottom-3 left-4 right-4 text-white">
+                        <h3 className="font-serif-display text-2xl font-normal leading-snug">
+                          {shortName}
+                        </h3>
+                        {dest.best_time && (
+                          <p className="text-xs text-[#E9D7B7] mt-0.5">Best Time: {dest.best_time}</p>
+                        )}
                       </div>
-                    </div>
+                    </Link>
 
-                    <div className="p-5">
-                      <p className="text-sm text-[#4E5A55] line-clamp-2 leading-relaxed">{dest.overview}</p>
-                      <p className="mt-3 pt-3 border-t border-[#162620]/10 text-xs font-mono-tech text-[#162620]/80 truncate">
-                        {dest.attractions.slice(0, 3).join(" · ")}
+                    <div className="p-5 space-y-3">
+                      <p className="text-sm text-[#4E5A55] line-clamp-2 leading-relaxed">
+                        {dest.overview}
                       </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {dest.attractions.slice(0, 3).map((att) => (
+                          <span
+                            key={att}
+                            className="px-2.5 py-1 rounded-lg bg-[#F4F0E8] text-xs text-[#162620]/85 truncate max-w-[200px]"
+                          >
+                            {att}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="px-5 py-4 border-t border-[#162620]/10 flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[11px] text-[#4E5A55] truncate">
-                      <MapPin className="w-3.5 h-3.5 inline mr-1 text-[#B88B4A]" />
-                      {dest.coordinates.label}
-                    </span>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openQuickEnquiry({
-                            type: "destination",
-                            title: dest.name,
-                            subtitle: `${dest.state_region} · ${dest.altitude || "Himalayan Hub"}`,
-                            priceLabel: "Bespoke Quotation",
-                            defaultDestination: dest.name
-                          })
-                        }
-                        className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] font-mono-tech text-[11px] uppercase font-semibold cursor-pointer"
-                      >
-                        Enquire
-                      </button>
-                      <Link
-                        to={`/destinations/${dest.slug}`}
-                        className="min-h-[38px] px-2 text-xs font-mono-tech uppercase text-[#162620] hover:text-[#C85A32] inline-flex items-center gap-0.5 font-semibold"
-                      >
-                        Guide <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
+                  <div className="px-5 py-4 border-t border-[#162620]/10 flex items-center justify-between gap-3">
+                    <Link
+                      to={`/destinations/${dest.slug}`}
+                      className="text-sm font-semibold text-[#162620] hover:text-[#C85A32] inline-flex items-center gap-1 transition-colors"
+                    >
+                      <span>View Destination Guide</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openQuickEnquiry({
+                          type: 'destination',
+                          title: dest.name,
+                          subtitle: `${dest.city}, ${dest.state_region}`,
+                          defaultDestination: dest.name
+                        })
+                      }
+                      className="px-4 py-2 rounded-full bg-[#162620] hover:bg-[#C85A32] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      Enquire
+                    </button>
                   </div>
                 </article>
               );
             })}
           </div>
 
-          {filteredDestinations.length > 6 && (
-            <div className="mt-8 text-center md:hidden">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            {destFilter === 'All' && filteredDestinations.length > 6 && (
               <button
                 type="button"
-                aria-expanded={showAllDestinations}
-                aria-controls="home-destination-grid"
-                onClick={() => setShowAllDestinations(!showAllDestinations)}
-                className="w-full min-h-[44px] py-3 rounded-full border border-[#162620]/25 bg-[#FAF8F3] text-[#162620] font-mono-tech text-xs uppercase tracking-wider font-semibold cursor-pointer"
+                onClick={() => setShowAllDestinations((s) => !s)}
+                className="min-h-[44px] px-6 py-2.5 rounded-full bg-white border border-[#162620]/20 hover:border-[#B88B4A] text-sm font-semibold text-[#162620] cursor-pointer"
               >
-                {showAllDestinations ? 'Show Featured 6 Territories' : `Show All ${filteredDestinations.length} Territories`}
+                {showAllDestinations ? 'Show Featured 6' : `Show All ${filteredDestinations.length} Destinations`}
               </button>
-            </div>
-          )}
-
-          <div className="mt-12 text-center">
-            <Link to="/destinations" className="cc-btn-cedar px-7 py-3.5 font-mono-tech text-xs uppercase">
-              <span>Explore All {DESTINATIONS.length} Eastern Himalayan Destinations</span>
-              <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
+            )}
+            <Link
+              to="/destinations"
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#162620] hover:bg-[#C85A32] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+            >
+              <span>Browse Full Destinations Page</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          ACT 4: 3D HIMALAYAN ROUTE ATLAS (NOCTURNAL SLATE #0E1318)
-         ===================================================================== */}
-      <section ref={atlasSectionRef} id="himalayan-route-atlas" className="scroll-mt-24 py-20 sm:py-28 bg-[#0E1318] text-[#F4F0E8] border-b border-[#B88B4A]/20">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div>
-              <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#B88B4A]">
-                <Compass className="w-3.5 h-3.5" />
-                03 · Interactive Geographic Storytelling
-              </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl font-light text-[#F4F0E8] mt-2 leading-[1.06]">
-                Himalayan Circuit Atlas &amp; <em className="italic text-[#E9D7B7]">3D Gateway</em>
+      {/* 3. POPULAR TOUR PACKAGES */}
+      <section id="packages" className="scroll-mt-24 py-16 sm:py-20 bg-[#F4F0E8] border-b border-[#162620]/10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+                Tour Packages
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-5xl font-light text-[#162620] mt-2 leading-tight">
+                Handpicked Itineraries Across Sikkim, Darjeeling &amp; Bhutan
               </h2>
-              <p className="text-sm sm:text-base text-[#F4F0E8]/75 mt-2 max-w-2xl font-light">
-                Trace real driving corridors from Bagdogra (IXB) and NJP across Darjeeling, Sikkim, Zuluk, Bhutan, and Northeast India.
+              <p className="text-sm sm:text-base text-[#4E5A55] mt-2 leading-relaxed">
+                Complete day-by-day tour plans with private vehicle transfers, hotel stays, and permit support.
+              </p>
+            </div>
+            <Link
+              to="/packages"
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#162620] hover:bg-[#C85A32] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors self-start md:self-auto"
+            >
+              <span>View All {PACKAGES.length} Packages</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredPackages.map((pkg) => {
+              const imgMeta = getImageMeta(pkg.image);
+              const nightsCount = pkg.days.filter((d) => d.stay).length;
+              return (
+                <article
+                  key={pkg.slug}
+                  className="group rounded-2xl bg-white border border-[#162620]/12 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#B88B4A]/60 transition-all"
+                >
+                  <div>
+                    <Link to={`/packages/${pkg.slug}`} className="block relative h-52 overflow-hidden bg-[#0E1318]">
+                      <img
+                        src={pkg.image}
+                        alt={`${pkg.name} — ${imgMeta.imageAlt}`}
+                        width={imgMeta.imageWidth}
+                        height={imgMeta.imageHeight}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-black/20" />
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span className="px-3 py-1 rounded-full bg-[#162620]/90 text-white text-xs font-semibold whitespace-nowrap shrink-0">
+                          {nightsCount} Nights / {pkg.days.length} Days
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-white/90 text-[#162620] text-xs font-medium truncate max-w-[145px] shrink-0">
+                          {pkg.destination.split(' - ')[0].split(' – ')[0]}
+                        </span>
+                      </div>
+                      <h3 className="absolute bottom-3 left-4 right-4 font-serif-display text-xl sm:text-2xl text-white leading-snug line-clamp-2">
+                        {pkg.name}
+                      </h3>
+                    </Link>
+
+                    <div className="p-5 space-y-3">
+                      <p className="text-sm text-[#4E5A55] line-clamp-2 leading-relaxed">
+                        {pkg.overview}
+                      </p>
+                      <ul className="space-y-1 text-xs text-[#162620]/85">
+                        {pkg.highlights.slice(0, 3).map((hl, i) => (
+                          <li key={i} className="flex items-center gap-2 truncate">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+                            <span className="truncate">{hl}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-5 py-4 border-t border-[#162620]/10 flex items-center justify-between gap-2">
+                    <Link
+                      to={`/packages/${pkg.slug}`}
+                      className="text-sm font-semibold text-[#162620] hover:text-[#C85A32] inline-flex items-center gap-1 transition-colors"
+                    >
+                      <span>View Itinerary</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openQuickEnquiry({
+                          type: 'package',
+                          title: pkg.name,
+                          packageSlug: pkg.slug,
+                          subtitle: `${pkg.destination} · ${pkg.duration}`,
+                          defaultDestination: pkg.destination,
+                          defaultDuration: pkg.duration
+                        })
+                      }
+                      className="px-4 py-2 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      Get Quote
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3B. RESTORED ORIGINAL ARIA AI CONCIERGE INVITATION BAND */}
+      <ConciergeInvitationBand />
+
+      {/* 4. HOTELS & PRIVATE MOUNTAIN CABS */}
+      <section className="py-16 sm:py-20 bg-[#FAF8F3] border-b border-[#162620]/10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+              Stays &amp; Transport
+            </p>
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-light text-[#162620] mt-2">
+              Comfortable Stays &amp; Private Hill Cabs
+            </h2>
+            <p className="text-sm sm:text-base text-[#4E5A55] mt-2">
+              Book complete tour packages or arrange partner hotels and reliable mountain vehicles separately.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Partner Hotels Summary Card */}
+            <div className="rounded-2xl bg-white border border-[#162620]/12 overflow-hidden shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="relative h-56 bg-[#0E1318]">
+                  <img
+                    src="/images/himalayas/pelling.jpg"
+                    alt="Partner mountain hotels in Sikkim and Darjeeling"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-transparent" />
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white text-[#162620] text-xs font-semibold inline-flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 text-[#C85A32]" />
+                    <span>{HOTELS.length} Partner Hotels</span>
+                  </span>
+                  <h3 className="absolute bottom-4 left-5 right-5 font-serif-display text-2xl sm:text-3xl text-white">
+                    Verified Partner Hotels in Sikkim &amp; Darjeeling
+                  </h3>
+                </div>
+                <div className="p-6 space-y-3">
+                  <p className="text-sm text-[#4E5A55] leading-relaxed">
+                    Direct room coordination in Gangtok, Darjeeling, Pelling, and Namchi with honest property details and Bagdogra desk support.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {HOTELS.slice(0, 4).map((h) => (
+                      <Link
+                        key={h.slug}
+                        to={`/hotels/${h.slug}`}
+                        className="px-3 py-1 rounded-full bg-[#F4F0E8] hover:bg-[#162620] hover:text-white text-xs font-medium text-[#162620] transition-colors"
+                      >
+                        {h.name} ({h.city})
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="px-6 py-4 bg-[#FAF8F3] border-t border-[#162620]/10 flex items-center justify-between">
+                <Link
+                  to="/hotels"
+                  className="text-sm font-semibold text-[#C85A32] hover:underline inline-flex items-center gap-1.5"
+                >
+                  <span>Browse All {HOTELS.length} Partner Stays</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openQuickEnquiry({
+                      type: 'hotel',
+                      title: 'Partner Hotel Availability Check',
+                      defaultDestination: 'Sikkim & Darjeeling'
+                    })
+                  }
+                  className="px-4 py-2 rounded-full bg-[#162620] hover:bg-[#C85A32] text-white text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Check Availability
+                </button>
+              </div>
+            </div>
+
+            {/* Mountain Taxis Summary Card */}
+            <div className="rounded-2xl bg-white border border-[#162620]/12 overflow-hidden shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="relative h-56 bg-[#0E1318]">
+                  <img
+                    src="/images/himalayas/suv_fleet.jpg"
+                    alt="Private mountain SUV and airport pickup fleet from Bagdogra and NJP"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-transparent" />
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white text-[#162620] text-xs font-semibold inline-flex items-center gap-1.5">
+                    <Car className="w-3.5 h-3.5 text-[#C85A32]" />
+                    <span>{TAXIS.length} Hill Vehicles</span>
+                  </span>
+                  <h3 className="absolute bottom-4 left-5 right-5 font-serif-display text-2xl sm:text-3xl text-white">
+                    Private Cabs from Bagdogra (IXB), NJP &amp; Bhutan
+                  </h3>
+                </div>
+                <div className="p-6 space-y-3">
+                  <p className="text-sm text-[#4E5A55] leading-relaxed">
+                    Experienced hill drivers for Innova Crysta, Xylo, Scorpio, Dzire, and Tempo Travellers. Taxi cancellations 24+ hours prior get a 100% refund.
+                  </p>
+                  <div className="flex flex-wrap gap-2 text-xs text-[#162620]">
+                    <span className="px-3 py-1 rounded-full bg-[#F4F0E8]">Bagdogra (IXB) → Gangtok</span>
+                    <span className="px-3 py-1 rounded-full bg-[#F4F0E8]">IXB / NJP → Darjeeling</span>
+                    <span className="px-3 py-1 rounded-full bg-[#F4F0E8]">Thimphu &amp; Paro Fleet</span>
+                  </div>
+                </div>
+              </div>
+              <div className="px-6 py-4 bg-[#FAF8F3] border-t border-[#162620]/10 flex items-center justify-between">
+                <Link
+                  to="/taxi"
+                  className="text-sm font-semibold text-[#C85A32] hover:underline inline-flex items-center gap-1.5"
+                >
+                  <span>Explore Cab Fleet &amp; Routes</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openQuickEnquiry({
+                      type: 'taxi',
+                      title: 'Private Mountain Cab Enquiry',
+                      defaultDestination: 'Bagdogra Airport (IXB) Transfer'
+                    })
+                  }
+                  className="px-4 py-2 rounded-full bg-[#162620] hover:bg-[#C85A32] text-white text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Book a Cab
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. WHY CHOOSE US + SIMPLE TRIP ENQUIRY FORM */}
+      <section id="enquiry" className="scroll-mt-24 py-16 sm:py-20 bg-[#162620] text-[#FAF8F3]">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left: Why MyTravelExpert & Direct Desk Details */}
+          <div className="lg:col-span-6 space-y-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#E9D7B7]">
+                Local Ground Operations
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-5xl font-light text-white mt-2 leading-tight">
+                Plan Directly With Our Bagdogra Travel Desk
+              </h2>
+              <p className="text-sm sm:text-base text-[#FAF8F3]/80 mt-3 leading-relaxed">
+                No call-center handoffs or confusing checkout steps. Tell us where and when you want to travel, and we will prepare a clear written plan.
               </p>
             </div>
 
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#162620] border border-[#B88B4A]/30 self-start md:self-auto">
-              <button
-                type="button"
-                onClick={() => {
-                  setAtlasSectionVisible(true);
-                  setInteractiveMapTab('atlas');
-                }}
-                className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer transition-colors ${
-                  interactiveMapTab === 'atlas' ? 'bg-[#C85A32] text-[#FAF8F3]' : 'text-[#F4F0E8]/75 hover:text-[#F4F0E8]'
-                }`}
-              >
-                <Compass className="w-3.5 h-3.5" />
-                <span>Route Atlas</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAtlasSectionVisible(true);
-                  setInteractiveMapTab('globe');
-                }}
-                className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer transition-colors ${
-                  interactiveMapTab === 'globe' ? 'bg-[#C85A32] text-[#FAF8F3]' : 'text-[#F4F0E8]/75 hover:text-[#F4F0E8]'
-                }`}
-              >
-                <GlobeIcon className="w-3.5 h-3.5" />
-                <span>3D Corridor Radar</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAtlasSectionVisible(true);
-                  setInteractiveMapTab('flyover');
-                }}
-                className={`min-h-[40px] px-4 py-2 rounded-full font-mono-tech text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer transition-colors ${
-                  interactiveMapTab === 'flyover' ? 'bg-[#C85A32] text-[#FAF8F3]' : 'text-[#F4F0E8]/75 hover:text-[#F4F0E8]'
-                }`}
-              >
-                <Mountain className="w-3.5 h-3.5" />
-                <span>3D Pass Flyover</span>
-              </button>
+            <div className="space-y-4">
+              {[
+                {
+                  title: 'Local Team Near Bagdogra Airport (IXB)',
+                  desc: 'Ground coordination for Darjeeling, Sikkim, Zuluk Silk Route, Dooars, and Bhutan pickups.'
+                },
+                {
+                  title: 'Official Permit Assistance Included',
+                  desc: 'Guided paperwork for Nathula Pass, Tsomgo Lake, North Sikkim PAP, Arunachal ILP, and Bhutan entry.'
+                },
+                {
+                  title: 'Clear Refund & Cancellation Terms',
+                  desc: '90% package refund 15+ days prior, 50% 7–14 days prior, and 100% cab refund 24+ hours before pickup.'
+                }
+              ].map((item) => (
+                <div key={item.title} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#E9D7B7] shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-base font-semibold text-white">{item.title}</h3>
+                    <p className="text-sm text-[#FAF8F3]/75 mt-0.5 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-2.5 text-sm">
+              <div className="flex items-start gap-2.5 text-[#FAF8F3]/90">
+                <MapPin className="w-4 h-4 text-[#E9D7B7] shrink-0 mt-0.5" />
+                <span>{COMPANY_INFO.address}</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-[#FAF8F3]/90">
+                <Phone className="w-4 h-4 text-[#E9D7B7] shrink-0" />
+                <a href={`tel:${COMPANY_INFO.phone_primary}`} className="font-semibold hover:text-[#E9D7B7]">
+                  {COMPANY_INFO.phone_display}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5 text-[#FAF8F3]/90">
+                <Mail className="w-4 h-4 text-[#E9D7B7] shrink-0" />
+                <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#E9D7B7] break-all">
+                  {COMPANY_INFO.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5 text-[#FAF8F3]/80">
+                <Clock className="w-4 h-4 text-[#E9D7B7] shrink-0" />
+                <span>Mon–Sat: {COMPANY_INFO.operating_hours.mon_sat} · Sunday: {COMPANY_INFO.operating_hours.sunday}</span>
+              </div>
             </div>
           </div>
 
-          <div className="rounded-3xl overflow-hidden border border-[#B88B4A]/25 bg-[#162620]/50 p-4 sm:p-6 min-h-[480px]">
-            {atlasSectionVisible ? (
-              <Suspense
-                fallback={
-                  <div className="h-[480px] flex flex-col items-center justify-center text-[#F4F0E8]/70 font-mono-tech text-xs gap-3">
-                    <div className="w-8 h-8 rounded-full border-2 border-[#B88B4A] border-t-transparent animate-spin" />
-                    <span>Loading Eastern Himalayan Telemetry…</span>
-                  </div>
-                }
-              >
-                {interactiveMapTab === 'atlas' ? (
-                  <EasternHimalayasMap />
-                ) : interactiveMapTab === 'globe' ? (
-                  <HimalayanGatewayGlobe />
-                ) : (
-                  <HimalayanRouteFlyover />
-                )}
-              </Suspense>
-            ) : (
-              <div className="h-[480px] flex flex-col items-center justify-center text-[#F4F0E8]/70 font-mono-tech text-xs gap-3">
-                <GlobeIcon className="w-8 h-8 text-[#B88B4A] opacity-75" />
-                <span>Scroll or select a view to activate the 3D Himalayan Route Atlas</span>
+          {/* Right: Clean, Straightforward Trip Enquiry Form */}
+          <div className="lg:col-span-6 rounded-3xl bg-white text-[#162620] p-6 sm:p-8 shadow-xl">
+            <div className="mb-6">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#15803D]/10 text-[#15803D] text-xs font-semibold mb-2">
+                <ShieldCheck className="w-3.5 h-3.5" /> Free Custom Quote · No Obligation
+              </span>
+              <h3 className="font-serif-display text-2xl sm:text-3xl text-[#162620]">
+                Get Your Trip Quote
+              </h3>
+              <p className="text-sm text-[#4E5A55] mt-1">
+                Leave your details and we’ll respond via WhatsApp, call, or email.
+              </p>
+            </div>
+
+            {eqSuccess ? (
+              <div className="space-y-4 py-2">
+                <div className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#B88B4A]/40 space-y-2">
+                  <p className="text-sm font-semibold text-[#162620]">
+                    Enquiry Received (Ref #{eqSuccess.id})
+                  </p>
+                  <p className="text-sm text-[#4E5A55] leading-relaxed">
+                    Thank you, <strong>{eqName}</strong>. Our Bagdogra team has logged your request and will reach out shortly.
+                  </p>
+                </div>
+                <a
+                  href={eqSuccess.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[48px] px-6 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Send Immediately on WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setEqSuccess(null)}
+                  className="w-full py-2 text-xs font-medium text-[#4E5A55] hover:text-[#162620] cursor-pointer"
+                >
+                  Send Another Enquiry
+                </button>
               </div>
+            ) : (
+              <form onSubmit={handleHomeEnquirySubmit} className="space-y-4">
+                <input
+                  type="text"
+                  name="website"
+                  value={eqHp}
+                  onChange={(e) => setEqHp(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="home-eq-name" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1.5">
+                      Your Name *
+                    </label>
+                    <input
+                      id="home-eq-name"
+                      type="text"
+                      required
+                      value={eqName}
+                      onChange={(e) => setEqName(e.target.value)}
+                      placeholder="Full name"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="home-eq-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1.5">
+                      WhatsApp / Phone No. *
+                    </label>
+                    <input
+                      id="home-eq-phone"
+                      type="tel"
+                      required
+                      value={eqPhone}
+                      onChange={(e) => setEqPhone(e.target.value)}
+                      placeholder="+91 98XXX XXXXX"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="home-eq-dest" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1.5">
+                      Destination / Trip Type
+                    </label>
+                    <select
+                      id="home-eq-dest"
+                      value={eqDest}
+                      onChange={(e) => setEqDest(e.target.value)}
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                    >
+                      <option value="Darjeeling & Sikkim">Darjeeling &amp; Sikkim</option>
+                      <option value="Sikkim (Gangtok, Lachung & Lachen)">North Sikkim &amp; Gangtok</option>
+                      <option value="Meghalaya (Shillong & Cherrapunji)">Meghalaya (Shillong &amp; Sohra)</option>
+                      <option value="Bhutan Overland Tour">Bhutan Cultural Tour</option>
+                      <option value="Zuluk Old Silk Route">Zuluk Silk Route</option>
+                      <option value="Dooars Wildlife Safari">Dooars Wildlife Safari</option>
+                      <option value="Assam & Arunachal Pradesh">Assam / Arunachal Pradesh</option>
+                      <option value="Private Cab / Airport Transfer">Private Cab / IXB Airport Pickup</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="home-eq-email" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1.5">
+                      Email (Optional)
+                    </label>
+                    <input
+                      id="home-eq-email"
+                      type="email"
+                      value={eqEmail}
+                      onChange={(e) => setEqEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="home-eq-msg" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1.5">
+                    Travel Dates, Guests &amp; Notes
+                  </label>
+                  <textarea
+                    id="home-eq-msg"
+                    rows={3}
+                    value={eqMessage}
+                    onChange={(e) => setEqMessage(e.target.value)}
+                    placeholder="e.g. 4 adults, travelling in November for 5 nights from Bagdogra Airport..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+                  />
+                </div>
+
+                {eqError && (
+                  <p role="alert" className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+                    {eqError}
+                  </p>
+                )}
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                  <button
+                    type="submit"
+                    disabled={eqSubmitting}
+                    className="flex-1 min-h-[48px] px-6 py-3 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {eqSubmitting ? 'Sending...' : 'Request Trip Quote'}
+                  </button>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hello MyTravelExpert! I am ${eqName || 'a traveller'} planning a trip to ${eqDest}.${eqMessage ? ' ' + eqMessage : ''}`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[48px] px-5 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>WhatsApp Desk</span>
+                  </a>
+                </div>
+              </form>
             )}
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          ACT 5: 16 CURATED TOUR CIRCUITS RUNWAY (TEA-MIST PARCHMENT)
-         ===================================================================== */}
-      <section id="circuits" className="scroll-mt-24 bg-[#F4F0E8] pt-20 pb-8 border-b border-[#162620]/14">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#C85A32] font-semibold">
-              04 · Curated Circuits · 2N/3D to 6N/7D · Bespoke Quotations
-            </span>
-            <h2 className="font-serif-display text-4xl sm:text-5xl font-light text-[#162620] mt-2 leading-[1.06]">
-              16 Expedition Circuits Across <em className="italic">Sikkim, Darjeeling &amp; Bhutan</em>
+      {/* 6. HELPFUL TRAVEL QUESTIONS (FAQ) + EXTRA TOOLS LINKS */}
+      <section className="py-16 sm:py-20 bg-[#FAF8F3]">
+        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 space-y-10">
+          <div className="text-center space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+              Helpful Information
+            </p>
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-light text-[#162620]">
+              Common Questions Before You Travel
             </h2>
           </div>
-          <Link to="/packages" className="cc-btn-cedar px-6 py-3 font-mono-tech text-xs uppercase self-start md:self-auto">
-            <span>Compare All 16 Circuits</span>
-            <ArrowUpRight className="w-4 h-4 text-[#B88B4A]" />
-          </Link>
-        </div>
-        <div id="curated-packages" className="max-w-[1440px] mx-auto px-5 sm:px-10 pb-14">
-          <MomentumGallery
-            title="Featured Signature Circuits"
-            eyebrow="3D Momentum Carousel · Drag or Use Arrow Keys"
-            items={PACKAGES.slice(0, 6).map((pkg) => ({
-              id: pkg.slug,
-              title: pkg.name,
-              category: pkg.destination,
-              metricLabel: 'Duration',
-              metricValue: pkg.duration,
-              region: `${pkg.destination} · ${pkg.difficulty}`,
-              description: pkg.overview,
-              imageUrl: pkg.image,
-              href: `/packages/${pkg.slug}`,
-              price: 'Bespoke Quotation'
-            }))}
-          />
-        </div>
-      </section>
 
-      {/* =====================================================================
-          ACT 6: 6 VERIFIED PARTNER SANCTUARIES (DEODAR CEDAR #162620)
-         ===================================================================== */}
-      <section id="stays" className="scroll-mt-24 py-20 sm:py-28 bg-[#162620] text-[#F4F0E8]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#F4F0E8]/14">
-            <div>
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#B88B4A]">
-                05 · Verified Hospitality Partners · Sikkim &amp; Darjeeling
-              </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl font-light text-[#F4F0E8] mt-2 leading-[1.06]">
-                6 Partner Hotels &amp; <em className="italic text-[#E9D7B7]">Mountain Sanctuaries</em>
-              </h2>
-              <p className="text-sm sm:text-base text-[#F4F0E8]/78 mt-2 max-w-xl font-light">
-                Direct room coordination across Gangtok, Darjeeling, Pelling, and Namchi with honest property notes and Bagdogra desk support.
-              </p>
-            </div>
-            <Link to="/hotels" className="cc-btn-vermilion px-6 py-3 font-mono-tech text-xs uppercase self-start md:self-auto">
-              <span>Browse All 6 Partner Stays</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <PartnerStaysLedger />
-        </div>
-      </section>
-
-      {/* =====================================================================
-          ACT 7: 17 MOUNTAIN CHAUFFEUR FLEET (TEA-MIST PARCHMENT)
-         ===================================================================== */}
-      <section id="fleet" className="scroll-mt-24 py-20 sm:py-28 bg-[#F4F0E8] text-[#162620] border-b border-[#162620]/14">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#162620]/14">
-            <div>
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#C85A32] font-semibold">
-                06 · Dedicated Mountain Chauffeur Fleet · 12 India &amp; 5 Bhutan
-              </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl font-light text-[#162620] mt-2 leading-[1.06]">
-                17 Mountain Vehicles &amp; <em className="italic">Airport Transfers</em>
-              </h2>
-              <p className="text-sm sm:text-base text-[#4E5A55] mt-2 max-w-xl leading-relaxed">
-                Hill-experienced drivers from Bagdogra (IXB), NJP, Gangtok, Darjeeling, and Thimphu. Taxi cancellations 24+ hours before scheduled pickup qualify for a 100% refund (&lt;24h and no-shows non-refundable;{' '}
-                <Link to="/terms" className="underline underline-offset-4 hover:text-[#C85A32]">see Terms</Link>).
-              </p>
-            </div>
-          </div>
-
-          <MountainFleetShowcase />
-        </div>
-      </section>
-
-      {/* =====================================================================
-          ACT 8: TRAVEL JOURNAL & BAGDOGRA DESK (DEODAR CEDAR #162620)
-         ===================================================================== */}
-      <section id="desk" className="scroll-mt-24 py-20 sm:py-28 bg-[#162620] text-[#F4F0E8]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#B88B4A]">
-                07 · Direct Ground Operations · Bagdogra (IXB)
-              </span>
-              <h2 className="font-serif-display text-4xl sm:text-5xl font-light text-[#F4F0E8] leading-[1.06]">
-                Authentic Mountain Journeys <em className="italic text-[#E9D7B7]">Without Guesswork</em>
-              </h2>
-              <p className="text-base text-[#F4F0E8]/80 leading-relaxed font-light">
-                Every high-altitude permit, partner room, and mountain chauffeur dispatch is coordinated directly by our Bagdogra operations desk—Monday through Saturday, 8:00 AM to 8:00 PM IST.
-              </p>
-
-              <div className="space-y-4 pt-2">
-                {[
-                  {
-                    title: 'Official Permit Coordination',
-                    desc: 'Nathula Pass (closed Mondays), Tsomgo Lake, North Sikkim PAP, Zuluk Silk Route, Bhutan Entry & SDF guidance, and Arunachal ILP.'
-                  },
-                  {
-                    title: 'Published Cancellation & Refund Rules',
-                    desc: 'Taxi bookings cancelled 24+ hours before scheduled pickup receive a 100% refund (<24h / no-shows non-refundable); packages carry 90% refund 15+ days prior and 50% at 7–14 days. Approved refunds process in 7–10 business days via original payment method.'
-                  },
-                  {
-                    title: 'Direct Human Specialists',
-                    desc: 'Reach our Bagdogra desk directly via WhatsApp, phone, or our AI-assisted Mountain Desk Studio.'
-                  }
-                ].map((item) => (
-                  <div key={item.title} className="flex items-start gap-3.5">
-                    <CheckCircle2 className="w-5 h-5 text-[#B88B4A] shrink-0 mt-0.5" />
-                    <div>
-                      <h3 className="text-base font-medium text-[#F4F0E8]">{item.title}</h3>
-                      <p className="text-sm text-[#F4F0E8]/72 mt-0.5 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="p-8 rounded-3xl bg-[#0E1318]/75 border border-[#B88B4A]/32 space-y-6">
-                <div className="flex items-center justify-between border-b border-[#F4F0E8]/12 pb-4">
-                  <div>
-                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B88B4A]">
-                      Ground Operations Office
+          <div className="space-y-3">
+            {HOME_FAQS.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="rounded-2xl bg-white border border-[#162620]/12 overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#F4F0E8]/60 transition-colors"
+                  >
+                    <span className="text-sm sm:text-base font-semibold text-[#162620]">
+                      {item.q}
                     </span>
-                    <h3 className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8] mt-1">
-                      Bagdogra (IXB) &amp; NJP Desk
-                    </h3>
-                  </div>
-                  <span className="font-mono-tech text-xs text-[#C85A32] font-semibold">PIN 734014</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#4E5A55] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-sm text-[#4E5A55] leading-relaxed border-t border-[#162620]/8 pt-3">
+                      {item.a}
+                    </div>
+                  )}
                 </div>
-
-                <div className="space-y-3.5 text-sm sm:text-base text-[#F4F0E8]/85">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#B88B4A] shrink-0 mt-1" />
-                    <span>{COMPANY_INFO.address}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Phone className="w-4 h-4 text-[#C85A32] shrink-0" />
-                    <a href="tel:+918001247778" className="hover:text-[#B88B4A] font-mono-tech font-semibold">
-                      {COMPANY_INFO.phone_display}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Clock className="w-4 h-4 text-[#B88B4A] shrink-0" />
-                    <span className="text-sm">Mon–Sat: 8:00 AM – 8:00 PM IST · Sunday: Closed</span>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-[#F4F0E8]/12 space-y-3">
-                  <MagneticControl maxDistance={8} strength={0.32} className="w-full block">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openQuickEnquiry({
-                          type: 'custom',
-                          title: 'Custom Eastern Himalayan & Bhutan Itinerary',
-                          subtitle: 'Prepared for direct WhatsApp & phone confirmation with our Bagdogra desk'
-                        })
-                      }
-                      className="cc-btn-vermilion w-full py-3.5 text-xs uppercase cursor-pointer"
-                    >
-                      <Sparkles className="w-4 h-4" />
-                      <span>Start Custom Trip Enquiry</span>
-                    </button>
-                  </MagneticControl>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <a
-                      href={buildWhatsAppUrl('Hello MyTravelExpert! I would like to plan a custom Eastern Himalayan holiday.')}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[44px] py-2.5 px-4 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2"
-                    >
-                      <MessageCircle className="w-4 h-4 text-[#B88B4A]" />
-                      <span>WhatsApp Desk</span>
-                    </a>
-                    <Link
-                      to="/contact"
-                      className="min-h-[44px] py-2.5 px-4 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider inline-flex items-center justify-center"
-                    >
-                      Contact Page →
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
 
-          {/* Editorial Hub Strip */}
-          <div className="pt-10 border-t border-[#F4F0E8]/14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link to="/planner" className="p-5 rounded-2xl bg-[#0E1318]/55 hover:border-[#B88B4A] border border-[#F4F0E8]/14 transition flex flex-col justify-between gap-2">
-              <div className="flex items-center justify-between text-[#B88B4A] font-mono-tech text-[11px] uppercase">
-                <span>Mountain Desk Studio</span>
-                <Camera className="w-4 h-4" />
+          {/* Helpful Planning Links */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <Link
+              to="/planner"
+              className="p-5 rounded-2xl bg-white border border-[#162620]/12 hover:border-[#B88B4A] transition-colors flex items-center justify-between gap-4"
+            >
+              <div>
+                <h3 className="font-serif-display text-xl text-[#162620]">Custom Trip Planner</h3>
+                <p className="text-xs sm:text-sm text-[#4E5A55] mt-0.5">
+                  Build your own day-by-day route and match packages to your travel style.
+                </p>
               </div>
-              <h3 className="font-serif-display text-2xl text-[#F4F0E8]">AI Concierge &amp; Itinerary Builder</h3>
-              <p className="text-xs text-[#F4F0E8]/72">Build day-by-day circuits and generate custom trip blueprints.</p>
+              <Compass className="w-5 h-5 text-[#C85A32] shrink-0" />
             </Link>
-
-            <Link to="/magazine" className="p-5 rounded-2xl bg-[#0E1318]/55 hover:border-[#B88B4A] border border-[#F4F0E8]/14 transition flex flex-col justify-between gap-2">
-              <div className="flex items-center justify-between text-[#B88B4A] font-mono-tech text-[11px] uppercase">
-                <span>{MAGAZINE_ARTICLES.length} Field Dispatches</span>
-                <BookOpen className="w-4 h-4" />
+            <Link
+              to="/magazine"
+              className="p-5 rounded-2xl bg-white border border-[#162620]/12 hover:border-[#B88B4A] transition-colors flex items-center justify-between gap-4"
+            >
+              <div>
+                <h3 className="font-serif-display text-xl text-[#162620]">Travel Guides &amp; Season Tips</h3>
+                <p className="text-xs sm:text-sm text-[#4E5A55] mt-0.5">
+                  Read practical seasonal reports on Sikkim, Darjeeling, Zuluk, and Dooars.
+                </p>
               </div>
-              <h3 className="font-serif-display text-2xl text-[#F4F0E8]">Eastern Himalayan Journal</h3>
-              <p className="text-xs text-[#F4F0E8]/72">2026 guides for Sikkim, Darjeeling, Zuluk Silk Route &amp; Dooars.</p>
-            </Link>
-
-            <Link to="/destinations" className="p-5 rounded-2xl bg-[#0E1318]/55 hover:border-[#B88B4A] border border-[#F4F0E8]/14 transition flex flex-col justify-between gap-2">
-              <div className="flex items-center justify-between text-[#B88B4A] font-mono-tech text-[11px] uppercase">
-                <span>15 Territories</span>
-                <Compass className="w-4 h-4" />
-              </div>
-              <h3 className="font-serif-display text-2xl text-[#F4F0E8]">Regional Dossiers</h3>
-              <p className="text-xs text-[#F4F0E8]/72">Altitudes, official permit rules, and seasonal travel windows.</p>
-            </Link>
-
-            <Link to="/contact" className="p-5 rounded-2xl bg-[#0E1318]/55 hover:border-[#B88B4A] border border-[#F4F0E8]/14 transition flex flex-col justify-between gap-2">
-              <div className="flex items-center justify-between text-[#B88B4A] font-mono-tech text-[11px] uppercase">
-                <span>Direct Assistance</span>
-                <Phone className="w-4 h-4" />
-              </div>
-              <h3 className="font-serif-display text-2xl text-[#F4F0E8]">Bagdogra (IXB) Desk</h3>
-              <p className="text-xs text-[#F4F0E8]/72">Speak with our local ground operations team in Siliguri.</p>
+              <ArrowRight className="w-5 h-5 text-[#C85A32] shrink-0" />
             </Link>
           </div>
         </div>
       </section>
+
       <HomeCustomSections />
     </div>
   );

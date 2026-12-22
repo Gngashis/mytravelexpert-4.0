@@ -12,13 +12,13 @@
  * - Truthful status reporting (never returns HTTP 200 on failure)
  */
 
-import { enforceSecurity, cleanInput } from './_lib/security';
+import { enforceSecurity, cleanInput } from './_lib/security.js';
 import {
   saveEnquiryTransactional,
   checkStorageHealth,
   EnquiryRecord
-} from './_lib/enquiryStore';
-import { validateEnquirySubmission } from '../src/data/schemas/enquiry';
+} from './_lib/enquiryStore.js';
+import { validateEnquirySubmission } from '../src/data/schemas/enquiry.js';
 
 export interface EnquiryPayload {
   customerName: string;

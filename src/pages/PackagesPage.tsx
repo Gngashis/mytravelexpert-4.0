@@ -1,51 +1,29 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
-  Bookmark,
+  ArrowRight,
   CheckCircle2,
-  XCircle,
-  Mountain,
-  ArrowUpRight,
-  Search,
+  ChevronDown,
+  Info,
   MapPin,
+  MessageCircle,
+  Search,
   ShieldCheck,
-  MessageSquare,
   Utensils,
   BedDouble,
-  Info,
-  Compass,
-  Sparkles,
-  ArrowLeft,
-  Eye,
-  X,
-  Car,
-  Clock,
-  PhoneCall,
-  ChevronRight,
-  Plus,
-  Check
+  XCircle
 } from 'lucide-react';
 import {
   PACKAGES,
   COMPANY_INFO,
-  buildWhatsAppUrl,
-  TourPackage
+  buildWhatsAppUrl
 } from '../data/businessData';
 import { isPlaceSaved, toggleSavedPlace } from '../data/storage';
 import { submitEnquiry } from '../services/enquiryService';
 import { getImageMeta } from '../seo/routeMeta';
-import { Breadcrumbs } from '../components/seo/Breadcrumbs';
-import { FadingVideo } from '../components/motionsites/FadingVideo';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
-import { MomentumGallery } from '../components/motion/MomentumGallery';
-import { ElevationRibbon, ElevationStop } from '../components/motion/ElevationRibbon';
 import { PackageHeroCinematic } from '../components/package/PackageHeroCinematic';
-import { ExpeditionJournalTimeline } from '../components/package/ExpeditionJournalTimeline';
-import { MobileExpeditionBar } from '../components/package/MobileExpeditionBar';
-import { ExpeditionDiscoveryStudio, ExpeditionCompareDock } from '../components/package/ExpeditionDiscoveryStudio';
 import { NotFoundPage } from './NotFoundPage';
-import { triggerTactileFeedback } from '../utils/tactileFeedback';
 
 type SortValue = 'featured' | 'duration-asc' | 'duration-desc';
 type DiscoveryParamKey = 'q' | 'region' | 'duration' | 'destination' | 'sort';
@@ -59,32 +37,6 @@ const canonicalOption = (options: string[], raw: string | null, fallback = 'All'
 
 export const PackagesIndexPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-  const [quickPeekPackage, setQuickPeekPackage] = useState<TourPackage | null>(null);
-  const [comparePkgSlugs, setComparePkgSlugs] = useState<string[]>([
-    'darjeeling-pelling-zuluk-grand-circuit-5n-6d',
-    'sikkim-alpine-odyssey-gangtok-lachung-lachen-6n-7d'
-  ]);
-  const [, setTick] = useState(0);
-
-  const toggleComparePkg = (slug: string) => {
-    setComparePkgSlugs((prev) => {
-      if (prev.includes(slug)) {
-        triggerTactileFeedback('confirm');
-        return prev.filter((s) => s !== slug);
-      }
-      triggerTactileFeedback('confirm');
-      if (prev.length >= 3) {
-        return [...prev.slice(1), slug];
-      }
-      return [...prev, slug];
-    });
-  };
-
-  const destinationOptions = useMemo(() => {
-    const unique = Array.from(new Set(PACKAGES.map((p) => p.destination)));
-    return ['All', ...unique];
-  }, []);
 
   const durationOptions = ['All', '2N/3D', '3N/4D', '4N/5D', '5N/6D', '6N/7D'];
   const regionOptions = ['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars', 'Zuluk'];
@@ -95,13 +47,12 @@ export const PackagesIndexPage: React.FC = () => {
     setQueryInput(query);
   }, [query]);
 
-  const selectedDest = canonicalOption(destinationOptions, searchParams.get('destination'));
   const selectedDuration = canonicalOption(durationOptions, searchParams.get('duration'));
   const selectedRegion = canonicalOption(regionOptions, searchParams.get('region'));
   const sortBy = canonicalOption(SORT_OPTIONS, searchParams.get('sort'), 'featured') as SortValue;
 
   const activeFilterCount =
-    [query.trim(), selectedDest, selectedDuration, selectedRegion].filter((v) => v && v !== 'All').length +
+    [query.trim(), selectedDuration, selectedRegion].filter((v) => v && v !== 'All').length +
     (sortBy !== 'featured' ? 1 : 0);
 
   const updateParams = (
@@ -132,10 +83,10 @@ export const PackagesIndexPage: React.FC = () => {
     const dur = (pkg.duration || '').toLowerCase().replace(/\s+/g, '');
     const name = (pkg.name || '').toLowerCase();
     if (dur === sel) return true;
-    if (sel === '2n/3d' || sel === '3days' || sel === '3d') return dur === '3days' || name.includes('2n-3d') || name.includes('2n/3d');
-    if (sel === '3n/4d' || sel === '4days' || sel === '4d') return dur === '4days' || name.includes('3n-4d') || name.includes('3n/4d');
-    if (sel === '4n/5d' || sel === '5days' || sel === '5d') return dur === '5days' || name.includes('4n-5d') || name.includes('4n/5d');
-    if (sel === '5n/6d' || sel === '6days' || sel === '6d') {
+    if (sel === '2n/3d') return dur === '3days' || name.includes('2n-3d') || name.includes('2n/3d');
+    if (sel === '3n/4d') return dur === '4days' || name.includes('3n-4d') || name.includes('3n/4d');
+    if (sel === '4n/5d') return dur === '5days' || name.includes('4n-5d') || name.includes('4n/5d');
+    if (sel === '5n/6d') {
       return (
         (dur === '6days' && !name.includes('6n-7d') && !name.includes('6n/7d')) ||
         name.includes('5n-6d') ||
@@ -143,7 +94,7 @@ export const PackagesIndexPage: React.FC = () => {
         pkg.slug === 'bhutan-phuentsholing-thimphu-paro-5n-6d'
       );
     }
-    if (sel === '6n/7d' || sel === '7days' || sel === '7d') {
+    if (sel === '6n/7d') {
       return dur === '7days' || name.includes('6n-7d') || name.includes('6n/7d') || pkg.days.length === 7;
     }
     return false;
@@ -172,7 +123,6 @@ export const PackagesIndexPage: React.FC = () => {
   const filtered = useMemo(() => {
     return PACKAGES.filter((pkg) => {
       const matchesRegionVal = matchRegion(pkg, selectedRegion);
-      const matchesDest = selectedDest === 'All' || pkg.destination.toLowerCase() === selectedDest.toLowerCase();
       const matchesDur = matchDuration(pkg, selectedDuration);
       const q = query.trim().toLowerCase();
       const matchesQ =
@@ -181,625 +131,206 @@ export const PackagesIndexPage: React.FC = () => {
         pkg.destination.toLowerCase().includes(q) ||
         pkg.overview.toLowerCase().includes(q) ||
         pkg.highlights.some((h) => h.toLowerCase().includes(q));
-      return matchesRegionVal && matchesDest && matchesDur && matchesQ;
+      return matchesRegionVal && matchesDur && matchesQ;
     }).sort((a, b) => {
       if (sortBy === 'duration-asc') return a.days.length - b.days.length;
       if (sortBy === 'duration-desc') return b.days.length - a.days.length;
       return a.source_id - b.source_id;
     });
-  }, [query, selectedDest, selectedDuration, selectedRegion, sortBy]);
-
-  const handleBookmark = (pkg: (typeof PACKAGES)[0]) => {
-    toggleSavedPlace({
-      id: `pkg-${pkg.slug}`,
-      kind: 'package',
-      title: pkg.name,
-      subtitle: `${pkg.destination} · ${pkg.duration}`,
-      priceLabel: 'Bespoke Circuit',
-      slugOrLink: `/packages/${pkg.slug}`,
-      image: pkg.image
-    });
-    setTick((t) => t + 1);
-  };
+  }, [query, selectedDuration, selectedRegion, sortBy]);
 
   return (
-    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pt-28 pb-28 max-w-full overflow-x-clip">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
-        <Breadcrumbs className="mb-5" />
-
-        {/* Cloudline & Cedar Photographic Editorial Masthead */}
-        <div className="rounded-[28px] bg-[#0E1318] text-[#F4F0E8] p-8 sm:p-14 mb-12 relative overflow-hidden border border-[#B88B4A]/35 shadow-2xl">
-          <img
-            src="/images/himalayas/kanchenjunga_sunrise.jpg"
-            alt="Kanchenjunga dawn light across the Eastern Himalayas"
-            className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E1318]/95 via-[#0E1318]/80 to-[#0E1318]/55 pointer-events-none" />
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8">
-              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B88B4A] block mb-3 font-semibold">
-                HIMALAYAN EXPEDITIONS · ALL 16 CURATED CIRCUITS
-              </span>
-              <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[62px] font-light leading-[1.02] tracking-tight mb-4 text-[#F4F0E8]">
-                Eastern Himalayas &amp; Bhutan <em className="italic text-[#E9D7B7]">Circuit Catalogue.</em>
-              </h1>
-              <p className="text-base sm:text-lg text-[#F4F0E8]/82 leading-relaxed font-light max-w-2xl">
-                Every circuit coordinates Bagdogra (IXB) / NJP transfers, verified partner stays, daily breakfast &amp; dinner (MAP), and dedicated hill vehicles—custom-quoted directly by our Bagdogra operations desk.
-              </p>
-            </div>
-            <div className="lg:col-span-4 grid grid-cols-3 divide-x divide-[#F4F0E8]/16 border-t lg:border-t-0 lg:border-l border-[#F4F0E8]/16 pt-5 lg:pt-0 lg:pl-6">
-              <div className="pr-3">
-                <span className="font-serif-display text-3xl text-[#E9D7B7] block leading-none">16</span>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/70 mt-1 block">Circuits</span>
-              </div>
-              <div className="px-3">
-                <span className="font-serif-display text-3xl text-[#E9D7B7] block leading-none">2–6N</span>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/70 mt-1 block">Durations</span>
-              </div>
-              <div className="pl-3">
-                <span className="font-serif-display text-3xl text-[#C85A32] block leading-none">IXB</span>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F0E8]/70 mt-1 block">Direct Desk</span>
-              </div>
-            </div>
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-20 max-w-full overflow-x-clip">
+      {/* Clean Page Banner */}
+      <section data-header-theme="dark" className="bg-[#162620] text-[#FAF8F3] pt-32 pb-14 border-b border-white/10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-6">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#E9D7B7]">
+              MyTravelExpert · Tour Packages
+            </p>
+            <h1 className="font-serif-display text-4xl sm:text-5xl font-light text-white leading-tight">
+              Himalayan &amp; Bhutan Tour Packages
+            </h1>
+            <p className="text-sm sm:text-base text-[#FAF8F3]/80 leading-relaxed">
+              Browse all {PACKAGES.length} curated itineraries with Bagdogra (IXB) / NJP pickups, partner stays, breakfast &amp; dinner, and private hill vehicles.
+            </p>
           </div>
-        </div>
 
-        {/* 3D Momentum Carousel Spotlight */}
-        <div className="mb-14">
-          <MomentumGallery
-            title="Signature Expedition Circuits"
-            eyebrow="3D Momentum Runway · Drag or Use Arrow Keys"
-            items={PACKAGES.slice(0, 6).map((pkg) => ({
-              id: pkg.slug,
-              title: pkg.name,
-              category: pkg.destination,
-              metricLabel: 'Duration',
-              metricValue: pkg.duration,
-              region: `${pkg.destination} · ${pkg.difficulty}`,
-              description: pkg.overview,
-              imageUrl: pkg.image,
-              href: `/packages/${pkg.slug}`,
-              price: 'Bespoke Quotation'
-            }))}
-          />
-        </div>
-
-        {/* TASK 2 & 3: Interactive Choose Your Expedition Discovery Studio & Comparison Matrix */}
-        <ExpeditionDiscoveryStudio
-          selectedSlugs={comparePkgSlugs}
-          onTogglePackage={toggleComparePkg}
-          onClearAll={() => {
-            triggerTactileFeedback('light');
-            setComparePkgSlugs([]);
-          }}
-        />
-
-        {/* Filter Bar Console */}
-        <div className="bg-[#FAF8F3] rounded-2xl p-4 sm:p-5 border border-[#162620]/14 shadow-xs mb-8 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
-            <div className="md:col-span-5 relative">
-              <Search className="w-4 h-4 text-[#B88B4A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                aria-label="Search tour packages"
-                value={queryInput}
-                onChange={(e) => {
-                  setQueryInput(e.target.value);
-                  updateParams({ q: e.target.value }, { replace: true });
-                }}
-                placeholder="Search by circuit, pass (Nathula, Zuluk, Paro, Lachung)..."
-                className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#162620]/16 text-sm text-[#162620] focus:outline-none focus:border-[#B88B4A]"
-              />
-            </div>
-
-            <div className="md:col-span-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-              {durationOptions.map((dur) => (
-                <button
-                  key={dur}
-                  type="button"
-                  aria-pressed={selectedDuration === dur}
-                  onClick={() => updateParams({ duration: dur === 'All' ? null : dur })}
-                  className={`min-h-[40px] px-3.5 py-1.5 rounded-full font-mono-tech text-xs whitespace-nowrap transition-colors cursor-pointer font-semibold ${
-                    selectedDuration === dur
-                      ? 'bg-[#162620] text-[#F4F0E8]'
-                      : 'bg-white text-[#162620] border border-[#162620]/14 hover:border-[#B88B4A]'
-                  }`}
-                >
-                  {dur}
-                </button>
-              ))}
-            </div>
-
-            <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter packages by region">
+            {regionOptions.map((reg) => (
               <button
+                key={reg}
                 type="button"
-                onClick={() => setMobileFilterOpen((o) => !o)}
-                className="md:hidden min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-[#162620]/16 text-xs font-mono-tech text-[#162620] font-semibold cursor-pointer"
+                aria-pressed={selectedRegion === reg}
+                onClick={() => updateParams({ region: reg === 'All' ? null : reg })}
+                className={`min-h-[40px] px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                  selectedRegion === reg
+                    ? 'bg-[#C85A32] text-white'
+                    : 'bg-white/10 text-[#FAF8F3] hover:bg-white/20'
+                }`}
               >
-                {mobileFilterOpen ? 'Hide Filters' : 'More Filters'}
+                {reg === 'All' ? `All Regions (${PACKAGES.length})` : reg}
               </button>
-
-              <select
-                aria-label="Sort tour packages"
-                value={sortBy}
-                onChange={(e) => updateParams({ sort: e.target.value === 'featured' ? null : e.target.value })}
-                className="w-full md:w-auto min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-[#162620]/16 text-xs font-mono-tech uppercase tracking-wider text-[#162620] cursor-pointer"
-              >
-                <option value="featured">Sort: Catalogue Order</option>
-                <option value="duration-asc">Duration: Shortest First</option>
-                <option value="duration-desc">Duration: Longest First</option>
-              </select>
-            </div>
-          </div>
-
-          <div className={`${mobileFilterOpen ? 'block' : 'hidden md:block'} space-y-3 pt-3 border-t border-[#162620]/10`}>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B88B4A] font-semibold mr-1">
-                Region:
-              </span>
-              {regionOptions.map((reg) => (
-                <button
-                  key={reg}
-                  type="button"
-                  aria-pressed={selectedRegion === reg}
-                  onClick={() => updateParams({ region: reg === 'All' ? null : reg })}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-mono-tech uppercase transition-colors cursor-pointer font-semibold ${
-                    selectedRegion === reg
-                      ? 'bg-[#162620] text-[#F4F0E8]'
-                      : 'bg-white text-[#162620] border border-[#162620]/14 hover:border-[#B88B4A]'
-                  }`}
-                >
-                  {reg === 'All' ? 'All Regions (16)' : reg}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#162620]/8">
-              <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B88B4A] font-semibold mr-1">
-                Hub:
-              </span>
-              {destinationOptions.map((dest) => (
-                <button
-                  key={dest}
-                  type="button"
-                  aria-pressed={selectedDest === dest}
-                  onClick={() => updateParams({ destination: dest === 'All' ? null : dest })}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                    selectedDest === dest
-                      ? 'bg-[#C85A32] text-[#FAF8F3] font-semibold'
-                      : 'bg-white text-[#162620] border border-[#162620]/14 hover:border-[#B88B4A]'
-                  }`}
-                >
-                  {dest}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        <div className="flex flex-wrap items-center gap-2 mb-8">
-          <p role="status" aria-live="polite" className="font-mono-tech text-xs uppercase tracking-wider text-[#4E5A55] font-semibold mr-auto">
-            Showing {filtered.length} of {PACKAGES.length} curated Himalayan circuits
+      {/* Filter Bar & Cards */}
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-8 space-y-8">
+        <div className="rounded-2xl bg-white border border-[#162620]/12 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+          <div className="relative flex-1 max-w-md">
+            <Search className="w-4 h-4 text-[#4E5A55] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              aria-label="Search tour packages"
+              value={queryInput}
+              onChange={(e) => {
+                setQueryInput(e.target.value);
+                updateParams({ q: e.target.value }, { replace: true });
+              }}
+              placeholder="Search packages (e.g. Gangtok, Tiger Hill, Bhutan)..."
+              className="w-full min-h-[44px] pl-10 pr-4 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm text-[#162620] focus:outline-none focus:border-[#C85A32]"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {durationOptions.map((dur) => (
+              <button
+                key={dur}
+                type="button"
+                aria-pressed={selectedDuration === dur}
+                onClick={() => updateParams({ duration: dur === 'All' ? null : dur })}
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  selectedDuration === dur
+                    ? 'bg-[#162620] text-white'
+                    : 'bg-[#FAF8F3] text-[#162620] border border-[#162620]/14 hover:border-[#B88B4A]'
+                }`}
+              >
+                {dur}
+              </button>
+            ))}
+          </div>
+
+          <select
+            aria-label="Sort tour packages"
+            value={sortBy}
+            onChange={(e) => updateParams({ sort: e.target.value === 'featured' ? null : e.target.value })}
+            className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-xs font-medium text-[#162620] cursor-pointer"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="duration-asc">Duration: Shortest First</option>
+            <option value="duration-desc">Duration: Longest First</option>
+          </select>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#4E5A55]">
+          <p>
+            Showing <strong>{filtered.length}</strong> of {PACKAGES.length} tour packages
           </p>
           {activeFilterCount > 0 && (
             <button
               type="button"
               onClick={clearAllFilters}
-              className="min-h-[38px] px-3.5 py-1.5 text-xs font-mono-tech uppercase tracking-wider text-[#C85A32] font-semibold underline underline-offset-4 cursor-pointer"
+              className="text-xs font-semibold text-[#C85A32] hover:underline cursor-pointer"
             >
-              Reset all filters
+              Reset Filters
             </button>
           )}
         </div>
 
-        {/* 16 Circuits Editorial Grid with Asymmetric Heroic Lead */}
-        <h2 className="font-serif-display text-3xl sm:text-4xl font-light text-[#162620] mb-6">
-          All 16 Curated Tour Circuits
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filtered.length === 0 && (
-            <div className="col-span-full py-16 text-center bg-[#FAF8F3] rounded-3xl border border-[#162620]/14 p-8 space-y-4">
-              <Compass className="w-10 h-10 text-[#B88B4A] mx-auto" />
-              <h3 className="font-serif-display text-2xl sm:text-3xl text-[#162620]">No circuits match your active filters.</h3>
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="cc-btn-cedar px-6 py-2.5 font-mono-tech text-xs uppercase cursor-pointer"
-              >
-                Show All 16 Circuits
-              </button>
-            </div>
-          )}
-
-          {filtered.map((pkg, idx) => {
-            const saved = isPlaceSaved(`pkg-${pkg.slug}`);
-            const nightsCount = pkg.days.filter((d) => d.stay).length;
-            const imgMeta = getImageMeta(pkg.image);
-            const isLeadCircuit = idx === 0 && activeFilterCount === 0 && filtered.length > 2;
-
-            if (isLeadCircuit) {
+        {filtered.length === 0 ? (
+          <div className="rounded-2xl bg-white border border-[#162620]/12 p-12 text-center space-y-4">
+            <h2 className="font-serif-display text-2xl text-[#162620]">No tour packages match your filters.</h2>
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="px-6 py-2.5 rounded-full bg-[#162620] text-white text-sm font-semibold cursor-pointer"
+            >
+              Show All {PACKAGES.length} Packages
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((pkg) => {
+              const nightsCount = pkg.days.filter((d) => d.stay).length;
+              const imgMeta = getImageMeta(pkg.image);
               return (
                 <article
                   key={pkg.slug}
-                  className="cc-editorial-card group lg:col-span-2 rounded-3xl bg-[#0E1318] text-[#F4F0E8] overflow-hidden border border-[#B88B4A]/35 grid grid-cols-1 md:grid-cols-12 shadow-2xl"
+                  className="group rounded-2xl bg-white border border-[#162620]/12 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#B88B4A]/60 transition-all"
                 >
-                  <div className="md:col-span-7 relative min-h-[280px] md:min-h-[400px] overflow-hidden">
-                    <img
-                      src={pkg.image}
-                      alt={`${pkg.name} — ${imgMeta.imageAlt}`}
-                      width={imgMeta.imageWidth}
-                      height={imgMeta.imageHeight}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/90 via-transparent to-black/20" />
-                    <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
-                      <span className="px-3 py-1 rounded-full bg-[#0E1318]/82 backdrop-blur-md border border-[#B88B4A]/45 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#E9D7B7]">
-                        SIGNATURE LEAD · {pkg.destination}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#C85A32] text-[#FAF8F3] font-mono-tech text-[11px] font-semibold">
-                        {nightsCount}N / {pkg.days.length}D
-                      </span>
-                    </div>
-                    <span className="cc-index-numeral absolute bottom-3 left-5 text-6xl text-[#F4F0E8]/25 select-none">
-                      01
-                    </span>
-                  </div>
-
-                  <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#B88B4A]">
-                          CIRCUIT #{String(pkg.source_id).replace('pkg', '')} · {pkg.difficulty}
+                  <div>
+                    <Link to={`/packages/${pkg.slug}`} className="block relative h-52 overflow-hidden bg-[#0E1318]">
+                      <img
+                        src={pkg.image}
+                        alt={`${pkg.name} — ${imgMeta.imageAlt}`}
+                        width={imgMeta.imageWidth}
+                        height={imgMeta.imageHeight}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-black/20" />
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span className="px-3 py-1 rounded-full bg-[#162620]/90 text-white text-xs font-semibold whitespace-nowrap shrink-0">
+                          {nightsCount} Nights / {pkg.days.length} Days
                         </span>
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => toggleComparePkg(pkg.slug)}
-                            aria-label={`${comparePkgSlugs.includes(pkg.slug) ? 'Remove' : 'Add'} ${pkg.name} to comparison`}
-                            aria-pressed={comparePkgSlugs.includes(pkg.slug)}
-                            className={`cc-tactile-press px-2.5 py-1.5 rounded-full font-mono-tech text-[11px] uppercase tracking-wider flex items-center gap-1 cursor-pointer border transition-all ${
-                              comparePkgSlugs.includes(pkg.slug)
-                                ? 'bg-[#B88B4A] border-[#B88B4A] text-white shadow-sm'
-                                : 'bg-white/10 hover:bg-white/20 text-[#FAF8F3] border-white/15'
-                            }`}
-                          >
-                            {comparePkgSlugs.includes(pkg.slug) ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                            <span>{comparePkgSlugs.includes(pkg.slug) ? 'Comparing' : 'Compare'}</span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => {
-                              triggerTactileFeedback('light');
-                              setQuickPeekPackage(pkg);
-                            }}
-                            aria-label={`Quick peek at ${pkg.name} itinerary`}
-                            className="cc-tactile-press px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#FAF8F3] font-mono-tech text-[11px] uppercase tracking-wider flex items-center gap-1 cursor-pointer border border-white/15"
-                          >
-                            <Eye className="w-3.5 h-3.5 text-[#B88B4A]" />
-                            <span>Quick Peek</span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => handleBookmark(pkg)}
-                            aria-label="Save package"
-                            className={`cc-tactile-press w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                              saved ? 'bg-[#C85A32] text-[#FAF8F3]' : 'bg-[#162620] text-[#F4F0E8] hover:bg-[#B88B4A]'
-                            }`}
-                          >
-                            <Bookmark className="w-4 h-4 fill-current" />
-                          </button>
-                        </div>
+                        <span className="px-3 py-1 rounded-full bg-white/90 text-[#162620] text-xs font-medium truncate max-w-[145px] shrink-0">
+                          {pkg.destination.split(' - ')[0].split(' – ')[0]}
+                        </span>
                       </div>
-
-                      <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#F4F0E8] leading-[1.08] mt-2">
+                      <h2 className="absolute bottom-3 left-4 right-4 font-serif-display text-xl text-white leading-snug line-clamp-2">
                         {pkg.name}
-                      </h3>
-                      <p className="text-sm text-[#F4F0E8]/78 mt-3 leading-relaxed font-light line-clamp-3">
+                      </h2>
+                    </Link>
+
+                    <div className="p-5 space-y-3">
+                      <p className="text-sm text-[#4E5A55] line-clamp-2 leading-relaxed">
                         {pkg.overview}
                       </p>
-
-                      {/* Route Waypoints Sequence Preview */}
-                      <div className="mt-3 pt-3 border-t border-[#F4F0E8]/12 space-y-1">
-                        <span className="font-mono-tech text-[10px] uppercase text-[#B88B4A] block font-semibold">
-                          Route Sequence:
-                        </span>
-                        <p className="font-mono-tech text-xs text-[#E9D7B7]/90 line-clamp-1">
-                          {pkg.days.map((d) => d.title.split('–')[0].split('-')[0].trim()).join(' → ')}
-                        </p>
-                      </div>
+                      <ul className="space-y-1 text-xs text-[#162620]/85">
+                        {pkg.highlights.slice(0, 3).map((hl, i) => (
+                          <li key={i} className="flex items-center gap-2 truncate">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+                            <span className="truncate">{hl}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
+                  </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openQuickEnquiry({
-                            type: 'package',
-                            title: pkg.name,
-                            packageSlug: pkg.slug,
-                            subtitle: `${pkg.destination} · ${pkg.duration}`,
-                            priceLabel: 'Bespoke Circuit',
-                            defaultDestination: pkg.destination,
-                            defaultDuration: pkg.duration
-                          })
-                        }
-                        className="cc-tactile-press cc-btn-vermilion px-5 py-2.5 text-[11px] font-mono-tech uppercase cursor-pointer"
-                      >
-                        Enquire Circuit
-                      </button>
-                      <Link
-                        to={`/packages/${pkg.slug}`}
-                        className="cc-tactile-press min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#F4F0E8]/22 hover:border-[#B88B4A] text-[#F4F0E8] text-[11px] font-mono-tech uppercase font-semibold"
-                      >
-                        <span>Full Dossier</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
-                      </Link>
-                    </div>
+                  <div className="px-5 py-4 border-t border-[#162620]/10 flex items-center justify-between gap-2">
+                    <Link
+                      to={`/packages/${pkg.slug}`}
+                      className="text-sm font-semibold text-[#162620] hover:text-[#C85A32] inline-flex items-center gap-1"
+                    >
+                      <span>View Itinerary</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openQuickEnquiry({
+                          type: 'package',
+                          title: pkg.name,
+                          packageSlug: pkg.slug,
+                          subtitle: `${pkg.destination} · ${pkg.duration}`,
+                          defaultDestination: pkg.destination,
+                          defaultDuration: pkg.duration
+                        })
+                      }
+                      className="px-4 py-2 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      Get Quote
+                    </button>
                   </div>
                 </article>
               );
-            }
-
-            return (
-              <article
-                key={pkg.slug}
-                className="cc-editorial-card group rounded-3xl bg-white border border-[#162620]/14 overflow-hidden flex flex-col justify-between hover:border-[#B88B4A] transition-all duration-300 shadow-sm hover:shadow-xl"
-              >
-                <div>
-                  <div className="relative h-56 bg-[#0E1318] overflow-hidden">
-                    <img
-                      src={pkg.image}
-                      alt={`${pkg.name} — ${imgMeta.imageAlt}`}
-                      width={imgMeta.imageWidth}
-                      height={imgMeta.imageHeight}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/90 via-transparent to-transparent" />
-
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                      <span className="px-3 py-1 rounded-full bg-[#162620]/85 backdrop-blur-md border border-white/10 text-[#F4F0E8] font-mono-tech text-xs font-semibold">
-                        {nightsCount}N / {pkg.days.length}D
-                      </span>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => toggleComparePkg(pkg.slug)}
-                          aria-label={`${comparePkgSlugs.includes(pkg.slug) ? 'Remove' : 'Add'} ${pkg.name} to comparison`}
-                          aria-pressed={comparePkgSlugs.includes(pkg.slug)}
-                          className={`cc-tactile-press px-2.5 py-1 rounded-full font-mono-tech text-[10px] uppercase tracking-wider flex items-center gap-1 cursor-pointer border transition-all ${
-                            comparePkgSlugs.includes(pkg.slug)
-                              ? 'bg-[#B88B4A] border-[#B88B4A] text-white shadow-sm'
-                              : 'bg-black/60 hover:bg-[#B88B4A] text-white border-white/20'
-                          }`}
-                        >
-                          {comparePkgSlugs.includes(pkg.slug) ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
-                          <span>{comparePkgSlugs.includes(pkg.slug) ? 'Comparing' : 'Compare'}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            triggerTactileFeedback('light');
-                            setQuickPeekPackage(pkg);
-                          }}
-                          aria-label={`Quick peek at ${pkg.name} itinerary`}
-                          className="cc-tactile-press w-8 h-8 rounded-full bg-black/60 hover:bg-[#B88B4A] text-white flex items-center justify-center transition-colors cursor-pointer border border-white/20"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => handleBookmark(pkg)}
-                          aria-label="Save package"
-                          className={`cc-tactile-press w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                            saved ? 'bg-[#C85A32] text-white' : 'bg-black/60 text-white hover:bg-[#B88B4A]'
-                          }`}
-                        >
-                          <Bookmark className="w-3.5 h-3.5 fill-current" />
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="absolute bottom-3 left-3.5 right-3.5">
-                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#E9D7B7] block font-semibold">
-                        {pkg.destination} · {pkg.difficulty}
-                      </span>
-                      <h3 className="font-serif-display text-xl leading-snug text-[#F4F0E8] mt-0.5 truncate">
-                        {pkg.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div className="p-5 space-y-3">
-                    <p className="text-xs sm:text-sm text-[#4E5A55] line-clamp-2 leading-relaxed">
-                      {pkg.overview}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {pkg.highlights.slice(0, 3).map((h, hIdx) => (
-                        <span
-                          key={`${h}-${hIdx}`}
-                          className="px-2.5 py-1 rounded-md bg-[#F4F0E8] border border-[#162620]/10 text-[11px] font-mono-tech text-[#162620] truncate max-w-[190px]"
-                        >
-                          {h}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-5 pt-0">
-                  <div className="pt-3 border-t border-[#162620]/10 flex items-center justify-between gap-2">
-                    <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B88B4A] font-semibold block">
-                        Bespoke Circuit
-                      </span>
-                      <span className="font-mono-tech text-xs font-semibold text-[#162620]">Itemized Desk Quote</span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openQuickEnquiry({
-                            type: 'package',
-                            title: pkg.name,
-                            packageSlug: pkg.slug,
-                            subtitle: `${pkg.destination} · ${pkg.duration}`,
-                            priceLabel: 'Bespoke Circuit',
-                            defaultDestination: pkg.destination,
-                            defaultDuration: pkg.duration
-                          })
-                        }
-                        className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-[#FAF8F3] text-[11px] font-mono-tech uppercase font-semibold cursor-pointer"
-                      >
-                        Enquire
-                      </button>
-                      <Link
-                        to={`/packages/${pkg.slug}`}
-                        className="min-h-[38px] inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#162620] text-[#F4F0E8] hover:bg-[#1E332B] transition-colors text-[11px] font-mono-tech uppercase font-semibold"
-                      >
-                        <span>Dossier</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Task 3 Feature: Interactive Circuit Quick-Peek Modal */}
-      {quickPeekPackage && createPortal(
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Quick peek for ${quickPeekPackage.name}`}
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-        >
-          <div className="relative w-full max-w-2xl bg-[#FAF8F3] rounded-3xl border border-[#162620]/20 shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-200">
-            {/* Modal Header */}
-            <div className="bg-[#162620] text-[#F4F0E8] p-6 flex items-start justify-between gap-4 border-b border-[#B88B4A]/30">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 font-mono-tech text-xs text-[#B88B4A] uppercase tracking-wider">
-                  <Compass className="w-3.5 h-3.5 text-[#C85A32]" />
-                  <span>{quickPeekPackage.destination} · {quickPeekPackage.duration} · {quickPeekPackage.difficulty}</span>
-                </div>
-                <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#F4F0E8] leading-tight">
-                  {quickPeekPackage.name}
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setQuickPeekPackage(null)}
-                aria-label="Close itinerary preview"
-                className="cc-tactile-press w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer border border-white/20 shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Modal Body: Day-by-Day Stage List */}
-            <div className="p-6 overflow-y-auto space-y-4">
-              <div className="p-4 rounded-2xl bg-white border border-[#162620]/10 text-xs font-mono-tech flex flex-wrap items-center justify-between gap-3 text-[#4E5A55]">
-                <div className="flex items-center gap-2">
-                  <Car className="w-4 h-4 text-[#B88B4A]" />
-                  <span>Dedicated Cab (Sedan / SUV)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Utensils className="w-4 h-4 text-[#C85A32]" />
-                  <span>Daily Breakfast &amp; Dinner (MAP)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#B88B4A]" />
-                  <span>Itemized Bagdogra Desk Quote</span>
-                </div>
-              </div>
-
-              <div className="space-y-2.5">
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-semibold block">
-                  {quickPeekPackage.days.length}-Day Expedition Stages:
-                </span>
-                {quickPeekPackage.days.map((day) => (
-                  <div
-                    key={`quick-day-${day.day}`}
-                    className="p-3.5 rounded-2xl bg-white border border-[#162620]/10 flex items-start gap-3.5 text-xs text-[#162620]"
-                  >
-                    <div className="w-8 h-8 rounded-xl bg-[#162620] text-[#F4F0E8] font-mono-tech font-bold flex items-center justify-center shrink-0">
-                      D{day.day}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-serif-display text-base font-semibold leading-tight text-[#162620]">
-                        {day.title}
-                      </h4>
-                      {day.stay && (
-                        <span className="font-mono-tech text-[11px] text-[#4E5A55] block mt-0.5">
-                          Stay: {day.stay}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="p-5 bg-white border-t border-[#162620]/10 flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  const p = quickPeekPackage;
-                  setQuickPeekPackage(null);
-                  openQuickEnquiry({
-                    type: 'package',
-                    title: p.name,
-                    packageSlug: p.slug,
-                    subtitle: `${p.destination} · ${p.duration}`,
-                    priceLabel: 'Bespoke Circuit',
-                    defaultDestination: p.destination,
-                    defaultDuration: p.duration
-                  });
-                }}
-                className="cc-tactile-press px-5 py-2.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold cursor-pointer shadow-sm"
-              >
-                Request Custom Quote
-              </button>
-
-              <Link
-                to={`/packages/${quickPeekPackage.slug}`}
-                onClick={() => setQuickPeekPackage(null)}
-                className="cc-tactile-press px-5 py-2.5 rounded-full bg-[#162620] hover:bg-[#1E332B] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold flex items-center gap-1.5"
-              >
-                <span>Open Full Itinerary Dossier</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#B88B4A]" />
-              </Link>
-            </div>
+            })}
           </div>
-        </div>,
-        document.body
-      )}
-
-      {/* Expedition Compare Sticky Mobile Dock */}
-      <ExpeditionCompareDock
-        selectedSlugs={comparePkgSlugs}
-        onRemove={(slug) => toggleComparePkg(slug)}
-        onClearAll={() => {
-          triggerTactileFeedback('light');
-          setComparePkgSlugs([]);
-        }}
-      />
+        )}
+      </div>
     </div>
   );
 };
@@ -815,6 +346,7 @@ export const PackageDetailPage: React.FC = () => {
     return <NotFoundPage />;
   }
 
+  const [openDay, setOpenDay] = useState<number | null>(1);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -824,57 +356,11 @@ export const PackageDetailPage: React.FC = () => {
   const [specialRequests, setSpecialRequests] = useState('');
   const [bookingError, setBookingError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedBooking, setSubmittedBooking] = useState<{ id: string; whatsappUrl: string; serverAccepted: boolean } | null>(null);
+  const [submittedBooking, setSubmittedBooking] = useState<{ id: string; whatsappUrl: string } | null>(null);
   const [, setTick] = useState(0);
 
   const saved = isPlaceSaved(`pkg-${pkg.slug}`);
   const nightsCount = pkg.days.filter((d) => d.stay).length;
-
-  // Synced per-package elevation stops (in meters) for ElevationRibbon
-  const packageElevationStops: ElevationStop[] = useMemo(() => {
-    const isDooars =
-      pkg.slug.includes('dooars') ||
-      pkg.destination.toLowerCase().includes('dooars') ||
-      pkg.name.toLowerCase().includes('dooars');
-
-    const baseMeters = isDooars
-      ? [126, 155, 180, 210, 150, 140, 126]
-      : [126, 1650, 2150, 2900, 2150, 1650, 126];
-
-    return pkg.days.map((d, idx) => {
-      const text = `${d.title} ${d.description || d.details || ''}`.toLowerCase();
-      let meters = baseMeters[idx % baseMeters.length];
-      if (text.includes('gurudongmar')) meters = 5430;
-      else if (text.includes('zero point')) meters = 4663;
-      else if (text.includes('nathula')) meters = 4310;
-      else if (text.includes('tsomgo') || text.includes('kupup')) meters = 3780;
-      else if (text.includes('yumthang')) meters = 3564;
-      else if (text.includes("tiger's nest") || text.includes('taktsang') || text.includes('dochula')) meters = 3120;
-      else if (text.includes('zuluk') || text.includes('lachen') || text.includes('lachung')) meters = 2750;
-      else if (text.includes('tiger hill')) meters = 2590;
-      else if (text.includes('thimphu') || text.includes('paro') || text.includes('pelling') || text.includes('darjeeling')) meters = 2150;
-      else if (text.includes('gangtok') || text.includes('kalimpong') || text.includes('kurseong') || text.includes('ravangla')) meters = 1650;
-      else if (text.includes('gorumara') || text.includes('jaldapara') || text.includes('dooars') || text.includes('lataguri')) meters = 180;
-      else if (text.includes('departure') || text.includes('drop') || text.includes('ixb') || text.includes('njp')) meters = 126;
-
-      return {
-        label: `Day ${d.day}`,
-        elevation: `${meters.toLocaleString()} m`,
-        meters,
-        note: d.title
-      };
-    });
-  }, [pkg]);
-
-  const minElevation = useMemo(() => {
-    return Math.min(...packageElevationStops.map((s) => s.meters));
-  }, [packageElevationStops]);
-
-  const maxElevation = useMemo(() => {
-    return Math.max(...packageElevationStops.map((s) => s.meters));
-  }, [packageElevationStops]);
-
-  const altitudeSpan = `${minElevation.toLocaleString()} M — ${maxElevation.toLocaleString()} M`;
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -907,13 +393,9 @@ export const PackageDetailPage: React.FC = () => {
       .then((res) => {
         setIsSubmitting(false);
         if (res.ok && res.serverAccepted) {
-          setSubmittedBooking({
-            id: res.leadId,
-            whatsappUrl: res.whatsappUrl,
-            serverAccepted: true
-          });
+          setSubmittedBooking({ id: res.leadId, whatsappUrl: res.whatsappUrl });
         } else {
-          setBookingError(res.error || 'Server registration could not be confirmed. Please retry or contact our desk directly.');
+          setBookingError(res.error || 'Server registration could not be confirmed. Please retry or contact us via WhatsApp.');
         }
       })
       .catch(() => {
@@ -922,19 +404,8 @@ export const PackageDetailPage: React.FC = () => {
       });
   };
 
-  const handleOpenQuickEnquiry = () => {
-    openQuickEnquiry({
-      type: 'package',
-      title: pkg.name,
-      subtitle: `${pkg.destination} · ${pkg.duration} · ${pkg.group_size}`,
-      priceLabel: 'Bespoke Circuit',
-      defaultDestination: pkg.destination
-    });
-  };
-
   return (
-    <div className="min-h-screen bg-[#F4F0E8] text-[#162620] pb-32 lg:pb-24 max-w-full overflow-x-clip">
-      {/* SECTION 1: Cinematic Full-Bleed Cloudline & Cedar Expedition Hero */}
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pb-20 max-w-full overflow-x-clip">
       <PackageHeroCinematic
         pkg={pkg}
         nightsCount={nightsCount}
@@ -945,306 +416,323 @@ export const PackageDetailPage: React.FC = () => {
             kind: 'package',
             title: pkg.name,
             subtitle: `${pkg.destination} · ${pkg.duration}`,
-            priceLabel: 'Bespoke Circuit',
+            priceLabel: 'Custom Desk Quote',
             slugOrLink: `/packages/${pkg.slug}`,
             image: pkg.image
           });
           setTick((t) => t + 1);
         }}
-        altitudeSpan={altitudeSpan}
       />
 
-      {/* SECTION 2: Synced Package Elevation Ribbon & Transect Telemetry */}
-      <section id="section-elevation-ribbon" className="scroll-mt-24 max-w-[1440px] mx-auto px-5 sm:px-10 pt-16">
-        <div className="space-y-6">
-          <ElevationRibbon
-            stops={packageElevationStops}
-            title={`Day-by-Day Altitude Profile · ${pkg.destination}`}
-            eyebrow={`Expedition Transect · ${pkg.days.length} Stages · Ascent Range: ${altitudeSpan}`}
-          />
-
-          <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#162620]/14 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-tech text-[#4E5A55]">
-            <div className="flex items-center gap-2">
-              <Mountain className="w-4 h-4 text-[#B88B4A]" />
-              <span>Max Altitude Reached: <strong className="text-[#162620]">{maxElevation.toLocaleString()} M</strong></span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#C85A32]" />
-              <span>Base Transit Gateway: <strong className="text-[#162620]">Bagdogra (IXB) / NJP</strong></span>
-            </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#B88B4A]" />
-              <span>Terrain Rating: <strong className="text-[#162620]">{pkg.difficulty} · Private Paced Chauffeur</strong></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: 12-Column Asymmetric Dossier + Mountain Desk Quotation Studio */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 pt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left 8 Columns: Overview, Highlights, Day-by-Day Expedition Journal, Inclusions & Guarantees */}
-        <div className="lg:col-span-8 space-y-12">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Left 8 Columns: Overview, Highlights, Day-by-Day Itinerary, Inclusions */}
+        <div className="lg:col-span-8 space-y-10">
           {pkg.audit_note && (
-            <div className="p-5 rounded-2xl bg-[#FAF8F3] border border-[#B88B4A]/45 flex items-start gap-3">
+            <div className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#B88B4A]/45 flex items-start gap-3">
               <Info className="w-5 h-5 text-[#C85A32] shrink-0 mt-0.5" />
               <p className="text-sm text-[#162620] leading-relaxed">{pkg.audit_note}</p>
             </div>
           )}
 
-          {/* Editorial Overview with Kudanil/Comedor Typography */}
-          <div className="space-y-4">
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#C85A32] font-semibold block">
-              01 · EXPEDITION NARRATIVE &amp; ROUTE PHILOSOPHY
-            </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl text-[#162620]">
-              The Terrain &amp; Pacing of {pkg.name.split('–')[0].split('-')[0].trim()}
+          {/* Overview */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+              Tour Overview
+            </p>
+            <h2 className="font-serif-display text-3xl text-[#162620]">
+              About This Itinerary
             </h2>
-            <p className="text-base sm:text-lg text-[#4E5A55] leading-relaxed first-letter:font-serif-display first-letter:text-6xl first-letter:float-left first-letter:mr-4 first-letter:leading-none first-letter:text-[#162620] font-light">
+            <p className="text-base text-[#4E5A55] leading-relaxed">
               {pkg.overview}
             </p>
           </div>
 
-          {/* Circuit Highlights Grid */}
-          <div className="bg-[#FAF8F3] rounded-3xl p-6 sm:p-8 border border-[#162620]/14 space-y-4 shadow-sm">
-            <div className="flex items-center justify-between pb-3 border-b border-[#162620]/10">
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A] font-semibold">
-                Signature Landmarks &amp; Corridors
-              </span>
-              <span className="font-mono-tech text-xs text-[#4E5A55]">
-                {pkg.highlights.length} Experiences
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {pkg.highlights.map((h, hIdx) => (
-                <div
-                  key={`${h}-${hIdx}`}
-                  className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-[#162620]/10 shadow-xs hover:border-[#B88B4A] transition-colors"
-                >
-                  <Mountain className="w-4 h-4 text-[#B88B4A] shrink-0" />
-                  <span className="text-xs sm:text-sm font-medium text-[#162620]">{h}</span>
+          {/* Highlights */}
+          <div className="rounded-2xl bg-white border border-[#162620]/12 p-6 space-y-4">
+            <h3 className="font-serif-display text-2xl text-[#162620]">Trip Highlights</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {pkg.highlights.map((h, i) => (
+                <div key={`${h}-${i}`} className="flex items-start gap-2.5 text-sm text-[#162620]">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+                  <span>{h}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Day-by-Day Interactive Expedition Journal */}
-          <ExpeditionJournalTimeline
-            days={pkg.days}
-            elevationStops={packageElevationStops}
-            destinationName={pkg.destination}
-          />
-
-          {/* Inclusions & Guarantees Dossier */}
-          <div id="section-inclusions" className="scroll-mt-24 space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#162620]/14">
-              <div>
-                <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B88B4A] font-semibold block mb-1">
-                  03 · TRANSPARENT EXPEDITION COVERAGE
-                </span>
-                <h2 className="font-serif-display text-3xl text-[#162620]">
-                  What’s Included &amp; Excluded
-                </h2>
-              </div>
+          {/* Clean Day-by-Day Itinerary */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif-display text-3xl text-[#162620]">
+                Day-by-Day Itinerary ({pkg.days.length} Days)
+              </h2>
+              <button
+                type="button"
+                onClick={() => setOpenDay(openDay === null ? 1 : null)}
+                className="text-xs font-semibold text-[#C85A32] hover:underline cursor-pointer"
+              >
+                {openDay === null ? 'Expand Day 1' : 'Collapse'}
+              </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-[#FAF8F3] rounded-3xl p-6 sm:p-7 border border-[#162620]/14 space-y-4 shadow-sm">
-                <h3 className="font-serif-display text-2xl flex items-center gap-2 text-[#162620]">
-                  <CheckCircle2 className="w-5 h-5 text-[#B88B4A]" />
-                  <span>Standard Inclusions</span>
-                </h3>
-                {pkg.inclusions.length > 0 ? (
-                  <ul className="space-y-3">
-                    {pkg.inclusions.map((inc, incIdx) => (
-                      <li key={`${inc}-${incIdx}`} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#4E5A55] leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-[#B88B4A] shrink-0 mt-0.5" />
-                        <span>{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-xs sm:text-sm text-[#4E5A55] leading-relaxed bg-white p-4 rounded-2xl border border-[#162620]/10">
-                    Our Bagdogra operations desk confirms the complete written inclusion sheet (transfers, sightseeing, partner stays &amp; meal plan) prior to booking confirmation.
-                  </p>
-                )}
-              </div>
+            <div className="space-y-3">
+              {pkg.days.map((day) => {
+                const isExpanded = openDay === day.day;
+                return (
+                  <div
+                    key={day.day}
+                    id={`day-stage-${day.day}`}
+                    className="rounded-2xl bg-white border border-[#162620]/12 overflow-hidden shadow-2xs"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setOpenDay(isExpanded ? null : day.day)}
+                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#FAF8F3] transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <span className="w-9 h-9 rounded-xl bg-[#162620] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                          Day {day.day}
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-serif-display text-xl text-[#162620] leading-snug">
+                            {day.title}
+                          </h3>
+                          {day.stay && (
+                            <p className="text-xs text-[#4E5A55] flex items-center gap-1.5 mt-0.5">
+                              <BedDouble className="w-3.5 h-3.5 text-[#B88B4A]" />
+                              <span>Stay: {day.stay}</span>
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#4E5A55] shrink-0 transition-transform ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
 
-              <div className="bg-[#FAF8F3] rounded-3xl p-6 sm:p-7 border border-[#C85A32]/25 space-y-4 shadow-sm">
-                <h3 className="font-serif-display text-2xl flex items-center gap-2 text-[#162620]">
-                  <XCircle className="w-5 h-5 text-[#C85A32]" />
-                  <span>Transparent Exclusions</span>
-                </h3>
-                {pkg.exclusions.length > 0 ? (
-                  <ul className="space-y-3">
-                    {pkg.exclusions.map((exc, excIdx) => (
-                      <li key={`${exc}-${excIdx}`} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#4E5A55] leading-relaxed">
-                        <XCircle className="w-4 h-4 text-[#C85A32] shrink-0 mt-0.5" />
-                        <span>{exc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-xs sm:text-sm text-[#4E5A55] leading-relaxed bg-white p-4 rounded-2xl border border-[#162620]/10">
-                    Personal expenses, monument or safari entry fees, and applicable permit surcharges are itemized in writing by our Bagdogra desk prior to booking.
-                  </p>
-                )}
-              </div>
+                    {isExpanded && (
+                      <div className="px-5 pb-5 pt-3 border-t border-[#162620]/10 space-y-3 text-sm text-[#4E5A55] leading-relaxed">
+                        <p>{day.description || day.details}</p>
+                        {day.bullets && day.bullets.length > 0 && (
+                          <ul className="space-y-1.5 list-disc pl-5 text-[#162620]/85">
+                            {day.bullets.map((b, bi) => (
+                              <li key={bi}>{b}</li>
+                            ))}
+                          </ul>
+                        )}
+                        <div className="flex flex-wrap gap-4 pt-2 text-xs text-[#162620]">
+                          {day.meals && (
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F0E8]">
+                              <Utensils className="w-3.5 h-3.5 text-[#C85A32]" />
+                              <span>Meals: {day.meals}</span>
+                            </span>
+                          )}
+                          {day.stay && (
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F0E8]">
+                              <MapPin className="w-3.5 h-3.5 text-[#C85A32]" />
+                              <span>Overnight: {day.stay}</span>
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Inclusions & Exclusions */}
+          <div id="section-inclusions" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-2xl bg-white border border-[#162620]/12 p-6 space-y-3">
+              <h3 className="font-serif-display text-2xl text-[#162620] flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#15803D]" />
+                <span>Inclusions</span>
+              </h3>
+              {pkg.inclusions.length > 0 ? (
+                <ul className="space-y-2 text-sm text-[#4E5A55]">
+                  {pkg.inclusions.map((inc, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+                      <span>{inc}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-[#4E5A55] leading-relaxed">
+                  Our Bagdogra desk shares a full written list of transfers, hotel rooms, meals, and sightseeing inclusions with your quote.
+                </p>
+              )}
+            </div>
+
+            <div className="rounded-2xl bg-white border border-[#C85A32]/25 p-6 space-y-3">
+              <h3 className="font-serif-display text-2xl text-[#162620] flex items-center gap-2">
+                <XCircle className="w-5 h-5 text-[#C85A32]" />
+                <span>Exclusions</span>
+              </h3>
+              {pkg.exclusions.length > 0 ? (
+                <ul className="space-y-2 text-sm text-[#4E5A55]">
+                  {pkg.exclusions.map((exc, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <XCircle className="w-4 h-4 text-[#C85A32] shrink-0 mt-0.5" />
+                      <span>{exc}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-[#4E5A55] leading-relaxed">
+                  Personal expenses, monument/safari entry fees, and applicable border permit charges are clearly itemized before booking.
+                </p>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Right 4 Columns: Mountain Desk Bespoke Quotation Studio */}
+        {/* Right 4 Columns: Simple Enquiry Form */}
         <div className="lg:col-span-4">
-          <div id="booking-form-card" className="sticky top-24 rounded-3xl overflow-hidden border border-[#162620]/16 bg-[#FAF8F3] shadow-2xl">
-            <div className="bg-[#162620] text-[#F4F0E8] p-6 sm:p-7 border-b border-[#B88B4A]/35">
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#B88B4A] block">
-                MOUNTAIN DESK RESERVATION · IXB
-              </span>
-              <h2 className="font-serif-display text-3xl font-light text-[#F4F0E8] mt-1.5 leading-tight">
-                Request Bespoke Quote
+          <div id="booking-form-card" className="sticky top-28 rounded-3xl overflow-hidden border border-[#162620]/15 bg-white shadow-xl">
+            <div className="bg-[#162620] text-white p-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#E9D7B7]">
+                Bagdogra Operations Desk
+              </p>
+              <h2 className="font-serif-display text-3xl font-light mt-1">
+                Request Package Quote
               </h2>
-              <p className="text-xs text-[#F4F0E8]/75 mt-1.5 font-mono-tech">
-                Dedicated vehicle · Hotel stays as per itinerary · Itemized desk quotations
+              <p className="text-xs text-white/80 mt-1">
+                Private vehicle · Partner hotels · Customized for your dates
               </p>
             </div>
 
-            <div className="p-6 sm:p-7">
+            <div className="p-6">
               {submittedBooking ? (
-                <div className="space-y-4 py-2">
-                  <div className="p-4 rounded-2xl bg-white border border-[#B88B4A]/45 text-[#162620]">
-                    <div className="flex items-center gap-2 text-[#C85A32] font-mono-tech text-xs uppercase font-bold mb-1">
+                <div className="space-y-4">
+                  <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#B88B4A]/40">
+                    <div className="flex items-center gap-2 text-[#15803D] text-xs font-bold uppercase mb-1">
                       <ShieldCheck className="w-4 h-4" />
                       Enquiry Received — Ref #{submittedBooking.id}
                     </div>
-                    <p className="text-sm text-[#4E5A55] leading-relaxed">
-                      Your request for <strong className="text-[#162620]">{pkg.name}</strong> is logged with our Bagdogra desk. Continue on WhatsApp to confirm room allocation and permits.
+                    <p className="text-sm text-[#4E5A55]">
+                      Your enquiry for <strong>{pkg.name}</strong> has been logged. Connect on WhatsApp for quick confirmation.
                     </p>
                   </div>
-
                   <a
                     href={submittedBooking.whatsappUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="cc-btn-cedar w-full py-3.5 px-5 text-xs uppercase font-mono-tech flex items-center justify-center gap-2"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[46px] px-5 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold flex items-center justify-center gap-2"
                   >
-                    <MessageSquare className="w-4 h-4 text-[#B88B4A]" />
-                    <span>Continue on WhatsApp ({COMPANY_INFO.phone_display})</span>
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Continue on WhatsApp</span>
                   </a>
-
                   <button
                     type="button"
                     onClick={() => setSubmittedBooking(null)}
-                    className="w-full min-h-[40px] text-xs font-mono-tech text-[#4E5A55] hover:text-[#162620] cursor-pointer"
+                    className="w-full py-2 text-xs text-[#4E5A55] hover:text-[#162620] cursor-pointer"
                   >
-                    Modify Request Details
+                    Edit Enquiry Details
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleBookingSubmit} className="space-y-4">
-                  <div className="space-y-1.5 pb-3 border-b border-[#162620]/10">
-                    <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#162620] font-semibold">
-                      Party Size
+                <form onSubmit={handleBookingSubmit} className="space-y-3.5">
+                  <div>
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1.5">
+                      Guests
                     </span>
                     <div className="grid grid-cols-3 gap-2">
                       {[
-                        { n: 2, label: '2 Guests', sub: 'Couple' },
-                        { n: 4, label: '4 Guests', sub: 'Family' },
-                        { n: 6, label: '6+ Guests', sub: 'Group' }
+                        { n: 2, label: '2 Guests' },
+                        { n: 4, label: '4 Guests' },
+                        { n: 6, label: '6+ Guests' }
                       ].map((opt) => (
                         <button
                           key={opt.n}
                           type="button"
                           onClick={() => setAdults(opt.n)}
-                          className={`min-h-[44px] px-2 py-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center border transition-all cursor-pointer ${
+                          className={`min-h-[40px] px-2 rounded-xl text-xs font-semibold border cursor-pointer ${
                             (opt.n === 6 ? adults >= 6 : adults === opt.n)
-                              ? 'bg-[#162620] text-[#F4F0E8] border-[#162620]'
-                              : 'bg-white text-[#162620] border-[#162620]/14 hover:border-[#B88B4A]'
+                              ? 'bg-[#162620] text-white border-[#162620]'
+                              : 'bg-[#FAF8F3] text-[#162620] border-[#162620]/15'
                           }`}
                         >
-                          <span>{opt.label}</span>
-                          <span className="text-[10px] opacity-75">{opt.sub}</span>
+                          {opt.label}
                         </button>
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="pkg-form-fullname" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#162620] font-semibold mb-1">
+                    <label htmlFor="pkg-form-fullname" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
                       Full Name *
                     </label>
                     <input
-                      type="text"
                       id="pkg-form-fullname"
-                      aria-label="Full Name"
+                      type="text"
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Enter your full name"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-[#162620]/16 text-sm text-[#162620] focus:outline-none focus:border-[#B88B4A]"
+                      placeholder="Your name"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm"
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="pkg-form-email" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#162620] font-semibold mb-1">
-                        Email *
-                      </label>
-                      <input
-                        type="email"
-                        id="pkg-form-email"
-                        aria-label="Email Address"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@example.com"
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-[#162620]/16 text-sm text-[#162620] focus:outline-none focus:border-[#B88B4A]"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="pkg-form-phone" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#162620] font-semibold mb-1">
-                        Phone *
-                      </label>
-                      <input
-                        type="tel"
-                        id="pkg-form-phone"
-                        aria-label="Phone Number"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98XXXXXXXX"
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-[#162620]/16 text-sm text-[#162620] focus:outline-none focus:border-[#B88B4A]"
-                      />
-                    </div>
-                  </div>
-
                   <div>
-                    <label htmlFor="pkg-form-date" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#162620] font-semibold mb-1">
-                      Preferred Travel Month / Dates
+                    <label htmlFor="pkg-form-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                      Phone / WhatsApp *
                     </label>
                     <input
-                      type="text"
-                      id="pkg-form-date"
-                      aria-label="Preferred Travel Month or Dates"
-                      value={travelDate}
-                      onChange={(e) => setTravelDate(e.target.value)}
-                      placeholder="e.g. October 2026 / Autumn Holidays"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-[#162620]/16 text-sm text-[#162620] focus:outline-none focus:border-[#B88B4A]"
+                      id="pkg-form-phone"
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 98XXXXXXXX"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="pkg-form-notes" className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#162620] font-semibold mb-1">
-                      Permit Requirements &amp; Special Preferences
+                    <label htmlFor="pkg-form-email" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                      Email *
+                    </label>
+                    <input
+                      id="pkg-form-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="pkg-form-date" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                      Preferred Dates &amp; Children (if any)
+                    </label>
+                    <input
+                      id="pkg-form-date"
+                      type="text"
+                      value={travelDate}
+                      onChange={(e) => setTravelDate(e.target.value)}
+                      placeholder="e.g. October 2026"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="pkg-form-notes" className="block text-xs font-semibold uppercase tracking-wider text-[#162620] mb-1">
+                      Special Notes (Optional)
                     </label>
                     <textarea
                       id="pkg-form-notes"
-                      aria-label="Permit Requirements and Special Preferences"
-                      rows={3}
+                      rows={2}
                       value={specialRequests}
                       onChange={(e) => setSpecialRequests(e.target.value)}
-                      placeholder="Mention Nathula Pass permits, child ages, senior citizen room preferences, or vehicle upgrades..."
-                      className="w-full p-3 rounded-xl bg-white border border-[#162620]/16 text-xs sm:text-sm text-[#162620] focus:outline-none focus:border-[#B88B4A]"
+                      placeholder="Nathula Pass permit, extra beds, cab preference..."
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F3] border border-[#162620]/15 text-sm"
                     />
                   </div>
 
@@ -1257,40 +745,26 @@ export const PackageDetailPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="cc-tactile-press w-full min-h-[48px] py-3.5 px-6 rounded-2xl bg-[#C85A32] hover:bg-[#B04C27] text-white font-mono-tech text-xs sm:text-sm uppercase tracking-wider font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full min-h-[46px] px-5 py-2.5 rounded-full bg-[#C85A32] hover:bg-[#B04C27] text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
                   >
-                    <Sparkles className="w-4 h-4" />
-                    <span>{isSubmitting ? 'Registering with Bagdogra Desk…' : 'Submit Consultation Request'}</span>
+                    {isSubmitting ? 'Submitting...' : 'Send Enquiry'}
                   </button>
 
                   <a
-                    href={buildWhatsAppUrl(`Hello MyTravelExpert! I would like to inquire about ${pkg.name}.`)}
+                    href={buildWhatsAppUrl(`Hello MyTravelExpert! I would like to enquire about ${pkg.name}.`)}
                     target="_blank"
-                    rel="noreferrer"
-                    className="w-full min-h-[44px] py-2.5 px-4 rounded-2xl bg-[#162620] hover:bg-[#162620]/90 text-[#F4F0E8] font-mono-tech text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[44px] px-5 py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold flex items-center justify-center gap-2"
                   >
-                    <MessageSquare className="w-4 h-4 text-[#B88B4A]" />
-                    <span>WhatsApp Desk Direct ({COMPANY_INFO.phone_display})</span>
+                    <MessageCircle className="w-4 h-4" />
+                    <span>WhatsApp ({COMPANY_INFO.phone_display})</span>
                   </a>
-
-                  <p className="text-[11px] font-mono-tech text-[#4E5A55] text-center leading-relaxed pt-1">
-                    Transparent estimates with zero undisclosed booking fees. Government permits, entry fees, and personal extras are itemized clearly in writing.
-                  </p>
                 </form>
               )}
             </div>
           </div>
         </div>
       </div>
-
-      {/* Floating Contextual Mobile Action Dock */}
-      <MobileExpeditionBar
-        title={pkg.name.split('–')[0].split('-')[0].trim()}
-        meta={`${nightsCount}N / ${pkg.days.length}D · Private Chauffeur`}
-        onOpenEnquiry={handleOpenQuickEnquiry}
-        whatsappMessage={`Hello MyTravelExpert! I am interested in ${pkg.name}.`}
-        ctaText="Enquire Circuit"
-      />
     </div>
   );
 };
