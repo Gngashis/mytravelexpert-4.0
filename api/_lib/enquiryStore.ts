@@ -156,14 +156,63 @@ export function computeIdempotencyKey(data: {
   return createHash('sha256').update(raw).digest('hex');
 }
 
+// Supabase PostgREST Configuration (zero extra dependencies, RLS service_role only)
+function getSupabaseConfig(): { url: string; key: string } | null {
+  const url = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!url || !key) return null;
+  return { url, key };
+}
+
+function getResendFromEmail(): string {
+  return (process.env.RESEND_FROM_EMAIL || 'MyTravelExpert Leads <leads@mytravelexpert.me>').trim();
+}
+
+function getEnquiryNotifyEmail(): string {
+  return (process.env.ENQUIRY_NOTIFY_EMAIL || 'infomytravelexpert4306@gmail.com').trim();
+}
+
+async function supabaseRest<T = any>(
+  cfg: { url: string; key: string },
+  path: string,
+  init: RequestInit = {}
+): Promise<T> {
+  const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: cfg.key,
+      Authorization: `Bearer ${cfg.key}`,
+      'Content-Type': 'application/json',
+      ...(init.headers || {})
+    }
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Supabase REST ${res.status}: ${errText.slice(0, 200)}`);
+  }
+  const text = await res.text();
+  return (text ? JSON.parse(text) : null) as T;
+}
+
 export function checkStorageHealth(): StorageHealth {
+  const supa = getSupabaseConfig();
+  if (supa) {
+    return {
+      status: 'healthy',
+      provider: 'postgresql',
+      isLiveDurable: true,
+      message: 'Supabase PostgreSQL (PostgREST + RLS service_role) is configured and durable.',
+      totalEnquiriesCount: -1,
+      outboxPendingCount: -1
+    };
+  }
   try {
     const journal = loadJournal();
     return {
       status: 'unconfigured',
       provider: 'file-journal',
       isLiveDurable: false,
-      message: 'No PostgreSQL adapter is implemented. The private file journal is local/test-only; production writes are disabled.',
+      message: 'Supabase PostgreSQL credentials (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY) are not configured; local file journal is test-only and production writes are disabled.',
       totalEnquiriesCount: journal.enquiries.length,
       outboxPendingCount: journal.outbox.filter((o) => o.status === 'pending').length
     };
@@ -189,6 +238,163 @@ export async function saveEnquiryTransactional(
   if (mockStorageFailure) {
     throw new Error('Local enquiry journal is unavailable.');
   }
+
+  const supa = !options.isTest ? getSupabaseConfig() : null;
+  if (supa) {
+    const idempotencyKey = computeIdempotencyKey(input, options.idempotencyKey);
+    const now = new Date().toISOString();
+    const cutoff = new Date(Date.now() - 86_400_000).toISOString();
+
+    // 1. Check 24-hour idempotency duplicate in Supabase
+    const dupRows = await supabaseRest<any[]>(
+      supa,
+      `mte_enquiries?idempotency_key=eq.${encodeURIComponent(idempotencyKey)}&created_at=gte.${encodeURIComponent(cutoff)}&limit=1`
+    );
+    if (Array.isArray(dupRows) && dupRows.length > 0) {
+      const r = dupRows[0];
+      return {
+        ok: true,
+        referenceNumber: r.id,
+        isDuplicate: true,
+        serverAccepted: true,
+        enquiry: {
+          id: r.id,
+          idempotencyKey: r.idempotency_key,
+          receivedAt: r.received_at,
+          customerName: r.customer_name,
+          phone: r.phone,
+          email: r.email || undefined,
+          enquiryType: r.enquiry_type,
+          itemTitle: r.item_title || undefined,
+          destination: r.destination || undefined,
+          travelDate: r.travel_date || undefined,
+          duration: r.duration || undefined,
+          adults: r.adults,
+          children: r.children,
+          hotelTier: r.hotel_tier || undefined,
+          pickupHub: r.pickup_hub || undefined,
+          specialRequests: r.special_requests || undefined,
+          status: 'received',
+          createdAt: r.created_at,
+          updatedAt: r.updated_at
+        }
+      };
+    }
+
+    // 2. Generate reference ID & insert into mte_enquiries
+    const datePrefix = now.slice(2, 10).replace(/-/g, '');
+    const randomSuffix = randomBytes(4).toString('hex').toUpperCase();
+    const referenceNumber = options.explicitId || `MTE-${datePrefix}-${randomSuffix}`;
+
+    const newEnquiry: EnquiryRecord = {
+      ...input,
+      id: referenceNumber,
+      idempotencyKey,
+      receivedAt: now,
+      status: 'received',
+      createdAt: now,
+      updatedAt: now
+    };
+
+    await supabaseRest(supa, 'mte_enquiries', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        id: newEnquiry.id,
+        idempotency_key: newEnquiry.idempotencyKey,
+        received_at: newEnquiry.receivedAt,
+        customer_name: newEnquiry.customerName,
+        phone: newEnquiry.phone,
+        email: newEnquiry.email || null,
+        enquiry_type: newEnquiry.enquiryType,
+        item_title: newEnquiry.itemTitle || null,
+        destination: newEnquiry.destination || null,
+        travel_date: newEnquiry.travelDate || null,
+        duration: newEnquiry.duration || null,
+        adults: newEnquiry.adults,
+        children: newEnquiry.children,
+        hotel_tier: newEnquiry.hotelTier || null,
+        pickup_hub: newEnquiry.pickupHub || null,
+        special_requests: newEnquiry.specialRequests || null,
+        status: 'received',
+        created_at: now,
+        updated_at: now
+      })
+    });
+
+    // 3. Insert transactional outbox job
+    const outboxId = `OUT-${datePrefix}-${randomSuffix}`;
+    const templateData = {
+      referenceNumber: newEnquiry.id,
+      enquiryType: newEnquiry.enquiryType,
+      customerName: newEnquiry.customerName,
+      phone: newEnquiry.phone,
+      email: newEnquiry.email,
+      itemTitle: newEnquiry.itemTitle,
+      destination: newEnquiry.destination,
+      travelDate: newEnquiry.travelDate,
+      duration: newEnquiry.duration,
+      adults: newEnquiry.adults,
+      children: newEnquiry.children,
+      hotelTier: newEnquiry.hotelTier,
+      pickupHub: newEnquiry.pickupHub,
+      specialRequests: newEnquiry.specialRequests,
+      receivedAt: now
+    };
+    const bodyText = generateNotificationEmailText(templateData);
+    const bodyHtml = generateNotificationEmailHtml(templateData);
+    const recipient = getEnquiryNotifyEmail();
+    const subject = `[New Lead ${newEnquiry.id}] ${newEnquiry.itemTitle || newEnquiry.destination || 'Eastern Himalayas Enquiry'} — ${newEnquiry.customerName}`.replace(/[\r\n]+/g, ' ').slice(0, 220);
+
+    const outboxRecord: NotificationOutboxRecord = {
+      id: outboxId,
+      enquiryId: newEnquiry.id,
+      channel: 'email',
+      recipient,
+      subject,
+      bodyText,
+      bodyHtml,
+      status: 'pending',
+      attempts: 0,
+      maxAttempts: 3,
+      createdAt: now,
+      updatedAt: now
+    };
+
+    await supabaseRest(supa, 'mte_notification_outbox', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        id: outboxRecord.id,
+        enquiry_id: outboxRecord.enquiryId,
+        channel: 'email',
+        recipient: outboxRecord.recipient,
+        subject: outboxRecord.subject,
+        body_text: outboxRecord.bodyText,
+        body_html: outboxRecord.bodyHtml || null,
+        status: 'pending',
+        attempts: 0,
+        max_attempts: 3,
+        created_at: now,
+        updated_at: now
+      })
+    });
+
+    // 4. Best-effort immediate Resend dispatch (durable row already stored)
+    const dispatchRes = await dispatchSupabaseOutboxRow(supa, outboxRecord);
+    outboxRecord.status = dispatchRes.status;
+    if (dispatchRes.error) outboxRecord.lastError = dispatchRes.error;
+
+    return {
+      ok: true,
+      referenceNumber: newEnquiry.id,
+      isDuplicate: false,
+      serverAccepted: true,
+      enquiry: newEnquiry,
+      outboxRecord
+    };
+  }
+
   if (!options.isTest && (process.env.VERCEL === '1' || process.env.NODE_ENV === 'production')) {
     throw new Error('Production enquiry persistence is not configured; no enquiry was stored.');
   }
@@ -285,6 +491,63 @@ export async function saveEnquiryTransactional(
   });
 }
 
+async function dispatchSupabaseOutboxRow(
+  supa: { url: string; key: string },
+  record: { id: string; recipient: string; subject: string; bodyText: string; bodyHtml?: string; attempts: number }
+): Promise<{ success: boolean; status: 'accepted' | 'failed' | 'pending'; error?: string }> {
+  const attempts = record.attempts + 1;
+  const now = new Date().toISOString();
+  const resendKey = process.env.RESEND_API_KEY;
+
+  if (!resendKey) {
+    const err = 'Email provider (RESEND_API_KEY) not configured; queued in outbox';
+    await supabaseRest(supa, `mte_notification_outbox?id=eq.${encodeURIComponent(record.id)}`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ status: 'pending', attempts, last_attempt_at: now, last_error: err, updated_at: now })
+    }).catch(() => {});
+    return { success: true, status: 'pending', error: err };
+  }
+
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: getResendFromEmail(),
+        to: [record.recipient],
+        subject: record.subject,
+        text: record.bodyText,
+        html: record.bodyHtml
+      })
+    });
+    if (res.ok) {
+      await supabaseRest(supa, `mte_notification_outbox?id=eq.${encodeURIComponent(record.id)}`, {
+        method: 'PATCH',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ status: 'accepted', attempts, last_attempt_at: now, last_error: null, updated_at: now })
+      }).catch(() => {});
+      return { success: true, status: 'accepted' };
+    }
+    const errText = await res.text().catch(() => '');
+    const err = `Resend API rejected (${res.status}): ${errText.slice(0, 200)}`;
+    await supabaseRest(supa, `mte_notification_outbox?id=eq.${encodeURIComponent(record.id)}`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ status: 'failed', attempts, last_attempt_at: now, last_error: err, updated_at: now })
+    }).catch(() => {});
+    return { success: false, status: 'failed', error: err };
+  } catch (e: any) {
+    const err = e?.message || 'Network error reaching Resend';
+    await supabaseRest(supa, `mte_notification_outbox?id=eq.${encodeURIComponent(record.id)}`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ status: 'failed', attempts, last_attempt_at: now, last_error: err, updated_at: now })
+    }).catch(() => {});
+    return { success: false, status: 'failed', error: err };
+  }
+}
+
 /**
  * Dispatch an individual outbox record via Resend or mock harness
  */
@@ -327,8 +590,8 @@ export async function dispatchOutboxJob(
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: 'MyTravelExpert Leads <leads@mytravelexpert.me>',
-          to: [record.recipient],
+          from: getResendFromEmail(),
+          to: [getEnquiryNotifyEmail()],
           subject: record.subject,
           text: record.bodyText,
           html: record.bodyHtml
@@ -370,8 +633,31 @@ export async function processPendingOutboxJobs(options: {
   limit?: number;
   ignoreBackoff?: boolean;
 } = {}): Promise<{ processed: number; succeeded: number; failed: number }> {
-  const journal = loadJournal();
   const limit = options.limit || 10;
+  const supa = !options.isTest ? getSupabaseConfig() : null;
+  if (supa) {
+    const rows = await supabaseRest<any[]>(
+      supa,
+      `mte_notification_outbox?or=(status.eq.pending,and(status.eq.failed,attempts.lt.3))&order=created_at.asc&limit=${limit}`
+    );
+    let succeeded = 0;
+    let failed = 0;
+    for (const r of rows || []) {
+      const res = await dispatchSupabaseOutboxRow(supa, {
+        id: r.id,
+        recipient: r.recipient,
+        subject: r.subject,
+        bodyText: r.body_text,
+        bodyHtml: r.body_html || undefined,
+        attempts: r.attempts || 0
+      });
+      if (res.success) succeeded++;
+      else failed++;
+    }
+    return { processed: (rows || []).length, succeeded, failed };
+  }
+
+  const journal = loadJournal();
   const now = Date.now();
 
   // Pick pending jobs or failed jobs with remaining attempts
