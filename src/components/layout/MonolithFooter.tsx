@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO, DESTINATIONS, PACKAGES, buildWhatsAppUrl } from '../../data/businessData';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
-import { HorizonSeal } from '../brand/HorizonSeal';
+import { MteBrandLogo } from '../brand/MteBrandLogo';
 
 export const MonolithFooter: React.FC = () => {
   return (
@@ -52,15 +52,28 @@ export const MonolithFooter: React.FC = () => {
       {/* Main 4-Column Footer */}
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
         <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <HorizonSeal size={36} variant="light" />
-            <div>
-              <div className="font-serif-display text-xl tracking-wider uppercase text-white">
-                MYTRAVELEXPERT
-              </div>
-              <p className="text-xs text-[#E9D7B7]">{COMPANY_INFO.tagline}</p>
-            </div>
+          <div className="flex items-center gap-3.5">
+            <Link to="/" aria-label="MyTravelExpert Home" className="shrink-0 group">
+              <img
+                src="/brand/mte-heritage-medallion-280.webp"
+                alt="MyTravelExpert Heritage Emblem"
+                width="76"
+                height="76"
+                loading="lazy"
+                decoding="async"
+                className="w-[72px] h-[72px] sm:w-[76px] sm:h-[76px] rounded-full object-contain transition-transform duration-300 group-hover:scale-[1.03] drop-shadow-[0_6px_16px_rgba(0,0,0,0.42)]"
+              />
+            </Link>
+            <MteBrandLogo
+              layout="compact"
+              variant="dark-bg"
+              symbolSize={0}
+              className="[&>.mte-brand-symbol]:hidden"
+            />
           </div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E9D7B7]">
+            Travel • Explore • Experience
+          </p>
           <p className="text-[#F4F0E8]/75 leading-relaxed">
             {COMPANY_INFO.footer_promise}
           </p>

@@ -10,7 +10,7 @@ import {
   Clock
 } from 'lucide-react';
 import { COMPANY_INFO, buildWhatsAppUrl } from '../../data/businessData';
-import { HorizonSeal } from '../brand/HorizonSeal';
+import { MteBrandLogo } from '../brand/MteBrandLogo';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { lockBodyScroll } from '../../utils/scrollLock';
 
@@ -168,22 +168,15 @@ export const AtlasNavbar: React.FC = () => {
         {/* Brand */}
         <Link
           to="/"
-          className="flex items-center gap-2 shrink-0 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B88B4A] rounded-lg py-1"
+          className="group flex items-center shrink-0 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B88B4A] rounded-lg py-0.5"
           aria-label="MyTravelExpert Home"
         >
-          <HorizonSeal size={32} variant={isLight ? 'dark' : 'light'} />
-          <div className="flex flex-col leading-none min-w-0">
-            <span className="font-serif-display text-sm sm:text-xl font-semibold tracking-wider uppercase whitespace-nowrap">
-              MYTRAVELEXPERT
-            </span>
-            <span
-              className={`hidden 2xl:block text-[10px] tracking-[0.14em] uppercase mt-0.5 ${
-                isLight ? 'text-[#4E5A55]' : 'text-[#E9D7B7]/85'
-              }`}
-            >
-              Sikkim · Darjeeling · Bhutan · North East
-            </span>
-          </div>
+          <span className="sm:hidden">
+            <MteBrandLogo layout="compact" variant={isLight ? 'light-bg' : 'dark-bg'} symbolSize={30} />
+          </span>
+          <span className="hidden sm:inline-flex">
+            <MteBrandLogo layout="horizontal" variant={isLight ? 'light-bg' : 'dark-bg'} symbolSize={38} />
+          </span>
         </Link>
 
         {/* Desktop Nav Links */}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 110" width="430" height="110" role="img" aria-label="MyTravelExpert — Eastern Himalayas Travel Specialists">
+  <title>MyTravelExpert Horizontal Logo</title>
+  <g transform="translate(8 11) scale(0.8800)">
+    
+  <defs>
+    <linearGradient id="mte-light-bg-gold" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F2DFBE"/>
+      <stop offset="52%" stop-color="#C99B58"/>
+      <stop offset="100%" stop-color="#9A7034"/>
+    </linearGradient>
+    <linearGradient id="mte-light-bg-sun" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F5B34A"/>
+      <stop offset="58%" stop-color="#DF8334"/>
+      <stop offset="100%" stop-color="#C85A32"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Himalayan Horizon Arc (Upper Sweep) -->
+  <path d="M10.5 52 A 40 40 0 0 1 73.5 17.5" fill="none" stroke="#162620" stroke-width="2.1" stroke-linecap="round" opacity="0.88"/>
+  <!-- Outer Horizon Arc (Lower Left & Right Flanks Framing Compass) -->
+  <path d="M14.5 66 A 40 40 0 0 0 39.2 88.2" fill="none" stroke="url(#mte-light-bg-gold)" stroke-width="1.9" stroke-linecap="round" opacity="0.92"/>
+  <path d="M60.8 88.2 A 40 40 0 0 0 85.5 66" fill="none" stroke="url(#mte-light-bg-gold)" stroke-width="1.9" stroke-linecap="round" opacity="0.92"/>
+
+  <!-- Subtle Inner Hairline Ring -->
+  <circle cx="50" cy="50" r="35" fill="none" stroke="#162620" stroke-width="0.65" opacity="0.24" stroke-dasharray="3 4"/>
+
+  <!-- Aviation Trail & Minimalist Jet Silhouette (Upper Right) -->
+  <path d="M65.5 29.5 Q 74.5 23.5 81.2 19.2" fill="none" stroke="url(#mte-light-bg-gold)" stroke-width="1.25" stroke-linecap="round" opacity="0.82"/>
+  <g transform="translate(83.2 17.5) rotate(-32) scale(0.92)">
+    <path d="M7.5 0 L2.2 -1.2 L-1.8 -6.4 L-3.4 -5.8 L-1.1 -1.1 L-5.2 -0.9 L-6.8 -3 L-7.9 -2.5 L-6.8 0 L-7.9 2.5 L-6.8 3 L-5.2 0.9 L-1.1 1.1 L-3.4 5.8 L-1.8 6.4 L2.2 1.2 Z" fill="#162620"/>
+  </g>
+
+  <!-- Rising Sunrise Disc Behind Kanchenjunga -->
+  <circle cx="50" cy="39" r="14.5" fill="url(#mte-light-bg-sun)" opacity="0.94"/>
+
+  <!-- Left Peak (Western Ridge) -->
+  <path d="M16.5 62 L32.5 39 L44.5 57.5 L42.5 62 Z" fill="#162620"/>
+  <!-- Right Peak (Eastern Ridge) -->
+  <path d="M56 59 L69.5 41.5 L83.5 62 L58 62 Z" fill="#162620"/>
+  <!-- Central Summit (Kanchenjunga Main Peak) -->
+  <path d="M29.5 62 L50 26.5 L70.5 62 Z" fill="#162620"/>
+  <!-- Sculpted East-Face Shadow Facet for Architectural Depth -->
+  <path d="M50 26.5 L70.5 62 L52.2 62 L55.2 49.5 L49.5 42.5 Z" fill="#0E1318" opacity="0.16"/>
+  <!-- Crisp Sunlit Left Ridge Highlight -->
+  <path d="M50 26.5 L44.2 38.5 L48.2 36.8 L50.6 41 L53.4 36.2 L56.4 37.8 Z" fill="#F4F0E8" opacity="0.88"/>
+  <!-- Left Minor Snow Facet -->
+  <path d="M32.5 39 L28.4 45.6 L32 44.3 L34.2 47.4 L36.6 45.2 Z" fill="#F4F0E8" opacity="0.72"/>
+
+  <!-- Winding Alpine Road Ribbon (Signature Echo of Original Logo) -->
+  <path d="M22 65.5 C 34 61.5, 44 63.5, 51 59.5 C 57 56, 61.5 53, 66 51.5 C 62 55.2, 57.5 60.5, 49.5 65 C 40 70.2, 29.5 70.2, 18.5 69.2 Z" fill="#162620" stroke="none" stroke-width="0" stroke-opacity="0.65" opacity="0.98"/>
+  <path d="M25.5 67.3 C 35.5 65.2, 43.8 64.6, 50.8 61.0 C 55.5 58.6, 59 56.2, 62 54.4" fill="none" stroke="#FAF8F3" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="2.4 2.8" opacity="0.92"/>
+  <!-- Champagne Gold Horizon Rule Below Road -->
+  <path d="M21 73.5 Q 50 77.5 79 73.5" fill="none" stroke="url(#mte-light-bg-gold)" stroke-width="1.35" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Bottom 4-Point Compass Star Emblem -->
+  <g transform="translate(50 88)">
+    <circle cx="0" cy="0" r="6.8" fill="none" stroke="#162620" stroke-width="1.35"/>
+    <path d="M0 -8.8 L1.8 -1.8 L8.8 0 L1.8 1.8 L0 8.8 L-1.8 1.8 L-8.8 0 L-1.8 -1.8 Z" fill="#162620"/>
+    <path d="M0 -6.4 L1.4 -1.4 L0 0 L-1.4 -1.4 Z" fill="url(#mte-light-bg-gold)"/>
+    <path d="M0 6.4 L-1.4 1.4 L0 0 L1.4 1.4 Z" fill="#C85A32"/>
+    <circle cx="0" cy="0" r="1.25" fill="#0E1318"/>
+  </g>
+  </g>
+  <text x="110" y="50" fill="#162620" font-size="40">
+    <tspan font-family="'Cormorant Garamond', 'Baskerville', Georgia, serif" font-style="italic" font-weight="600" letter-spacing="-0.2">My</tspan><tspan font-family="'Cormorant Garamond', 'Baskerville', Georgia, serif" font-weight="600" letter-spacing="0.4">Travel</tspan><tspan font-family="'Cormorant Garamond', 'Baskerville', Georgia, serif" font-style="italic" font-weight="600" fill="#C85A32" letter-spacing="0.3">Expert</tspan>
+  </text>
+  <line x1="111" y1="69" x2="140" y2="69" stroke="#B88B4A" stroke-width="1.25" opacity="0.82"/>
+  <text x="148" y="72.5" font-family="'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', sans-serif" font-size="9.6" font-weight="600" letter-spacing="2.15" fill="#4E5A55" opacity="0.94">TRAVEL • EXPLORE • EXPERIENCE</text>
+  <text x="111" y="89" font-family="'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', sans-serif" font-size="8.2" font-weight="500" letter-spacing="1.7" fill="#4E5A55" opacity="0.72">SIKKIM · DARJEELING · BHUTAN · NEPAL · NORTH EAST</text>
+</svg>

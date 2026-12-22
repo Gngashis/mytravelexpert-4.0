@@ -1,11 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../components/seo/Seo';
+import { MteBrandLogo } from '../components/brand/MteBrandLogo';
 
 export const NotFoundPage: React.FC = () => (
   <section className="min-h-[70vh] bg-[#0B1118] text-[#F7F5F0] flex items-center">
     <Seo notFound />
     <div className="max-w-3xl mx-auto px-6 py-32">
+      <Link to="/" aria-label="MyTravelExpert Home" className="inline-flex mb-8">
+        <MteBrandLogo layout="horizontal" variant="dark-bg" symbolSize={42} />
+      </Link>
       <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#C87D4B]">Error 404 · Off the map</p>
       <h1 className="font-serif text-5xl sm:text-7xl leading-[0.95] mt-4">This trail doesn’t exist.</h1>
       <p className="mt-6 text-white/70 max-w-xl">

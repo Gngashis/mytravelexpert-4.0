@@ -672,6 +672,33 @@ select, input, textarea {
   animation: mlRouteEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Restrained Champagne-Gold Brand Logo Hover Illumination */
+.mte-brand-mark {
+  transition: transform 260ms var(--ease-out-expo), opacity 220ms ease;
+}
+.mte-brand-mark .mte-brand-symbol svg {
+  transition: filter 260ms ease, transform 300ms var(--ease-out-expo);
+}
+a:hover > .mte-brand-mark,
+a:hover > span > .mte-brand-mark,
+.mte-brand-mark:hover {
+  transform: translateY(-0.5px);
+}
+a:hover > .mte-brand-mark .mte-brand-symbol svg,
+a:hover > span > .mte-brand-mark .mte-brand-symbol svg,
+.mte-brand-mark:hover .mte-brand-symbol svg {
+  filter: drop-shadow(0 0 8px rgba(233, 215, 183, 0.34));
+  transform: scale(1.03);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mte-brand-mark,
+  .mte-brand-mark .mte-brand-symbol svg {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

@@ -1,7 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0B1118" />
-  <path d="M10 48L28 20L38 34L44 26L54 48H10Z" fill="#C87D4B" />
-  <path d="M28 20L34 29L28 34L22 29L28 20Z" fill="#F7F5F0" opacity="0.9" />
-  <path d="M44 26L48 32L44 36L40 32L44 26Z" fill="#F7F5F0" opacity="0.9" />
-  <circle cx="48" cy="16" r="4" fill="#C87D4B" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MyTravelExpert Icon">
+  <title>MyTravelExpert Favicon</title>
+  <defs>
+    <linearGradient id="fav-sun" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F7C463"/>
+      <stop offset="55%" stop-color="#E58D32"/>
+      <stop offset="100%" stop-color="#C85A32"/>
+    </linearGradient>
+    <linearGradient id="fav-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C99B58"/>
+      <stop offset="50%" stop-color="#F2DFBE"/>
+      <stop offset="100%" stop-color="#C99B58"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#162620" stroke="#B88B4A" stroke-width="1.8" stroke-opacity="0.68"/>
+  <g >
+    <!-- Rising Eastern Himalayan Sun -->
+    <circle cx="32" cy="24.5" r="11.5" fill="url(#fav-sun)"/>
+    <!-- Kanchenjunga Massif (bold high-contrast ivory for 16px clarity) -->
+    <path d="M8.5 45.5 L22.5 25 L31.5 38.5 L39 18.5 L55.5 45.5 Z" fill="#F4F0E8"/>
+    <!-- Clean East-Face Architectural Shadow Facets -->
+    <path d="M22.5 25 L31.5 38.5 L25.2 45.5 L22 36 Z" fill="#0E1318" opacity="0.18"/>
+    <path d="M39 18.5 L55.5 45.5 L40.5 45.5 L42.5 34.5 Z" fill="#0E1318" opacity="0.22"/>
+    <!-- Sweeping Champagne-Gold Alpine Horizon Road -->
+    <path d="M9.5 50.5 Q 32 42.5 54.5 50.5" fill="none" stroke="url(#fav-gold)" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
 </svg>

@@ -797,7 +797,9 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     url: `${BASE_URL}/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${BASE_URL}/favicon.svg`
+      url: `${BASE_URL}/icon-512x512.png`,
+      width: 512,
+      height: 512
     },
     image: DEFAULT_OG_IMAGE,
     description: COMPANY_INFO.footer_promise,

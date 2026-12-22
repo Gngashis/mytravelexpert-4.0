@@ -1,0 +1,36 @@
+{
+  "name": "MyTravelExpert — Eastern Himalayas & Bhutan Travel",
+  "short_name": "MyTravelExpert",
+  "description": "Local Bagdogra (IXB) travel desk for Darjeeling, Sikkim, Zuluk Old Silk Route, Dooars, Bhutan, and North East India tours, partner stays, and mountain taxis.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#162620",
+  "background_color": "#0E1318",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192x192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512x512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

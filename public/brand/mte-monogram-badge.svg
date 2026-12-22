@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="240" height="240" role="img" aria-label="MTE Monogram">
+  <title>MyTravelExpert MTE Monogram</title>
+  <rect x="3" y="3" width="94" height="94" rx="22" fill="#162620" stroke="#B88B4A" stroke-width="1.8" stroke-opacity="0.72"/>
+  <rect x="9" y="9" width="82" height="82" rx="17" fill="none" stroke="#E9D7B7" stroke-width="0.7" stroke-opacity="0.28"/>
+  <!-- Subtle Kanchenjunga Crown Ridge above Monogram -->
+  <path d="M29 33 L42 20 L49 28 L55 19 L71 33" fill="none" stroke="#B88B4A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <circle cx="55" cy="14.5" r="2.2" fill="#C85A32"/>
+  <!-- Crisp Editorial M · T · E Typography -->
+  <text x="50" y="64" text-anchor="middle" font-family="'Cormorant Garamond', 'Baskerville', Georgia, serif" font-size="31" font-weight="600" letter-spacing="1.6" fill="#F4F0E8">M<tspan fill="#B88B4A">T</tspan>E</text>
+  <!-- Sweeping Alpine Horizon Rule + Compass Diamond -->
+  <line x1="25" y1="73.5" x2="45" y2="73.5" stroke="#B88B4A" stroke-width="1.1" opacity="0.78"/>
+  <path d="M50 70 L53.2 73.5 L50 77 L46.8 73.5 Z" fill="#C85A32"/>
+  <line x1="55" y1="73.5" x2="75" y2="73.5" stroke="#B88B4A" stroke-width="1.1" opacity="0.78"/>
+</svg>
