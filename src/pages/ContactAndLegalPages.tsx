@@ -452,6 +452,46 @@ export const AboutPage: React.FC = () => {
             </Link>
           ))}
         </div>
+
+        {/* Lead Developer & Technical Architect */}
+        <section className="rounded-3xl bg-white border border-[#162620]/12 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-6">
+          <div className="shrink-0 flex flex-col items-center gap-1.5">
+            <div
+              role="img"
+              aria-label="Ashis Gurung initials avatar — placeholder for photo swap"
+              className="w-16 h-16 rounded-full bg-[#162620] text-[#E2B974] border border-[#B88B4A]/50 flex items-center justify-center font-serif-display text-2xl font-medium"
+            >
+              AG
+            </div>
+            <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#4E5A55]">
+              Photo Placeholder
+            </span>
+          </div>
+          <div className="space-y-3">
+            <div>
+              <h2 className="font-serif-display text-2xl text-[#162620]">Ashis Gurung</h2>
+              <p className="font-mono-tech text-xs uppercase tracking-wider text-[#4E5A55]">
+                Lead Developer &amp; Technical Architect
+              </p>
+            </div>
+            <p className="text-sm text-[#4E5A55] leading-relaxed">
+              Ashis Gurung engineered the MyTravelExpert v4.0 platform from scratch using React 19, TypeScript, Vite 6, Tailwind CSS 4, Three.js, and Node.js serverless functions on Vercel. The build spans 119 components, a 55-route static prerender pipeline, WCAG 2.2 AA accessibility controls, an interactive trip planner, server-side enquiry persistence, and the Aria AI concierge with multi-provider failover.
+            </p>
+            <div className="flex flex-wrap gap-4 text-sm font-medium">
+              <Link to="/engineering" className="text-[#C85A32] hover:underline">
+                Engineering Dossier (/engineering)
+              </Link>
+              <a
+                href="https://github.com/Gngashis/mytravelexpert-4.0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#162620] hover:text-[#C85A32] underline"
+              >
+                GitHub Repository
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -86,8 +86,8 @@ assert(
 console.log('\n--- 3. TECHNICAL SEO & CANONICAL ROUTE INTEGRITY ---');
 const routes = listAllRoutes();
 assert(
-  routes.length === 54,
-  `Canonical routes count is exactly 54 including /engineering and under-development (Found: ${routes.length})`
+  routes.length === 55,
+  `Canonical routes count is exactly 55 including /trust, /engineering and under-development (Found: ${routes.length})`
 );
 
 assert(

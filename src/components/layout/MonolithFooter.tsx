@@ -176,6 +176,7 @@ export const MonolithFooter: React.FC = () => {
             <Link to="/about" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">About Us</Link>
             <Link to="/contact" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Contact Us</Link>
             <Link to="/engineering" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Engineering</Link>
+            <Link to="/trust" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Trust &amp; Disclosures</Link>
             <Link to="/terms" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Terms &amp; Refunds</Link>
             <Link to="/privacy" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Privacy Policy</Link>
           </div>

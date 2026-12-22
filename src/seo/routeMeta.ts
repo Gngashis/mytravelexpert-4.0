@@ -362,6 +362,19 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     }
   },
   {
+    match: /^\/trust\/?$/,
+    meta: {
+      title: 'Operator Disclosures, Booking Terms & Consumer Trust | MyTravelExpert',
+      description:
+        'Factual operator details, enquiry response windows, booking and payment rules, cancellation schedule, quote inclusions, WhatsApp desk, and complaint resolution.',
+      ...getImageMeta('/og-image.jpg'),
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Trust & Disclosures', path: '/trust' }
+      ]
+    }
+  },
+  {
     match: /^\/engineering\/?$/,
     meta: {
       title: 'Engineering & Architecture Dossier | MyTravelExpert',
@@ -1167,6 +1180,7 @@ export function listAllRoutes(): string[] {
     '/about',
     '/contact',
     '/engineering',
+    '/trust',
     '/terms',
     '/privacy',
     '/under-development'

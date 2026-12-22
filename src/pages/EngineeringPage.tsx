@@ -495,6 +495,9 @@ export const EngineeringPage: React.FC = () => {
         {/* 11. Build Timeline */}
         <section id="build-timeline" className="space-y-4">
           <h2 className="font-serif-display text-3xl text-[#162620]">11. Build Timeline (Six-Month Delivery Milestones)</h2>
+          <p className="text-sm text-[#162620] font-medium">
+            This timeline covers the v4.0 full rebuild. The domain registration predates it.
+          </p>
           <p className="text-sm text-[#4E5A55]">
             Dated milestones spanning six months from initial regional discovery and architecture through the v4.0 Git-tracked engineering releases ending 2026-12-23.
           </p>
