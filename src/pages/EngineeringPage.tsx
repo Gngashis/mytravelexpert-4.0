@@ -89,6 +89,12 @@ export const EngineeringPage: React.FC = () => {
           <h1 className="font-serif-display text-4xl sm:text-5xl font-light text-white leading-tight">
             Engineering &amp; Architecture Specification
           </h1>
+          <ul className="max-w-2xl space-y-1.5 border-l-2 border-[#E2B974] pl-4 text-sm text-[#FAF8F3]/90 font-mono-tech">
+            <li>Hand-authored TypeScript and React</li>
+            <li>45,400 lines across 119 components</li>
+            <li>182 engineering hours over a six-month build</li>
+            <li>₹2,18,000 equivalent replacement cost</li>
+          </ul>
           <p className="text-sm sm:text-base text-[#FAF8F3]/85 max-w-3xl leading-relaxed">
             Factual engineering inventory of MyTravelExpert.me. Every metric, file path, security control, and verification figure traces directly to the production codebase and deployed Vercel output.
           </p>
@@ -521,6 +527,9 @@ export const EngineeringPage: React.FC = () => {
             Line-item replacement cost estimate based on Indian independent full-stack engineering rates (INR). Excludes GST, ongoing cloud/AI API usage, and original photography shoots.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white">
+            <p className="px-3.5 py-2.5 text-xs font-mono-tech text-[#162620] bg-[#FAF8F3] border-b border-[#162620]/12">
+              One-time build cost. Hosting and AI API usage are separate and excluded.
+            </p>
             <table className="w-full text-left text-sm border-collapse">
               <thead>
                 <tr className="bg-[#162620] text-[#FAF8F3] text-xs uppercase font-mono-tech">
