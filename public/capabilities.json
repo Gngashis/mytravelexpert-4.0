@@ -1,7 +1,8 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "product": {
     "name": "MyTravelExpert",
+    "canonical_domain": "mytravelexpert.me",
     "url": "https://mytravelexpert.me/",
     "category": "Eastern Himalayan & North East India Custom Travel Platform",
     "regions": [
@@ -12,22 +13,34 @@
       "North East India (Assam, Meghalaya, Arunachal Pradesh)"
     ],
     "operations_desk": {
-      "location": "Bagdogra Bhujiapani, M.E.S. Colony, Darjeeling, West Bengal - 734014",
+      "location": "Bagdogra Bhujiapani, M.E.S. Colony, P.O. & P.S. Bagdogra, Darjeeling, West Bengal - 734014, India",
       "phone": "+91 8001247778",
       "email": "infomytravelexpert4306@gmail.com",
       "hours": "Mon-Sat 8:00 AM - 8:00 PM IST"
-    }
+    },
+    "official_profiles": {
+      "facebook": "https://www.facebook.com/profile.php?id=61587508877978",
+      "instagram": "https://www.instagram.com/mytravelexpert.in/",
+      "github": "https://github.com/Gngashis/mytravelexpert-4.0"
+    },
+    "disambiguation": "MyTravelExpert (mytravelexpert.me) is a regional Indian travel agency operating from Bagdogra, West Bengal. It is unrelated to AfterQuery.com, mytravelexpert.club, travelexpert.ch, or yourtravelexperts.co.uk."
   },
   "architecture": {
-    "frontend": "Custom React 19 + TypeScript + Vite 6 + Tailwind CSS v4",
+    "frontend": "Custom hand-authored React 19 + TypeScript 5.7 + Vite 6.4.6 + Tailwind CSS v4 (not a WordPress template or website builder)",
     "runtime_dependencies_count": 6,
-    "rendering": "Build-time static prerendering across 52 indexable routes (53 canonical routes)",
+    "exported_components_count": 119,
+    "rendering": "Build-time static prerendering across 53 indexable routes (54 canonical routes)",
     "structured_data": [
       "TravelAgency",
+      "LocalBusiness",
       "Organization",
       "WebSite",
+      "TechArticle",
       "BreadcrumbList",
       "TouristTrip",
+      "TouristDestination",
+      "Hotel",
+      "Article",
       "FAQPage"
     ],
     "media_pipeline": "Responsive WebP <picture> delivery (-w768.webp / -w1280.webp) with JPEG fallback and lazy loading",
@@ -35,7 +48,7 @@
   },
   "interactive_capabilities": [
     "Dual-mode Instant Booking Box (Tour Packages & Private Cabs) with international phone normalization and user-confirmed WhatsApp handoff",
-    "Aria AI Travel Concierge & Private Journey Studio split-pane backed by multi-provider serverless LLM fallback with PII redaction",
+    "Aria AI Travel Concierge & Private Journey Studio split-pane backed by Groq LPU primary and OpenRouter secondary LLM fallback with PII redaction (Gemini tertiary currently gated by 401 circuit breaker)",
     "Lazy-loaded Interactive 3D Three.js Himalayan Travel Globe",
     "Interactive Trip Planner & Custom Itinerary Builder (/planner)",
     "Mountain Fleet Catalog (17 vehicles) & Interactive Luggage-Fit Calculator (/taxi)",
@@ -43,6 +56,7 @@
   ],
   "commercial_policies": {
     "pricing_model": "Quote-based custom quotations via Bagdogra Operations Desk (zero fabricated online prices)",
-    "whatsapp_handoff": "User-confirmed only; never auto-sends messages"
+    "whatsapp_handoff": "User-confirmed only; never auto-sends messages",
+    "engineering_dossier": "https://mytravelexpert.me/engineering"
   }
 }

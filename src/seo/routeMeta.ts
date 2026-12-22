@@ -786,15 +786,24 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
   const clean = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname || '/';
   const canonicalUrl = canonicalFor(clean);
 
-  const sameAsLinks = [COMPANY_INFO.social?.facebook, COMPANY_INFO.social?.instagram].filter(
-    (u): u is string => Boolean(u)
-  );
+  const sameAsLinks = [
+    COMPANY_INFO.social?.facebook,
+    COMPANY_INFO.social?.instagram,
+    'https://github.com/Gngashis/mytravelexpert-4.0'
+  ].filter((u): u is string => Boolean(u));
 
   const agencyNode = {
-    '@type': ['TravelAgency', 'Organization'],
+    '@type': ['TravelAgency', 'LocalBusiness', 'Organization'],
     '@id': `${BASE_URL}/#organization`,
     name: COMPANY_INFO.brand_name,
+    legalName: 'MyTravelExpert',
+    alternateName: ['mytravelexpert', 'MyTravelExpert.me'],
     url: `${BASE_URL}/`,
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'canonical-domain',
+      value: 'mytravelexpert.me'
+    },
     logo: {
       '@type': 'ImageObject',
       url: `${BASE_URL}/icon-512x512.png`,
@@ -812,6 +821,11 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
       addressRegion: 'West Bengal',
       postalCode: '734014',
       addressCountry: 'IN'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 26.6812,
+      longitude: 88.3286
     },
     areaServed: [
       { '@type': 'Place', name: 'Darjeeling, West Bengal, India' },

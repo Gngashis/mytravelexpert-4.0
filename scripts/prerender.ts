@@ -6,6 +6,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
 import {
   listAllRoutes,
   resolveRouteMeta,
@@ -14,6 +17,7 @@ import {
   NOT_FOUND,
   DEFAULT_OG_IMAGE
 } from '../src/seo/routeMeta.ts';
+import { EngineeringPage } from '../src/pages/EngineeringPage.tsx';
 import { HOTELS, DESTINATIONS, PACKAGES, MAGAZINE_ARTICLES, COMPANY_INFO } from '../src/data/businessData.ts';
 import type { RouteMeta } from '../src/seo/routeMeta.ts';
 
@@ -73,6 +77,31 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
     extraLinks += `<section><h2>Eastern Himalayan Travel Journal</h2><ul>${MAGAZINE_ARTICLES.map(
       (m) => `<li><a href="/magazine/${m.slug}">${esc(m.title)}</a></li>`
     ).join('')}</ul></section>`;
+  }
+  if (pathname === '/engineering') {
+    const dossierHtml = renderToStaticMarkup(
+      React.createElement(StaticRouter, { location: '/engineering' }, React.createElement(EngineeringPage))
+    );
+    return `<div id="root"><main data-prerender="static" class="prerender-semantic-fallback">
+    ${dossierHtml}
+    <section>
+      <h2>Bagdogra (IXB) &amp; NJP Operations Desk</h2>
+      <p>${esc(COMPANY_INFO.brand_name)} — Eastern Himalayan travel operator and booking desk at ${esc(COMPANY_INFO.office_address)}. WhatsApp/Phone: ${esc(COMPANY_INFO.phone_display)} | Email: ${esc(COMPANY_INFO.email)} | Hours: ${esc(COMPANY_INFO.operating_hours.mon_sat)}.</p>
+    </section>
+    ${coreLinks}
+  </main></div>`;
+  }
+  if (pathname === '/about' || pathname === '/contact') {
+    extraLinks += `<section>
+      <h2>Official Business Identity &amp; Disambiguation</h2>
+      <p>MyTravelExpert (canonical domain: https://mytravelexpert.me/) is an Eastern Himalayan travel agency and Bagdogra (IXB) / NJP booking desk in Darjeeling, West Bengal, India. Address: ${esc(COMPANY_INFO.office_address)}. Official social profiles: Facebook (${esc(COMPANY_INFO.social?.facebook || '')}) and Instagram (${esc(COMPANY_INFO.social?.instagram || '')}).</p>
+    </section>`;
+  }
+  if (pathname === '/taxi') {
+    extraLinks += `<section><h2>Mountain Fleet &amp; Luggage-Fit Calculator</h2><p>17 hill vehicles across 4 mountain tiers (Hatchback, Sedan, SUV, Luxury SUV/Tempo) with interactive passenger and suitcase capacity calculator for Bagdogra (IXB), NJP, Darjeeling, Sikkim, and Bhutan transfers.</p></section>`;
+  }
+  if (pathname === '/planner') {
+    extraLinks += `<section><h2>Interactive Himalayan Trip Planner &amp; Aria AI Concierge</h2><p>Custom multi-day itinerary builder with localStorage draft persistence, printable summary, and Aria AI travel concierge backed by /api/ai-chat.</p></section>`;
   }
 
   return `<div id="root"><main data-prerender="static" class="prerender-semantic-fallback">

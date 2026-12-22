@@ -1,9 +1,10 @@
 /* TEAM */
 Lead Developer & Architect: Ashis Gurung
+Business: MyTravelExpert (Eastern Himalayan Travel Operator & Bagdogra IXB Booking Desk)
 Site: https://mytravelexpert.me/
 Engineering Dossier: https://mytravelexpert.me/engineering
 GitHub: https://github.com/Gngashis/mytravelexpert-4.0
-Location: Bagdogra, Darjeeling, West Bengal, India
+Location: Bhujiapani, M.E.S. Colony, Bagdogra, Darjeeling, West Bengal 734014, India
 
 /* SITE */
 Last update: 2026-12-23

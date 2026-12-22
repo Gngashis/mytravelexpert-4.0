@@ -374,12 +374,12 @@ export const EngineeringPage: React.FC = () => {
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Aria AI Concierge</td>
                   <td className="p-3.5 font-mono-tech text-xs">POST /api/ai-chat</td>
-                  <td className="p-3.5 text-[#4E5A55]">Groq LPU primary, OpenRouter secondary, Gemini tertiary with 401 circuit breaker and zero-price sanitiser</td>
+                  <td className="p-3.5 text-[#4E5A55]">Live via Groq LPU primary and OpenRouter secondary; Google Gemini tertiary is gated by a 10-minute 401 circuit breaker; PII redaction and zero-price sanitiser enforced</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Enquiry Pipeline</td>
                   <td className="p-3.5 font-mono-tech text-xs">POST /api/enquiry, src/data/schemas/enquiry.ts</td>
-                  <td className="p-3.5 text-[#4E5A55]">Shared validation, honeypot defence, idempotency keys, outbox schema; WhatsApp direct desk handoff (+91 8001247778) always active</td>
+                  <td className="p-3.5 text-[#4E5A55]">Live shared validation, honeypot defence, idempotency keys, and WhatsApp direct desk handoff (+91 8001247778); remote Postgres DATABASE_URL outbox persistence is optional/configurable</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Audio &amp; Concept Studio</td>
@@ -528,7 +528,7 @@ export const EngineeringPage: React.FC = () => {
           </p>
           <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white">
             <p className="px-3.5 py-2.5 text-xs font-mono-tech text-[#162620] bg-[#FAF8F3] border-b border-[#162620]/12">
-              One-time build cost. Hosting and AI API usage are separate and excluded.
+              Estimated replacement cost (one-time custom build equivalent at Indian independent market rates), distinct from historical expenditure. Hosting and AI API usage are separate and excluded.
             </p>
             <table className="w-full text-left text-sm border-collapse">
               <thead>
