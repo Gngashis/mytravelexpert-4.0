@@ -427,13 +427,22 @@ export const EngineeringPage: React.FC = () => {
             </h3>
             <div className="flex flex-wrap gap-4 text-sm font-medium">
               <a href="/reports/lighthouse-home.png" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
-                Homepage (/) Report PNG
+                Homepage (/) Desktop PNG
+              </a>
+              <a href="/reports/lighthouse-home-mobile.png" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
+                Homepage (/) Mobile PNG
               </a>
               <a href="/reports/lighthouse-packages.png" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
-                Tour Packages (/packages) Report PNG
+                Tour Packages (/packages) Desktop PNG
+              </a>
+              <a href="/reports/lighthouse-packages-mobile.png" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
+                Tour Packages (/packages) Mobile PNG
               </a>
               <a href="/reports/lighthouse-planner.png" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
-                Trip Planner (/planner) Report PNG
+                Trip Planner (/planner) Desktop PNG
+              </a>
+              <a href="/reports/lighthouse-planner-mobile.png" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
+                Trip Planner (/planner) Mobile PNG
               </a>
             </div>
           </div>
@@ -544,6 +553,14 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div className="space-y-1.5 text-sm text-[#4E5A55]">
+            <p>
+              The commercial floor for an equivalent custom-engineered build in the Indian market is ₹1,00,000 before accounting for interactive AI planning, 3D terrain rendering, and security hardening.
+            </p>
+            <p>
+              These 182 engineering hours execute across a six-month calendar including revision cycles, content passes, and QA rounds.
+            </p>
           </div>
         </section>
 

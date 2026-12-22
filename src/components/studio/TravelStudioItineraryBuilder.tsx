@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 import {
   Save,
   FileDown,
@@ -574,7 +575,15 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                     selected ? 'border-[#B88B4A] ring-2 ring-[#B88B4A]/30 shadow-[0_12px_28px_rgba(22,38,32,.15)]' : 'border-[#162620]/12 hover:border-[#B88B4A]/65'
                   }`}
                 >
-                  <img src={scene.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <ResponsiveImage
+                    src={scene.image}
+                    alt=""
+                    aria-hidden="true"
+                    sizes="(max-width: 768px) 50vw, 240px"
+                    loading="lazy"
+                    pictureClassName="absolute inset-0 -z-20 block h-full w-full"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
                   <span aria-hidden="true" className={`absolute inset-0 -z-10 transition-colors ${selected ? 'bg-gradient-to-t from-[#0a1712]/90 via-[#0a1712]/30 to-[#0a1712]/5' : 'bg-gradient-to-t from-[#0a1712]/85 via-[#0a1712]/20 to-transparent group-hover:from-[#0a1712]/90'}`} />
                   <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full border border-white/55 bg-[#10231d]/45 text-[10px] text-white">
                     {selected ? '✓' : ''}
@@ -646,7 +655,15 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
 
           <div className="mte-route-ribbon relative overflow-hidden rounded-[26px] border border-[#B88B4A]/25 bg-[#162620] text-[#FAF8F3] shadow-[0_14px_40px_rgba(22,38,32,.12)]">
             <div className="absolute inset-0 opacity-20">
-              <img src="/images/himalayas/kanchenjunga_sunrise.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover" />
+              <ResponsiveImage
+                src="/images/himalayas/kanchenjunga_sunrise.jpg"
+                alt=""
+                aria-hidden="true"
+                sizes="100vw"
+                loading="lazy"
+                pictureClassName="block h-full w-full"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="relative p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">

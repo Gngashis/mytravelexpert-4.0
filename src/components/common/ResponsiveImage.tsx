@@ -8,6 +8,7 @@ const VERIFIED_HIMALAYAS_WEBP_WIDTHS: Record<string, readonly number[]> = {
   bhutan: [768, 1280],
   bhutan_dzong: [768, 1280],
   darjeeling: [768],
+  darjeeling_kanchenjunga_view: [768, 1280],
   darjeeling_tea_garden_view: [768, 1280],
   darjeeling_train: [768, 1280],
   dooars: [768, 1280],
@@ -26,6 +27,7 @@ const VERIFIED_HIMALAYAS_WEBP_WIDTHS: Record<string, readonly number[]> = {
   punakha: [768, 1280],
   ravangla: [768, 1280],
   sikkim: [768, 1280],
+  suv_fleet: [768, 1280],
   zuluk: [768, 1280]
 };
 

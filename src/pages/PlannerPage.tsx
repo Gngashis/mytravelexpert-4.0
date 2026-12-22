@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -16,9 +16,17 @@ import { getSavedPlaces, toggleSavedPlace } from '../data/storage';
 import { getImageMeta } from '../seo/routeMeta';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { TravelStudioItineraryBuilder } from '../components/studio/TravelStudioItineraryBuilder';
-import { AiTravelPhotoStudio } from '../components/studio/AiTravelPhotoStudio';
-import { HimalayanAudioTour } from '../components/studio/HimalayanAudioTour';
-import { RouteIntelligenceModule } from '../components/interactive/RouteIntelligenceModule';
+import { ResponsiveImage } from '../components/common/ResponsiveImage';
+
+const AiTravelPhotoStudio = lazy(() =>
+  import('../components/studio/AiTravelPhotoStudio').then((m) => ({ default: m.AiTravelPhotoStudio }))
+);
+const HimalayanAudioTour = lazy(() =>
+  import('../components/studio/HimalayanAudioTour').then((m) => ({ default: m.HimalayanAudioTour }))
+);
+const RouteIntelligenceModule = lazy(() =>
+  import('../components/interactive/RouteIntelligenceModule').then((m) => ({ default: m.RouteIntelligenceModule }))
+);
 
 const INSPIRATION_PROMPTS = [
   '5-day Sikkim & Darjeeling family trip with Tsomgo Lake, Nathula & Tiger Hill',
@@ -34,6 +42,28 @@ export const PlannerPage: React.FC = () => {
   const [regionFilter, setRegionFilter] = useState<'All' | 'Sikkim' | 'Darjeeling' | 'Bhutan' | 'Dooars'>('All');
   const [durationFilter, setDurationFilter] = useState<string>('Any');
   const [, setTick] = useState(0);
+  const [videosVisible, setVideosVisible] = useState(false);
+  const videoShowcaseRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = videoShowcaseRef.current;
+    if (!el || videosVisible) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVideosVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVideosVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [videosVisible]);
 
   // Match published packages based on natural language prompt & pills
   const matchedRecommendations = useMemo(() => {
@@ -63,9 +93,13 @@ export const PlannerPage: React.FC = () => {
       {/* SECTION 1: Cloudline & Cedar Luxury Atelier Hero */}
       <section className="relative min-h-0 pt-20 pb-9 px-4 sm:px-8 lg:min-h-[58vh] lg:pt-28 lg:pb-16 bg-[#162620] text-[#FAF8F3] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0 overflow-hidden">
-          <img
+          <ResponsiveImage
             src="/images/himalayas/darjeeling_kanchenjunga_view.jpg"
             alt="Kanchenjunga mountain range over Darjeeling and Sikkim valleys"
+            width={1376}
+            height={768}
+            sizes="100vw"
+            pictureClassName="block w-full h-full"
             className="w-full h-full object-cover object-center opacity-25 mix-blend-luminosity scale-105"
             loading="eager"
             fetchPriority="high"
@@ -161,14 +195,18 @@ export const PlannerPage: React.FC = () => {
       {/* TAB 2: AI Travel Photo Studio */}
       {activeTab === 'photo-studio' && (
         <div className="animate-fade-in pt-8">
-          <AiTravelPhotoStudio />
+          <Suspense fallback={null}>
+            <AiTravelPhotoStudio />
+          </Suspense>
         </div>
       )}
 
       {/* TAB 3: Himalayan AI Audio Storyteller (Gemini TTS) */}
       {activeTab === 'audio-tour' && (
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 animate-fade-in">
-          <HimalayanAudioTour />
+          <Suspense fallback={null}>
+            <HimalayanAudioTour />
+          </Suspense>
         </div>
       )}
 
@@ -371,16 +409,18 @@ export const PlannerPage: React.FC = () => {
                 </div>
               </div>
 
+              <div ref={videoShowcaseRef} className="contents">
               <video
-                src="/media/place-saver/05_prompt_asset_hf_20260710_114906_ad7cee37-9e56-434f-99bc-92d5bdc4f9fe.mp4"
-                poster="/images/himalayas/kanchenjunga_sunrise.jpg"
-                autoPlay
+                src={videosVisible ? '/media/place-saver/05_prompt_asset_hf_20260710_114906_ad7cee37-9e56-434f-99bc-92d5bdc4f9fe.mp4' : undefined}
+                poster="/images/himalayas/kanchenjunga_sunrise-w768.webp"
+                autoPlay={videosVisible}
                 muted
                 loop
                 playsInline
                 preload="none"
                 className="w-full h-full object-cover rounded-[38px]"
               />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#162620]/90 via-transparent to-[#162620]/35 rounded-[38px] pointer-events-none" />
 
               <div className="absolute bottom-5 left-4 right-4 z-20 text-center">
@@ -406,9 +446,9 @@ export const PlannerPage: React.FC = () => {
               </div>
 
               <video
-                src="/media/place-saver/07_prompt_asset_hf_20260710_115050_a1ba47d0-aedf-413c-9dea-14509599d3dd.mp4"
-                poster="/images/himalayas/darjeeling_train.jpg"
-                autoPlay
+                src={videosVisible ? '/media/place-saver/07_prompt_asset_hf_20260710_115050_a1ba47d0-aedf-413c-9dea-14509599d3dd.mp4' : undefined}
+                poster="/images/himalayas/darjeeling_train-w768.webp"
+                autoPlay={videosVisible}
                 muted
                 loop
                 playsInline
@@ -432,7 +472,9 @@ export const PlannerPage: React.FC = () => {
 
       {/* SOURCE-BACKED ROUTE INTELLIGENCE MODULE (Transferred from 4300) */}
       <section id="route-intelligence" className="max-w-7xl mx-auto px-4 sm:px-8 mt-14 scroll-mt-24">
-        <RouteIntelligenceModule />
+        <Suspense fallback={null}>
+          <RouteIntelligenceModule />
+        </Suspense>
       </section>
     </div>
   );
