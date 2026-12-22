@@ -362,6 +362,20 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     }
   },
   {
+    match: /^\/engineering\/?$/,
+    meta: {
+      title: 'Engineering & Architecture Dossier | MyTravelExpert',
+      description:
+        'Technical specification of MyTravelExpert.me covering React 19 architecture, 54-route static prerendering, accessibility, security controls, and cost breakdown.',
+      ...getImageMeta('/og-image.jpg'),
+      ogType: 'article',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Engineering', path: '/engineering' }
+      ]
+    }
+  },
+  {
     match: /^\/under-development\/?$/,
     meta: {
       title: 'Under Scheduled Maintenance | MyTravelExpert',
@@ -825,12 +839,22 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     ...(sameAsLinks.length > 0 ? { sameAs: sameAsLinks } : {})
   };
 
-  // Homepage -> Organization/TravelAgency + WebSite + SearchAction
+  const developerPersonNode = {
+    '@type': 'Person',
+    '@id': `${BASE_URL}/#developer`,
+    name: 'Ashis Gurung',
+    url: 'https://github.com/Gngashis/mytravelexpert-4.0',
+    jobTitle: 'Lead Developer & Technical Architect',
+    worksFor: { '@id': `${BASE_URL}/#organization` }
+  };
+
+  // Homepage -> Organization/TravelAgency + WebSite + Person + SearchAction
   if (clean === '/') {
     return {
       '@context': 'https://schema.org',
       '@graph': [
         agencyNode,
+        developerPersonNode,
         {
           '@type': 'WebSite',
           '@id': `${BASE_URL}/#website`,
@@ -838,6 +862,10 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
           name: COMPANY_INFO.brand_name,
           description: meta.description,
           inLanguage: 'en-IN',
+          author: { '@id': `${BASE_URL}/#developer` },
+          creator: { '@id': `${BASE_URL}/#developer` },
+          dateCreated: '2026-06-28',
+          programmingLanguage: ['TypeScript', 'TSX', 'CSS', 'Node.js'],
           publisher: { '@id': `${BASE_URL}/#organization` },
           potentialAction: {
             '@type': 'SearchAction',
@@ -848,6 +876,65 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
             'query-input': 'required name=search_term_string'
           }
         }
+      ]
+    };
+  }
+
+  // Engineering Dossier -> TechArticle + Person + FAQPage + BreadcrumbList
+  if (clean === '/engineering') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        agencyNode,
+        developerPersonNode,
+        {
+          '@type': 'TechArticle',
+          '@id': `${canonicalUrl}#techarticle`,
+          headline: 'MyTravelExpert 4.0 Engineering & Architecture Specification',
+          description: meta.description,
+          url: canonicalUrl,
+          inLanguage: 'en-IN',
+          dateCreated: '2026-06-28',
+          datePublished: '2026-12-23',
+          dateModified: '2026-12-23',
+          author: { '@id': `${BASE_URL}/#developer` },
+          creator: { '@id': `${BASE_URL}/#developer` },
+          publisher: { '@id': `${BASE_URL}/#organization` },
+          programmingLanguage: ['TypeScript', 'React', 'Node.js', 'CSS'],
+          dependencies: 'React 19.0.0, React Router 7.2.0, Vite 6.4.6, Tailwind CSS 4.0.9, Three.js 0.187.0',
+          mainEntityOfPage: canonicalUrl
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'How is MyTravelExpert.me rendered for search engines and AI crawlers?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'A custom build-time prerenderer (scripts/prerender.ts) emits 54 canonical HTML files with route-specific metadata, canonical links, and Schema.org JSON-LD before hydration.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How does MyTravelExpert protect user privacy in its AI travel concierge?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'The serverless /api/ai-chat endpoint redacts phone numbers and email addresses before calling external LLM providers, enforces strict origin CORS, and strips numerical prices.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Was MyTravelExpert built with a website builder or custom code?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'MyTravelExpert is a custom hand-authored React 19, TypeScript, and Node.js application with 6 runtime dependencies, not a website builder or no-code template.'
+              }
+            }
+          ]
+        },
+        buildBreadcrumbJsonLd(meta.breadcrumbs)
       ]
     };
   }
@@ -1063,6 +1150,7 @@ export function listAllRoutes(): string[] {
     '/magazine',
     '/about',
     '/contact',
+    '/engineering',
     '/terms',
     '/privacy',
     '/under-development'

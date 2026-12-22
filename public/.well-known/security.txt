@@ -1,0 +1,5 @@
+Contact: mailto:infomytravelexpert4306@gmail.com
+Expires: 2027-12-23T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://mytravelexpert.me/.well-known/security.txt
+Policy: https://mytravelexpert.me/engineering#security

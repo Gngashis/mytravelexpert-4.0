@@ -162,6 +162,7 @@ export const MonolithFooter: React.FC = () => {
           <div className="pt-2 border-t border-white/10 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
             <Link to="/about" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">About Us</Link>
             <Link to="/contact" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Contact Us</Link>
+            <Link to="/engineering" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Engineering</Link>
             <Link to="/terms" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Terms &amp; Refunds</Link>
             <Link to="/privacy" className="text-[#F4F0E8]/85 hover:text-[#E9D7B7]">Privacy Policy</Link>
           </div>

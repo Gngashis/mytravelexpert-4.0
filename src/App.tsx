@@ -43,6 +43,7 @@ const ContactPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) =
 const AboutPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.AboutPage })));
 const TermsPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.PrivacyPage })));
+const EngineeringPage = lazy(() => import('./pages/EngineeringPage').then((m) => ({ default: m.EngineeringPage })));
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -98,6 +99,7 @@ const AppRoutes: React.FC = () => {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/engineering" element={<EngineeringPage />} />
         <Route path="/under-development" element={<UnderDevelopmentPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<CustomCmsPage />} />
