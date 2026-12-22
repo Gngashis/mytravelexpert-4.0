@@ -11,6 +11,7 @@
  */
 
 import { GoogleGenAI } from '@google/genai';
+import { enforceSecurity } from './_lib/security.js';
 
 export interface DestinationPreset {
   slug: string;
@@ -1140,9 +1141,27 @@ export async function generateTravelConceptArt(
  * Default Vercel Serverless Function Handler (`/api/ai-photo-studio`)
  */
 export default async function handler(req: any, res: any) {
+  const { pass, corsHeaders } = enforceSecurity(req, res, {
+    limit: 15,
+    windowMs: 60_000,
+    endpoint: 'ai-photo-studio'
+  });
+  for (const [k, v] of Object.entries(corsHeaders)) {
+    res.setHeader(k, v);
+  }
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('Cache-Control', 'no-store, private');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+
+  if ((req.method || '').toUpperCase() === 'OPTIONS') {
+    res.statusCode = 204;
+    res.end();
+    return;
+  }
+
+  if (!pass) {
+    return;
+  }
 
   if (req.method === 'GET') {
     res.statusCode = 200;

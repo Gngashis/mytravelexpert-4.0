@@ -5,6 +5,7 @@ import { COMPANY_INFO, DESTINATIONS, PACKAGES, HOTELS, TAXIS, buildWhatsAppUrl }
 import { getImageMeta } from '../../seo/routeMeta';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { HeroBookingBox } from './HeroBookingBox';
+import { ResponsiveImage } from '../common/ResponsiveImage';
 
 interface CinemaApertureHeroProps {
   onOpenConcierge?: () => void;
@@ -31,14 +32,16 @@ export const CinemaApertureHero: React.FC<CinemaApertureHeroProps> = () => {
     >
       {/* Strong Destination Photography Background */}
       <div className="absolute inset-0 z-0">
-        <img
+        <ResponsiveImage
           src={heroSrc}
           alt={heroMeta.imageAlt || 'Sunrise over Mount Kanchenjunga in Darjeeling and Sikkim'}
           width={heroMeta.imageWidth}
           height={heroMeta.imageHeight}
+          sizes="100vw"
           loading="eager"
           fetchPriority="high"
           decoding="async"
+          pictureClassName="block w-full h-full"
           className="w-full h-full object-cover object-center"
         />
         <div

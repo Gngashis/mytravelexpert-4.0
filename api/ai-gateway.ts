@@ -8,6 +8,7 @@
  */
 
 import { GoogleGenAI } from '@google/genai';
+import { enforceSecurity, maskPiiForLlm, isGeminiCircuitOpen, tripGeminiCircuit } from './_lib/security.js';
 
 export interface DayItinerary {
   dayNumber: number;
@@ -1087,10 +1088,12 @@ function regenerateSingleDay(
  * Fallback: Verified Expert Circuit Blueprint
  */
 async function generateDynamicItinerary(req: GatewayRequest): Promise<GeneratedItinerary | null> {
-  const dest = req.itineraryRequest?.destination || 'Sikkim & Darjeeling';
-  const days = req.itineraryRequest?.durationDays || 5;
-  const travellers = req.itineraryRequest?.travellers || 2;
-  const interests = req.itineraryRequest?.interests?.join(', ') || 'Scenic viewpoints, culture, monasteries, tea estates';
+  const dest = maskPiiForLlm(String(req.itineraryRequest?.destination || 'Sikkim & Darjeeling').slice(0, 120));
+  const days = Math.min(14, Math.max(2, Number(req.itineraryRequest?.durationDays) || 5));
+  const travellers = Math.min(25, Math.max(1, Number(req.itineraryRequest?.travellers) || 2));
+  const interests = maskPiiForLlm(
+    (req.itineraryRequest?.interests?.join(', ') || 'Scenic viewpoints, culture, monasteries, tea estates').slice(0, 240)
+  );
 
   const prompt = `You are a Senior Himalayan Route Planner for MyTravelExpert stationed at Bagdogra Airport (IXB).
 Generate a realistic, detailed, geographically sequenced ${days}-day travel itinerary for "${dest}" for ${travellers} travellers.
@@ -1119,35 +1122,11 @@ STRICT RULES (NON-NEGOTIABLE):
   ]
 }
 2. ZERO PUBLIC PRICING: NEVER include INR, ₹, USD, BTN, or numerical pricing anywhere in the output.
-3. Realistic mountain travel times only (Bagdogra to Gangtok: 4.5h, Gangtok to Darjeeling: 3.5h, Gangtok to Lachung: 6h).
-4. No repeated days or duplicate activities. Day ${days} must be the departure day.
+3. Realistic mountain travel times only (Bagdogra to Gangtok: 4.5h, Gangtok to Darjeeling: 3.5h, Gangtok to Lachung: 6h; Assam/Meghalaya MUST use Guwahati GAU gateway, NEVER Bagdogra IXB).
+4. No repeated days, no overnight stays at Tsomgo Lake or Nathula Pass, and Day ${days} must be the departure day.
 5. Output raw JSON only with no markdown backticks.`;
 
-  // 1. Primary Engine: Google Gemini API (gemini-4-hydrogen or gemini-3.5-flash-lite)
-  const geminiApiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
-  if (geminiApiKey) {
-    for (const geminiModel of ['gemini-4-hydrogen', 'gemini-3.5-flash-lite']) {
-      try {
-        const ai = new GoogleGenAI({ apiKey: geminiApiKey });
-        const interaction = await ai.interactions.create({
-          model: geminiModel,
-          input: prompt,
-          response_format: { type: 'json_object' }
-        });
-
-        const content = interaction.output_text || '';
-        const cleaned = content.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-        const parsed = JSON.parse(cleaned);
-        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
-          return parsed;
-        }
-      } catch {
-        // Fallback to next model or next provider
-      }
-    }
-  }
-
-  // 2. Secondary Engine: Groq LPU API (openai/gpt-oss-120b -> qwen/qwen3.8-27b)
+  // 1. Primary Engine: Groq LPU API (operational primary)
   const groqApiKey = process.env.GROQ_API_KEY;
   if (groqApiKey) {
     for (const groqModel of ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b']) {
@@ -1189,7 +1168,7 @@ STRICT RULES (NON-NEGOTIABLE):
     }
   }
 
-  // 3. Tertiary Engine: OpenRouter Free Models
+  // 2. Secondary Engine: OpenRouter Free Models
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (apiKey) {
     try {
@@ -1225,7 +1204,35 @@ STRICT RULES (NON-NEGOTIABLE):
         }
       }
     } catch {
-      // Seamless fallback to expert circuit blueprint
+      // Seamless fallback to Gemini or expert circuit blueprint
+    }
+  }
+
+  // 3. Tertiary Engine: Google Gemini API (guarded by 401/403 circuit breaker)
+  const geminiApiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
+  if (geminiApiKey && !isGeminiCircuitOpen()) {
+    for (const geminiModel of ['gemini-4-hydrogen', 'gemini-3.5-flash-lite']) {
+      try {
+        const ai = new GoogleGenAI({ apiKey: geminiApiKey });
+        const interaction = await ai.interactions.create({
+          model: geminiModel,
+          input: prompt,
+          response_format: { type: 'json_object' }
+        });
+
+        const content = interaction.output_text || '';
+        const cleaned = content.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+          return parsed;
+        }
+      } catch (err: any) {
+        const msg = String(err?.message || err || '');
+        if (/\b401\b|\b403\b|API_KEY_INVALID|UNAUTHENTICATED|PERMISSION_DENIED/i.test(msg)) {
+          tripGeminiCircuit();
+          break;
+        }
+      }
     }
   }
 
@@ -1237,18 +1244,21 @@ STRICT RULES (NON-NEGOTIABLE):
  */
 export default async function handler(req: any, res?: any): Promise<Response | void> {
   const isNodeRes = Boolean(res && typeof res.setHeader === 'function');
-  const origin = req.headers?.origin || req.headers?.get?.('origin') || '';
-  const corsHeaders = getCorsHeaders(origin);
+  const { pass, corsHeaders } = enforceSecurity(req, res, {
+    limit: 20,
+    windowMs: 60_000,
+    endpoint: 'ai-gateway'
+  });
 
-  // OPTIONS Preflight
-  if (req.method === 'OPTIONS') {
-    if (isNodeRes) {
-      res.statusCode = 204;
-      Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
-      res.end();
-      return;
+  if (!pass) {
+    if (!isNodeRes) {
+      const status = (req.method || '').toUpperCase() === 'OPTIONS' ? 204 : 429;
+      return new Response(status === 204 ? null : JSON.stringify({ ok: false, error: 'Rate limit exceeded' }), {
+        status,
+        headers: corsHeaders
+      });
     }
-    return new Response(null, { status: 204, headers: corsHeaders });
+    return;
   }
 
   if (req.method !== 'POST') {
@@ -1266,34 +1276,43 @@ export default async function handler(req: any, res?: any): Promise<Response | v
     });
   }
 
-  // Robust Request Body Extraction
+  // Robust Request Body Extraction with 32 KB Payload Size Guard
   let body: GatewayRequest = {};
   try {
     if (typeof req.body === 'object' && req.body !== null && !(req.body instanceof ReadableStream)) {
+      if (JSON.stringify(req.body).length > 32_768) throw new Error('PAYLOAD_TOO_LARGE');
       body = req.body;
     } else if (typeof req.body === 'string') {
+      if (req.body.length > 32_768) throw new Error('PAYLOAD_TOO_LARGE');
       body = JSON.parse(req.body);
-    } else if (typeof req.json === 'function') {
-      body = await req.json();
+    } else if (typeof req.text === 'function') {
+      const raw = await req.text();
+      if (raw.length > 32_768) throw new Error('PAYLOAD_TOO_LARGE');
+      body = JSON.parse(raw || '{}');
     } else {
       const rawText = await new Promise<string>((resolve, reject) => {
         let data = '';
-        req.on('data', (chunk: any) => (data += chunk));
+        req.on('data', (chunk: any) => {
+          data += chunk;
+          if (data.length > 32_768) reject(new Error('PAYLOAD_TOO_LARGE'));
+        });
         req.on('end', () => resolve(data));
         req.on('error', reject);
       });
       body = JSON.parse(rawText || '{}');
     }
   } catch (err: any) {
-    const errPayload = { ok: false, error: 'Invalid JSON request body: ' + err.message };
+    const tooLarge = err?.message === 'PAYLOAD_TOO_LARGE';
+    const status = tooLarge ? 413 : 400;
+    const errPayload = { ok: false, error: tooLarge ? 'Payload exceeds 32 KB limit.' : 'Invalid JSON request body' };
     if (isNodeRes) {
-      res.statusCode = 400;
+      res.statusCode = status;
       Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
       res.setHeader('Content-Type', 'application/json');
       res.end(JSON.stringify(errPayload));
       return;
     }
-    return new Response(JSON.stringify(errPayload), { status: 400, headers: corsHeaders });
+    return new Response(JSON.stringify(errPayload), { status, headers: corsHeaders });
   }
 
   // 1. Single Day Regeneration Request

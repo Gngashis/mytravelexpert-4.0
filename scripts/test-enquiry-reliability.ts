@@ -363,8 +363,8 @@ async function runAcceptanceTests() {
     'Accurately marks live deployment as NOT durable when remote DATABASE_URL is unconfigured'
   );
   assert(
-    healthCheck.message.includes('BLOCKED PENDING CONFIGURATION'),
-    'Explicitly marks live deployment as BLOCKED PENDING CONFIGURATION'
+    healthCheck.status === 'unconfigured' && healthCheck.message.includes('production writes are disabled'),
+    'Explicitly marks live deployment as unconfigured with production writes disabled'
   );
 
   // Summary

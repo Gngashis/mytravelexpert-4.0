@@ -63,7 +63,7 @@ export const ContactPage: React.FC = () => {
     submitEnquiry({
       customerName: fullName.trim(),
       email: email.trim(),
-      phone: phone.trim() || 'Not provided',
+      phone: phone.trim(),
       enquiryType: 'general',
       itemTitle: combinedSubject,
       specialRequests: `Services: ${selectedChips.join(' | ')} | Message: ${message.trim()}`,
@@ -555,6 +555,11 @@ export const PrivacyPage: React.FC = () => {
           <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">1. Information We Collect</h2>
           <p>
             When you send a tour package, partner hotel, mountain taxi or general enquiry, we may receive your name, email address, phone number, travel dates, passenger counts, and permit documentation details required by state/border authorities in Sikkim, West Bengal, and Bhutan.
+          </p>
+
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">1A. AI Travel Concierge &amp; Browser Local Storage</h2>
+          <p>
+            When you converse with our optional Aria AI Travel Concierge, your travel preferences and prompts are processed via third-party AI inference providers (such as Groq, OpenRouter, or Google Gemini) solely to generate itinerary guidance. Our server automatically redacts phone numbers and email addresses before forwarding messages to external AI models. To preserve convenience across page loads, the site stores non-sensitive trip drafts, itinerary studio plans, shortlists, and Aria chat history locally in your browser&apos;s <code>localStorage</code>, which you can clear at any time via your browser settings.
           </p>
 
           <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">2. How We Use &amp; Share Your Data</h2>

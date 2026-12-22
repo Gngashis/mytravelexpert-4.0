@@ -121,9 +121,47 @@ export function getCorsHeaders(req: any, allowedMethods = 'GET, POST, OPTIONS'):
     'Access-Control-Allow-Methods': allowedMethods,
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With, Accept',
     'Access-Control-Max-Age': '86400',
+    'Cache-Control': 'no-store, private',
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY'
   };
+}
+
+/**
+ * HTML-escape user-supplied text before interpolating into HTML email templates or markup.
+ */
+export function escapeHtml(val: unknown): string {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Redact personal phone numbers, emails, and ID-like sequences before third-party LLM dispatch.
+ */
+export function maskPiiForLlm(text: string): string {
+  if (!text) return '';
+  return text
+    .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[REDACTED_EMAIL]')
+    .replace(/(?:\+?\d[\d\s\-()]{8,16}\d)/g, '[REDACTED_PHONE]');
+}
+
+/**
+ * Shared short-TTL circuit breaker for Gemini API HTTP 401/403 authentication failures.
+ * Prevents repeated ~1s failing round-trips when GEMINI_API_KEY is unauthorized.
+ */
+let geminiCircuitOpenUntil = 0;
+export function isGeminiCircuitOpen(): boolean {
+  return Date.now() < geminiCircuitOpenUntil;
+}
+export function tripGeminiCircuit(ttlMs = 10 * 60_000): void {
+  geminiCircuitOpenUntil = Date.now() + ttlMs;
+}
+export function resetGeminiCircuit(): void {
+  geminiCircuitOpenUntil = 0;
 }
 
 /**

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, MessageSquare, Sparkles, ShieldCheck, Calendar, Users, Home } from 'lucide-react';
-import { HOTELS, HotelProperty } from '../../data/businessData';
+import { HOTELS, HotelProperty, buildWhatsAppUrl } from '../../data/businessData';
 import { submitEnquiry } from '../../services/enquiryService';
 
 interface SanctuaryBookingFormProps {
@@ -49,10 +49,33 @@ export const SanctuaryBookingForm: React.FC<SanctuaryBookingFormProps> = ({
     return diff > 0 ? diff : 1;
   })();
 
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  const fallbackWhatsappUrl = buildWhatsAppUrl(
+    `Hello MyTravelExpert! I would like to request a room tariff for ${activeHotel.name} (${activeHotel.city}).\n• Name: ${fullName.trim() || 'Guest'}\n• Phone: ${phone.trim() || 'Not provided'}\n• Check-In: ${checkIn || 'Flexible'} | Check-Out: ${checkOut || 'Flexible'}\n• Rooms/Guests: ${rooms}, ${guests} (${roomType})\n${specialRequests.trim() ? `• Notes: ${specialRequests.trim()}` : ''}`
+  );
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !phone.trim() || !checkIn || !checkOut) {
       setHotelBookingError('Please complete all required contact and date fields.');
+      return;
+    }
+    if (checkIn < todayIso) {
+      setHotelBookingError('Check-in date cannot be in the past.');
+      return;
+    }
+    if (checkOut <= checkIn) {
+      setHotelBookingError('Check-out date must be after check-in date.');
+      return;
+    }
+    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.trim())) {
+      setHotelBookingError('Please enter a valid email address.');
+      return;
+    }
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      setHotelBookingError('Please enter a valid 10 to 15 digit phone/WhatsApp number.');
       return;
     }
 
@@ -164,6 +187,7 @@ export const SanctuaryBookingForm: React.FC<SanctuaryBookingFormProps> = ({
                 <input
                   id="booking-check-in-date"
                   type="date"
+                  min={todayIso}
                   required
                   value={checkIn}
                   onChange={(e) => setCheckIn(e.target.value)}
@@ -310,7 +334,18 @@ export const SanctuaryBookingForm: React.FC<SanctuaryBookingFormProps> = ({
           </div>
 
           {hotelBookingError && (
-            <p className="text-xs text-[#C85A32] font-mono-tech font-semibold">{hotelBookingError}</p>
+            <div role="alert" className="rounded-xl bg-[#C85A32]/10 border border-[#C85A32]/30 p-3.5 space-y-2.5">
+              <p className="text-xs text-[#9E3D1C] font-mono-tech font-semibold">{hotelBookingError}</p>
+              <a
+                href={fallbackWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold transition-colors"
+              >
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>Send This Hotel Request Directly on WhatsApp</span>
+              </a>
+            </div>
           )}
 
           <div className="pt-2">

@@ -337,14 +337,8 @@ export const PackagesIndexPage: React.FC = () => {
 
 export const PackageDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const normalizedSlug = decodeURIComponent(slug || '').toLowerCase();
-  const pkg =
-    PACKAGES.find((p) => p.slug.toLowerCase() === normalizedSlug) ||
-    PACKAGES.find((p) => p.slug.toLowerCase().includes(normalizedSlug) || normalizedSlug.includes(p.slug.toLowerCase()));
-
-  if (!pkg) {
-    return <NotFoundPage />;
-  }
+  const normalizedSlug = decodeURIComponent(slug || '').toLowerCase().trim();
+  const pkg = PACKAGES.find((p) => p.slug.toLowerCase() === normalizedSlug);
 
   const [openDay, setOpenDay] = useState<number | null>(1);
   const [fullName, setFullName] = useState('');
@@ -352,12 +346,16 @@ export const PackageDetailPage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [travelDate, setTravelDate] = useState('');
   const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
+  const [children] = useState(0);
   const [specialRequests, setSpecialRequests] = useState('');
   const [bookingError, setBookingError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedBooking, setSubmittedBooking] = useState<{ id: string; whatsappUrl: string } | null>(null);
   const [, setTick] = useState(0);
+
+  if (!pkg) {
+    return <NotFoundPage />;
+  }
 
   const saved = isPlaceSaved(`pkg-${pkg.slug}`);
   const nightsCount = pkg.days.filter((d) => d.stay).length;

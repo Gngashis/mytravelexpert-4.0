@@ -85,13 +85,23 @@ export const HeroBookingBox: React.FC = () => {
 
   const todayIso = useMemo(() => getTodayIso(), []);
 
+  const normalizePhoneForDialCode = (rawInput: string, dialCode: string): string => {
+    const trimmed = rawInput.trim();
+    const dialDigits = dialCode.replace(/\D/g, '');
+    const stripped = trimmed.replace(new RegExp(`^\\+?${dialDigits}[\\s-]*`), '');
+    return stripped.trim();
+  };
+
   const validate = (): boolean => {
     const next: Record<string, string> = {};
     const cleanName = fullName.trim();
-    const digits = whatsappNumber.replace(/\D/g, '');
+    const normalizedPhone = normalizePhoneForDialCode(whatsappNumber, countryCode);
+    const digits = normalizedPhone.replace(/\D/g, '');
 
     if (!cleanName || cleanName.length < 2) {
       next.fullName = 'Please enter your full name.';
+    } else if (cleanName.length > 80) {
+      next.fullName = 'Please keep your name under 80 characters.';
     }
     if (!digits || digits.length < 7 || digits.length > 14) {
       next.whatsappNumber = 'Enter a valid WhatsApp number (7–14 digits).';
@@ -103,8 +113,8 @@ export const HeroBookingBox: React.FC = () => {
     }
 
     const pax = Number(travellers);
-    if (!Number.isFinite(pax) || pax < 1 || pax > 40) {
-      next.travellers = 'Enter between 1 and 40 travellers.';
+    if (!Number.isFinite(pax) || !Number.isInteger(pax) || pax < 1 || pax > 40) {
+      next.travellers = 'Enter a whole number between 1 and 40 travellers.';
     }
 
     if (mode === 'packages') {
@@ -125,7 +135,8 @@ export const HeroBookingBox: React.FC = () => {
   };
 
   const formattedMessage = useMemo(() => {
-    const cleanPhone = `${countryCode} ${whatsappNumber.trim()}`;
+    const normalizedPhone = normalizePhoneForDialCode(whatsappNumber, countryCode);
+    const cleanPhone = `${countryCode} ${normalizedPhone}`;
     if (mode === 'packages') {
       return [
         'Hello MyTravelExpert! I would like to enquire about a Tour Package.',
@@ -257,30 +268,30 @@ export const HeroBookingBox: React.FC = () => {
             </div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 pt-1 text-[#F8F7F4]/88">
               <dt className="text-[#F8F7F4]/55">Service</dt>
-              <dd className="font-medium">{mode === 'packages' ? 'Tour Package' : `Private Cab (${cabService})`}</dd>
+              <dd className="font-medium min-w-0 break-words">{mode === 'packages' ? 'Tour Package' : `Private Cab (${cabService})`}</dd>
               <dt className="text-[#F8F7F4]/55">Name</dt>
-              <dd>{fullName.trim()}</dd>
+              <dd className="min-w-0 break-words">{fullName.trim()}</dd>
               <dt className="text-[#F8F7F4]/55">WhatsApp</dt>
-              <dd>{countryCode} {whatsappNumber.trim()}</dd>
+              <dd className="min-w-0 break-words">{countryCode} {normalizePhoneForDialCode(whatsappNumber, countryCode)}</dd>
               {mode === 'packages' ? (
                 <>
                   <dt className="text-[#F8F7F4]/55">Destination</dt>
-                  <dd>{destination}</dd>
+                  <dd className="min-w-0 break-words">{destination}</dd>
                   <dt className="text-[#F8F7F4]/55">Duration</dt>
-                  <dd>{duration}</dd>
+                  <dd className="min-w-0 break-words">{duration}</dd>
                 </>
               ) : (
                 <>
                   <dt className="text-[#F8F7F4]/55">Pickup</dt>
-                  <dd>{pickup.trim()}</dd>
+                  <dd className="min-w-0 break-words">{pickup.trim()}</dd>
                   <dt className="text-[#F8F7F4]/55">Drop-off</dt>
-                  <dd>{dropoff.trim()}</dd>
+                  <dd className="min-w-0 break-words">{dropoff.trim()}</dd>
                 </>
               )}
               <dt className="text-[#F8F7F4]/55">Date</dt>
-              <dd>{travelDate}</dd>
+              <dd className="min-w-0 break-words">{travelDate}</dd>
               <dt className="text-[#F8F7F4]/55">{mode === 'packages' ? 'Travellers' : 'Passengers'}</dt>
-              <dd>{travellers}</dd>
+              <dd className="min-w-0 break-words">{travellers}</dd>
             </dl>
             <p className="text-[11px] text-[#F8F7F4]/55 pt-2 border-t border-white/10">
               This is an enquiry request, not a confirmed reservation. Our Bagdogra desk will confirm availability and share a written quote.
@@ -318,7 +329,9 @@ export const HeroBookingBox: React.FC = () => {
             <input
               id="mte-hero-name"
               type="text"
+              maxLength={80}
               autoComplete="name"
+              aria-invalid={Boolean(errors.fullName)}
               value={fullName}
               onChange={(e) => {
                 setFullName(e.target.value);
@@ -327,7 +340,7 @@ export const HeroBookingBox: React.FC = () => {
               placeholder="e.g. Rahul Sharma"
               className="w-full min-h-[42px] px-3 rounded-xl bg-[#070A09]/75 border border-white/15 focus:border-[#E2B974] focus:outline-none text-sm text-[#F8F7F4] placeholder:text-[#F8F7F4]/35"
             />
-            {errors.fullName && <p className="text-[11px] text-[#FCA5A5] mt-1">{errors.fullName}</p>}
+            {errors.fullName && <p role="alert" className="text-[11px] text-[#FCA5A5] mt-1">{errors.fullName}</p>}
           </div>
 
           {/* WhatsApp Number with country code */}
@@ -352,7 +365,9 @@ export const HeroBookingBox: React.FC = () => {
                 id="mte-hero-phone"
                 type="tel"
                 inputMode="tel"
+                maxLength={22}
                 autoComplete="tel-national"
+                aria-invalid={Boolean(errors.whatsappNumber)}
                 value={whatsappNumber}
                 onChange={(e) => {
                   setWhatsappNumber(e.target.value);
@@ -362,7 +377,7 @@ export const HeroBookingBox: React.FC = () => {
                 className="flex-1 min-w-0 min-h-[42px] px-3 rounded-xl bg-[#070A09]/75 border border-white/15 focus:border-[#E2B974] focus:outline-none text-sm text-[#F8F7F4] placeholder:text-[#F8F7F4]/35"
               />
             </div>
-            {errors.whatsappNumber && <p className="text-[11px] text-[#FCA5A5] mt-1">{errors.whatsappNumber}</p>}
+            {errors.whatsappNumber && <p role="alert" className="text-[11px] text-[#FCA5A5] mt-1">{errors.whatsappNumber}</p>}
           </div>
 
           {/* Conditional Fields */}

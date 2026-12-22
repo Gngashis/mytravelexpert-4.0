@@ -1,0 +1,18 @@
+# MyTravelExpert (https://mytravelexpert.me/)
+
+> Boutique Eastern Himalayan & North East India travel platform operated from the Bagdogra (IXB) / NJP local travel desk, serving Darjeeling, Sikkim, Dooars, Zuluk (Old Silk Route), Bhutan, Assam, Meghalaya, and Arunachal Pradesh.
+
+## Core Pages
+- [Home & Instant Enquiry Desk](https://mytravelexpert.me/): Dual-mode Tour Package & Private Cab booking desk, destination discovery, and Aria AI Travel Concierge.
+- [15 Regional Destination Guides](https://mytravelexpert.me/destinations): Darjeeling, Gangtok, North Sikkim, Pelling, Zuluk, Bhutan, Dooars, Meghalaya, Assam, and Arunachal Pradesh.
+- [16 Custom Tour Packages](https://mytravelexpert.me/packages): Quote-based day-by-day circuits with permit and transport logistics.
+- [Partner Mountain Hotels](https://mytravelexpert.me/hotels): Curated partner stays in Sikkim and Darjeeling.
+- [Mountain Cab Fleet & Luggage-Fit Calculator](https://mytravelexpert.me/taxi): 17 hill vehicles with interactive passenger and luggage capacity matcher.
+- [Interactive Trip Planner / Travel Studio](https://mytravelexpert.me/planner): Custom day-by-day Himalayan itinerary builder.
+- [Contact Bagdogra Operations Desk](https://mytravelexpert.me/contact): +91 8001247778 | infomytravelexpert4306@gmail.com | Mon–Sat 8:00 AM – 8:00 PM IST.
+
+## Technical Overview
+- Custom React 19, TypeScript, Vite 6, and Tailwind CSS v4 application (6 runtime dependencies; zero website-builder or CMS template bloat).
+- Static build-time prerendering for 52 indexable routes (`https://mytravelexpert.me/sitemap.xml`) with route-specific JSON-LD schemas and responsive WebP imagery.
+- Serverless API suite on Vercel including Aria AI Travel Concierge (multi-provider LLM orchestration with server-side PII redaction and zero-price guardrails) and lazy-loaded Three.js 3D Himalayan Travel Globe.
+- Machine-readable capability summary: `https://mytravelexpert.me/capabilities.json`.

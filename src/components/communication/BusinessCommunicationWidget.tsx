@@ -354,15 +354,36 @@ export const BusinessCommunicationWidget: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [isOpen, selectedModalMedia]);
 
+  const inFlightSendRef = useRef(false);
+  const pendingExternalPromptRef = useRef<string | null>(null);
+
   useEffect(() => {
-    const handleExternalOpen = () => {
+    const handleExternalOpen = (evt: Event) => {
+      const detail = (evt as CustomEvent<{ tab?: 'chat' | 'email' | 'whatsapp'; prompt?: string }>)?.detail;
       lastOpenedViaEventRef.current = Date.now();
       setIsOpen(true);
-      setActiveTab('chat');
+      setActiveTab(detail?.tab === 'email' || detail?.tab === 'whatsapp' ? detail.tab : 'chat');
+      if (detail?.prompt && detail.prompt.trim()) {
+        const incoming = detail.prompt.trim();
+        setInputMessage(incoming);
+        pendingExternalPromptRef.current = incoming;
+      }
     };
     window.addEventListener('mte-open-concierge', handleExternalOpen);
     return () => window.removeEventListener('mte-open-concierge', handleExternalOpen);
   }, []);
+
+  // Automatically submit contextual prompt dispatched via mte-open-concierge (HeroBookingBox / ConciergeInvitationBand)
+  useEffect(() => {
+    if (isOpen && activeTab === 'chat' && pendingExternalPromptRef.current && !inFlightSendRef.current) {
+      const promptToSend = pendingExternalPromptRef.current;
+      pendingExternalPromptRef.current = null;
+      const timer = window.setTimeout(() => {
+        void handleSendMessage(undefined, promptToSend);
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isOpen, activeTab]);
 
   const toggleWidget = () => {
     if (Date.now() - lastOpenedViaEventRef.current < 350) {
@@ -426,8 +447,10 @@ export const BusinessCommunicationWidget: React.FC = () => {
 
   const handleSendMessage = async (e?: React.FormEvent, directText?: string) => {
     if (e && e.preventDefault) e.preventDefault();
+    if (inFlightSendRef.current) return;
     const text = (directText || inputMessage).trim();
     if (!text) return;
+    inFlightSendRef.current = true;
 
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -568,6 +591,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
           : [...prev, fallbackMsg]
       );
     } finally {
+      inFlightSendRef.current = false;
       setIsTyping(false);
     }
 
@@ -706,38 +730,23 @@ export const BusinessCommunicationWidget: React.FC = () => {
       {/* 1. REFINED FLOATING DOCK: WHATSAPP QUICK + ARIA AI CONCIERGE              */}
       {/* ========================================================================= */}
       {!isOpen && (
-        <div className="fixed bottom-4 sm:bottom-6 right-3.5 sm:right-6 z-[85] flex items-center gap-2.5">
-          <a
-            href={buildDirectWhatsAppUrl('Hello MyTravelExpert! I would like to enquire about a trip.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat directly on WhatsApp"
-            title="WhatsApp Direct"
-            className="ml-touch-press h-11 sm:h-12 px-3.5 sm:px-4 rounded-full bg-[#146C34] hover:bg-[#11592B] text-white shadow-[0_12px_30px_-10px_rgba(20,108,52,0.65)] border border-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E] flex items-center justify-center gap-2"
-          >
-            <MessageSquare className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline text-xs font-semibold tracking-wide">WhatsApp</span>
-          </a>
-
+        <div className="fixed bottom-4 sm:bottom-5 right-3.5 sm:right-5 z-[85] flex items-center">
           <button
             type="button"
             ref={triggerRef}
             onClick={toggleWidget}
             aria-label="Open Aria, your personal Himalayan AI travel concierge"
             aria-expanded={isOpen}
-            className="ml-touch-press group h-12 sm:h-[52px] pl-2.5 pr-4 sm:pr-5 rounded-full bg-[#0C1512]/96 hover:bg-[#13221D] text-[#FAF8F3] shadow-[0_18px_42px_-12px_rgba(7,10,9,0.85)] border border-[#C89B54]/60 hover:border-[#E2B974] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B974] flex items-center gap-2.5 cursor-pointer backdrop-blur-md"
+            className="ml-touch-press group h-12 w-12 sm:w-auto sm:h-12 sm:pl-2 sm:pr-4 rounded-full bg-[#0C1512]/96 hover:bg-[#13221D] text-[#FAF8F3] shadow-[0_14px_34px_-10px_rgba(7,10,9,0.85)] border border-[#C89B54]/65 hover:border-[#E2B974] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B974] flex items-center justify-center gap-2 cursor-pointer backdrop-blur-md"
           >
             <span className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#1C3029] to-[#09110E] border border-[#E2B974]/65 flex items-center justify-center shrink-0">
               <span className="ml-serif text-base font-medium text-[#E2B974] leading-none">A</span>
               <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0C1512]" />
             </span>
-            <span className="flex flex-col items-start leading-tight">
-              <span className="text-[13px] font-semibold tracking-wide text-[#FAF8F3] flex items-center gap-1.5">
+            <span className="hidden sm:flex flex-col items-start leading-tight">
+              <span className="text-[12px] font-semibold tracking-wide text-[#FAF8F3] flex items-center gap-1">
                 <span>Ask Aria</span>
                 <Sparkles className="w-3 h-3 text-[#E2B974]" />
-              </span>
-              <span className="hidden sm:block text-[10px] text-[#E2B974]/85 font-medium tracking-wide">
-                AI Travel Concierge
               </span>
             </span>
           </button>
@@ -1300,7 +1309,7 @@ export const BusinessCommunicationWidget: React.FC = () => {
                         type="submit"
                         aria-label="Send message to Aria"
                         disabled={!inputMessage.trim() || isTyping}
-                        className="ml-touch-press h-10 w-10 sm:w-auto sm:px-4 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                        className="ml-touch-press h-11 w-11 sm:w-auto sm:px-4 rounded-xl bg-[#C85A32] hover:bg-[#B04C27] text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
                       >
                         <Send className="w-4 h-4" />
                         <span className="hidden sm:inline text-xs font-semibold">Send</span>

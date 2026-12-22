@@ -56,24 +56,28 @@ export default async function handler(req: any, res?: any) {
 
   // 1. Enforce CORS & IP Rate Limiting (10 submissions per 10 minutes per IP)
   const { pass, corsHeaders } = enforceSecurity(req, res, {
-    maxRequests: 10,
+    limit: 10,
     windowMs: 600_000,
     endpoint: 'enquiry'
   });
 
   const sendJsonResponse = (statusCode: number, data: EnquiryResponse | Record<string, any>) => {
     const jsonStr = JSON.stringify(data);
+    const headers = {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store, private',
+      ...corsHeaders
+    };
     if (isWebStandard) {
       return new Response(jsonStr, {
         status: statusCode,
-        headers: { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders }
+        headers
       });
     }
     if (res && typeof res.setHeader === 'function') {
-      for (const [k, v] of Object.entries(corsHeaders)) {
+      for (const [k, v] of Object.entries(headers)) {
         res.setHeader(k, v);
       }
-      res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.statusCode = statusCode;
       res.end(jsonStr);
     }
@@ -184,17 +188,8 @@ export default async function handler(req: any, res?: any) {
     });
   }
 
-  const rawPhone = String(body.phone || '');
+  const rawPhone = String(body.phone || '').trim();
   const phoneDigits = rawPhone.replace(/\D/g, '');
-  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-    return sendJsonResponse(400, {
-      ok: false,
-      serverAccepted: false,
-      error: 'Please provide a valid 10 to 15 digit phone number.'
-    });
-  }
-  const phone = rawPhone.startsWith('+') ? `+${phoneDigits}` : phoneDigits;
-
   const email = body.email ? cleanInput(body.email.trim(), 120) : undefined;
   if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
     return sendJsonResponse(400, {
@@ -203,6 +198,15 @@ export default async function handler(req: any, res?: any) {
       error: 'Please provide a valid email address.'
     });
   }
+  const allowOptionalPhone = (body.enquiryType || 'general') === 'general' && Boolean(email) && rawPhone === '';
+  if (!allowOptionalPhone && (phoneDigits.length < 10 || phoneDigits.length > 15)) {
+    return sendJsonResponse(400, {
+      ok: false,
+      serverAccepted: false,
+      error: 'Please provide a valid 10 to 15 digit phone number.'
+    });
+  }
+  const phone = allowOptionalPhone ? '' : rawPhone.startsWith('+') ? `+${phoneDigits}` : phoneDigits;
 
   // 5. Sanitize Lead Fields
   const sanitizedEnquiry: Omit<

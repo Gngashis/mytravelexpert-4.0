@@ -23,6 +23,7 @@ import {
   detectTravelerProfile,
   AUTHORITATIVE_PARTNER_HOTELS
 } from '../src/services/conciergeDomainValidator.js';
+import { enforceSecurity, isGeminiCircuitOpen, tripGeminiCircuit } from './_lib/security.js';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -251,16 +252,16 @@ export function retrieveVerifiedKnowledge(userQuery: string) {
 
   const permitProtocols = [
     'Sikkim Inner Line Permit (ILP): Free for Indian nationals; foreign nationals require valid passport & Indian visa with checkpost endorsement (facilitated by our chauffeurs at Rangpo / Melli).',
-    'Nathula Pass Border (4,310 m): Restricted strictly to Indian citizens. Requires valid Voter ID/Passport and 2 passport photos, applied 24–48 hours prior at Gangtok tourism desk (closed Mon & Tue).',
+    'Nathula Pass Border (4,310 m): Restricted strictly to Indian citizens. Requires valid Voter ID/Passport and 2 passport photos, applied 24–48 hours prior at Gangtok tourism desk (closed Mondays; subject to weekly army/weather orders).',
     'North Sikkim Protected Area (Lachung / Lachen / Gurudongmar Lake): Special military permits arranged by our Bagdogra desk 24 hours prior.',
-    'Bhutan Sustainable Development Fee (SDF) & Entry Permits: Handled end-to-end for entry via Phuentsholing or Paro.'
+    'Bhutan Sustainable Development Fee (SDF) & Entry Permits: SDF is strictly a mandatory government levy per person per night collected by the Royal Government of Bhutan—it does NOT include hotels, meals, guides, or transport. Our desk coordinates permits and full travel arrangements transparently.'
   ];
 
   const gatewayLogistics = [
-    'Bagdogra Airport (IXB) to Gangtok: Approx. 4.5 to 5 hours (125 km) via Sevoke & Teesta Valley corridor.',
-    'Bagdogra Airport (IXB) to Darjeeling: Approx. 3 hours (70 km) via Rohini or Mirik tea estate circuit.',
-    'NJP Railway Station to Gangtok: Approx. 4 to 4.5 hours (120 km).',
-    'Gangtok to Lachung (North Sikkim): Approx. 6 to 7 hours (120 km); requires high-clearance SUV.'
+    'Bagdogra Airport (IXB) / NJP Station: Primary gateway for Darjeeling (~3 hrs, 70 km), Gangtok (~4.5–5 hrs, 125 km), Pelling (~5 hrs), Kalimpong (~3 hrs), Dooars (~2.5 hrs), and Phuentsholing/Bhutan (~4 hrs).',
+    'Guwahati Airport (GAU) / Guwahati Station: MANDATORY gateway for Assam (Kaziranga ~4.5–5 hrs) & Meghalaya (Shillong ~3 hrs, Cherrapunji ~4.5 hrs). NEVER route Assam or Meghalaya from Bagdogra (which is 540–620 km / 12–15 hrs away).',
+    'Gangtok to Lachung (North Sikkim): Approx. 6 to 7 hours (120 km); requires high-clearance SUV.',
+    'Paro (Bhutan) to Bagdogra (IXB): Full-day 9–10+ hr road journey via Phuentsholing border exit (or direct flight from Paro PBH).'
   ];
 
   return {
@@ -275,7 +276,7 @@ export function retrieveVerifiedKnowledge(userQuery: string) {
       whatsapp: `+91 ${VERIFIED_PHONE}`,
       email: VERIFIED_EMAIL,
       address: 'Bagdogra Bhujiapani, M.E.S. Colony, Darjeeling, West Bengal - 734014',
-      operatingHours: 'Mon–Sat: 9:00 AM – 7:00 PM (Sunday: Closed)'
+      operatingHours: 'Mon–Sat: 8:00 AM – 8:00 PM (Sunday: Closed)'
     }
   };
 }
@@ -406,8 +407,13 @@ STRICT OPERATING INVARIANTS:
      * Offer a brief follow-up suggestion only when genuinely useful.
    - ITINERARY REQUESTS & DURATION CALIBRATION (CRITICAL INVARIANT):
      * DURATION RULES (STRICT):
-       - "X days" request (e.g., "4 days trip", "4-day itinerary"): MUST produce EXACTLY X calendar days (Day 1 through Day X) and X-1 hotel nights (e.g., 4 days = 3 nights / 4 days; Days 1, 2, 3, 4). NEVER return 5 calendar days when 4 days is requested.
-       - "X nights" request (e.g., "5 nights", "5N"): MUST produce EXACTLY X hotel nights and X+1 calendar days (e.g., 5 nights = 5N/6D; Days 1 through 6).
+       - "X days" request (e.g., "3-day Darjeeling", "4 days trip"): MUST produce EXACTLY X calendar days (Day 1 through Day X), X-1 hotel nights, and a title reading **(X-1)N/XD** (e.g., 3 days = **2N/3D**; 4 days = **3N/4D**). NEVER title a 3-day trip as 3N/4D!
+       - "X nights" request (e.g., "5 nights", "5N"): MUST produce EXACTLY X hotel nights and X+1 calendar days (e.g., 5 nights = **5N/6D**; Days 1 through 6).
+     * GEOGRAPHIC & LOGISTICS ACCURACY RULES (NON-NEGOTIABLE):
+       - **Assam & Meghalaya** (Kaziranga, Shillong, Cherrapunji, Dawki): ALWAYS use **Guwahati (GAU)** as arrival/departure gateway. NEVER route Assam/Meghalaya from Bagdogra (IXB).
+       - **Partner Hotel City Accuracy**: ONLY recommend a partner hotel in its actual verified city (e.g., Kava Suites is in **Namchi, South Sikkim**—NEVER place it in Shillong, Meghalaya, or Bhutan).
+       - **Tsomgo Lake & Nathula Pass**: There are NO tourist hotels at Tsomgo Lake (3,780 m) or Nathula Pass (4,310 m). ALWAYS return to Gangtok for overnight stay. NEVER schedule a full-day Tsomgo/Baba Mandir excursion on the same day as a 4.5–5 hr Gangtok → IXB/NJP departure. Never describe Baba Mandir (4,000 m) as low/minimal altitude exposure, and never claim Gangtok Ropeway goes to Tashi View Point.
+       - **Bhutan SDF & Paro Exit**: Bhutan's Sustainable Development Fee (SDF) is strictly a government levy and does NOT cover hotels, meals, guides, or transport. NEVER combine the 4–6 hr Paro Taktsang (Tiger's Nest) hike with a same-day road transfer from Paro to Bagdogra (9–10+ hrs via Phuentsholing border).
      * Start with an attractive trip title (e.g., **3N/4D Sikkim & Darjeeling Highlights** or **5N/6D Sikkim & Darjeeling Classic**).
      * Provide a 1-line route summary + nights distribution: *Bagdogra (IXB) → Gangtok (3N) → Darjeeling (2N) → Bagdogra*.
      * Present compact day-by-day summaries: strictly 1 short line per day (e.g., • **Day 1:** Bagdogra (IXB) → Gangtok (125 km, 4.5-5 hrs). Evening stroll on MG Marg.).
@@ -1239,15 +1245,30 @@ function extractTripContext(text: string, incomingContext?: ChatRequest['context
  * Main HTTP Handler compatible with Vercel Serverless and Vite dev middleware
  */
 export default async function aiChatHandler(req: any, res: any): Promise<void> {
+  const { pass, corsHeaders } = enforceSecurity(req, res, {
+    limit: 30,
+    windowMs: 60_000,
+    endpoint: 'ai-chat'
+  });
+
+  Object.entries(corsHeaders).forEach(([k, v]) => res.setHeader(k, v));
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
   if (req.method === 'OPTIONS') {
-    res.statusCode = 204;
-    Object.entries(CORS_HEADERS).forEach(([k, v]) => res.setHeader(k, v));
-    res.end();
+    if (!res.writableEnded) {
+      res.statusCode = 204;
+      res.end();
+    }
     return;
   }
 
-  Object.entries(CORS_HEADERS).forEach(([k, v]) => res.setHeader(k, v));
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  if (!pass) {
+    if (!res.writableEnded) {
+      res.statusCode = 429;
+      res.end(JSON.stringify({ ok: false, error: 'Too many requests. Please wait a few moments before trying again.' }));
+    }
+    return;
+  }
 
   if (req.method !== 'POST') {
     res.statusCode = 405;
@@ -1255,29 +1276,31 @@ export default async function aiChatHandler(req: any, res: any): Promise<void> {
     return;
   }
 
-  const clientIp = req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
-  if (!checkRateLimit(clientIp)) {
-    res.statusCode = 429;
-    res.end(JSON.stringify({ ok: false, error: 'Too many requests. Please wait a few moments before trying again.' }));
-    return;
-  }
-
   let body: ChatRequest;
   try {
     if (typeof req.body === 'object' && req.body !== null) {
+      if (JSON.stringify(req.body).length > 32_768) {
+        res.statusCode = 413;
+        res.end(JSON.stringify({ ok: false, error: 'Request payload exceeds 32 KB limit.' }));
+        return;
+      }
       body = req.body;
     } else {
       const rawText = await new Promise<string>((resolve, reject) => {
         let data = '';
-        req.on('data', (chunk: any) => (data += chunk));
+        req.on('data', (chunk: any) => {
+          data += chunk;
+          if (data.length > 32_768) reject(new Error('PAYLOAD_TOO_LARGE'));
+        });
         req.on('end', () => resolve(data));
         req.on('error', reject);
       });
       body = JSON.parse(rawText || '{}');
     }
   } catch (err: any) {
-    res.statusCode = 400;
-    res.end(JSON.stringify({ ok: false, error: 'Invalid JSON body: ' + err.message }));
+    const tooLarge = err?.message === 'PAYLOAD_TOO_LARGE';
+    res.statusCode = tooLarge ? 413 : 400;
+    res.end(JSON.stringify({ ok: false, error: tooLarge ? 'Request payload exceeds 32 KB limit.' : 'Invalid JSON body' }));
     return;
   }
 

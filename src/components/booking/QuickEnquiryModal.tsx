@@ -82,7 +82,12 @@ export const QuickEnquiryModal: React.FC = () => {
         setSelectedPackageSlug('');
       }
       if (detail.notes) setSpecialRequests(detail.notes);
-      setValidationError('');
+      if (adults < 1 || adults > 20 || children < 0 || children > 20 || adults + children > 25) {
+      setValidationError('Please keep party size within 1–20 adults and 25 total travellers (for larger groups, WhatsApp our desk directly).');
+      return;
+    }
+
+    setValidationError('');
       setSubmissionError('');
       setSubmitted(false);
       setIsOpen(true);
@@ -170,6 +175,11 @@ export const QuickEnquiryModal: React.FC = () => {
       !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(travellerEmail.trim())
     ) {
       setValidationError('Please enter a valid email address (e.g. name@domain.com).');
+      return;
+    }
+
+    if (adults < 1 || adults > 20 || children < 0 || children > 20 || adults + children > 25) {
+      setValidationError('Please keep party size within 1–20 adults and 25 total travellers (for larger groups, WhatsApp our desk directly).');
       return;
     }
 

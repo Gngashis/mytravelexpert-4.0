@@ -87,13 +87,12 @@ export function validateEnquirySubmission(input: unknown): EnquiryValidationResu
   const customerName = cleanText(payload.customerName, 100);
   if (customerName.length < 2) return invalid('Please provide your full name (minimum 2 characters).');
 
-  if (typeof payload.phone !== 'string') return invalid('Please provide a valid 10 to 15 digit phone number.');
-  const rawPhone = payload.phone.trim();
-  const phoneDigits = rawPhone.replace(/\D/g, '');
-  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-    return invalid('Please provide a valid 10 to 15 digit phone number.');
+  const enquiryType = payload.enquiryType === undefined || payload.enquiryType === ''
+    ? 'general'
+    : payload.enquiryType;
+  if (typeof enquiryType !== 'string' || !ENQUIRY_TYPES.includes(enquiryType as EnquiryType)) {
+    return invalid('Please select a valid enquiry type.');
   }
-  const phone = rawPhone.startsWith('+') ? `+${phoneDigits}` : phoneDigits;
 
   if (payload.email !== undefined && payload.email !== null && typeof payload.email !== 'string') {
     return invalid('Please provide a valid email address.');
@@ -103,12 +102,13 @@ export function validateEnquirySubmission(input: unknown): EnquiryValidationResu
     return invalid('Please provide a valid email address.');
   }
 
-  const enquiryType = payload.enquiryType === undefined || payload.enquiryType === ''
-    ? 'general'
-    : payload.enquiryType;
-  if (typeof enquiryType !== 'string' || !ENQUIRY_TYPES.includes(enquiryType as EnquiryType)) {
-    return invalid('Please select a valid enquiry type.');
+  const rawPhone = typeof payload.phone === 'string' ? payload.phone.trim() : '';
+  const phoneDigits = rawPhone.replace(/\D/g, '');
+  const allowOptionalPhone = enquiryType === 'general' && Boolean(email) && rawPhone === '';
+  if (!allowOptionalPhone && (phoneDigits.length < 10 || phoneDigits.length > 15)) {
+    return invalid('Please provide a valid 10 to 15 digit phone number.');
   }
+  const phone = allowOptionalPhone ? '' : rawPhone.startsWith('+') ? `+${phoneDigits}` : phoneDigits;
 
   const itemTitle = optionalText(payload, 'itemTitle', 150);
   const destination = optionalText(payload, 'destination', 100);

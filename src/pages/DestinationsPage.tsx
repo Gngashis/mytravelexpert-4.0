@@ -204,36 +204,20 @@ export const DestinationsIndexPage: React.FC = () => {
 
 export const DestinationDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const rawDecoded = decodeURIComponent(slug || '');
+  const rawDecoded = decodeURIComponent(slug || '').trim();
   const normalizedSlug = slugify(rawDecoded);
 
   const dest =
     DESTINATIONS.find((d) => d.slug.toLowerCase() === normalizedSlug) ||
-    DESTINATIONS.find((d) => d.slug.toLowerCase() === rawDecoded.toLowerCase()) ||
-    DESTINATIONS.find((d) => normalizedSlug.includes(d.name.split(' ')[0].toLowerCase()));
+    DESTINATIONS.find((d) => d.slug.toLowerCase() === rawDecoded.toLowerCase());
 
-  if (!dest) {
-    return <NotFoundPage />;
-  }
+  const isBhutan = Boolean(dest && (dest.country === 'Bhutan' || dest.state_region.includes('Bhutan')));
 
-  const shortName = dest.name.split(' - ')[0].split(' – ')[0];
-  const isNortheast = ['Assam', 'Meghalaya', 'Arunachal Pradesh'].includes(dest.state_region);
-  const isBhutan = dest.country === 'Bhutan' || dest.state_region.includes('Bhutan');
-
-  const directPackages = PACKAGES.filter(
-    (p) =>
-      (dest.package_slugs && dest.package_slugs.includes(p.slug)) ||
-      (dest.packages && dest.packages.includes(p.name)) ||
-      (dest.packages &&
-        dest.packages.some((raw) => {
-          const cleanRaw = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
-          const cleanPkg = p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-          return cleanPkg.includes(cleanRaw) || cleanRaw.includes(cleanPkg);
-        }))
-  );
-
-  // Accurate regional travel options ("How to Reach")
+  // Accurate regional travel options ("How to Reach") — hook unconditionally above early return
   const travelInfo = useMemo(() => {
+    if (!dest) {
+      return { air: '', train: '', road: '' };
+    }
     if (dest.state_region === 'Meghalaya') {
       return {
         air: 'Fly into Shillong Airport (Umroi, ~30 km) or Guwahati Airport (GAU, ~120 km / 3–3.5 hrs scenic highway drive to Shillong).',
@@ -268,6 +252,24 @@ export const DestinationDetailPage: React.FC = () => {
       road: `Smooth private hill transfers from Bagdogra / NJP along scenic valleys directly to ${dest.city} with experienced mountain drivers.`
     };
   }, [dest, isBhutan]);
+
+  if (!dest) {
+    return <NotFoundPage />;
+  }
+
+  const shortName = dest.name.split(' - ')[0].split(' – ')[0];
+  const isNortheast = ['Assam', 'Meghalaya', 'Arunachal Pradesh'].includes(dest.state_region);
+  const directPackages = PACKAGES.filter(
+    (p) =>
+      (dest.package_slugs && dest.package_slugs.includes(p.slug)) ||
+      (dest.packages && dest.packages.includes(p.name)) ||
+      (dest.packages &&
+        dest.packages.some((raw) => {
+          const cleanRaw = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const cleanPkg = p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          return cleanPkg.includes(cleanRaw) || cleanRaw.includes(cleanPkg);
+        }))
+  );
 
   const customIdeas = [
     {

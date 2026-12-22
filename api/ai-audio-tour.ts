@@ -13,7 +13,7 @@
  */
 
 import { GoogleGenAI } from '@google/genai';
-import { enforceSecurity } from './_lib/security.js';
+import { enforceSecurity, isGeminiCircuitOpen, tripGeminiCircuit } from './_lib/security.js';
 
 export interface AudioTourRequest {
   destination?: string;
@@ -210,8 +210,12 @@ Return ONLY a JSON object with this exact schema:
           model: 'gemini-4-hydrogen'
         };
       }
-    } catch (err) {
-      console.warn('Gemini 4 narrative generation fallback to preset:', err);
+    } catch (err: any) {
+      const msg = String(err?.message || err || '');
+      if (/\b401\b|\b403\b|API_KEY_INVALID|UNAUTHENTICATED|PERMISSION_DENIED/i.test(msg)) {
+        tripGeminiCircuit();
+      }
+      console.warn('Gemini 4 narrative generation fallback to preset:', msg.slice(0, 140));
     }
   }
 
@@ -249,7 +253,7 @@ async function generateSpeechAudio(
   persona: 'tenzing' | 'maya',
   apiKey?: string
 ): Promise<{ audioBase64: string | null; mimeType: string; model: string }> {
-  if (!apiKey) {
+  if (!apiKey || isGeminiCircuitOpen()) {
     return { audioBase64: null, mimeType: 'audio/mp3', model: 'client-speech-synthesis-fallback' };
   }
 
@@ -285,7 +289,11 @@ async function generateSpeechAudio(
       }
     }
   } catch (err: any) {
-    console.warn('Gemini 3.8 Flash TTS synthesis unavailable, using client audio fallback:', err?.message || err);
+    const msg = String(err?.message || err || '');
+    if (/\b401\b|\b403\b|API_KEY_INVALID|UNAUTHENTICATED|PERMISSION_DENIED/i.test(msg)) {
+      tripGeminiCircuit();
+    }
+    console.warn('Gemini 3.8 Flash TTS synthesis unavailable, using client audio fallback:', msg.slice(0, 140));
   }
 
   return {
@@ -301,13 +309,9 @@ async function generateSpeechAudio(
 export default async function handler(req: any, res?: any): Promise<Response | void> {
   const isWebStandard = typeof Request !== 'undefined' && req instanceof Request;
 
-  // Set standard headers
   if (!isWebStandard && res) {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    res.setHeader('Cache-Control', 'no-store, private');
   }
 
   const { pass, corsHeaders } = enforceSecurity(req, res, {
@@ -364,7 +368,15 @@ export default async function handler(req: any, res?: any): Promise<Response | v
 
   if (method !== 'POST') {
     const errObj = { ok: false, error: 'Method Not Allowed. Use POST or GET.' };
-    if (isWebStandard) return new Response(JSON.stringify(errObj), { status: 405 });
+    if (isWebStandard) {
+      return new Response(JSON.stringify(errObj), {
+        status: 405,
+        headers: { 'Content-Type': 'application/json', ...corsHeaders }
+      });
+    }
+    for (const [k, v] of Object.entries(corsHeaders)) {
+      res.setHeader(k, v);
+    }
     res.statusCode = 405;
     res.end(JSON.stringify(errObj));
     return;

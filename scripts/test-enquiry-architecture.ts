@@ -86,14 +86,20 @@ async function runTests() {
   setMockStorageFailure(true);
   let dbErrorCaught = false;
   try {
-    await saveEnquiryTransactional({
-      ...validLead,
-      phone: '+919999900001',
-      customerName: 'Fail Test User'
-    });
+    await saveEnquiryTransactional(
+      {
+        ...validLead,
+        phone: '+919999900001',
+        customerName: 'Fail Test User'
+      },
+      { isTest: true }
+    );
   } catch (err: any) {
     dbErrorCaught = true;
-    assert(err.message.includes('ECONNREFUSED'), 'Storage failure throws database connection error');
+    assert(
+      err.message.includes('unavailable') || err.message.includes('ECONNREFUSED'),
+      'Storage failure throws storage unavailable error'
+    );
   }
   assert(dbErrorCaught, 'Enquiry is not acknowledged when database is down (never returns false 200)');
   setMockStorageFailure(false);

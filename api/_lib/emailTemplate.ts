@@ -9,6 +9,8 @@
  * - Actionable links for immediate operations desk response
  */
 
+import { escapeHtml } from './security.js';
+
 export interface EmailTemplateData {
   referenceNumber: string;
   enquiryType: string;
@@ -28,16 +30,30 @@ export interface EmailTemplateData {
 }
 
 export function generateNotificationEmailHtml(data: EmailTemplateData): string {
-  const phoneDigits = data.phone.replace(/\D/g, '');
+  const phoneDigits = String(data.phone || '').replace(/\D/g, '');
   const waCustomerLink = phoneDigits ? `https://wa.me/${phoneDigits}` : null;
-  const replyMailLink = data.email ? `mailto:${data.email}?subject=MyTravelExpert%20Enquiry%20${data.referenceNumber}` : null;
+  const safeRef = escapeHtml(data.referenceNumber);
+  const safeType = escapeHtml(String(data.enquiryType || 'general').toUpperCase());
+  const safeName = escapeHtml(data.customerName);
+  const safePhone = escapeHtml(data.phone || 'Not provided');
+  const safeEmail = data.email ? escapeHtml(data.email) : '';
+  const safeItem = escapeHtml(data.itemTitle || data.destination || 'Eastern Himalayas Custom Circuit');
+  const safeDuration = escapeHtml(data.duration || 'Custom Duration');
+  const safeDate = escapeHtml(data.travelDate || 'Flexible / To be confirmed');
+  const safePickup = data.pickupHub ? escapeHtml(data.pickupHub) : '';
+  const safeHotelTier = data.hotelTier ? escapeHtml(data.hotelTier) : '';
+  const safeRequests = data.specialRequests ? escapeHtml(data.specialRequests) : '';
+  const safeReceived = escapeHtml(data.receivedAt);
+  const replyMailLink = data.email
+    ? `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(`MyTravelExpert Enquiry ${data.referenceNumber}`)}`
+    : null;
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Himalayan Lead: ${data.referenceNumber}</title>
+  <title>New Himalayan Lead: ${safeRef}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #F7F5F0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #14211D;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #F7F5F0; padding: 24px 12px;">
@@ -59,7 +75,7 @@ export function generateNotificationEmailHtml(data: EmailTemplateData): string {
                   </td>
                   <td align="right" valign="top">
                     <span style="background-color: #0D7A6F; color: #FFFFFF; font-family: 'JetBrains Mono', monospace, Courier; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 12px; display: inline-block;">
-                      ${data.referenceNumber}
+                      ${safeRef}
                     </span>
                   </td>
                 </tr>
@@ -72,10 +88,10 @@ export function generateNotificationEmailHtml(data: EmailTemplateData): string {
             <td style="padding: 24px 32px 16px;">
               <div style="background-color: #F3FAF7; border-left: 4px solid #0D7A6F; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px;">
                 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #0F2922;">
-                  ${data.itemTitle || data.destination || 'Eastern Himalayas Custom Circuit'}
+                  ${safeItem}
                 </p>
                 <p style="margin: 4px 0 0; font-size: 13px; color: #0D7A6F; font-family: 'JetBrains Mono', monospace, Courier;">
-                  Type: ${data.enquiryType.toUpperCase()} · ${data.duration || 'Custom Duration'}
+                  Type: ${safeType} · ${safeDuration}
                 </p>
               </div>
 
@@ -86,24 +102,24 @@ export function generateNotificationEmailHtml(data: EmailTemplateData): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 24px; font-size: 14px;">
                 <tr>
                   <td style="padding: 8px 0; color: #667085; width: 140px;">Customer Name:</td>
-                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${data.customerName}</td>
+                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${safeName}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; color: #667085;">Phone / WhatsApp:</td>
                   <td style="padding: 8px 0; font-weight: 600; color: #0D7A6F;">
-                    <a href="tel:${data.phone}" style="color: #0D7A6F; text-decoration: none;">${data.phone}</a>
+                    ${phoneDigits ? `<a href="tel:${escapeHtml(phoneDigits)}" style="color: #0D7A6F; text-decoration: none;">${safePhone}</a>` : safePhone}
                   </td>
                 </tr>
-                ${data.email ? `
+                ${safeEmail ? `
                 <tr>
                   <td style="padding: 8px 0; color: #667085;">Email Address:</td>
                   <td style="padding: 8px 0; color: #14211D;">
-                    <a href="mailto:${data.email}" style="color: #0D7A6F; text-decoration: none;">${data.email}</a>
+                    <a href="mailto:${encodeURIComponent(data.email || '')}" style="color: #0D7A6F; text-decoration: none;">${safeEmail}</a>
                   </td>
                 </tr>` : ''}
                 <tr>
                   <td style="padding: 8px 0; color: #667085;">Submission Time:</td>
-                  <td style="padding: 8px 0; font-family: 'JetBrains Mono', monospace, Courier; font-size: 12px; color: #667085;">${data.receivedAt}</td>
+                  <td style="padding: 8px 0; font-family: 'JetBrains Mono', monospace, Courier; font-size: 12px; color: #667085;">${safeReceived}</td>
                 </tr>
               </table>
 
@@ -114,31 +130,31 @@ export function generateNotificationEmailHtml(data: EmailTemplateData): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 20px; font-size: 14px;">
                 <tr>
                   <td style="padding: 8px 0; color: #667085; width: 140px;">Travel Date:</td>
-                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${data.travelDate || 'Flexible / To be confirmed'}</td>
+                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${safeDate}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; color: #667085;">Party Count:</td>
-                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${data.adults || 2} Adults${data.children ? `, ${data.children} Children` : ''}</td>
+                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${Number(data.adults) || 2} Adults${data.children ? `, ${Number(data.children)} Children` : ''}</td>
                 </tr>
-                ${data.pickupHub ? `
+                ${safePickup ? `
                 <tr>
                   <td style="padding: 8px 0; color: #667085;">Pickup Hub:</td>
-                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${data.pickupHub}</td>
+                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${safePickup}</td>
                 </tr>` : ''}
-                ${data.hotelTier ? `
+                ${safeHotelTier ? `
                 <tr>
                   <td style="padding: 8px 0; color: #667085;">Stay Tier:</td>
-                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${data.hotelTier}</td>
+                  <td style="padding: 8px 0; font-weight: 600; color: #14211D;">${safeHotelTier}</td>
                 </tr>` : ''}
               </table>
 
               <!-- Guest Notes -->
-              ${data.specialRequests ? `
+              ${safeRequests ? `
               <div style="background-color: #F8F7F4; border: 1px solid #E2DBD0; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
                 <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #667085; font-weight: 700; display: block; margin-bottom: 6px;">
                   Customer Notes & Special Requests:
                 </span>
-                <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #14211D; white-space: pre-wrap;">${data.specialRequests}</p>
+                <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #14211D; white-space: pre-wrap;">${safeRequests}</p>
               </div>` : ''}
 
               <!-- Immediate Action Buttons -->

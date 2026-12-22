@@ -74,18 +74,18 @@ export const LuggageFitCalculator: React.FC = () => {
   const [largeBags, setLargeBags] = useState<number>(2);
   const [terrain, setTerrain] = useState<'standard' | 'rugged' | 'bhutan'>('standard');
 
-  // Match optimal vehicle
+  // Match optimal vehicle (accounts for BOTH passenger count AND large suitcase volume)
   const recommendedVehicle = React.useMemo(() => {
-    if (passengers > 7) {
-      return FLEET_RECOMMENDATIONS[3]; // Tempo Traveller
+    if (passengers > 7 || largeBags > 5) {
+      return FLEET_RECOMMENDATIONS[3]; // Tempo Traveller / Coach (up to 14 pax, 12 large bags)
     }
-    if (terrain === 'rugged' || passengers >= 6) {
-      return FLEET_RECOMMENDATIONS[2]; // Bolero / Scorpio
+    if (terrain === 'rugged' || passengers >= 6 || largeBags === 5) {
+      return FLEET_RECOMMENDATIONS[2]; // High-clearance Mountain MUV (up to 7 pax, 5 large bags)
     }
     if (passengers >= 4 || largeBags >= 3 || terrain === 'bhutan') {
-      return FLEET_RECOMMENDATIONS[1]; // Innova Crysta
+      return FLEET_RECOMMENDATIONS[1]; // Innova Crysta (up to 6 pax, 4 large bags)
     }
-    return FLEET_RECOMMENDATIONS[0]; // Compact 4-seater
+    return FLEET_RECOMMENDATIONS[0]; // Compact 4-seater (up to 3 pax, 2 large bags)
   }, [passengers, largeBags, terrain]);
 
   return (
@@ -95,9 +95,9 @@ export const LuggageFitCalculator: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B88B4A] font-mono-tech text-xs uppercase tracking-wider mb-2 font-bold">
             <Car className="w-3.5 h-3.5" /> Fleet Capacity &amp; Luggage Fit Guide
           </div>
-          <h3 className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8]">
+          <h2 className="font-serif-display text-2xl sm:text-3xl text-[#F4F0E8]">
             Find the Right Vehicle for Your Mountain Circuit
-          </h3>
+          </h2>
           <p className="text-sm text-[#F4F0E8]/80 mt-1 max-w-xl">
             Mountain roads require balancing passenger comfort, bag weight, and steep gradient clearance. Select your group size below for an instant recommendation.
           </p>
@@ -108,10 +108,12 @@ export const LuggageFitCalculator: React.FC = () => {
         {/* Controls */}
         <div className="space-y-5 lg:col-span-1">
           <div>
-            <label className="block text-xs uppercase font-mono-tech text-[#B88B4A] tracking-wider mb-2">
+            <label htmlFor="luggage-calc-passengers" className="block text-xs uppercase font-mono-tech text-[#B88B4A] tracking-wider mb-2">
               Number of Passengers: <span className="text-[#F4F0E8] font-bold text-sm ml-1">{passengers} Adults/Kids</span>
             </label>
             <input
+              id="luggage-calc-passengers"
+              aria-label="Number of passengers"
               type="range"
               min={1}
               max={14}
@@ -128,10 +130,12 @@ export const LuggageFitCalculator: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs uppercase font-mono-tech text-[#B88B4A] tracking-wider mb-2">
-              Large Suitcases (Check-in 24"+): <span className="text-[#F4F0E8] font-bold text-sm ml-1">{largeBags} Bags</span>
+            <label htmlFor="luggage-calc-bags" className="block text-xs uppercase font-mono-tech text-[#B88B4A] tracking-wider mb-2">
+              Large Suitcases (Check-in 24&quot;+): <span className="text-[#F4F0E8] font-bold text-sm ml-1">{largeBags} Bags</span>
             </label>
             <input
+              id="luggage-calc-bags"
+              aria-label="Number of large suitcases"
               type="range"
               min={0}
               max={12}

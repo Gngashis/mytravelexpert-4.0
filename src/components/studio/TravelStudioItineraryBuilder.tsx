@@ -496,6 +496,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               <MapPin className="w-3.5 h-3.5 text-[#C85A32]" /> Primary Destination
             </label>
             <select
+              aria-label="Primary Destination"
               value={destinationChoice}
               onChange={(e) => chooseDestination(e.target.value)}
               className="w-full min-h-[46px] rounded-xl border border-[#162620]/20 bg-[#FAF8F3] px-3.5 text-base text-[#162620] focus:outline-none focus:ring-2 focus:ring-[#B88B4A]"
@@ -515,6 +516,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               <Users className="w-3.5 h-3.5 text-[#B88B4A]" /> Travellers
             </label>
             <input
+              aria-label="Number of Travellers"
               type="number"
               min={1}
               max={20}
@@ -529,6 +531,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               Trip Focus / Preferences
             </label>
             <input
+              aria-label="Trip Focus or Preferences"
               type="text"
               value={promptText}
               onChange={(e) => setPromptText(e.target.value)}
@@ -625,6 +628,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   Your working journey draft
                 </span>
                 <input
+                  aria-label="Custom Journey Draft Title"
                   type="text"
                   value={draftTitle || `${destinationChoice} Custom Journey`}
                   onChange={(e) => setDraftTitle(e.target.value)}
@@ -695,6 +699,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                       {String(day.dayNumber).padStart(2, '0')}
                     </button>
                     <input
+                      aria-label={`Day ${day.dayNumber} Title`}
                       type="text"
                       value={day.title}
                       onChange={(e) => updateDay(idx, { title: e.target.value })}
@@ -797,6 +802,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   <div>
                     <label className="font-bold text-xs sm:text-sm uppercase tracking-wider text-[#162620]/80 block mb-1">Destination &amp; Corridor</label>
                     <input
+                      aria-label={`Day ${day.dayNumber} Destination and Corridor`}
                       type="text"
                       value={day.destination}
                       onChange={(e) => updateDay(idx, { destination: e.target.value })}
@@ -806,6 +812,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                   <div>
                     <label className="font-bold text-xs sm:text-sm uppercase tracking-wider text-[#162620]/80 block mb-1">Partner Mountain Stay</label>
                     <input
+                      aria-label={`Day ${day.dayNumber} Partner Mountain Stay`}
                       type="text"
                       value={day.hotel}
                       onChange={(e) => updateDay(idx, { hotel: e.target.value })}
@@ -833,6 +840,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                       <div key={`act-${idx}-${actIdx}`} className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#C85A32] shrink-0" />
                         <input
+                          aria-label={`Day ${day.dayNumber} Activity ${actIdx + 1}`}
                           type="text"
                           value={act}
                           onChange={(e) => {
@@ -844,6 +852,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                         />
                         <button
                           type="button"
+                          aria-label={`Remove activity ${actIdx + 1} from Day ${day.dayNumber}`}
                           onClick={() => removeActivity(idx, actIdx)}
                           className="no-print w-8 h-8 rounded-md border border-[#162620]/10 hover:bg-red-50 hover:text-red-600 text-[#162620]/50 inline-flex items-center justify-center cursor-pointer"
                         >
@@ -860,6 +869,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
                     Operational Note &amp; Permits
                   </span>
                   <textarea
+                    aria-label={`Day ${day.dayNumber} Operational Notes and Permits`}
                     rows={2}
                     value={day.verifiedNotes}
                     onChange={(e) => updateDay(idx, { verifiedNotes: e.target.value })}

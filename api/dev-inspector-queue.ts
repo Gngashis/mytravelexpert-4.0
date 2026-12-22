@@ -6,9 +6,23 @@ const QUEUE_FILE = resolve(process.cwd(), '.selected-component.json');
 const HISTORY_FILE = resolve(process.cwd(), '.selected-component-history.json');
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  // Never expose local dev visual-inspector endpoint in production/Vercel deployments.
+  if (process.env.VERCEL === '1' || process.env.NODE_ENV === 'production') {
+    res.statusCode = 404;
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store, private');
+    res.end(JSON.stringify({ ok: false, error: 'Not Found' }));
+    return;
+  }
+
+  const origin = req.headers.origin || '';
+  const isLocalOrigin = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  if (isLocalOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Cache-Control', 'no-store, private');
 
   if (req.method === 'OPTIONS') {
     res.statusCode = 204;
@@ -18,10 +32,20 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   if (req.method === 'POST') {
     let body = '';
+    let oversized = false;
     req.on('data', (chunk) => {
       body += chunk;
+      if (body.length > 32_768) {
+        oversized = true;
+      }
     });
     req.on('end', () => {
+      if (oversized) {
+        res.statusCode = 413;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ ok: false, error: 'Payload too large' }));
+        return;
+      }
       try {
         const data = JSON.parse(body || '{}');
         const enriched = {

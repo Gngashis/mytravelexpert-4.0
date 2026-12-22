@@ -5,12 +5,13 @@ import { MonolithFooter } from './components/layout/MonolithFooter';
 import { Seo } from './components/seo/Seo';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { QuickEnquiryModal } from './components/booking/QuickEnquiryModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HorizonSeal } from './components/brand/HorizonSeal';
 import { CmsProvider, useCms } from './cms/CmsContext';
 
 import { HomePage } from './pages/HomePage';
+
+const LiveChatWidget = lazy(() => import('./components/LiveChatWidget').then((m) => ({ default: m.LiveChatWidget })));
 
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const CustomCmsPage = lazy(() => import('./pages/CustomCmsPage').then((m) => ({ default: m.CustomCmsPage })));
@@ -133,7 +134,9 @@ const AppShell: React.FC = () => {
       </main>
       <MonolithFooter />
       <QuickEnquiryModal />
-      <LiveChatWidget />
+      <Suspense fallback={null}>
+        <LiveChatWidget />
+      </Suspense>
       <VisualEditorLoader />
     </div>
   );

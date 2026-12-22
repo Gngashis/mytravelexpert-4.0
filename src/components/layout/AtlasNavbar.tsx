@@ -200,9 +200,17 @@ export const AtlasNavbar: React.FC = () => {
           <div
             className="relative"
             onMouseEnter={() => handleOpenDropdown('destinations')}
+            onFocus={() => handleOpenDropdown('destinations')}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenDropdown(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setOpenDropdown(null);
+            }}
           >
             <Link
               to="/destinations"
+              aria-haspopup="menu"
               aria-expanded={openDropdown === 'destinations'}
               className={linkClass(isActive('/destinations'))}
             >
@@ -243,9 +251,17 @@ export const AtlasNavbar: React.FC = () => {
           <div
             className="relative"
             onMouseEnter={() => handleOpenDropdown('packages')}
+            onFocus={() => handleOpenDropdown('packages')}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenDropdown(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setOpenDropdown(null);
+            }}
           >
             <Link
               to="/packages"
+              aria-haspopup="menu"
               aria-expanded={openDropdown === 'packages'}
               className={linkClass(isActive('/packages'))}
             >
@@ -286,15 +302,24 @@ export const AtlasNavbar: React.FC = () => {
           <div
             className="relative"
             onMouseEnter={() => handleOpenDropdown('more')}
+            onFocus={() => handleOpenDropdown('more')}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenDropdown(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setOpenDropdown(null);
+            }}
           >
-            <Link
-              to="/taxi"
+            <button
+              type="button"
+              aria-haspopup="menu"
               aria-expanded={openDropdown === 'more'}
-              className={linkClass(isActive('/hotels') || isActive('/taxi') || isActive('/planner') || isActive('/magazine'))}
+              onClick={() => setOpenDropdown((prev) => (prev === 'more' ? null : 'more'))}
+              className={`${linkClass(isActive('/hotels') || isActive('/taxi') || isActive('/planner') || isActive('/magazine'))} cursor-pointer`}
             >
               <span>Hotels &amp; Cabs</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-75" />
-            </Link>
+            </button>
             {openDropdown === 'more' && (
               <div
                 onMouseEnter={() => handleOpenDropdown('more')}

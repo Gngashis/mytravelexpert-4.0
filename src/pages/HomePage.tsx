@@ -25,6 +25,7 @@ import {
 import { getImageMeta } from '../seo/routeMeta';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { CinemaApertureHero } from '../components/home/CinemaApertureHero';
+import { ResponsiveImage } from '../components/common/ResponsiveImage';
 import { ConciergeInvitationBand } from '../components/home/ConciergeInvitationBand';
 import { submitEnquiry } from '../services/enquiryService';
 import { useCms } from '../cms/CmsContext';
@@ -216,13 +217,15 @@ export const HomePage: React.FC = () => {
                 >
                   <div>
                     <Link to={`/destinations/${dest.slug}`} className="block relative h-56 overflow-hidden bg-[#0E1318]">
-                      <img
+                      <ResponsiveImage
                         src={dest.image}
                         alt={`${dest.name} — ${imgMeta.imageAlt}`}
                         width={imgMeta.imageWidth}
                         height={imgMeta.imageHeight}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         loading="lazy"
                         decoding="async"
+                        pictureClassName="block w-full h-full"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/80 via-transparent to-black/20" />
@@ -348,13 +351,15 @@ export const HomePage: React.FC = () => {
                 >
                   <div>
                     <Link to={`/packages/${pkg.slug}`} className="block relative h-52 overflow-hidden bg-[#0E1318]">
-                      <img
+                      <ResponsiveImage
                         src={pkg.image}
                         alt={`${pkg.name} — ${imgMeta.imageAlt}`}
                         width={imgMeta.imageWidth}
                         height={imgMeta.imageHeight}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         loading="lazy"
                         decoding="async"
+                        pictureClassName="block w-full h-full"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-black/20" />
@@ -441,10 +446,12 @@ export const HomePage: React.FC = () => {
             <div className="rounded-2xl bg-white border border-[#162620]/12 overflow-hidden shadow-xs flex flex-col justify-between">
               <div>
                 <div className="relative h-56 bg-[#0E1318]">
-                  <img
+                  <ResponsiveImage
                     src="/images/himalayas/pelling.jpg"
                     alt="Partner mountain hotels in Sikkim and Darjeeling"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     loading="lazy"
+                    pictureClassName="block w-full h-full"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-transparent" />

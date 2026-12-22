@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "product": {
+    "name": "MyTravelExpert",
+    "url": "https://mytravelexpert.me/",
+    "category": "Eastern Himalayan & North East India Custom Travel Platform",
+    "regions": [
+      "Darjeeling",
+      "Sikkim (Gangtok, North Sikkim, Pelling, Ravangla, Zuluk)",
+      "Dooars",
+      "Bhutan (Phuentsholing, Thimphu, Punakha, Paro)",
+      "North East India (Assam, Meghalaya, Arunachal Pradesh)"
+    ],
+    "operations_desk": {
+      "location": "Bagdogra Bhujiapani, M.E.S. Colony, Darjeeling, West Bengal - 734014",
+      "phone": "+91 8001247778",
+      "email": "infomytravelexpert4306@gmail.com",
+      "hours": "Mon-Sat 8:00 AM - 8:00 PM IST"
+    }
+  },
+  "architecture": {
+    "frontend": "Custom React 19 + TypeScript + Vite 6 + Tailwind CSS v4",
+    "runtime_dependencies_count": 6,
+    "rendering": "Build-time static prerendering across 52 indexable routes (53 canonical routes)",
+    "structured_data": [
+      "TravelAgency",
+      "Organization",
+      "WebSite",
+      "BreadcrumbList",
+      "TouristTrip",
+      "FAQPage"
+    ],
+    "media_pipeline": "Responsive WebP <picture> delivery (-w768.webp / -w1280.webp) with JPEG fallback and lazy loading",
+    "hosting": "Vercel Edge Network (HTTPS/HSTS, Brotli compression, immutable hashed assets, strict API CORS & no-store caching)"
+  },
+  "interactive_capabilities": [
+    "Dual-mode Instant Booking Box (Tour Packages & Private Cabs) with international phone normalization and user-confirmed WhatsApp handoff",
+    "Aria AI Travel Concierge & Private Journey Studio split-pane backed by multi-provider serverless LLM fallback with PII redaction",
+    "Lazy-loaded Interactive 3D Three.js Himalayan Travel Globe",
+    "Interactive Trip Planner & Custom Itinerary Builder (/planner)",
+    "Mountain Fleet Catalog (17 vehicles) & Interactive Luggage-Fit Calculator (/taxi)",
+    "15 Regional Destination Guides, 16 Custom Tour Packages, and 6 Partner Hotel Profiles"
+  ],
+  "commercial_policies": {
+    "pricing_model": "Quote-based custom quotations via Bagdogra Operations Desk (zero fabricated online prices)",
+    "whatsapp_handoff": "User-confirmed only; never auto-sends messages"
+  }
+}
