@@ -10,6 +10,7 @@ import { HorizonSeal } from './components/brand/HorizonSeal';
 import { CmsProvider, useCms } from './cms/CmsContext';
 
 import { HomePage } from './pages/HomePage';
+import { PackagesIndexPage, PackageDetailPage } from './pages/PackagesPage';
 
 const LiveChatWidget = lazy(() => import('./components/LiveChatWidget').then((m) => ({ default: m.LiveChatWidget })));
 
@@ -32,8 +33,6 @@ export const IS_UNDER_DEVELOPMENT = false;
 // Route-level code splitting: secondary pages load on demand.
 const DestinationsIndexPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsIndexPage })));
 const DestinationDetailPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationDetailPage })));
-const PackagesIndexPage = lazy(() => import('./pages/PackagesPage').then((m) => ({ default: m.PackagesIndexPage })));
-const PackageDetailPage = lazy(() => import('./pages/PackagesPage').then((m) => ({ default: m.PackageDetailPage })));
 const HotelsPage = lazy(() => import('./pages/HotelsPage').then((m) => ({ default: m.HotelsPage })));
 const TaxiPage = lazy(() => import('./pages/TaxiPage').then((m) => ({ default: m.TaxiPage })));
 const PlannerPage = lazy(() => import('./pages/PlannerPage').then((m) => ({ default: m.PlannerPage })));

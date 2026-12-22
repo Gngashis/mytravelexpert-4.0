@@ -23,6 +23,7 @@ import { submitEnquiry } from '../services/enquiryService';
 import { getImageMeta } from '../seo/routeMeta';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { PackageHeroCinematic } from '../components/package/PackageHeroCinematic';
+import { ResponsiveImage } from '../components/common/ResponsiveImage';
 import { NotFoundPage } from './NotFoundPage';
 
 type SortValue = 'featured' | 'duration-asc' | 'duration-desc';
@@ -262,13 +263,15 @@ export const PackagesIndexPage: React.FC = () => {
                 >
                   <div>
                     <Link to={`/packages/${pkg.slug}`} className="block relative h-52 overflow-hidden bg-[#0E1318]">
-                      <img
+                      <ResponsiveImage
                         src={pkg.image}
                         alt={`${pkg.name} — ${imgMeta.imageAlt}`}
                         width={imgMeta.imageWidth}
                         height={imgMeta.imageHeight}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         loading="lazy"
                         decoding="async"
+                        pictureClassName="block w-full h-full"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-black/20" />

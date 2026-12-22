@@ -120,7 +120,11 @@ function render(pathname: string, meta: RouteMeta): string {
       ? []
       : [`<script id="schema-org-jsonld" type="application/ld+json">${JSON.stringify(buildJsonLd(meta, pathname))}</script>`])
   ].join('\n    ');
-  return stripped
+  const baseHtml =
+    pathname === '/'
+      ? stripped
+      : stripped.replace(/<link\s+rel="preload"[^>]*kanchenjunga_sunrise[^>]*>\s*/i, '');
+  return baseHtml
     .replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${tags}`)
     .replace('<div id="root"></div>', buildStaticBodyFallback(pathname, meta));
 }
