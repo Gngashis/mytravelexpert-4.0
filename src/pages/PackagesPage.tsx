@@ -183,6 +183,8 @@ export const PackagesIndexPage: React.FC = () => {
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-[#4E5A55] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="mte-packages-search"
+              name="q"
               type="search"
               aria-label="Search tour packages"
               value={queryInput}
@@ -214,6 +216,8 @@ export const PackagesIndexPage: React.FC = () => {
           </div>
 
           <select
+            id="mte-packages-sort"
+            name="sort"
             aria-label="Sort tour packages"
             value={sortBy}
             onChange={(e) => updateParams({ sort: e.target.value === 'featured' ? null : e.target.value })}
