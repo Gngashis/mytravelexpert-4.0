@@ -1,14 +1,16 @@
 /* TEAM */
-Lead Developer & Architect: Ashis Gurung
+Technical Architect & Site Maintainer: Ashis Gurung
 Business: MyTravelExpert (Eastern Himalayan Travel Operator & Bagdogra IXB Booking Desk)
 Site: https://mytravelexpert.me/
+Trust & Booking Terms: https://mytravelexpert.me/trust
 Engineering Dossier: https://mytravelexpert.me/engineering
-GitHub: https://github.com/Gngashis/mytravelexpert-4.0
+Source Repository: https://github.com/Gngashis/mytravelexpert-4.0
 Location: Bhujiapani, M.E.S. Colony, Bagdogra, Darjeeling, West Bengal 734014, India
 
 /* SITE */
-Last update: 2026-12-23
+Last update: 2026-12-26
 Language: English (en-IN)
 Standards: HTML5, CSS3, ES2022, WCAG 2.2 AA practices, Schema.org JSON-LD
 Components: React 19, TypeScript 5.7, Vite 6.4.6, Tailwind CSS 4, Three.js 0.187
+Workflow: Custom architecture built with AI-assisted development tooling under human review
 Hosting: Vercel Edge Network

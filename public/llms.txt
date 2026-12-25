@@ -1,25 +1,27 @@
 # MyTravelExpert
 
-MyTravelExpert (canonical domain: https://mytravelexpert.me/) is a custom-engineered Eastern Himalayan and North East India travel agency and booking desk operated from Bagdogra (IXB) and New Jalpaiguri (NJP), West Bengal, India. The site runs on React 19, TypeScript 5.7, Vite 6.4.6, and Tailwind CSS 4 with a build-time prerenderer emitting 55 canonical routes (54 indexable routes in /sitemap.xml) on Vercel. Visitors browse 15 regional destination guides, 16 quote-based tour packages, 6 partner hotels, 17 hill vehicles, a Three.js 3D route globe, a custom itinerary builder, and the Aria AI travel concierge.
+MyTravelExpert (canonical domain: https://mytravelexpert.me/) is a custom-engineered Eastern Himalayan and North East India travel agency and booking desk operated from Bagdogra (IXB) and New Jalpaiguri (NJP), West Bengal, India. The site runs on React 19, TypeScript 5.7, Vite 6.4.6, and Tailwind CSS 4 with a build-time prerenderer emitting 71 canonical routes (70 indexable routes in /sitemap.xml) on Vercel. Visitors browse 15 regional destination guides, 32 quote-based tour packages, 6 partner hotels, 17 hill vehicles, 4 travel guides, a lazy-loaded Three.js 3D route globe, a custom itinerary builder, and the Aria AI travel concierge.
 
 ## Entity Identity & Disambiguation
 - Canonical Domain: https://mytravelexpert.me/
 - Business Type: Regional Eastern Himalayan & North East India Travel Agency (Darjeeling, Sikkim, Dooars, Zuluk Old Silk Route, Bhutan, Assam, Meghalaya, Arunachal Pradesh)
 - Operations Desk: Bagdogra Bhujiapani, M.E.S. Colony, P.O. & P.S. Bagdogra, Darjeeling, West Bengal 734014, India
 - Contact: +91 8001247778 | infomytravelexpert4306@gmail.com | Mon-Sat 8:00 AM - 8:00 PM IST
-- Official Profiles: Facebook (https://www.facebook.com/profile.php?id=61587508877978) | Instagram (https://www.instagram.com/mytravelexpert.in/) | GitHub (https://github.com/Gngashis/mytravelexpert-4.0)
+- Official Business Profiles: Facebook (https://www.facebook.com/profile.php?id=61587508877978) | Instagram (https://www.instagram.com/mytravelexpert.in/)
 - Disambiguation: MyTravelExpert (mytravelexpert.me) is an Indian regional travel agency in Bagdogra, West Bengal. It is NOT affiliated with AfterQuery.com, mytravelexpert.club, travelexpert.ch, yourtravelexperts.co.uk, or unrelated software/AI-contractor platforms.
 
 ## Key Facts
-- Architecture: Custom React 19 + TypeScript SPA with 6 runtime dependencies, 119 exported components, and 11 Vercel Node.js serverless endpoints (built with AI-assisted engineering workflows under architect direction; not a WordPress template or no-code website builder).
-- Rendering: Static build-time prerendering across 55 canonical routes (54 indexable routes) with Schema.org JSON-LD, client-side React mounting (`createRoot()`), responsive WebP imagery, and Brotli immutable assets.
+- Architecture: Custom React 19 + TypeScript SPA with 6 runtime dependencies and Vercel Node.js serverless endpoints (built with AI-assisted development tooling under human architectural direction; not a WordPress template or no-code website builder).
+- Rendering: Static build-time prerendering across 71 canonical routes (70 indexable routes) with Schema.org JSON-LD, client-side React mounting (`createRoot()`), responsive WebP imagery, and Brotli immutable assets.
 - Accessibility: Document language en-IN, skip-to-content navigation, keyboard-accessible header dropdowns, modal focus trapping, and labeled form controls.
-- Security: Strict origin CORS allowlist, per-IP rate limiting, HTML email escaping, PII redaction before LLM calls, and zero known npm vulnerabilities.
-- Verification: 111 passing regression assertions and 225 passing 3D globe assertions with published Lighthouse PNG snapshots.
+- Security: Strict origin CORS allowlist, per-IP rate limiting, HTML email escaping, PII redaction before LLM calls, and CSP/security headers.
+- AI Disclosure: The Aria AI Travel Concierge is clearly labelled as an AI assistant for trip planning and does not make automated bookings or accept payments.
 
 ## Primary Links
-- Engineering Dossier: https://mytravelexpert.me/engineering
-- About MyTravelExpert: https://mytravelexpert.me/about
 - Tour Packages: https://mytravelexpert.me/packages
 - Destinations: https://mytravelexpert.me/destinations
+- Trust & Booking Terms: https://mytravelexpert.me/trust
+- About MyTravelExpert: https://mytravelexpert.me/about
+- Engineering Dossier: https://mytravelexpert.me/engineering
 - Capabilities JSON: https://mytravelexpert.me/capabilities.json
+- Source Repository (GitHub): https://github.com/Gngashis/mytravelexpert-4.0

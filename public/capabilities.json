@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "product": {
     "name": "MyTravelExpert",
     "canonical_domain": "mytravelexpert.me",
@@ -20,16 +20,15 @@
     },
     "official_profiles": {
       "facebook": "https://www.facebook.com/profile.php?id=61587508877978",
-      "instagram": "https://www.instagram.com/mytravelexpert.in/",
-      "github": "https://github.com/Gngashis/mytravelexpert-4.0"
+      "instagram": "https://www.instagram.com/mytravelexpert.in/"
     },
+    "source_repository": "https://github.com/Gngashis/mytravelexpert-4.0",
     "disambiguation": "MyTravelExpert (mytravelexpert.me) is a regional Indian travel agency operating from Bagdogra, West Bengal. It is unrelated to AfterQuery.com, mytravelexpert.club, travelexpert.ch, or yourtravelexperts.co.uk."
   },
   "architecture": {
-    "frontend": "Custom hand-authored React 19 + TypeScript 5.7 + Vite 6.4.6 + Tailwind CSS v4 (not a WordPress template or website builder)",
+    "frontend": "Custom React 19 + TypeScript 5.7 + Vite 6.4.6 + Tailwind CSS v4 (built with AI-assisted development tooling under human architectural direction; not a WordPress template or website builder)",
     "runtime_dependencies_count": 6,
-    "exported_components_count": 119,
-    "rendering": "Build-time static prerendering across 53 indexable routes (54 canonical routes)",
+    "rendering": "Build-time static prerendering across 70 indexable routes (71 canonical routes) with client-side React mounting via createRoot()",
     "structured_data": [
       "TravelAgency",
       "LocalBusiness",
@@ -48,15 +47,16 @@
   },
   "interactive_capabilities": [
     "Dual-mode Instant Booking Box (Tour Packages & Private Cabs) with international phone normalization and user-confirmed WhatsApp handoff",
-    "Aria AI Travel Concierge & Private Journey Studio split-pane backed by Groq LPU primary and OpenRouter secondary LLM fallback with PII redaction (Gemini tertiary currently gated by 401 circuit breaker)",
+    "Aria AI Travel Concierge & Private Journey Studio split-pane (deferred launcher, lazy-loaded on interaction) backed by Groq LPU primary and OpenRouter secondary LLM fallback with PII redaction",
     "Lazy-loaded Interactive 3D Three.js Himalayan Travel Globe",
     "Interactive Trip Planner & Custom Itinerary Builder (/planner)",
     "Mountain Fleet Catalog (17 vehicles) & Interactive Luggage-Fit Calculator (/taxi)",
-    "15 Regional Destination Guides, 16 Custom Tour Packages, and 6 Partner Hotel Profiles"
+    "15 Regional Destination Guides, 32 Quote-Based Tour Packages, 6 Partner Hotel Profiles, and 4 Travel Guides"
   ],
   "commercial_policies": {
     "pricing_model": "Quote-based custom quotations via Bagdogra Operations Desk (zero fabricated online prices)",
     "whatsapp_handoff": "User-confirmed only; never auto-sends messages",
+    "trust_and_terms": "https://mytravelexpert.me/trust",
     "engineering_dossier": "https://mytravelexpert.me/engineering"
   }
 }

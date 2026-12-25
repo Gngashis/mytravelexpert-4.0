@@ -1,33 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
-
-export interface CostLineItem {
-  id: number;
-  category: string;
-  scope: string;
-  hours: number;
-  rateInr: number;
-  amountInr: number;
-}
-
-export const ENGINEERING_COST_ITEMS: readonly CostLineItem[] = [
-  { id: 1, category: 'Architecture', scope: 'SPA routing, 54-route static prerenderer, Vercel serverless layout, type contracts', hours: 16, rateInr: 1250, amountInr: 20000 },
-  { id: 2, category: 'Design system', scope: 'Colour tokens, typography scale, Tailwind v4 theme, dark/light header states', hours: 14, rateInr: 1200, amountInr: 16800 },
-  { id: 3, category: 'Component engineering', scope: '119 React components, HeroBookingBox, Travel Studio, 3D globe, fleet calculator', hours: 36, rateInr: 1250, amountInr: 45000 },
-  { id: 4, category: 'Animation work', scope: 'Hero aperture reveals, modal transitions, route timeline states, reduced-motion CSS', hours: 10, rateInr: 1100, amountInr: 11000 },
-  { id: 5, category: 'Responsive passes', scope: 'Multi-viewport engineering across 320px to 1920px breakpoints and touch layouts', hours: 12, rateInr: 1100, amountInr: 13200 },
-  { id: 6, category: 'Accessibility', scope: 'Keyboard dropdowns, focus trapping, skip links, ARIA live alerts, form labels', hours: 12, rateInr: 1200, amountInr: 14400 },
-  { id: 7, category: 'Security', scope: 'CORS allowlist, rate limiting, PII masking, HTML email escaping, CSP, auth guards', hours: 14, rateInr: 1300, amountInr: 18200 },
-  { id: 8, category: 'Integration', scope: 'Multi-provider LLM orchestration (Groq/OpenRouter/Gemini), enquiry API, WhatsApp links', hours: 22, rateInr: 1300, amountInr: 28600 },
-  { id: 9, category: 'QA', scope: '111 regression assertions, 225 globe assertions, cross-browser verification', hours: 14, rateInr: 1100, amountInr: 15400 },
-  { id: 10, category: 'Performance optimisation', scope: 'Sharp responsive WebP pipeline, code splitting, lazy Aria/Three.js, Brotli caching', hours: 12, rateInr: 1200, amountInr: 14400 },
-  { id: 11, category: 'Content engineering', scope: 'Structured JSON schemas for 15 destinations, 16 packages, 6 hotels, 17 vehicles', hours: 12, rateInr: 1000, amountInr: 12000 },
-  { id: 12, category: 'Deployment', scope: 'Vercel edge rules, sitemap/robots automation, rollback discipline, CI verification', hours: 8, rateInr: 1125, amountInr: 9000 }
-];
-
-export const ENGINEERING_COST_TOTAL_INR = ENGINEERING_COST_ITEMS.reduce((sum, item) => sum + item.amountInr, 0);
-export const ENGINEERING_HOURS_TOTAL = ENGINEERING_COST_ITEMS.reduce((sum, item) => sum + item.hours, 0);
+import { SITE_DOMAIN } from '../config/site';
 
 const STACK_ROWS = [
   ['UI Runtime', 'React 19.0.0, React DOM 19.0.0', 'Declarative component tree with Suspense lazy boundaries'],
@@ -64,13 +38,14 @@ const TIMELINE_ROWS = [
   ['2026-10-31', 'Phase 4: 3D Globe & SEO', 'Three.js Himalayan globe, custom static prerenderer (scripts/prerender.ts), sitemap generator, and JSON-LD @graph'],
   ['2026-11-18', 'Phase 5: Aria AI & APIs', 'Serverless /api/ai-chat multi-provider orchestration, PII redaction, zero-price sanitiser, and enquiry schema'],
   ['2026-12-10', 'Phase 6: Regression Suites', 'Master regression (32), enquiry architecture (32), enquiry reliability (47), and 3D globe (225) test suites added'],
-  ['2026-12-23', 'Phase 7: Hardening & Dossier', 'API lockdown, Vite 6.4.6 upgrade, WebP rollout (-85.7% transfer), accessibility fixes, and /engineering dossier live']
+  ['2026-12-23', 'Phase 7: Hardening & Dossier', 'API lockdown, Vite 6.4.6 upgrade, WebP rollout, accessibility fixes, and /engineering dossier live'],
+  ['2026-12-26', 'Phase 8: Pre-Migration Readiness', 'Deferred Aria launcher, P0/P1/P2 audit fixes, 16 recovered NE/Bhutan quote-based packages (32 total), and legacy WP 301 redirect map']
 ] as const;
 
 const COMPETENCY_ROWS = [
   ['Frontend Architecture', 'React 19 hooks discipline, 20 lazy code-split boundaries, zero dangerouslySetInnerHTML, zero @ts-ignore'],
   ['TypeScript Engineering', '243 domain interfaces and type guards shared between client forms and serverless handlers'],
-  ['Build & SEO Engineering', 'Custom Node/Bun build-time prerenderer emitting 54 canonical routes with verified Schema.org @graph JSON-LD'],
+  ['Build & SEO Engineering', 'Custom Node/Bun build-time prerenderer emitting 71 canonical routes (70 indexable) with Schema.org @graph JSON-LD'],
   ['3D & Interactive UI', 'Three.js WebGL camera/marker orchestration isolated in a lazy vendor chunk'],
   ['Serverless & AI Systems', 'Multi-provider LLM failover (Groq, OpenRouter, Gemini), 401 circuit breaker, PII masking, rate limiting'],
   ['Quality & Operations', 'Automated verification suites (336 assertions), Vercel immutable rollbacks, deterministic local preview']
@@ -90,13 +65,13 @@ export const EngineeringPage: React.FC = () => {
             Engineering &amp; Architecture Specification
           </h1>
           <ul className="max-w-2xl space-y-1.5 border-l-2 border-[#E2B974] pl-4 text-sm text-[#FAF8F3]/90 font-mono-tech">
-            <li>Custom TypeScript and React architecture</li>
-            <li>45,400 lines across 119 components</li>
-            <li>182 engineering hours over a six-month build</li>
-            <li>₹2,18,000 equivalent replacement cost</li>
+            <li>React 19, TypeScript 5.7, Vite 6.4.6 &amp; Tailwind CSS 4</li>
+            <li>70 indexable sitemap routes with build-time HTML prerendering</li>
+            <li>15 destinations, 32 quote-based packages, 6 hotels &amp; 17 hill cabs</li>
+            <li>Serverless enquiry pipeline &amp; Aria AI travel concierge</li>
           </ul>
           <p className="text-sm sm:text-base text-[#FAF8F3]/85 max-w-3xl leading-relaxed">
-            Factual engineering inventory of MyTravelExpert.me. Every metric, file path, security control, and verification figure traces directly to the production codebase and deployed Vercel output.
+            Factual engineering inventory of {SITE_DOMAIN}. Every technology choice, file path, security control, and verification suite listed below reflects the production repository.
           </p>
         </div>
       </section>
@@ -146,7 +121,7 @@ export const EngineeringPage: React.FC = () => {
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Build-Time Prerenderer</td>
                   <td className="p-3.5 font-mono-tech text-xs">scripts/prerender.ts</td>
-                  <td className="p-3.5 text-[#4E5A55]">Emits 54 canonical HTML files plus hotel aliases and 404.html with route-specific title, canonical link, Open Graph tags, and JSON-LD.</td>
+                  <td className="p-3.5 text-[#4E5A55]">Emits 71 canonical HTML files (70 indexable) plus hotel aliases and 404.html with route-specific title, canonical link, Open Graph tags, semantic content, and JSON-LD prior to client-side React mounting via createRoot().</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Route Code Splitting</td>
@@ -172,7 +147,7 @@ export const EngineeringPage: React.FC = () => {
         <section id="component-inventory" className="space-y-4">
           <h2 className="font-serif-display text-3xl text-[#162620]">3. Component Inventory</h2>
           <p className="text-sm text-[#4E5A55]">
-            The frontend contains 119 exported React components across 45,400+ lines of TypeScript/TSX and 243 interface/type declarations.
+            Key exported React components and feature modules across the TypeScript/TSX frontend include:
           </p>
           <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white">
             <table className="w-full text-left text-sm border-collapse">
@@ -369,7 +344,7 @@ export const EngineeringPage: React.FC = () => {
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Structured Catalog</td>
                   <td className="p-3.5 font-mono-tech text-xs">src/data/*.json (2,354 lines)</td>
-                  <td className="p-3.5 text-[#4E5A55]">Typed datasets for 15 destinations, 16 packages, 6 partner hotels, 17 vehicles, and contact policies</td>
+                  <td className="p-3.5 text-[#4E5A55]">Typed datasets for 15 destinations, 32 quote-based packages, 6 partner hotels, 17 vehicles, and contact policies</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Aria AI Concierge</td>
@@ -417,7 +392,7 @@ export const EngineeringPage: React.FC = () => {
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Initial Main JS Bundle</td>
                   <td className="p-3.5 font-mono-tech text-xs">154.0 KB raw / 39.9 KB gzip</td>
-                  <td className="p-3.5 text-[#4E5A55]">Lazy-loaded LiveChatWidget (95.3 KB) and Three.js globe (526.3 KB) outside initial load</td>
+                  <td className="p-3.5 text-[#4E5A55]">Deferred LiveChatWidget launcher (2.8 KB) lazy-loading BusinessCommunicationWidget (95.5 KB) and Three.js globe (526.3 KB) outside initial load</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Cache Policy</td>
@@ -470,7 +445,7 @@ export const EngineeringPage: React.FC = () => {
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">XML Sitemap</td>
                   <td className="p-3.5 font-mono-tech text-xs">/sitemap.xml</td>
-                  <td className="p-3.5 text-[#4E5A55]">53 indexable canonical HTTPS URLs with &lt;lastmod&gt; dates generated from routeMeta.ts</td>
+                  <td className="p-3.5 text-[#4E5A55]">70 indexable canonical HTTPS URLs with &lt;lastmod&gt; dates generated from routeMeta.ts</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Crawler Directives</td>
@@ -480,7 +455,7 @@ export const EngineeringPage: React.FC = () => {
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Structured Data</td>
                   <td className="p-3.5 font-mono-tech text-xs">src/seo/routeMeta.ts</td>
-                  <td className="p-3.5 text-[#4E5A55]">Schema.org @graph with TravelAgency, WebSite (author, creator, dateCreated, programmingLanguage), TechArticle, Person, FAQPage, and BreadcrumbList</td>
+                  <td className="p-3.5 text-[#4E5A55]">Schema.org @graph with TravelAgency, LocalBusiness, Organization, WebSite, TouristDestination, TouristTrip, Hotel, Article, TechArticle (on /engineering), FAQPage, and BreadcrumbList</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Machine Summaries</td>
@@ -523,68 +498,15 @@ export const EngineeringPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 12. Cost Analysis */}
-        <section id="cost-analysis" className="space-y-4">
-          <h2 className="font-serif-display text-3xl text-[#162620]">12. Cost Analysis (Indian Market Independent Build Rates)</h2>
-          <p className="text-sm text-[#4E5A55]">
-            Line-item replacement cost estimate based on Indian independent full-stack engineering rates (INR). Excludes GST, ongoing cloud/AI API usage, and original photography shoots.
-          </p>
-          <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white">
-            <p className="px-3.5 py-2.5 text-xs font-mono-tech text-[#162620] bg-[#FAF8F3] border-b border-[#162620]/12">
-              Estimated replacement cost (one-time custom build equivalent at Indian independent market rates), distinct from historical expenditure. Hosting and AI API usage are separate and excluded.
-            </p>
-            <table className="w-full text-left text-sm border-collapse">
-              <thead>
-                <tr className="bg-[#162620] text-[#FAF8F3] text-xs uppercase font-mono-tech">
-                  <th className="p-3.5">#</th>
-                  <th className="p-3.5">Workstream</th>
-                  <th className="p-3.5">Scope</th>
-                  <th className="p-3.5 text-right">Hours</th>
-                  <th className="p-3.5 text-right">Rate (INR/hr)</th>
-                  <th className="p-3.5 text-right">Amount (INR)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ENGINEERING_COST_ITEMS.map((item) => (
-                  <tr key={item.id} className="border-t border-[#162620]/10">
-                    <td className="p-3.5 font-mono-tech text-xs text-[#4E5A55]">{item.id}</td>
-                    <td className="p-3.5 font-semibold text-[#162620]">{item.category}</td>
-                    <td className="p-3.5 text-[#4E5A55]">{item.scope}</td>
-                    <td className="p-3.5 font-mono-tech text-xs text-right">{item.hours}</td>
-                    <td className="p-3.5 font-mono-tech text-xs text-right">₹{item.rateInr.toLocaleString('en-IN')}</td>
-                    <td className="p-3.5 font-mono-tech text-xs font-semibold text-right">₹{item.amountInr.toLocaleString('en-IN')}</td>
-                  </tr>
-                ))}
-                <tr className="border-t-2 border-[#162620] bg-[#F4F0E8] font-bold">
-                  <td className="p-3.5" colSpan={3}>Total Estimated Independent Build Cost (12 Line Items)</td>
-                  <td className="p-3.5 font-mono-tech text-xs text-right">{ENGINEERING_HOURS_TOTAL} hrs</td>
-                  <td className="p-3.5 font-mono-tech text-xs text-right">—</td>
-                  <td className="p-3.5 font-mono-tech text-sm text-right text-[#162620]">
-                    ₹{ENGINEERING_COST_TOTAL_INR.toLocaleString('en-IN')}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div className="space-y-1.5 text-sm text-[#4E5A55]">
-            <p>
-              The commercial floor for an equivalent custom-engineered build in the Indian market is ₹1,00,000 before accounting for interactive AI planning, 3D terrain rendering, and security hardening.
-            </p>
-            <p>
-              These 182 engineering hours execute across a six-month calendar including revision cycles, content passes, and QA rounds.
-            </p>
-          </div>
-        </section>
-
-        {/* 13. Developer Profile */}
+        {/* 12. Engineering Workflow & Source Attribution */}
         <section id="developer-profile" className="space-y-4">
-          <h2 className="font-serif-display text-3xl text-[#162620]">13. Developer Profile</h2>
+          <h2 className="font-serif-display text-3xl text-[#162620]">12. Engineering Workflow &amp; Attribution</h2>
           <div className="rounded-2xl border border-[#162620]/12 bg-white p-6 space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#162620]/10 pb-3">
               <div>
                 <h3 className="font-serif-display text-2xl text-[#162620]">Ashis Gurung</h3>
                 <p className="font-mono-tech text-xs uppercase tracking-wider text-[#4E5A55]">
-                  Lead Developer &amp; Technical Architect · MyTravelExpert 4.0
+                  Technical Architect &amp; Site Maintainer · MyTravelExpert 4.0
                 </p>
               </div>
               <a
@@ -593,16 +515,16 @@ export const EngineeringPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="font-mono-tech text-xs text-[#C85A32] hover:underline"
               >
-                github.com/Gngashis/mytravelexpert-4.0
+                Source Repository (GitHub)
               </a>
             </div>
 
             <div className="rounded-xl bg-[#FAF8F3] border border-[#162620]/12 p-4 text-sm text-[#162620] space-y-1.5">
               <p className="font-semibold">
-                Authorship Statement: This application consists of hand-authored TypeScript, React, CSS, and Node.js code—not an AI-generated site, not a no-code website builder, and not vibe-coded output.
+                Engineering Workflow: This platform is a custom React, TypeScript, and Node.js web application built using AI-assisted development tooling under human architectural direction, code review, and automated verification.
               </p>
               <p className="text-[#4E5A55]">
-                AI coding tooling assisted with boilerplate scaffolding, repetitive refactoring passes, and automated test-case generation under direct developer review and architectural control.
+                Customer-facing trip enquiries are handled directly by the Bagdogra operations desk. The Aria AI Travel Concierge is clearly labelled as an AI assistant and does not make automated bookings or accept payments.
               </p>
             </div>
 
@@ -630,8 +552,9 @@ export const EngineeringPage: React.FC = () => {
         <div className="pt-4 border-t border-[#162620]/12 flex flex-wrap gap-5 text-sm font-medium">
           <Link to="/" className="text-[#162620] hover:text-[#C85A32] underline">Home</Link>
           <Link to="/destinations" className="text-[#162620] hover:text-[#C85A32] underline">15 Destinations</Link>
-          <Link to="/packages" className="text-[#162620] hover:text-[#C85A32] underline">16 Tour Packages</Link>
+          <Link to="/packages" className="text-[#162620] hover:text-[#C85A32] underline">32 Tour Packages</Link>
           <Link to="/planner" className="text-[#162620] hover:text-[#C85A32] underline">Trip Planner</Link>
+          <Link to="/trust" className="text-[#162620] hover:text-[#C85A32] underline">Trust &amp; Terms</Link>
           <Link to="/about" className="text-[#162620] hover:text-[#C85A32] underline">About Us</Link>
         </div>
       </div>
