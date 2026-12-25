@@ -70,9 +70,9 @@ export const TrustPage: React.FC = () => {
               <dd className="font-semibold text-[#162620] mt-1">{COMPANY_INFO.brand_name}</dd>
             </div>
             <div>
-              <dt className="font-mono-tech text-xs uppercase text-[#4E5A55]">GSTIN / Company Registration Number</dt>
-              <dd className="font-mono-tech text-xs text-[#4E5A55] mt-1">
-                [Placeholder: GSTIN / Business Registration Number to be added upon formal filing]
+              <dt className="font-mono-tech text-xs uppercase text-[#4E5A55]">Registration &amp; Tax Invoices</dt>
+              <dd className="text-sm text-[#4E5A55] mt-1">
+                Business registration and billing details are provided in writing with every confirmed itinerary quotation and invoice.
               </dd>
             </div>
             <div className="sm:col-span-2">

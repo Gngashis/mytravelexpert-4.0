@@ -76,6 +76,15 @@ const AppRoutes: React.FC = () => {
           path="/destinations/zuluk-silk-route-advanture-amp-himalayan-views"
           element={<Navigate to="/destinations/zuluk-silk-route-adventure-himalayan-views" replace />}
         />
+        <Route path="/destinations/darjeeling" element={<Navigate to="/destinations/darjeeling-queen-of-the-himalayas" replace />} />
+        <Route path="/destinations/sikkim" element={<Navigate to="/destinations/gangtok-nathula-lachung-lachen-pelling-zuluk" replace />} />
+        <Route path="/destinations/bhutan" element={<Navigate to="/destinations/thimphu-paro-punakha" replace />} />
+        <Route path="/destinations/zuluk" element={<Navigate to="/destinations/zuluk-silk-route-adventure-himalayan-views" replace />} />
+        <Route path="/destinations/dooars" element={<Navigate to="/destinations/dooars-the-gateway-to-wildlife" replace />} />
+        <Route path="/destinations/pelling" element={<Navigate to="/destinations/pelling-kanchenjunga-viewpoint" replace />} />
+        <Route path="/destinations/lachung" element={<Navigate to="/destinations/lachung-valley-of-flowers" replace />} />
+        <Route path="/destinations/kalimpong" element={<Navigate to="/destinations/kalimpong-orchid-paradise" replace />} />
+        <Route path="/destinations/kurseong" element={<Navigate to="/destinations/darjeeling-kurseong" replace />} />
         <Route path="/destinations" element={<DestinationsIndexPage />} />
         <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
         <Route

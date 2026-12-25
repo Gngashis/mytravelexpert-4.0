@@ -455,17 +455,14 @@ export const AboutPage: React.FC = () => {
 
         {/* Lead Developer & Technical Architect */}
         <section className="rounded-3xl bg-white border border-[#162620]/12 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-6">
-          <div className="shrink-0 flex flex-col items-center gap-1.5">
+          <div className="shrink-0">
             <div
               role="img"
-              aria-label="Ashis Gurung initials avatar — placeholder for photo swap"
+              aria-label="Ashis Gurung initials monogram"
               className="w-16 h-16 rounded-full bg-[#162620] text-[#E2B974] border border-[#B88B4A]/50 flex items-center justify-center font-serif-display text-2xl font-medium"
             >
               AG
             </div>
-            <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#4E5A55]">
-              Photo Placeholder
-            </span>
           </div>
           <div className="space-y-3">
             <div>

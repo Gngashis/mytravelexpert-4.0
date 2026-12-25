@@ -29,6 +29,51 @@
       "permanent": true
     },
     {
+      "source": "/destinations/darjeeling",
+      "destination": "/destinations/darjeeling-queen-of-the-himalayas",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/sikkim",
+      "destination": "/destinations/gangtok-nathula-lachung-lachen-pelling-zuluk",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/bhutan",
+      "destination": "/destinations/thimphu-paro-punakha",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/zuluk",
+      "destination": "/destinations/zuluk-silk-route-adventure-himalayan-views",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/dooars",
+      "destination": "/destinations/dooars-the-gateway-to-wildlife",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/pelling",
+      "destination": "/destinations/pelling-kanchenjunga-viewpoint",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lachung",
+      "destination": "/destinations/lachung-valley-of-flowers",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/kalimpong",
+      "destination": "/destinations/kalimpong-orchid-paradise",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/kurseong",
+      "destination": "/destinations/darjeeling-kurseong",
+      "permanent": true
+    },
+    {
       "source": "/packages/darjeeling-sikkim-via-peeling",
       "destination": "/packages/darjeeling-sikkim-via-pelling",
       "permanent": true
