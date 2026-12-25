@@ -144,6 +144,14 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
       <p><a href="/destinations">15 Destinations</a> · <a href="/packages">${PACKAGES.length} Tour Packages</a> · <a href="/hotels">6 Partner Hotels</a> · <a href="/taxi">17 Hill Vehicles</a> · <a href="/magazine">Travel Guides</a></p>
     </section>`;
   }
+  if (pathname === '/about') {
+    extraLinks += `<section>
+      <h2>Domain Disambiguation &amp; Authorship</h2>
+      <p>mytravelexpert.co.in was previously a WordPress site; the current platform replaced it in December 2026. This business is unrelated to mytravelexpert.club, travelexpert.ch, yourtravelexperts.co.uk, or any subscription or investment product trading under a similar name.</p>
+      <h3>Ashis Gurung — Lead Engineer &amp; Systems Architect</h3>
+      <p>This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer's own. It is not a template, not a no-code build and not generated output.</p>
+    </section>`;
+  }
   if (pathname === '/taxi') {
     extraLinks += `<section><h2>Mountain Fleet &amp; Luggage-Fit Calculator</h2><p>17 hill vehicles across 4 mountain tiers (Hatchback, Sedan, SUV, Luxury SUV/Tempo) with interactive passenger and suitcase capacity calculator for Bagdogra (IXB), NJP, Darjeeling, Sikkim, and Bhutan transfers.</p></section>`;
   }
