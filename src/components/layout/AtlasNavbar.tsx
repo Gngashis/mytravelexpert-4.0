@@ -283,7 +283,7 @@ export const AtlasNavbar: React.FC = () => {
                       onClick={() => setOpenDropdown(null)}
                       className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#C85A32] hover:bg-[#C85A32]/10"
                     >
-                      View All 16 Tour Packages →
+                      View All 32 Tour Packages →
                     </Link>
                   </div>
                 </div>
@@ -412,7 +412,7 @@ export const AtlasNavbar: React.FC = () => {
               { label: 'Home', to: '/' },
               { label: 'Destinations (15 Places)', to: '/destinations' },
               { label: 'Meghalaya Travel Guide', to: '/destinations/meghalaya-shillong-cherrapunji' },
-              { label: 'Tour Packages (16 Itineraries)', to: '/packages' },
+              { label: 'Tour Packages (32 Itineraries)', to: '/packages' },
               { label: 'Partner Hotels (6 Stays)', to: '/hotels' },
               { label: 'Mountain Taxis & Airport Transfers', to: '/taxi' },
               { label: 'Trip Planner', to: '/planner' },

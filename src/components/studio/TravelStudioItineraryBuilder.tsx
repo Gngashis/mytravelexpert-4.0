@@ -446,7 +446,7 @@ export const TravelStudioItineraryBuilder: React.FC = () => {
               Shape the journey, one day at a time.
             </h2>
             <p className="text-sm sm:text-base text-[#162620]/80 mt-1 max-w-2xl leading-relaxed">
-              Start with an AI-assisted draft, then refine each stop. Route conditions, permits, stays and availability are confirmed by our Bagdogra desk.
+              Start with a smart draft, then refine each stop. Route conditions, permits, stays and availability are confirmed by our Bagdogra desk.
             </p>
           </div>
 

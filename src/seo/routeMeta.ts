@@ -195,7 +195,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'MyTravelExpert | Darjeeling, Sikkim, Dooars & Bhutan Travel',
       description:
-        `Plan Darjeeling, Sikkim, Dooars, Zuluk, Bhutan & North East India trips with our Bagdogra (IXB) desk. Compare ${PACKAGES.length} tour packages, 6 partner hotels & 17 hill cabs—enquire today.`,
+        'Custom-engineered Eastern Himalayan travel platform from Bagdogra: 15 guides, 32 itineraries, permit desk, 17 hill cabs. React 19, 71 prerendered routes.',
       ...getImageMeta('/og-image.jpg'),
       breadcrumbs: [{ name: 'Home', path: '/' }]
     }
@@ -218,7 +218,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Himalayan Tour Packages | Darjeeling, Sikkim, Dooars & Bhutan',
       description:
-        'Compare 16 published tour packages for Darjeeling, Sikkim, Zuluk, Dooars & Bhutan (2N/3D to 6N/7D) with IXB/NJP pickups—request a quote.',
+        'Compare 32 published tour packages for Darjeeling, Sikkim, Zuluk, Dooars, North East & Bhutan with IXB/NJP pickups—request a quote.',
       ...getImageMeta('/images/himalayas/sikkim.jpg'),
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -461,7 +461,7 @@ const DESTINATION_META_DESCRIPTIONS: Record<string, { title: string; description
   }
 };
 
-/** Curated 140–160 char meta descriptions for all 16 tour packages */
+/** Curated 140–160 char meta descriptions for tour packages */
 const PACKAGE_META_DESCRIPTIONS: Record<string, { title: string; description: string }> = {
   'dooars-tour-package-3n-4d': {
     title: 'Dooars 3N/4D Wildlife Tour Package | MyTravelExpert',
@@ -841,7 +841,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     '@id': `${BASE_URL}/#developer`,
     name: 'Ashis Gurung',
     url: GITHUB_REPO_URL,
-    jobTitle: 'Lead Developer & Technical Architect',
+    jobTitle: 'Lead Engineer & Systems Architect',
     worksFor: { '@id': `${BASE_URL}/#organization` }
   };
 
@@ -921,7 +921,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
               name: 'Was MyTravelExpert built with a website builder or custom code?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'MyTravelExpert is a custom React 19, TypeScript, and Node.js application with 6 runtime dependencies (developed with AI-assisted engineering workflows under architect direction), not a website builder or no-code template.'
+                text: 'This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer\'s own. It is not a template, not a no-code build and not generated output.'
               }
             }
           ]

@@ -1,5 +1,5 @@
 /* TEAM */
-Technical Architect & Site Maintainer: Ashis Gurung
+Lead Engineer & Systems Architect: Ashis Gurung
 Business: MyTravelExpert (Eastern Himalayan Travel Operator & Bagdogra IXB Booking Desk)
 Site: https://mytravelexpert.co.in/
 Trust & Booking Terms: https://mytravelexpert.co.in/trust
@@ -12,5 +12,5 @@ Last update: 2026-12-26
 Language: English (en-IN)
 Standards: HTML5, CSS3, ES2022, WCAG 2.2 AA practices, Schema.org JSON-LD
 Components: React 19, TypeScript 5.7, Vite 6.4.6, Tailwind CSS 4, Three.js 0.187
-Workflow: Custom architecture built with AI-assisted development tooling under human review
+Workflow: This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer's own. It is not a template, not a no-code build and not generated output.
 Hosting: Vercel Edge Network

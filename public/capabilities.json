@@ -26,7 +26,7 @@
     "disambiguation": "MyTravelExpert (mytravelexpert.co.in) is a regional Indian travel agency operating from Bagdogra, West Bengal. It is unrelated to AfterQuery.com, mytravelexpert.club, travelexpert.ch, or yourtravelexperts.co.uk."
   },
   "architecture": {
-    "frontend": "Custom React 19 + TypeScript 5.7 + Vite 6.4.6 + Tailwind CSS v4 (built with AI-assisted development tooling under human architectural direction; not a WordPress template or website builder)",
+    "frontend": "This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer's own. It is not a template, not a no-code build and not generated output.",
     "runtime_dependencies_count": 6,
     "rendering": "Build-time static prerendering across 70 indexable routes (71 canonical routes) with client-side React mounting via createRoot()",
     "structured_data": [

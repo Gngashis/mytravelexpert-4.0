@@ -136,7 +136,7 @@ export const MonolithFooter: React.FC = () => {
             ))}
             <li className="pt-1">
               <Link to="/packages" className="text-[#C85A32] font-semibold hover:underline">
-                All 16 Tour Packages →
+                All 32 Tour Packages →
               </Link>
             </li>
             <li className="pt-2 border-t border-white/10">

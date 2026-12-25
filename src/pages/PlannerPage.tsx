@@ -328,7 +328,7 @@ export const PlannerPage: React.FC = () => {
               Never Lose a Mountain Pass, Monastery, or Suite You Love.
             </h2>
             <p className="text-base sm:text-lg text-[#162620]/85 leading-relaxed">
-              Bookmark any of our 15 destinations, 16 tour packages, 6 hotels, or 17 fleet vehicles while browsing.
+              Bookmark any of our 15 destinations, 32 tour packages, 6 hotels, or 17 fleet vehicles while browsing.
               Export your entire saved shortlist to our Bagdogra travel desk in a single WhatsApp message.
             </p>
 

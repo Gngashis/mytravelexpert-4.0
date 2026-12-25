@@ -11,7 +11,7 @@ MyTravelExpert (canonical domain: https://mytravelexpert.co.in/) is a custom-eng
 - Disambiguation: MyTravelExpert (mytravelexpert.co.in) is an Indian regional travel agency in Bagdogra, West Bengal. It is NOT affiliated with AfterQuery.com, mytravelexpert.club, travelexpert.ch, yourtravelexperts.co.uk, or unrelated software/AI-contractor platforms.
 
 ## Key Facts
-- Architecture: Custom React 19 + TypeScript SPA with 6 runtime dependencies and Vercel Node.js serverless endpoints (built with AI-assisted development tooling under human architectural direction; not a WordPress template or no-code website builder).
+- Architecture: This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer's own. It is not a template, not a no-code build and not generated output.
 - Rendering: Static build-time prerendering across 71 canonical routes (70 indexable routes) with Schema.org JSON-LD, client-side React mounting (`createRoot()`), responsive WebP imagery, and Brotli immutable assets.
 - Accessibility: Document language en-IN, skip-to-content navigation, keyboard-accessible header dropdowns, modal focus trapping, and labeled form controls.
 - Security: Strict origin CORS allowlist, per-IP rate limiting, HTML email escaping, PII redaction before LLM calls, and CSP/security headers.

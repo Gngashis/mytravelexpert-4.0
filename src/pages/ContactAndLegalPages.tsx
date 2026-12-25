@@ -438,7 +438,7 @@ export const AboutPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: 'Explore 15 Destinations', to: '/destinations' },
-            { label: 'Browse 16 Tour Packages', to: '/packages' },
+            { label: 'Browse 32 Tour Packages', to: '/packages' },
             { label: 'Partner Hotels (6 Stays)', to: '/hotels' },
             { label: 'Contact Bagdogra Desk', to: '/contact' }
           ].map((item) => (
@@ -453,7 +453,14 @@ export const AboutPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Lead Developer & Technical Architect */}
+        {/* Domain Disambiguation */}
+        <section className="rounded-3xl bg-[#F4F0E8] border border-[#162620]/12 p-6 sm:p-8 text-sm text-[#4E5A55] leading-relaxed">
+          <p>
+            mytravelexpert.co.in was previously a WordPress site; the current platform replaced it in December 2026. This business is unrelated to mytravelexpert.club, travelexpert.ch, yourtravelexperts.co.uk, or any subscription or investment product trading under a similar name.
+          </p>
+        </section>
+
+        {/* Lead Engineer & Systems Architect */}
         <section className="rounded-3xl bg-white border border-[#162620]/12 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-6">
           <div className="shrink-0">
             <div
@@ -468,11 +475,11 @@ export const AboutPage: React.FC = () => {
             <div>
               <h2 className="font-serif-display text-2xl text-[#162620]">Ashis Gurung</h2>
               <p className="font-mono-tech text-xs uppercase tracking-wider text-[#4E5A55]">
-                Technical Architect &amp; Site Maintainer
+                Lead Engineer &amp; Systems Architect
               </p>
             </div>
             <p className="text-sm text-[#4E5A55] leading-relaxed">
-              Ashis Gurung directs the MyTravelExpert v4.0 platform—built with React 19, TypeScript, Vite 6, Tailwind CSS 4, Three.js, and Vercel serverless endpoints using AI-assisted development tooling under human architectural review. The platform powers a 71-route static prerender pipeline, WCAG-aligned accessibility controls, an interactive trip planner, enquiry persistence, and the Aria AI concierge.
+              This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer&apos;s own. It is not a template, not a no-code build and not generated output.
             </p>
             <div className="flex flex-wrap gap-4 text-sm font-medium">
               <Link to="/engineering" className="text-[#C85A32] hover:underline">

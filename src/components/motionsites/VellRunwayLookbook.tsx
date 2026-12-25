@@ -326,7 +326,7 @@ export const VellRunwayLookbook: React.FC<VellRunwayLookbookProps> = ({ mode = '
             to={mode === 'hotels' ? '/hotels' : '/packages'}
             className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#141312] text-[#F7F5F0] text-xs font-mono-tech uppercase tracking-[0.15em] font-semibold hover:bg-[#C87D4B] hover:text-[#0B1118] transition-colors flex items-center gap-1.5"
           >
-            <span>{mode === 'hotels' ? 'All 6 Partner Hotels' : 'All 16 Packages'}</span>
+            <span>{mode === 'hotels' ? 'All 6 Partner Hotels' : 'All 32 Packages'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
