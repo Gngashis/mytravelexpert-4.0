@@ -25,41 +25,10 @@ export interface RouteMeta {
   breadcrumbs: BreadcrumbEntry[];
 }
 
+import { SITE_URL, SITE_DOMAIN, GITHUB_REPO_URL } from '../config/site';
+
 export const BRAND = 'MyTravelExpert';
-
-/**
- * Configurable canonical production site URL.
- * Uses VITE_SITE_URL or SITE_URL environment variable when set; defaults to the configured canonical domain.
- * Never outputs localhost or 127.0.0.1 preview URLs.
- */
-const configuredSiteUrl =
-  (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_SITE_URL) ||
-  (typeof globalThis !== 'undefined' && (globalThis as any).process?.env?.SITE_URL) ||
-  'https://mytravelexpert.me';
-
-function getPublicBaseUrl(value: unknown): string {
-  try {
-    const url = new URL(String(value));
-    const host = url.hostname.toLowerCase();
-    const isPrivateHost =
-      host === 'localhost' ||
-      host.endsWith('.localhost') ||
-      host.endsWith('.local') ||
-      host === '::1' ||
-      /^127\./.test(host) ||
-      /^10\./.test(host) ||
-      /^192\.168\./.test(host) ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(host);
-    if (url.protocol !== 'https:' || isPrivateHost || !host.includes('.') || url.username || url.password) {
-      return 'https://mytravelexpert.me';
-    }
-    return url.origin;
-  } catch {
-    return 'https://mytravelexpert.me';
-  }
-}
-
-export const BASE_URL = getPublicBaseUrl(configuredSiteUrl);
+export const BASE_URL = SITE_URL;
 export const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
 
 /** Verified pixel dimensions of local public image assets */
@@ -801,8 +770,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
 
   const sameAsLinks = [
     COMPANY_INFO.social?.facebook,
-    COMPANY_INFO.social?.instagram,
-    'https://github.com/Gngashis/mytravelexpert-4.0'
+    COMPANY_INFO.social?.instagram
   ].filter((u): u is string => Boolean(u));
 
   const agencyNode = {
@@ -810,12 +778,12 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     '@id': `${BASE_URL}/#organization`,
     name: COMPANY_INFO.brand_name,
     legalName: 'MyTravelExpert',
-    alternateName: ['mytravelexpert', 'MyTravelExpert.me'],
+    alternateName: ['mytravelexpert', SITE_DOMAIN],
     url: `${BASE_URL}/`,
     identifier: {
       '@type': 'PropertyValue',
       propertyID: 'canonical-domain',
-      value: 'mytravelexpert.me'
+      value: SITE_DOMAIN
     },
     logo: {
       '@type': 'ImageObject',
@@ -872,18 +840,17 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     '@type': 'Person',
     '@id': `${BASE_URL}/#developer`,
     name: 'Ashis Gurung',
-    url: 'https://github.com/Gngashis/mytravelexpert-4.0',
+    url: GITHUB_REPO_URL,
     jobTitle: 'Lead Developer & Technical Architect',
     worksFor: { '@id': `${BASE_URL}/#organization` }
   };
 
-  // Homepage -> Organization/TravelAgency + WebSite + Person + SearchAction
+  // Homepage -> Organization/TravelAgency + WebSite + SearchAction
   if (clean === '/') {
     return {
       '@context': 'https://schema.org',
       '@graph': [
         agencyNode,
-        developerPersonNode,
         {
           '@type': 'WebSite',
           '@id': `${BASE_URL}/#website`,
@@ -891,10 +858,6 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
           name: COMPANY_INFO.brand_name,
           description: meta.description,
           inLanguage: 'en-IN',
-          author: { '@id': `${BASE_URL}/#developer` },
-          creator: { '@id': `${BASE_URL}/#developer` },
-          dateCreated: '2026-06-28',
-          programmingLanguage: ['TypeScript', 'TSX', 'CSS', 'Node.js'],
           publisher: { '@id': `${BASE_URL}/#organization` },
           potentialAction: {
             '@type': 'SearchAction',
@@ -942,7 +905,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
               name: 'How is MyTravelExpert.me rendered for search engines and AI crawlers?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A custom build-time prerenderer (scripts/prerender.ts) emits 54 canonical HTML files with route-specific metadata, canonical links, and Schema.org JSON-LD before hydration.'
+                text: 'A custom build-time prerenderer (scripts/prerender.ts) emits 55 canonical HTML files with route-specific metadata, semantic content, canonical links, and Schema.org JSON-LD prior to client-side React mounting via createRoot().'
               }
             },
             {
@@ -958,7 +921,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
               name: 'Was MyTravelExpert built with a website builder or custom code?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'MyTravelExpert is a custom hand-authored React 19, TypeScript, and Node.js application with 6 runtime dependencies, not a website builder or no-code template.'
+                text: 'MyTravelExpert is a custom React 19, TypeScript, and Node.js application with 6 runtime dependencies (developed with AI-assisted engineering workflows under architect direction), not a website builder or no-code template.'
               }
             }
           ]

@@ -18,6 +18,7 @@ import {
   COMPANY_INFO,
   DESTINATIONS,
   HOTELS,
+  MAGAZINE_ARTICLES,
   PACKAGES,
   TAXIS,
   buildWhatsAppUrl
@@ -840,6 +841,57 @@ export const HomePage: React.FC = () => {
                 </div>
               );
             })}
+          </div>
+
+          {/* Travel Guides Strip (Internal SEO Linking to Existing /magazine Dispatches) */}
+          <div className="space-y-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+                  Field Guides
+                </p>
+                <h3 className="font-serif-display text-2xl sm:text-3xl font-light text-[#162620]">
+                  Practical Himalayan Travel Guides
+                </h3>
+              </div>
+              <Link
+                to="/magazine"
+                className="text-sm font-semibold text-[#C85A32] hover:underline inline-flex items-center gap-1"
+              >
+                <span>All Guides</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {MAGAZINE_ARTICLES.slice(0, 4).map((art) => (
+                <Link
+                  key={art.slug}
+                  to={`/magazine/${art.slug}`}
+                  className="group rounded-2xl bg-white border border-[#162620]/12 hover:border-[#B88B4A] overflow-hidden flex flex-col transition-colors"
+                >
+                  <div className="relative h-32 bg-[#0E1318] overflow-hidden">
+                    <ResponsiveImage
+                      src={art.image}
+                      alt={art.title}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      loading="lazy"
+                      decoding="async"
+                      pictureClassName="block w-full h-full"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                    <h4 className="font-serif-display text-lg text-[#162620] leading-snug line-clamp-2 group-hover:text-[#C85A32] transition-colors">
+                      {art.title}
+                    </h4>
+                    <span className="text-xs font-medium text-[#4E5A55] inline-flex items-center gap-1">
+                      <span>Read Guide</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#C85A32]" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Helpful Planning Links */}
