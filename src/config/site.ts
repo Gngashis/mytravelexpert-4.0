@@ -6,7 +6,7 @@
  * `VITE_SITE_URL` / `SITE_URL` or update `DEFAULT_SITE_ORIGIN` below once approved.
  */
 
-export const DEFAULT_SITE_ORIGIN = 'https://mytravelexpert.me';
+export const DEFAULT_SITE_ORIGIN = 'https://mytravelexpert.co.in';
 
 const configuredSiteUrl =
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_SITE_URL) ||

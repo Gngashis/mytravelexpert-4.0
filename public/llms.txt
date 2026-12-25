@@ -1,14 +1,14 @@
 # MyTravelExpert
 
-MyTravelExpert (canonical domain: https://mytravelexpert.me/) is a custom-engineered Eastern Himalayan and North East India travel agency and booking desk operated from Bagdogra (IXB) and New Jalpaiguri (NJP), West Bengal, India. The site runs on React 19, TypeScript 5.7, Vite 6.4.6, and Tailwind CSS 4 with a build-time prerenderer emitting 71 canonical routes (70 indexable routes in /sitemap.xml) on Vercel. Visitors browse 15 regional destination guides, 32 quote-based tour packages, 6 partner hotels, 17 hill vehicles, 4 travel guides, a lazy-loaded Three.js 3D route globe, a custom itinerary builder, and the Aria AI travel concierge.
+MyTravelExpert (canonical domain: https://mytravelexpert.co.in/) is a custom-engineered Eastern Himalayan and North East India travel agency and booking desk operated from Bagdogra (IXB) and New Jalpaiguri (NJP), West Bengal, India. The site runs on React 19, TypeScript 5.7, Vite 6.4.6, and Tailwind CSS 4 with a build-time prerenderer emitting 71 canonical routes (70 indexable routes in /sitemap.xml) on Vercel. Visitors browse 15 regional destination guides, 32 quote-based tour packages, 6 partner hotels, 17 hill vehicles, 4 travel guides, a lazy-loaded Three.js 3D route globe, a custom itinerary builder, and the Aria AI travel concierge.
 
 ## Entity Identity & Disambiguation
-- Canonical Domain: https://mytravelexpert.me/
+- Canonical Domain: https://mytravelexpert.co.in/
 - Business Type: Regional Eastern Himalayan & North East India Travel Agency (Darjeeling, Sikkim, Dooars, Zuluk Old Silk Route, Bhutan, Assam, Meghalaya, Arunachal Pradesh)
 - Operations Desk: Bagdogra Bhujiapani, M.E.S. Colony, P.O. & P.S. Bagdogra, Darjeeling, West Bengal 734014, India
 - Contact: +91 8001247778 | infomytravelexpert4306@gmail.com | Mon-Sat 8:00 AM - 8:00 PM IST
 - Official Business Profiles: Facebook (https://www.facebook.com/profile.php?id=61587508877978) | Instagram (https://www.instagram.com/mytravelexpert.in/)
-- Disambiguation: MyTravelExpert (mytravelexpert.me) is an Indian regional travel agency in Bagdogra, West Bengal. It is NOT affiliated with AfterQuery.com, mytravelexpert.club, travelexpert.ch, yourtravelexperts.co.uk, or unrelated software/AI-contractor platforms.
+- Disambiguation: MyTravelExpert (mytravelexpert.co.in) is an Indian regional travel agency in Bagdogra, West Bengal. It is NOT affiliated with AfterQuery.com, mytravelexpert.club, travelexpert.ch, yourtravelexperts.co.uk, or unrelated software/AI-contractor platforms.
 
 ## Key Facts
 - Architecture: Custom React 19 + TypeScript SPA with 6 runtime dependencies and Vercel Node.js serverless endpoints (built with AI-assisted development tooling under human architectural direction; not a WordPress template or no-code website builder).
@@ -18,10 +18,10 @@ MyTravelExpert (canonical domain: https://mytravelexpert.me/) is a custom-engine
 - AI Disclosure: The Aria AI Travel Concierge is clearly labelled as an AI assistant for trip planning and does not make automated bookings or accept payments.
 
 ## Primary Links
-- Tour Packages: https://mytravelexpert.me/packages
-- Destinations: https://mytravelexpert.me/destinations
-- Trust & Booking Terms: https://mytravelexpert.me/trust
-- About MyTravelExpert: https://mytravelexpert.me/about
-- Engineering Dossier: https://mytravelexpert.me/engineering
-- Capabilities JSON: https://mytravelexpert.me/capabilities.json
+- Tour Packages: https://mytravelexpert.co.in/packages
+- Destinations: https://mytravelexpert.co.in/destinations
+- Trust & Booking Terms: https://mytravelexpert.co.in/trust
+- About MyTravelExpert: https://mytravelexpert.co.in/about
+- Engineering Dossier: https://mytravelexpert.co.in/engineering
+- Capabilities JSON: https://mytravelexpert.co.in/capabilities.json
 - Source Repository (GitHub): https://github.com/Gngashis/mytravelexpert-4.0

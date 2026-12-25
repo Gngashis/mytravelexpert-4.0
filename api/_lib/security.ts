@@ -39,7 +39,7 @@ export function getDefaultOrigin(): string {
   } catch {
     // Fallback below
   }
-  return 'https://mytravelexpert.me';
+  return 'https://mytravelexpert.co.in';
 }
 
 export const ALLOWED_ORIGINS: (string | RegExp)[] = [

@@ -7,10 +7,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.mytravelexpert.me"
+          "value": "www.mytravelexpert.co.in"
         }
       ],
-      "destination": "https://mytravelexpert.me/:path*",
+      "destination": "https://mytravelexpert.co.in/:path*",
       "permanent": true
     },
     {

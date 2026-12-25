@@ -30,4 +30,4 @@ User-agent: Bingbot
 Allow: /
 Disallow: /admin
 
-Sitemap: https://mytravelexpert.me/sitemap.xml
+Sitemap: https://mytravelexpert.co.in/sitemap.xml

@@ -74,10 +74,10 @@ const ALLOWED_ORIGINS = new Set([
 function getCorsHeaders(origin?: string): Record<string, string> {
   const defaultOrigin = (() => {
     try {
-      const u = new URL(process.env.SITE_URL || 'https://mytravelexpert.me');
-      return u.protocol === 'https:' ? u.origin : 'https://mytravelexpert.me';
+      const u = new URL(process.env.SITE_URL || 'https://mytravelexpert.co.in');
+      return u.protocol === 'https:' ? u.origin : 'https://mytravelexpert.co.in';
     } catch {
-      return 'https://mytravelexpert.me';
+      return 'https://mytravelexpert.co.in';
     }
   })();
   const extra = (process.env.ALLOWED_CORS_ORIGINS || '')

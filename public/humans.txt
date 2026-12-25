@@ -1,9 +1,9 @@
 /* TEAM */
 Technical Architect & Site Maintainer: Ashis Gurung
 Business: MyTravelExpert (Eastern Himalayan Travel Operator & Bagdogra IXB Booking Desk)
-Site: https://mytravelexpert.me/
-Trust & Booking Terms: https://mytravelexpert.me/trust
-Engineering Dossier: https://mytravelexpert.me/engineering
+Site: https://mytravelexpert.co.in/
+Trust & Booking Terms: https://mytravelexpert.co.in/trust
+Engineering Dossier: https://mytravelexpert.co.in/engineering
 Source Repository: https://github.com/Gngashis/mytravelexpert-4.0
 Location: Bhujiapani, M.E.S. Colony, Bagdogra, Darjeeling, West Bengal 734014, India
 
