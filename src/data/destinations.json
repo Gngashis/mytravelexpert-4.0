@@ -68,7 +68,7 @@
     "country": "Bhutan",
     "state_region": "Thimphu District",
     "city": "Thimphu",
-    "package_count": 3,
+    "package_count": 5,
     "best_time": "MAR-MAY, SEP-NOV",
     "starting_price_inr": 15000,
     "attractions": [
@@ -77,17 +77,23 @@
       "Tashichho Dzong",
       "Buddha Dordenma",
       "Dochula Pass (108 chortens)",
-      "Folk Heritage Museum"
+      "Folk Heritage Museum",
+      "Phobjikha (Gangtey) Glacial Valley",
+      "Chele La Pass & Haa Valley"
     ],
     "packages": [
       "Bhutan (Phuentsholing -Thimphu-Paro) 5N/6D",
       "BHUTAN (PARO-THIMPHU) 4N-5D",
-      "BHUTAN 3N-4D OCT"
+      "BHUTAN 3N-4D OCT",
+      "Bhutan Tiger's Nest & Haa Pass Circuit – 4N/5D",
+      "Bhutan Dzongs, Punakha & Phobjikha Circuit – 7N/8D"
     ],
     "package_slugs": [
       "bhutan-phuentsholing-thimphu-paro-5n-6d",
       "paro-tigers-nest-trekking-tour",
-      "thimphu-cultural-spiritual-tour"
+      "thimphu-cultural-spiritual-tour",
+      "bhutan-haa-pass-tigers-nest-5d-4n",
+      "bhutan-phobjikha-grand-circuit-8d-7n"
     ]
   },
   {
@@ -231,7 +237,7 @@
       "Kanchenjunga viewpoints"
     ],
     "packages": [
-      "Sikkim & Darjeeling (via Pelling Skywalk) \u2013 5N/6D"
+      "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D"
     ],
     "package_slugs": [
       "sikkim-darj-via-pelling-5n-6d",
@@ -254,7 +260,7 @@
       "Nature walks"
     ],
     "packages": [
-      "Darjeeling & Kalimpong Heritage \u2013 4N/5D"
+      "Darjeeling & Kalimpong Heritage – 4N/5D"
     ],
     "package_slugs": [
       "kalimpong-darjeeling-mirik"
@@ -279,10 +285,10 @@
       "Rabdentse Ruins"
     ],
     "packages": [
-      "Darjeeling, Pelling & Zuluk Grand Circuit \u2013 5N/6D",
-      "Sikkim Panoramas (Gangtok, Lachung & Pelling) \u2013 5N/6D",
-      "Sikkim & Darjeeling (via Pelling Skywalk) \u2013 5N/6D",
-      "Darjeeling & Sikkim Ridge Explorer (via Pelling) \u2013 5N/6D"
+      "Darjeeling, Pelling & Zuluk Grand Circuit – 5N/6D",
+      "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D",
+      "Sikkim & Darjeeling (via Pelling Skywalk) – 5N/6D",
+      "Darjeeling & Sikkim Ridge Explorer (via Pelling) – 5N/6D"
     ],
     "package_slugs": [
       "Darjeeling-pelling-zuluk",
@@ -309,8 +315,8 @@
       "Lachung Village"
     ],
     "packages": [
-      "Sikkim Alpine Odyssey (Gangtok, Lachung & Lachen) \u2013 6N/7D",
-      "Sikkim Panoramas (Gangtok, Lachung & Pelling) \u2013 5N/6D"
+      "Sikkim Alpine Odyssey (Gangtok, Lachung & Lachen) – 6N/7D",
+      "Sikkim Panoramas (Gangtok, Lachung & Pelling) – 5N/6D"
     ],
     "package_slugs": [
       "gangtok-lachung-lachen",
@@ -323,7 +329,7 @@
     "country": "India",
     "state_region": "Assam",
     "city": "Guwahati",
-    "package_count": 0,
+    "package_count": 5,
     "best_time": "October to April",
     "starting_price_inr": null,
     "altitude": null,
@@ -332,10 +338,27 @@
       "Kamakhya Temple",
       "Umananda Island (Peacock Island)",
       "Assam State Museum",
-      "Brahmaputra River cruise"
+      "Brahmaputra River cruise",
+      "Majuli River Island & Satras",
+      "Sivasagar Ahom Dynasty Heritage",
+      "Manas National Park",
+      "Pobitora Wildlife Sanctuary",
+      "Haflong Hill Station"
     ],
-    "packages": [],
-    "package_slugs": []
+    "packages": [
+      "Guwahati Weekend Tour – 2N/3D",
+      "Kaziranga Wildlife Safari – 3N/4D",
+      "Assam Cultural Explorer – 4N/5D",
+      "Assam Tea & Wildlife Tour – 5N/6D",
+      "Complete Assam Tour – 6N/7D"
+    ],
+    "package_slugs": [
+      "assam-guwahati-weekend-3d-2n",
+      "assam-kaziranga-wildlife-safari-4d-3n",
+      "assam-cultural-explorer-5d-4n",
+      "assam-tea-wildlife-tour-6d-5n",
+      "assam-complete-circuit-7d-6n"
+    ]
   },
   {
     "name": "Meghalaya - The Abode of Clouds",
@@ -343,7 +366,7 @@
     "country": "India",
     "state_region": "Meghalaya",
     "city": "Shillong",
-    "package_count": 0,
+    "package_count": 5,
     "best_time": "October to June",
     "starting_price_inr": null,
     "altitude": null,
@@ -353,10 +376,27 @@
       "Umiam Lake",
       "Elephant Falls",
       "Shillong Peak",
-      "Mawlynnong Village"
+      "Mawlynnong Village",
+      "Dawki & Umngot River",
+      "Shnongpdeng Riverside",
+      "Laitlum Canyons",
+      "Seven Sisters Falls",
+      "Don Bosco Museum & Ward's Lake"
     ],
-    "packages": [],
-    "package_slugs": []
+    "packages": [
+      "Cherrapunji Weekend Escape – 2N/3D",
+      "Dawki Crystal River Adventure – 4N/5D",
+      "Living Root Bridges Trek – 3N/4D",
+      "Complete Meghalaya Explorer – 6N/7D",
+      "Assam & Meghalaya Combo Tour – 7N/8D"
+    ],
+    "package_slugs": [
+      "meghalaya-cherrapunji-weekend-3d-2n",
+      "meghalaya-dawki-crystal-river-5d-4n",
+      "meghalaya-living-root-bridges-trek-4d-3n",
+      "meghalaya-complete-explorer-7d-6n",
+      "assam-meghalaya-combo-8d-7n"
+    ]
   },
   {
     "name": "Arunachal Pradesh - Land of the Rising Sun",
@@ -364,7 +404,7 @@
     "country": "India",
     "state_region": "Arunachal Pradesh",
     "city": "Itanagar",
-    "package_count": 0,
+    "package_count": 4,
     "best_time": "October to April",
     "starting_price_inr": null,
     "altitude": null,
@@ -373,9 +413,23 @@
       "Sela Pass",
       "Namdapha National Park",
       "Ziro Valley",
-      "Bomdila"
+      "Bomdila",
+      "Dirang Valley",
+      "Nuranang Waterfall",
+      "Anini (Dibang Valley)",
+      "Namsai & Eastern Circuit"
     ],
-    "packages": [],
-    "package_slugs": []
+    "packages": [
+      "Tawang Quick Getaway – 3N/4D",
+      "Ziro Valley Tribal Retreat – 4N/5D",
+      "Arunachal Explorer (Bomdila, Dirang & Tawang) – 7N/8D",
+      "Anini & Eastern Circuit – 6N/7D"
+    ],
+    "package_slugs": [
+      "arunachal-tawang-quick-getaway-4d-3n",
+      "arunachal-ziro-valley-retreat-5d-4n",
+      "arunachal-explorer-tawang-dirang-8d-7n",
+      "arunachal-anini-eastern-circuit-7d-6n"
+    ]
   }
 ]

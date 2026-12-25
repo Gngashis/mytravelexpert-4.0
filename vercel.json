@@ -82,6 +82,141 @@
       "source": "/hotels/divine-peeling-veg-viewpoint",
       "destination": "/hotels/divine-pelling-veg-viewpoint",
       "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy-2",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/cab-services",
+      "destination": "/taxi",
+      "permanent": true
+    },
+    {
+      "source": "/darjeeling",
+      "destination": "/destinations/darjeeling-queen-of-the-himalayas",
+      "permanent": true
+    },
+    {
+      "source": "/darjeeling-destination",
+      "destination": "/destinations/darjeeling-queen-of-the-himalayas",
+      "permanent": true
+    },
+    {
+      "source": "/darjeeling-tour-packages",
+      "destination": "/packages/darjeeling-4n-5d",
+      "permanent": true
+    },
+    {
+      "source": "/sikkim",
+      "destination": "/destinations/gangtok-nathula-lachung-lachen-pelling-zuluk",
+      "permanent": true
+    },
+    {
+      "source": "/sikkim-destination",
+      "destination": "/destinations/gangtok-nathula-lachung-lachen-pelling-zuluk",
+      "permanent": true
+    },
+    {
+      "source": "/sikkim-tour-packages",
+      "destination": "/packages/gangtok-lachung-lachen",
+      "permanent": true
+    },
+    {
+      "source": "/bhutan",
+      "destination": "/destinations/thimphu-paro-punakha",
+      "permanent": true
+    },
+    {
+      "source": "/bhutan-destination",
+      "destination": "/destinations/thimphu-paro-punakha",
+      "permanent": true
+    },
+    {
+      "source": "/bhutan-tour-packages",
+      "destination": "/packages/bhutan-phuentsholing-thimphu-paro-5n-6d",
+      "permanent": true
+    },
+    {
+      "source": "/assam-2",
+      "destination": "/destinations/assam-guwahati-kaziranga",
+      "permanent": true
+    },
+    {
+      "source": "/assam-tour-packages",
+      "destination": "/packages/assam-complete-circuit-7d-6n",
+      "permanent": true
+    },
+    {
+      "source": "/meghalaya",
+      "destination": "/destinations/meghalaya-shillong-cherrapunji",
+      "permanent": true
+    },
+    {
+      "source": "/meghalaya-destination-page",
+      "destination": "/packages/meghalaya-complete-explorer-7d-6n",
+      "permanent": true
+    },
+    {
+      "source": "/meghalaya-tour-packages",
+      "destination": "/packages/meghalaya-complete-explorer-7d-6n",
+      "permanent": true
+    },
+    {
+      "source": "/arunachal-pradesh",
+      "destination": "/destinations/arunachal-pradesh-tawang-ziro",
+      "permanent": true
+    },
+    {
+      "source": "/arunachal-tour-packages",
+      "destination": "/packages/arunachal-explorer-tawang-dirang-8d-7n",
+      "permanent": true
+    },
+    {
+      "source": "/hello-world",
+      "destination": "/magazine",
+      "permanent": true
+    },
+    {
+      "source": "/category/blog",
+      "destination": "/magazine",
+      "permanent": true
+    },
+    {
+      "source": "/author/sdelectro9",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap-posts-page-1.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap-posts-post-1.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap-taxonomies-category-1.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
     }
   ],
   "rewrites": [

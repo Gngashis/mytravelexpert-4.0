@@ -604,13 +604,16 @@ export const PrivacyPage: React.FC = () => {
             We do not sell your personal information. Where needed to arrange a trip you have asked about, details may be shared with service providers such as partner hotels, drivers and the permit offices involved in your itinerary.
           </p>
 
-          <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">3. Security, Session Storage &amp; Your Privacy Rights</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#162620]">3. Security, Session Storage, Grievance Desk &amp; Your Privacy Rights</h2>
           <p>
-            When you submit an enquiry form, your trip request is registered with our Bagdogra operations desk endpoint so a coordinator can follow up, and a formatted summary is prepared for optional WhatsApp or email continuation. Please do not enter passport numbers, Aadhaar numbers, or payment credentials inside free-text boxes. To access, correct, or delete enquiry details you have submitted, contact our Bagdogra desk at{' '}
+            When you submit an enquiry form, your trip request is registered with our Bagdogra operations desk endpoint so a coordinator can follow up, and a formatted summary is prepared for optional WhatsApp or email continuation. We do not store raw debit/credit card numbers or UPI PINs. Please do not enter passport numbers, Aadhaar numbers, or payment credentials inside free-text boxes.
+          </p>
+          <p>
+            <strong>Contact &amp; Privacy Grievance Desk:</strong> To access, correct, or delete enquiry details you have submitted, contact our Bagdogra desk at{' '}
             <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#B88B4A] underline font-semibold">
               {COMPANY_INFO.email}
             </a>{' '}
-            or call <strong>{COMPANY_INFO.phone}</strong>.
+            or call <strong>{COMPANY_INFO.phone}</strong> (Mon–Sat, 8:00 AM – 8:00 PM IST).
           </p>
 
           <div className="pt-4 border-t border-[#162620]/10 flex flex-wrap gap-4 font-mono text-xs sm:text-sm uppercase">

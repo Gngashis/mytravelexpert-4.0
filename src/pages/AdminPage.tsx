@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Sparkles, ArrowRight, LogOut, Eye, Layers, Palette, Package } from 'lucide-react';
 import { useCms } from '../cms/CmsContext';
+import { SITE_DOMAIN } from '../config/site';
 
 export const AdminPage: React.FC = () => {
   const navigate = useNavigate();
@@ -55,7 +56,7 @@ export const AdminPage: React.FC = () => {
             </h1>
             <p className="text-sm text-[#F4F0E8]/70 leading-relaxed">
               Sign in to edit text, media, sections, pricing, and styling directly on{' '}
-              <span className="text-[#E9D7B7]">mytravelexpert.me</span> and publish to GitHub.
+              <span className="text-[#E9D7B7]">{SITE_DOMAIN}</span> and publish to GitHub.
             </p>
           </div>
 

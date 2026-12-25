@@ -39,8 +39,8 @@ const canonicalOption = (options: string[], raw: string | null, fallback = 'All'
 export const PackagesIndexPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const durationOptions = ['All', '2N/3D', '3N/4D', '4N/5D', '5N/6D', '6N/7D'];
-  const regionOptions = ['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars', 'Zuluk'];
+  const durationOptions = ['All', '2N/3D', '3N/4D', '4N/5D', '5N/6D', '6N/7D', '7N/8D'];
+  const regionOptions = ['All', 'Sikkim', 'Darjeeling', 'Bhutan', 'Dooars', 'Zuluk', 'Assam', 'Meghalaya', 'Arunachal'];
 
   const query = searchParams.get('q') ?? '';
   const [queryInput, setQueryInput] = useState(query);
@@ -98,6 +98,9 @@ export const PackagesIndexPage: React.FC = () => {
     if (sel === '6n/7d') {
       return dur === '7days' || name.includes('6n-7d') || name.includes('6n/7d') || pkg.days.length === 7;
     }
+    if (sel === '7n/8d') {
+      return dur === '8days' || name.includes('7n-8d') || name.includes('7n/8d') || pkg.days.length === 8;
+    }
     return false;
   };
 
@@ -118,6 +121,9 @@ export const PackagesIndexPage: React.FC = () => {
     if (reg === 'bhutan') return dest.includes('bhutan') || name.includes('bhutan');
     if (reg === 'dooars') return dest.includes('dooars') || name.includes('dooars');
     if (reg === 'zuluk') return dest.includes('zuluk') || name.includes('zuluk');
+    if (reg === 'assam') return dest.includes('assam') || name.includes('assam') || name.includes('guwahati') || name.includes('kaziranga');
+    if (reg === 'meghalaya') return dest.includes('meghalaya') || name.includes('meghalaya') || name.includes('cherrapunji') || name.includes('dawki') || name.includes('root bridges');
+    if (reg === 'arunachal') return dest.includes('arunachal') || name.includes('arunachal') || name.includes('tawang') || name.includes('ziro') || name.includes('anini');
     return dest.includes(reg) || name.includes(reg) || ov.includes(reg);
   };
 
@@ -136,7 +142,7 @@ export const PackagesIndexPage: React.FC = () => {
     }).sort((a, b) => {
       if (sortBy === 'duration-asc') return a.days.length - b.days.length;
       if (sortBy === 'duration-desc') return b.days.length - a.days.length;
-      return a.source_id - b.source_id;
+      return String(a.source_id).localeCompare(String(b.source_id));
     });
   }, [query, selectedDuration, selectedRegion, sortBy]);
 

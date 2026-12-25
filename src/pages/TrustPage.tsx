@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_INFO, VERIFIED_POLICIES, buildWhatsAppUrl } from '../data/businessData';
+import { SITE_DOMAIN } from '../config/site';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 
 const ENQUIRY_STEPS = [
@@ -55,7 +56,7 @@ export const TrustPage: React.FC = () => {
             Operator Details, Booking Terms &amp; Consumer Trust
           </h1>
           <p className="text-sm sm:text-base text-[#FAF8F3]/85 max-w-3xl leading-relaxed">
-            Factual operating disclosures for mytravelexpert.me covering operator identity, enquiry handling, payment terms, cancellation schedules, quote boundaries, direct human support, and complaint resolution.
+            Factual operating disclosures for {SITE_DOMAIN} covering operator identity, enquiry handling, payment terms, cancellation schedules, quote boundaries, direct human support, and complaint resolution.
           </p>
         </div>
       </section>

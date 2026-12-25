@@ -10,6 +10,7 @@
  */
 
 import { COMPANY_INFO } from '../data/businessData';
+import { SITE_DOMAIN } from '../config/site';
 
 // Re-export verified business contact details for consistency across components
 export const VERIFIED_BUSINESS_CONTACT = {
@@ -481,7 +482,7 @@ export function formatShortlistExport(data: ShortlistExportData): FormattedEnqui
 
   const waLines = [
     `*Namaste MyTravelExpert Bagdogra Desk!*`,
-    `Here is my saved shortlist of Himalayan places from mytravelexpert.me:`,
+    `Here is my saved shortlist of Himalayan places from ${SITE_DOMAIN}:`,
     ``,
     ...data.items.map((item, idx) => `${idx + 1}. *${item.title}*${item.kind ? ` (${item.kind})` : ''}`),
     ``,

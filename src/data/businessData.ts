@@ -152,8 +152,8 @@ export const COMPANY_INFO = {
     'Tawang, Sela Pass & Ziro Valley (Arunachal Pradesh)'
   ],
   published_stats: [
-    { label: 'Curated Destinations', value: '15', detail: '8 with fixed packages · 7 custom guide hubs' },
-    { label: 'Himalayan Tour Packages', value: '16', detail: '2N/3D to 6N/7D curated itineraries across Eastern Himalayas & Bhutan' },
+    { label: 'Curated Destinations', value: '15', detail: '11 with active package circuits · 4 custom guide hubs' },
+    { label: 'Himalayan & NE Tour Packages', value: '32', detail: '16 Eastern Himalayan/Bhutan + 16 recovered Assam, Meghalaya, Arunachal & Bhutan circuits' },
     { label: 'Premier Partner Stays', value: '6', detail: 'Partner properties in Gangtok, Darjeeling, Pelling & Namchi' },
     { label: 'Mountain Fleet Vehicles', value: '17', detail: '12 India (IXB/NJP/Gangtok/Darjeeling) · 5 Bhutan (Thimphu)' }
   ]
@@ -502,7 +502,58 @@ const PACKAGE_AUDIT_NOTES: Record<string, string> = {
   'sikkim-darj-via-pelling-5n-6d':
     'Source Disclosure (Flag B5): The published archive placed the Pelling sightseeing text in a duplicate Day 5 block; it is reconciled under Day 4 (Pelling sightseeing & transfer to Darjeeling) so that Days 1–5 reflect the 5 overnight stays and Day 6 is the IXB/NJP departure.',
   'lachung-yumthang-valley-tour':
-    'Source Disclosure (Flag B7): Exclusions were not separately published in the source archive for this package — confirmed in writing by our Bagdogra desk prior to booking.'
+    'Source Disclosure (Flag B7): Exclusions were not separately published in the source archive for this package — confirmed in writing by our Bagdogra desk prior to booking.',
+  'assam-guwahati-weekend-3d-2n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Final day timing, accommodation, safari slots, and tariff are confirmed in writing prior to booking; pending client sign-off.',
+  'assam-kaziranga-wildlife-safari-4d-3n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Kaziranga safari ranges depend on Assam Forest Department seasonal opening; tariff & stay confirmed in writing; pending client sign-off.',
+  'assam-cultural-explorer-5d-4n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Departure hub (Jorhat/Guwahati), stays, and tariff confirmed in writing prior to booking; pending client sign-off.',
+  'assam-tea-wildlife-tour-6d-5n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Tea estate walk access and safari permits depend on local schedules; tariff confirmed in writing; pending client sign-off.',
+  'assam-complete-circuit-7d-6n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Majuli ferry crossings depend on river/weather conditions; stays & tariff confirmed in writing; pending client sign-off.',
+  'meghalaya-cherrapunji-weekend-3d-2n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Stays, vehicle, and tariff confirmed in writing prior to booking; pending client sign-off.',
+  'meghalaya-dawki-crystal-river-5d-4n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Umngot River water clarity varies seasonally; stays & tariff confirmed in writing; pending client sign-off.',
+  'meghalaya-living-root-bridges-trek-4d-3n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Nongriat trek involves steep stone stairs; guide fee, stays & tariff confirmed in writing; pending client sign-off.',
+  'meghalaya-complete-explorer-7d-6n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Representative regional photography shown pending approved Meghalaya photo set; stays & tariff confirmed in writing.',
+  'assam-meghalaya-combo-8d-7n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Two-state circuit spanning Kaziranga & Khasi Hills; stays, safari slots & tariff confirmed in writing; pending client sign-off.',
+  'arunachal-tawang-quick-getaway-4d-3n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Arunachal ILP/PAP permits apply; road durations over Sela Pass are weather-dependent; tariff confirmed in writing.',
+  'arunachal-ziro-valley-retreat-5d-4n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Arunachal ILP/PAP permits apply; stays & departure hub confirmed in writing; pending client sign-off.',
+  'arunachal-explorer-tawang-dirang-8d-7n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Arunachal ILP/PAP permits apply; optional Bum La excursions require local union vehicle & permit; tariff confirmed in writing.',
+  'arunachal-anini-eastern-circuit-7d-6n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Remote Dibang Valley route subject to weather/road status & ILP/PAP clearance; tariff confirmed in writing.',
+  'bhutan-haa-pass-tigers-nest-5d-4n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Royal Government of Bhutan SDF & entry permit rules apply; stays & tariff confirmed in writing; pending client sign-off.',
+  'bhutan-phobjikha-grand-circuit-8d-7n':
+    'Recovered from legacy mytravelexpert.co.in archive (quote-based). Royal Government of Bhutan SDF & entry permit rules apply; stays & tariff confirmed in writing; pending client sign-off.'
+};
+
+const PACKAGE_IMAGE_BY_SLUG: Record<string, string> = {
+  'assam-guwahati-weekend-3d-2n': '/images/himalayas/dooars.jpg',
+  'assam-kaziranga-wildlife-safari-4d-3n': '/images/himalayas/dooars.jpg',
+  'assam-cultural-explorer-5d-4n': '/images/himalayas/dooars.jpg',
+  'assam-tea-wildlife-tour-6d-5n': '/images/himalayas/dooars.jpg',
+  'assam-complete-circuit-7d-6n': '/images/himalayas/dooars.jpg',
+  'meghalaya-cherrapunji-weekend-3d-2n': '/images/himalayas/sikkim.jpg',
+  'meghalaya-dawki-crystal-river-5d-4n': '/images/himalayas/sikkim.jpg',
+  'meghalaya-living-root-bridges-trek-4d-3n': '/images/himalayas/sikkim.jpg',
+  'meghalaya-complete-explorer-7d-6n': '/images/himalayas/sikkim.jpg',
+  'assam-meghalaya-combo-8d-7n': '/images/himalayas/dooars.jpg',
+  'arunachal-tawang-quick-getaway-4d-3n': '/images/himalayas/kanchenjunga_sunrise.jpg',
+  'arunachal-ziro-valley-retreat-5d-4n': '/images/himalayas/kanchenjunga_sunrise.jpg',
+  'arunachal-explorer-tawang-dirang-8d-7n': '/images/himalayas/kanchenjunga_sunrise.jpg',
+  'arunachal-anini-eastern-circuit-7d-6n': '/images/himalayas/kanchenjunga_sunrise.jpg',
+  'bhutan-haa-pass-tigers-nest-5d-4n': '/images/himalayas/bhutan.jpg',
+  'bhutan-phobjikha-grand-circuit-8d-7n': '/images/himalayas/punakha.jpg'
 };
 
 const PACKAGE_IMAGES = [
@@ -550,7 +601,7 @@ export const PACKAGES: TourPackage[] = (packagesRaw as any[]).map((pkg, idx) => 
     exclusions: cleanedExclusions,
     price_current_num: parseINR(pkg.price_current),
     price_original_num: parseINR(pkg.price_original),
-    image: PACKAGE_IMAGES[idx % PACKAGE_IMAGES.length],
+    image: PACKAGE_IMAGE_BY_SLUG[normalizedSlug] || PACKAGE_IMAGE_BY_SLUG[pkg.slug] || PACKAGE_IMAGES[idx % PACKAGE_IMAGES.length],
     audit_note: PACKAGE_AUDIT_NOTES[normalizedSlug] || PACKAGE_AUDIT_NOTES[pkg.slug]
   };
 });

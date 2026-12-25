@@ -13,6 +13,7 @@ import {
   listAllRoutes,
   resolveRouteMeta,
   canonicalFor,
+  BASE_URL,
   buildJsonLd,
   NOT_FOUND,
   DEFAULT_OG_IMAGE
@@ -139,8 +140,8 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
   if (pathname === '/about' || pathname === '/contact' || pathname === '/trust') {
     extraLinks += `<section>
       <h2>Official Business Identity &amp; Operations Desk</h2>
-      <p>MyTravelExpert (canonical domain: https://mytravelexpert.me/) is an Eastern Himalayan travel agency and Bagdogra (IXB) / NJP booking desk in Darjeeling, West Bengal, India. Address: ${esc(COMPANY_INFO.office_address)}. Operating hours: Mon–Sat ${esc(COMPANY_INFO.operating_hours.mon_sat)}; Sunday ${esc(COMPANY_INFO.operating_hours.sunday)}. All bookings are confirmed with written itemized quotations—no automated card checkout occurs on the site. Taxi cancellations 24+ hours prior qualify for a 100% refund; tour packages carry 90% refund (15+ days prior) and 50% refund (7–14 days prior). Official social profiles: Facebook (${esc(COMPANY_INFO.social?.facebook || '')}) and Instagram (${esc(COMPANY_INFO.social?.instagram || '')}).</p>
-      <p><a href="/destinations">15 Destinations</a> · <a href="/packages">16 Tour Packages</a> · <a href="/hotels">6 Partner Hotels</a> · <a href="/taxi">17 Hill Vehicles</a> · <a href="/magazine">Travel Guides</a></p>
+      <p>MyTravelExpert (canonical domain: ${esc(BASE_URL)}/) is an Eastern Himalayan &amp; North East India travel agency and Bagdogra (IXB) / NJP booking desk in Darjeeling, West Bengal, India. Address: ${esc(COMPANY_INFO.office_address)}. Operating hours: Mon–Sat ${esc(COMPANY_INFO.operating_hours.mon_sat)}; Sunday ${esc(COMPANY_INFO.operating_hours.sunday)}. All bookings are confirmed with written itemized quotations—no automated card checkout occurs on the site. Taxi cancellations 24+ hours prior qualify for a 100% refund; tour packages carry 90% refund (15+ days prior) and 50% refund (7–14 days prior). Official social profiles: Facebook (${esc(COMPANY_INFO.social?.facebook || '')}) and Instagram (${esc(COMPANY_INFO.social?.instagram || '')}).</p>
+      <p><a href="/destinations">15 Destinations</a> · <a href="/packages">${PACKAGES.length} Tour Packages</a> · <a href="/hotels">6 Partner Hotels</a> · <a href="/taxi">17 Hill Vehicles</a> · <a href="/magazine">Travel Guides</a></p>
     </section>`;
   }
   if (pathname === '/taxi') {

@@ -659,7 +659,7 @@ async function callOpenRouter(
         headers: {
           Authorization: `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://mytravelexpert.me',
+          'HTTP-Referer': process.env.SITE_URL || 'https://mytravelexpert.me',
           'X-Title': 'MyTravelExpert Concierge',
           'User-Agent': 'MyTravelExpert-Concierge/1.0'
         },

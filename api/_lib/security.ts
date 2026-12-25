@@ -14,9 +14,39 @@
  * Chatbot & Photo Studio owners can safely import and call `enforceSecurity()`.
  */
 
+function parseExtraOrigins(): string[] {
+  const raw = (typeof process !== 'undefined' && process.env?.ALLOWED_CORS_ORIGINS) || '';
+  if (!raw.trim()) return [];
+  return raw
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => {
+      if (!s || s === '*') return false;
+      try {
+        const u = new URL(s);
+        return u.protocol === 'https:' && u.origin === s;
+      } catch {
+        return false;
+      }
+    });
+}
+
+export function getDefaultOrigin(): string {
+  const envUrl = (typeof process !== 'undefined' && process.env?.SITE_URL) || '';
+  try {
+    const u = new URL(envUrl);
+    if (u.protocol === 'https:' && u.hostname.includes('.')) return u.origin;
+  } catch {
+    // Fallback below
+  }
+  return 'https://mytravelexpert.me';
+}
+
 export const ALLOWED_ORIGINS: (string | RegExp)[] = [
   'https://mytravelexpert.me',
   'https://www.mytravelexpert.me',
+  'https://mytravelexpert.co.in',
+  'https://www.mytravelexpert.co.in',
   'http://localhost:4300',
   'http://localhost:5173',
   'http://127.0.0.1:4300',
@@ -26,6 +56,10 @@ export const ALLOWED_ORIGINS: (string | RegExp)[] = [
   'http://127.0.0.1:4560',
   'http://localhost:4561',
   'http://127.0.0.1:4561',
+  'http://localhost:4562',
+  'http://127.0.0.1:4562',
+  'http://localhost:4563',
+  'http://127.0.0.1:4563',
   /^https:\/\/my-travelexpert-[a-z0-9-]+-gngashis-projects\.vercel\.app$/,
   /^https:\/\/mytravelexpert-[a-z0-9-]+\.vercel\.app$/
 ];
@@ -88,12 +122,14 @@ export function getClientIp(req: any): string {
  * Validate incoming Origin header against approved domains
  */
 export function validateOrigin(origin: string | null | undefined): { isAllowed: boolean; matchedOrigin: string } {
+  const defaultOrigin = getDefaultOrigin();
   if (!origin) {
     // Same-origin or server-to-server request
-    return { isAllowed: true, matchedOrigin: 'https://mytravelexpert.me' };
+    return { isAllowed: true, matchedOrigin: defaultOrigin };
   }
 
-  for (const pattern of ALLOWED_ORIGINS) {
+  const allAllowed = [...ALLOWED_ORIGINS, ...parseExtraOrigins()];
+  for (const pattern of allAllowed) {
     if (typeof pattern === 'string' && pattern === origin) {
       return { isAllowed: true, matchedOrigin: origin };
     }
@@ -102,7 +138,7 @@ export function validateOrigin(origin: string | null | undefined): { isAllowed: 
     }
   }
 
-  return { isAllowed: false, matchedOrigin: 'https://mytravelexpert.me' };
+  return { isAllowed: false, matchedOrigin: defaultOrigin };
 }
 
 /**

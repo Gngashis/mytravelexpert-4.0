@@ -55,6 +55,8 @@ export interface GatewayRequest {
 const ALLOWED_ORIGINS = new Set([
   'https://mytravelexpert.me',
   'https://www.mytravelexpert.me',
+  'https://mytravelexpert.co.in',
+  'https://www.mytravelexpert.co.in',
   'http://localhost:4300',
   'http://localhost:4301',
   'http://localhost:5173',
@@ -62,11 +64,27 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost:4560',
   'http://127.0.0.1:4560',
   'http://localhost:4561',
-  'http://127.0.0.1:4561'
+  'http://127.0.0.1:4561',
+  'http://localhost:4562',
+  'http://127.0.0.1:4562',
+  'http://localhost:4563',
+  'http://127.0.0.1:4563'
 ]);
 
 function getCorsHeaders(origin?: string): Record<string, string> {
-  const allowed = origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://mytravelexpert.me';
+  const defaultOrigin = (() => {
+    try {
+      const u = new URL(process.env.SITE_URL || 'https://mytravelexpert.me');
+      return u.protocol === 'https:' ? u.origin : 'https://mytravelexpert.me';
+    } catch {
+      return 'https://mytravelexpert.me';
+    }
+  })();
+  const extra = (process.env.ALLOWED_CORS_ORIGINS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => s && s !== '*' && s.startsWith('https://'));
+  const allowed = origin && (ALLOWED_ORIGINS.has(origin) || extra.includes(origin)) ? origin : defaultOrigin;
   return {
     'Access-Control-Allow-Origin': allowed,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',

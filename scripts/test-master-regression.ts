@@ -65,7 +65,7 @@ for (const pkg of PACKAGES) {
     break;
   }
 }
-assert(!packageLeakFound, 'All 16 published tour packages comply with zero pricing');
+assert(!packageLeakFound, `All ${PACKAGES.length} published tour packages comply with zero pricing`);
 
 // 2. Verified Bagdogra Operations Desk Contacts
 console.log('\n--- 2. VERIFIED BAGDOGRA DESK CONTACT INVARIANTS ---');
@@ -86,8 +86,8 @@ assert(
 console.log('\n--- 3. TECHNICAL SEO & CANONICAL ROUTE INTEGRITY ---');
 const routes = listAllRoutes();
 assert(
-  routes.length === 55,
-  `Canonical routes count is exactly 55 including /trust, /engineering and under-development (Found: ${routes.length})`
+  routes.length === 71,
+  `Canonical routes count is exactly 71 including /trust, /engineering, recovered NE/Bhutan packages and under-development (Found: ${routes.length})`
 );
 
 assert(
@@ -96,8 +96,8 @@ assert(
 );
 
 assert(
-  PACKAGES.length === 16,
-  `Published tour circuits count is exactly 16 (Found: ${PACKAGES.length})`
+  PACKAGES.length === 32,
+  `Published tour circuits count is exactly 32 including 16 recovered .co.in packages (Found: ${PACKAGES.length})`
 );
 
 assert(
@@ -128,6 +128,12 @@ assert(apexOrigin.isAllowed, 'Production apex https://mytravelexpert.me is allow
 
 const wwwOrigin = validateOrigin('https://www.mytravelexpert.me');
 assert(wwwOrigin.isAllowed, 'Production www https://www.mytravelexpert.me is allowed');
+
+const coinApexOrigin = validateOrigin('https://mytravelexpert.co.in');
+assert(coinApexOrigin.isAllowed, 'Future primary apex https://mytravelexpert.co.in is allowed');
+
+const coinWwwOrigin = validateOrigin('https://www.mytravelexpert.co.in');
+assert(coinWwwOrigin.isAllowed, 'Future primary www https://www.mytravelexpert.co.in is allowed');
 
 const localOrigin = validateOrigin('http://localhost:4300');
 assert(localOrigin.isAllowed, 'Local preview http://localhost:4300 is allowed');

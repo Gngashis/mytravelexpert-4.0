@@ -1369,5 +1369,1458 @@
     ],
     "slug": "darjeeling-sikkim-via-pelling",
     "source_id": "pkg15"
+  },
+  {
+    "name": "Guwahati Weekend Tour – 2N/3D",
+    "destination": "Assam - Gateway to the Northeast",
+    "duration": "3 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Short Guwahati circuit recovered from the original mytravelexpert.co.in catalog covering Kamakhya Temple, Umananda Island, a Brahmaputra sunset cruise option, and Pobitora Wildlife Sanctuary. All pricing, accommodation category, and safari slot availability are confirmed in writing by the Operations Desk.",
+    "highlights": [
+      "Kamakhya Temple & Umananda Island Darshan",
+      "Brahmaputra Sunset River Cruise (subject to slot availability)",
+      "Pobitora Wildlife Sanctuary Rhino Safari excursion",
+      "Private pickup & drop from Guwahati Airport (GAU) / Railway Station"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI ARRIVAL & TEMPLE CIRCUIT",
+        "description": "Arrive at Guwahati Airport (GAU) / Railway Station and transfer to your stay. Proceed for Kamakhya Temple and Umananda Island sightseeing as timing permits.",
+        "bullets": [
+          "Guwahati pickup",
+          "Kamakhya Temple",
+          "Umananda Island"
+        ],
+        "stops_text": "Guwahati",
+        "meals": "As per written quote",
+        "stay": "Guwahati (confirmed at booking)"
+      },
+      {
+        "day": 2,
+        "title": "POBITORA WILDLIFE SANCTUARY & RIVER CRUISE",
+        "description": "Excursion toward Pobitora Wildlife Sanctuary for one-horned rhino viewing (safari permits subject to forest department availability), followed by an evening Brahmaputra river cruise option.",
+        "bullets": [
+          "Pobitora jeep safari (optional/permit-based)",
+          "Brahmaputra sunset cruise"
+        ],
+        "stops_text": "Guwahati – Pobitora – Guwahati",
+        "meals": "As per written quote",
+        "stay": "Guwahati (confirmed at booking)"
+      },
+      {
+        "day": 3,
+        "title": "GUWAHATI DEPARTURE",
+        "description": "Check out and transfer to Guwahati Airport (GAU) or Railway Station for your onward journey.",
+        "bullets": [
+          "GAU / Station drop"
+        ],
+        "stops_text": "Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for transfers and sightseeing as specified in the written quotation",
+      "Hotel accommodation for 2 nights in the confirmed category",
+      "Route coordination via the MyTravelExpert desk"
+    ],
+    "exclusions": [
+      "Airfare, train tickets, and personal expenses",
+      "Safari entry permits, cruise tickets, and camera fees unless itemized in the written quotation",
+      "Meals, taxes, and anything not listed in the written inclusions"
+    ],
+    "slug": "assam-guwahati-weekend-3d-2n",
+    "source_id": "coin-pkg01"
+  },
+  {
+    "name": "Kaziranga Wildlife Safari – 3N/4D",
+    "destination": "Assam - Gateway to the Northeast",
+    "duration": "4 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Kaziranga National Park wildlife itinerary recovered from the original mytravelexpert.co.in catalog, featuring Central Range Elephant Safari and Western/Eastern Range Jeep Safari options with Guwahati transfers. Final safari ranges and seasonal opening dates depend on Assam Forest Department schedules.",
+    "highlights": [
+      "Kaziranga Central Range Elephant Safari (subject to forest allocation)",
+      "Western & Eastern Range Jeep Safari options",
+      "UNESCO World Heritage Site grassland & wetland wildlife viewing",
+      "Guwahati Airport (GAU) / Railway Station transfers"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI – KAZIRANGA TRANSFER",
+        "description": "Meet at Guwahati (GAU) / Railway Station and drive to Kaziranga. Check in and unwind near the park corridor.",
+        "bullets": [
+          "GAU pickup",
+          "Highway transfer to Kaziranga"
+        ],
+        "stops_text": "Guwahati – Kaziranga",
+        "meals": "As per written quote",
+        "stay": "Kaziranga (confirmed at booking)"
+      },
+      {
+        "day": 2,
+        "title": "KAZIRANGA CENTRAL & WESTERN RANGE SAFARIS",
+        "description": "Early morning Elephant Safari in the Central Range followed by an afternoon Jeep Safari in the Western Range, subject to official forest slot release.",
+        "bullets": [
+          "Central Range Elephant Safari",
+          "Western Range Jeep Safari"
+        ],
+        "stops_text": "Kaziranga National Park",
+        "meals": "As per written quote",
+        "stay": "Kaziranga (confirmed at booking)"
+      },
+      {
+        "day": 3,
+        "title": "EASTERN RANGE & LOCAL SURROUNDINGS",
+        "description": "Optional morning Jeep Safari in the Eastern Range for birdlife and wetland scenery, with leisure time around nearby tea estates or orchid gardens.",
+        "bullets": [
+          "Eastern Range Jeep Safari",
+          "Local tea landscape"
+        ],
+        "stops_text": "Kaziranga",
+        "meals": "As per written quote",
+        "stay": "Kaziranga (confirmed at booking)"
+      },
+      {
+        "day": 4,
+        "title": "KAZIRANGA – GUWAHATI DEPARTURE",
+        "description": "Drive back to Guwahati Airport (GAU) / Railway Station for onward departure.",
+        "bullets": [
+          "Return transfer to Guwahati"
+        ],
+        "stops_text": "Kaziranga – Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for Guwahati–Kaziranga transfers as specified in the written quotation",
+      "3 nights accommodation in Kaziranga (property confirmed at booking)",
+      "Safari coordination assistance (permits quoted separately unless itemized)"
+    ],
+    "exclusions": [
+      "Airfare, train tickets, and personal expenses",
+      "Elephant/Jeep safari permit charges, camera fees, and guide charges unless itemized",
+      "Park closure days (seasonal monsoon closure typically May–October)"
+    ],
+    "slug": "assam-kaziranga-wildlife-safari-4d-3n",
+    "source_id": "coin-pkg02"
+  },
+  {
+    "name": "Assam Cultural Explorer – 4N/5D",
+    "destination": "Assam - Gateway to the Northeast",
+    "duration": "5 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Heritage and river circuit recovered from the original mytravelexpert.co.in catalog connecting Guwahati, Tezpur, and Sivasagar's Ahom Dynasty monuments.",
+    "highlights": [
+      "Kamakhya Temple & Guwahati temple circuit",
+      "Brahmaputra sunset river cruise option",
+      "Tezpur cultural stopover",
+      "Sivasagar Ahom Dynasty heritage sites"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI ARRIVAL",
+        "description": "Arrive in Guwahati and explore local temples or riverfront as time permits.",
+        "bullets": [
+          "GAU pickup",
+          "Guwahati riverfront"
+        ],
+        "stops_text": "Guwahati",
+        "meals": "As per written quote",
+        "stay": "Guwahati"
+      },
+      {
+        "day": 2,
+        "title": "GUWAHATI TEMPLE CIRCUIT & CRUISE",
+        "description": "Morning visit to Kamakhya Temple and local shrines, followed by an optional Brahmaputra sunset cruise.",
+        "bullets": [
+          "Kamakhya Temple",
+          "Brahmaputra River"
+        ],
+        "stops_text": "Guwahati",
+        "meals": "As per written quote",
+        "stay": "Guwahati"
+      },
+      {
+        "day": 3,
+        "title": "GUWAHATI – TEZPUR",
+        "description": "Drive to Tezpur for historical parks and Brahmaputra views.",
+        "bullets": [
+          "Scenic Assam drive",
+          "Tezpur heritage"
+        ],
+        "stops_text": "Guwahati – Tezpur",
+        "meals": "As per written quote",
+        "stay": "Tezpur"
+      },
+      {
+        "day": 4,
+        "title": "TEZPUR – SIVASAGAR",
+        "description": "Proceed to Sivasagar to explore Ahom Dynasty architecture and heritage tanks.",
+        "bullets": [
+          "Ahom Dynasty sites",
+          "Sivasagar"
+        ],
+        "stops_text": "Tezpur – Sivasagar",
+        "meals": "As per written quote",
+        "stay": "Sivasagar"
+      },
+      {
+        "day": 5,
+        "title": "SIVASAGAR – DEPARTURE TRANSFER",
+        "description": "Return transfer toward Jorhat / Guwahati hub as confirmed in your written itinerary.",
+        "bullets": [
+          "Onward airport/station transfer"
+        ],
+        "stops_text": "Sivasagar – Departure hub",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for the full circuit per written quotation",
+      "4 nights hotel accommodation (confirmed prior to deposit)"
+    ],
+    "exclusions": [
+      "Airfare, train tickets, monument entry fees, cruise tickets, and personal expenses",
+      "Items not explicitly listed in the written quotation"
+    ],
+    "slug": "assam-cultural-explorer-5d-4n",
+    "source_id": "coin-pkg03"
+  },
+  {
+    "name": "Assam Tea & Wildlife Tour – 5N/6D",
+    "destination": "Assam - Gateway to the Northeast",
+    "duration": "6 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Combined wildlife and tea-heritage circuit recovered from the original mytravelexpert.co.in catalog spanning Guwahati, Kaziranga National Park, and Jorhat tea estates.",
+    "highlights": [
+      "Kaziranga Elephant & Jeep Safari options",
+      "Jorhat tea estate guided walk & tasting (subject to estate access)",
+      "Upper Assam tea heritage corridor",
+      "Private transfers from Guwahati (GAU)"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI ARRIVAL",
+        "description": "Arrival at Guwahati and local orientation.",
+        "bullets": [
+          "GAU pickup"
+        ],
+        "stops_text": "Guwahati",
+        "meals": "As per written quote",
+        "stay": "Guwahati"
+      },
+      {
+        "day": 2,
+        "title": "GUWAHATI – KAZIRANGA",
+        "description": "Drive along the Assam highway to Kaziranga.",
+        "bullets": [
+          "Highway transfer"
+        ],
+        "stops_text": "Guwahati – Kaziranga",
+        "meals": "As per written quote",
+        "stay": "Kaziranga"
+      },
+      {
+        "day": 3,
+        "title": "KAZIRANGA SAFARIS",
+        "description": "Full-day Kaziranga wildlife viewing (Elephant/Jeep safaris subject to permit availability).",
+        "bullets": [
+          "Kaziranga wildlife"
+        ],
+        "stops_text": "Kaziranga",
+        "meals": "As per written quote",
+        "stay": "Kaziranga"
+      },
+      {
+        "day": 4,
+        "title": "KAZIRANGA – JORHAT TEA ESTATES",
+        "description": "Drive to Jorhat, exploring Upper Assam tea garden landscapes and heritage stops.",
+        "bullets": [
+          "Tea estate walk",
+          "Jorhat"
+        ],
+        "stops_text": "Kaziranga – Jorhat",
+        "meals": "As per written quote",
+        "stay": "Jorhat"
+      },
+      {
+        "day": 5,
+        "title": "JORHAT TEA HERITAGE & RETURN TOWARD GUWAHATI",
+        "description": "Morning tea tasting option before beginning return transit toward Kaziranga or Guwahati.",
+        "bullets": [
+          "Tea tasting option",
+          "Return drive"
+        ],
+        "stops_text": "Jorhat – Transit",
+        "meals": "As per written quote",
+        "stay": "Kaziranga / Guwahati"
+      },
+      {
+        "day": 6,
+        "title": "DEPARTURE",
+        "description": "Transfer to Jorhat or Guwahati Airport / Railway Station per confirmed routing.",
+        "bullets": [
+          "Departure drop"
+        ],
+        "stops_text": "Departure hub",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for transfers and sightseeing per written quotation",
+      "5 nights accommodation in confirmed category"
+    ],
+    "exclusions": [
+      "Airfare, train tickets, safari permits, tea tasting fees, and personal expenses",
+      "Anything not itemized in the written quotation"
+    ],
+    "slug": "assam-tea-wildlife-tour-6d-5n",
+    "source_id": "coin-pkg04"
+  },
+  {
+    "name": "Complete Assam Tour – 6N/7D",
+    "destination": "Assam - Gateway to the Northeast",
+    "duration": "7 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy to Moderate",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Comprehensive 6N/7D Assam itinerary recovered from the original mytravelexpert.co.in catalog connecting Guwahati, Kaziranga, Majuli River Island, and Sivasagar.",
+    "highlights": [
+      "Guwahati & Kamakhya Temple",
+      "Kaziranga National Park safaris",
+      "Majuli River Island & Satra / Sattriya cultural immersion",
+      "Sivasagar Ahom heritage corridor"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI ARRIVAL",
+        "description": "Arrive in Guwahati and transfer to your hotel.",
+        "bullets": [
+          "GAU pickup"
+        ],
+        "stops_text": "Guwahati",
+        "meals": "As per written quote",
+        "stay": "Guwahati"
+      },
+      {
+        "day": 2,
+        "title": "GUWAHATI – KAZIRANGA",
+        "description": "Drive east to Kaziranga National Park corridor.",
+        "bullets": [
+          "Scenic Assam transfer"
+        ],
+        "stops_text": "Guwahati – Kaziranga",
+        "meals": "As per written quote",
+        "stay": "Kaziranga"
+      },
+      {
+        "day": 3,
+        "title": "KAZIRANGA SAFARI DAY",
+        "description": "Morning and afternoon safari options subject to forest permits.",
+        "bullets": [
+          "Kaziranga safari"
+        ],
+        "stops_text": "Kaziranga",
+        "meals": "As per written quote",
+        "stay": "Kaziranga"
+      },
+      {
+        "day": 4,
+        "title": "KAZIRANGA – JORHAT – MAJULI ISLAND",
+        "description": "Drive to Jorhat and connect by ferry (subject to river/weather schedule) to Majuli Island.",
+        "bullets": [
+          "Ferry to Majuli",
+          "Satra heritage"
+        ],
+        "stops_text": "Kaziranga – Majuli",
+        "meals": "As per written quote",
+        "stay": "Majuli"
+      },
+      {
+        "day": 5,
+        "title": "MAJULI CULTURAL EXPLORATION",
+        "description": "Explore Majuli's Vaishnavite Satras, traditional crafts, and Sattriya heritage.",
+        "bullets": [
+          "Vaishnavite Satras",
+          "Local villages"
+        ],
+        "stops_text": "Majuli",
+        "meals": "As per written quote",
+        "stay": "Majuli"
+      },
+      {
+        "day": 6,
+        "title": "MAJULI – SIVASAGAR",
+        "description": "Ferry back toward Jorhat and continue to Sivasagar for Ahom Dynasty monuments.",
+        "bullets": [
+          "Sivasagar heritage"
+        ],
+        "stops_text": "Majuli – Sivasagar",
+        "meals": "As per written quote",
+        "stay": "Sivasagar"
+      },
+      {
+        "day": 7,
+        "title": "SIVASAGAR – DEPARTURE HUB",
+        "description": "Transfer to Jorhat / Dibrugarh / Guwahati Airport as specified in your written quote.",
+        "bullets": [
+          "Departure drop"
+        ],
+        "stops_text": "Sivasagar – Departure hub",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private SUV/vehicle for road transfers per written quotation",
+      "6 nights stay (property category confirmed before booking)"
+    ],
+    "exclusions": [
+      "Airfare, train tickets, ferry fares (unless itemized), safari permits, and personal expenses"
+    ],
+    "slug": "assam-complete-circuit-7d-6n",
+    "source_id": "coin-pkg05"
+  },
+  {
+    "name": "Cherrapunji Weekend Escape – 2N/3D",
+    "destination": "Meghalaya - The Abode of Clouds",
+    "duration": "3 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Short Meghalaya escape recovered from the original mytravelexpert.co.in catalog covering Umiam Lake, Shillong, Nohkalikai Falls, Seven Sisters Falls, and Mawkdok Dympep Valley viewpoint.",
+    "highlights": [
+      "Umiam Lake & Shillong Police Bazar",
+      "Nohkalikai Falls & Seven Sisters Falls (Cherrapunji / Sohra)",
+      "Mawkdok Dympep Valley Bridge viewpoint",
+      "Guwahati Airport (GAU) pickup & drop"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI – SHILLONG",
+        "description": "Drive from Guwahati to Shillong stopping at Umiam Lake. Evening leisure around Police Bazar.",
+        "bullets": [
+          "Umiam Lake",
+          "Shillong"
+        ],
+        "stops_text": "Guwahati – Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 2,
+        "title": "CHERRAPUNJI (SOHRA) WATERFALLS",
+        "description": "Full-day Cherrapunji excursion covering Nohkalikai Falls, Seven Sisters Falls, and Mawkdok viewpoint.",
+        "bullets": [
+          "Nohkalikai Falls",
+          "Seven Sisters Falls",
+          "Mawkdok Bridge"
+        ],
+        "stops_text": "Shillong – Cherrapunji – Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 3,
+        "title": "SHILLONG – GUWAHATI DEPARTURE",
+        "description": "Return drive to Guwahati Airport (GAU) / Railway Station.",
+        "bullets": [
+          "GAU drop"
+        ],
+        "stops_text": "Shillong – Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for Guwahati–Shillong–Cherrapunji sightseeing per written quote",
+      "2 nights stay in Shillong (confirmed prior to booking)"
+    ],
+    "exclusions": [
+      "Airfare, train tickets, entry tickets, parking fees unless itemized, and personal expenses"
+    ],
+    "slug": "meghalaya-cherrapunji-weekend-3d-2n",
+    "source_id": "coin-pkg06"
+  },
+  {
+    "name": "Dawki Crystal River Adventure – 4N/5D",
+    "destination": "Meghalaya - The Abode of Clouds",
+    "duration": "5 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Meghalaya itinerary recovered from the original mytravelexpert.co.in catalog connecting Guwahati, Shillong, Don Bosco Museum, Ward's Lake, Dawki's Umngot River, and Mawlynnong village.",
+    "highlights": [
+      "Shillong Don Bosco Museum & Ward's Lake",
+      "Dawki Umngot River boating (seasonal water clarity)",
+      "Mawlynnong Village eco-tourism visit",
+      "India–Bangladesh border viewpoint"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI – SHILLONG",
+        "description": "Arrive in Guwahati and transfer uphill to Shillong.",
+        "bullets": [
+          "Umiam Lake viewpoint",
+          "Shillong"
+        ],
+        "stops_text": "Guwahati – Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 2,
+        "title": "SHILLONG LOCAL SIGHTSEEING",
+        "description": "Visit Don Bosco Museum, Ward's Lake, and Shillong local viewpoints.",
+        "bullets": [
+          "Don Bosco Museum",
+          "Ward's Lake"
+        ],
+        "stops_text": "Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 3,
+        "title": "DAWKI UMNGOT RIVER & MAWLYNNONG",
+        "description": "Day trip to Mawlynnong village and Dawki for Umngot River boating and border viewpoint.",
+        "bullets": [
+          "Dawki boating",
+          "Mawlynnong"
+        ],
+        "stops_text": "Shillong – Dawki – Mawlynnong",
+        "meals": "As per written quote",
+        "stay": "Shillong / Dawki"
+      },
+      {
+        "day": 4,
+        "title": "CHERRAPUNJI HIGHLIGHTS OR LEISURE",
+        "description": "Optional Cherrapunji waterfall excursion or Shillong ridge sightseeing per confirmed quote.",
+        "bullets": [
+          "Khasi Hills waterfalls"
+        ],
+        "stops_text": "Shillong corridor",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 5,
+        "title": "SHILLONG – GUWAHATI DEPARTURE",
+        "description": "Drive down to Guwahati Airport (GAU) / Railway Station.",
+        "bullets": [
+          "Departure drop"
+        ],
+        "stops_text": "Shillong – Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for transfers and sightseeing per written quote",
+      "4 nights hotel accommodation (confirmed at booking)"
+    ],
+    "exclusions": [
+      "Boating tickets, entry fees, airfare, train tickets, and personal expenses"
+    ],
+    "slug": "meghalaya-dawki-crystal-river-5d-4n",
+    "source_id": "coin-pkg07"
+  },
+  {
+    "name": "Living Root Bridges Trek – 3N/4D",
+    "destination": "Meghalaya - The Abode of Clouds",
+    "duration": "4 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Moderate to Challenging",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Active Khasi Hills itinerary recovered from the original mytravelexpert.co.in catalog centered on Nongriat's Double Decker Living Root Bridge trek alongside Shillong and Cherrapunji.",
+    "highlights": [
+      "Nongriat Double Decker Living Root Bridge trek (steep stone steps)",
+      "Cherrapunji (Sohra) canyon & waterfall viewpoints",
+      "Shillong hill station stopover"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI – SHILLONG – CHERRAPUNJI",
+        "description": "Arrive in Guwahati and transfer to Shillong or onward toward Cherrapunji.",
+        "bullets": [
+          "Scenic Khasi Hills drive"
+        ],
+        "stops_text": "Guwahati – Sohra",
+        "meals": "As per written quote",
+        "stay": "Cherrapunji / Shillong"
+      },
+      {
+        "day": 2,
+        "title": "NONGRIAT LIVING ROOT BRIDGE TREK",
+        "description": "Drive to Tyrna trailhead and hike down to Nongriat Double Decker Living Root Bridge (requires good stair-climbing fitness).",
+        "bullets": [
+          "Tyrna trailhead",
+          "Nongriat bridge"
+        ],
+        "stops_text": "Sohra – Nongriat",
+        "meals": "As per written quote",
+        "stay": "Cherrapunji"
+      },
+      {
+        "day": 3,
+        "title": "SOHRA WATERFALLS & SHILLONG",
+        "description": "Explore Nohkalikai Falls and caves before returning to Shillong.",
+        "bullets": [
+          "Nohkalikai Falls",
+          "Caves"
+        ],
+        "stops_text": "Cherrapunji – Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 4,
+        "title": "SHILLONG – GUWAHATI DEPARTURE",
+        "description": "Return transfer to Guwahati Airport (GAU) / Railway Station.",
+        "bullets": [
+          "GAU drop"
+        ],
+        "stops_text": "Shillong – Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private transfers per written quote",
+      "3 nights accommodation (confirmed at booking)"
+    ],
+    "exclusions": [
+      "Local trekking guide fee, trail entry fees, airfare, train tickets, and personal expenses"
+    ],
+    "slug": "meghalaya-living-root-bridges-trek-4d-3n",
+    "source_id": "coin-pkg08"
+  },
+  {
+    "name": "Complete Meghalaya Explorer – 6N/7D",
+    "destination": "Meghalaya - The Abode of Clouds",
+    "duration": "7 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy to Moderate",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Extended Meghalaya circuit recovered from the original mytravelexpert.co.in catalog uniting Shillong, Cherrapunji, Nongriat root bridges, Mawlynnong, Dawki, Shnongpdeng, and Laitlum Canyons.",
+    "highlights": [
+      "Shillong Peak, Umiam Lake & Laitlum Canyons",
+      "Cherrapunji waterfalls & living root bridges",
+      "Mawlynnong, Dawki & Shnongpdeng riverside"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI – SHILLONG",
+        "description": "Transfer from Guwahati via Umiam Lake to Shillong.",
+        "bullets": [
+          "Umiam Lake"
+        ],
+        "stops_text": "Guwahati – Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 2,
+        "title": "SHILLONG & LAITLUM CANYONS",
+        "description": "Explore Shillong city sights and Laitlum Canyons viewpoint.",
+        "bullets": [
+          "Laitlum Canyons"
+        ],
+        "stops_text": "Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 3,
+        "title": "SHILLONG – CHERRAPUNJI",
+        "description": "Drive to Cherrapunji visiting Mawkdok viewpoint and waterfalls.",
+        "bullets": [
+          "Nohkalikai Falls"
+        ],
+        "stops_text": "Shillong – Sohra",
+        "meals": "As per written quote",
+        "stay": "Cherrapunji"
+      },
+      {
+        "day": 4,
+        "title": "NONGRIAT ROOT BRIDGE & CAVES",
+        "description": "Guided Living Root Bridge hike option or Sohra cave sightseeing.",
+        "bullets": [
+          "Root Bridge option"
+        ],
+        "stops_text": "Cherrapunji",
+        "meals": "As per written quote",
+        "stay": "Cherrapunji"
+      },
+      {
+        "day": 5,
+        "title": "CHERRAPUNJI – MAWLYNNONG – DAWKI / SHNONGPDENG",
+        "description": "Visit Mawlynnong village and continue to Dawki/Shnongpdeng by the Umngot River.",
+        "bullets": [
+          "Mawlynnong",
+          "Shnongpdeng"
+        ],
+        "stops_text": "Sohra – Dawki",
+        "meals": "As per written quote",
+        "stay": "Dawki / Shnongpdeng"
+      },
+      {
+        "day": 6,
+        "title": "DAWKI – SHILLONG",
+        "description": "Morning river activities option and scenic return drive to Shillong.",
+        "bullets": [
+          "Umngot River"
+        ],
+        "stops_text": "Dawki – Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 7,
+        "title": "SHILLONG – GUWAHATI DEPARTURE",
+        "description": "Transfer to Guwahati Airport (GAU) / Railway Station.",
+        "bullets": [
+          "GAU drop"
+        ],
+        "stops_text": "Shillong – Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for the full 7-day Meghalaya route per written quote",
+      "6 nights accommodation (confirmed at booking)"
+    ],
+    "exclusions": [
+      "Boating, adventure sports, guide/entry fees, airfare, train tickets, and personal expenses"
+    ],
+    "slug": "meghalaya-complete-explorer-7d-6n",
+    "source_id": "coin-pkg09"
+  },
+  {
+    "name": "Assam & Meghalaya Combo Tour – 7N/8D",
+    "destination": "Meghalaya - The Abode of Clouds",
+    "duration": "8 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy to Moderate",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Combined two-state Northeast circuit recovered from the original mytravelexpert.co.in catalog uniting Kaziranga wildlife and Guwahati heritage in Assam with Shillong, Cherrapunji, Mawlynnong, and Dawki in Meghalaya.",
+    "highlights": [
+      "Guwahati & Kamakhya Temple",
+      "Kaziranga National Park wildlife safaris",
+      "Shillong, Cherrapunji waterfalls & Laitlum Canyons",
+      "Mawlynnong village & Dawki Umngot River"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI ARRIVAL",
+        "description": "Arrive in Guwahati and visit local riverfront / temple sites as time allows.",
+        "bullets": [
+          "GAU pickup"
+        ],
+        "stops_text": "Guwahati",
+        "meals": "As per written quote",
+        "stay": "Guwahati"
+      },
+      {
+        "day": 2,
+        "title": "GUWAHATI – KAZIRANGA",
+        "description": "Drive to Kaziranga National Park corridor.",
+        "bullets": [
+          "Kaziranga transfer"
+        ],
+        "stops_text": "Guwahati – Kaziranga",
+        "meals": "As per written quote",
+        "stay": "Kaziranga"
+      },
+      {
+        "day": 3,
+        "title": "KAZIRANGA SAFARIS",
+        "description": "Full day of Kaziranga wildlife safari excursions (subject to seasonal opening and permit slots).",
+        "bullets": [
+          "Rhino safari"
+        ],
+        "stops_text": "Kaziranga",
+        "meals": "As per written quote",
+        "stay": "Kaziranga"
+      },
+      {
+        "day": 4,
+        "title": "KAZIRANGA – SHILLONG",
+        "description": "Scenic uphill drive to Shillong via Umiam Lake.",
+        "bullets": [
+          "Umiam Lake"
+        ],
+        "stops_text": "Kaziranga – Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 5,
+        "title": "SHILLONG – CHERRAPUNJI",
+        "description": "Explore Cherrapunji waterfalls and viewpoints.",
+        "bullets": [
+          "Nohkalikai Falls"
+        ],
+        "stops_text": "Shillong – Cherrapunji",
+        "meals": "As per written quote",
+        "stay": "Cherrapunji"
+      },
+      {
+        "day": 6,
+        "title": "CHERRAPUNJI – MAWLYNNONG – DAWKI – SHILLONG",
+        "description": "Day trip to Mawlynnong and Dawki Umngot River, returning to Shillong.",
+        "bullets": [
+          "Dawki",
+          "Mawlynnong"
+        ],
+        "stops_text": "Sohra – Dawki – Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 7,
+        "title": "SHILLONG LOCAL & LAITLUM",
+        "description": "Shillong city highlights, Don Bosco Museum, or Laitlum Canyons.",
+        "bullets": [
+          "Shillong sights"
+        ],
+        "stops_text": "Shillong",
+        "meals": "As per written quote",
+        "stay": "Shillong"
+      },
+      {
+        "day": 8,
+        "title": "SHILLONG – GUWAHATI DEPARTURE",
+        "description": "Transfer back to Guwahati Airport (GAU) / Railway Station.",
+        "bullets": [
+          "GAU drop"
+        ],
+        "stops_text": "Shillong – Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for Assam–Meghalaya road transfers per written quote",
+      "7 nights hotel accommodation (confirmed prior to deposit)"
+    ],
+    "exclusions": [
+      "Safari permits, boating, entry tickets, airfare, train tickets, and personal expenses"
+    ],
+    "slug": "assam-meghalaya-combo-8d-7n",
+    "source_id": "coin-pkg10"
+  },
+  {
+    "name": "Tawang Quick Getaway – 3N/4D",
+    "destination": "Arunachal Pradesh - Land of the Rising Sun",
+    "duration": "4 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Moderate (High Altitude)",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Focused high-altitude Arunachal itinerary recovered from the original mytravelexpert.co.in catalog connecting Guwahati, Tezpur, Sela Pass, and Tawang Monastery. Requires Inner Line Permit (ILP) for Indian nationals or Protected Area Permit (RAP) for foreign nationals.",
+    "highlights": [
+      "Sela Pass crossing (~4,170 m / 13,700 ft)",
+      "Tawang Monastery (Galden Namgyal Lhatse)",
+      "Scenic Eastern Himalayan highway via Tezpur"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI – TEZPUR / BHALUKPONG",
+        "description": "Arrive in Guwahati and drive toward Tezpur/Dirang foothill corridor (long mountain drive).",
+        "bullets": [
+          "GAU pickup",
+          "Foothill transfer"
+        ],
+        "stops_text": "Guwahati – Tezpur",
+        "meals": "As per written quote",
+        "stay": "Tezpur / Bhalukpong"
+      },
+      {
+        "day": 2,
+        "title": "SELA PASS – TAWANG",
+        "description": "Ascend across Sela Pass and descend into Tawang valley.",
+        "bullets": [
+          "Sela Pass",
+          "High-altitude drive"
+        ],
+        "stops_text": "Tezpur – Sela Pass – Tawang",
+        "meals": "As per written quote",
+        "stay": "Tawang"
+      },
+      {
+        "day": 3,
+        "title": "TAWANG MONASTERY & LOCAL SIGHTSEEING",
+        "description": "Visit Tawang Monastery, local viewpoints, and cultural landmarks.",
+        "bullets": [
+          "Tawang Monastery"
+        ],
+        "stops_text": "Tawang",
+        "meals": "As per written quote",
+        "stay": "Tawang"
+      },
+      {
+        "day": 4,
+        "title": "RETURN TRANSIT TO GUWAHATI / TEZPUR",
+        "description": "Long return drive toward Tezpur/Guwahati; note many travellers prefer adding 1–2 buffer nights for mountain pacing.",
+        "bullets": [
+          "Return mountain drive"
+        ],
+        "stops_text": "Tawang – Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private hill vehicle for transfers and sightseeing per written quote",
+      "3 nights accommodation (confirmed prior to deposit)"
+    ],
+    "exclusions": [
+      "Arunachal ILP / PAP permit fees unless itemized",
+      "Airfare, train tickets, local sightseeing add-ons (e.g., Bum La Pass), and personal expenses"
+    ],
+    "slug": "arunachal-tawang-quick-getaway-4d-3n",
+    "source_id": "coin-pkg11"
+  },
+  {
+    "name": "Ziro Valley Tribal Retreat – 4N/5D",
+    "destination": "Arunachal Pradesh - Land of the Rising Sun",
+    "duration": "5 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy to Moderate",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Cultural valley itinerary recovered from the original mytravelexpert.co.in catalog spanning Guwahati, Pasighat, Ziro Valley's Apatani villages, and Nirjuli. Requires valid Arunachal ILP/PAP permit.",
+    "highlights": [
+      "Ziro Valley pine hills & Apatani rice-fish landscape",
+      "Guided village walks & local cultural stops",
+      "Pasighat & Nirjuli corridor"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI – PASIGHAT / NORTH LAKHIMPUR",
+        "description": "Transfer from Guwahati toward the Arunachal valley gateway.",
+        "bullets": [
+          "GAU pickup",
+          "Valley approach"
+        ],
+        "stops_text": "Guwahati – Gateway",
+        "meals": "As per written quote",
+        "stay": "Pasighat / Transit"
+      },
+      {
+        "day": 2,
+        "title": "DRIVE TO ZIRO VALLEY",
+        "description": "Scenic climb to Ziro Valley; evening village orientation.",
+        "bullets": [
+          "Pine hills",
+          "Ziro Valley"
+        ],
+        "stops_text": "Transit – Ziro",
+        "meals": "As per written quote",
+        "stay": "Ziro"
+      },
+      {
+        "day": 3,
+        "title": "ZIRO VALLEY & APATANI CULTURE",
+        "description": "Explore Ziro Valley viewpoints, paddy-cum-fish fields, and local villages.",
+        "bullets": [
+          "Apatani culture",
+          "Village walk"
+        ],
+        "stops_text": "Ziro Valley",
+        "meals": "As per written quote",
+        "stay": "Ziro"
+      },
+      {
+        "day": 4,
+        "title": "ZIRO – NIRJULI / ITANAGAR",
+        "description": "Descend toward Nirjuli/Itanagar corridor for overnight halt.",
+        "bullets": [
+          "Nirjuli"
+        ],
+        "stops_text": "Ziro – Nirjuli",
+        "meals": "As per written quote",
+        "stay": "Nirjuli / Itanagar"
+      },
+      {
+        "day": 5,
+        "title": "DEPARTURE TRANSFER",
+        "description": "Transfer to Hollongi / Guwahati Airport or railway hub per written itinerary.",
+        "bullets": [
+          "Departure drop"
+        ],
+        "stops_text": "Nirjuli – Departure hub",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private vehicle for transfers and sightseeing per written quote",
+      "4 nights accommodation (confirmed at booking)"
+    ],
+    "exclusions": [
+      "ILP / PAP fees, local guide charges, airfare, train tickets, and personal expenses"
+    ],
+    "slug": "arunachal-ziro-valley-retreat-5d-4n",
+    "source_id": "coin-pkg12"
+  },
+  {
+    "name": "Arunachal Explorer (Bomdila, Dirang & Tawang) – 7N/8D",
+    "destination": "Arunachal Pradesh - Land of the Rising Sun",
+    "duration": "8 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Moderate (High Altitude)",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Well-paced Western Arunachal circuit recovered from the original mytravelexpert.co.in catalog covering Guwahati, Bhalukpong/Tezpur, Dirang, Bomdila, Sela Pass, Nuranang Waterfall, and Tawang.",
+    "highlights": [
+      "Proper acclimatization pacing through Dirang & Bomdila",
+      "Sela Pass crossing & Nuranang Waterfall",
+      "Tawang Monastery & surrounding mountain valleys",
+      "Guwahati Airport (GAU) pickup & drop"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "GUWAHATI – TEZPUR / BHALUKPONG",
+        "description": "Arrive in Guwahati and drive to Tezpur/Bhalukpong.",
+        "bullets": [
+          "GAU pickup"
+        ],
+        "stops_text": "Guwahati – Bhalukpong",
+        "meals": "As per written quote",
+        "stay": "Tezpur / Bhalukpong"
+      },
+      {
+        "day": 2,
+        "title": "DRIVE TO DIRANG",
+        "description": "Scenic mountain ascent via Bomdila to Dirang valley.",
+        "bullets": [
+          "Dirang valley"
+        ],
+        "stops_text": "Bhalukpong – Dirang",
+        "meals": "As per written quote",
+        "stay": "Dirang"
+      },
+      {
+        "day": 3,
+        "title": "DIRANG – SELA PASS – TAWANG",
+        "description": "Cross Sela Pass, stop at Nuranang Waterfall, and reach Tawang.",
+        "bullets": [
+          "Sela Pass",
+          "Nuranang Waterfall"
+        ],
+        "stops_text": "Dirang – Tawang",
+        "meals": "As per written quote",
+        "stay": "Tawang"
+      },
+      {
+        "day": 4,
+        "title": "TAWANG MONASTERY & LOCAL SIGHTS",
+        "description": "Full day exploring Tawang Monastery and local viewpoints.",
+        "bullets": [
+          "Tawang Monastery"
+        ],
+        "stops_text": "Tawang",
+        "meals": "As per written quote",
+        "stay": "Tawang"
+      },
+      {
+        "day": 5,
+        "title": "TAWANG EXCURSION DAY",
+        "description": "Optional high-altitude lake / pass excursion (local union vehicle & permit required).",
+        "bullets": [
+          "Optional Bum La / Madhuri Lake"
+        ],
+        "stops_text": "Tawang",
+        "meals": "As per written quote",
+        "stay": "Tawang"
+      },
+      {
+        "day": 6,
+        "title": "TAWANG – BOMDILA",
+        "description": "Descend across Sela Pass to Bomdila.",
+        "bullets": [
+          "Bomdila"
+        ],
+        "stops_text": "Tawang – Bomdila",
+        "meals": "As per written quote",
+        "stay": "Bomdila"
+      },
+      {
+        "day": 7,
+        "title": "BOMDILA – GUWAHATI",
+        "description": "Drive back down through the foothills to Guwahati.",
+        "bullets": [
+          "Return to Guwahati"
+        ],
+        "stops_text": "Bomdila – Guwahati",
+        "meals": "As per written quote",
+        "stay": "Guwahati"
+      },
+      {
+        "day": 8,
+        "title": "GUWAHATI DEPARTURE",
+        "description": "Transfer to Guwahati Airport (GAU) / Railway Station.",
+        "bullets": [
+          "GAU drop"
+        ],
+        "stops_text": "Guwahati",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private hill vehicle for the Guwahati–Tawang–Guwahati route per written quote",
+      "7 nights accommodation (confirmed at booking)"
+    ],
+    "exclusions": [
+      "ILP / PAP permit fees, local Tawang excursion vehicles (e.g., Bum La), airfare, and personal expenses"
+    ],
+    "slug": "arunachal-explorer-tawang-dirang-8d-7n",
+    "source_id": "coin-pkg13"
+  },
+  {
+    "name": "Anini & Eastern Circuit – 6N/7D",
+    "destination": "Arunachal Pradesh - Land of the Rising Sun",
+    "duration": "7 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Challenging / Remote",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Offbeat Eastern Arunachal itinerary recovered from the original mytravelexpert.co.in catalog connecting Itanagar, Anini, Nirjuli, and Seijosa. Requires Arunachal ILP/PAP and weather/road clearance.",
+    "highlights": [
+      "Remote Dibang Valley mountain route to Anini",
+      "Itanagar & Nirjuli capital region",
+      "River valley trails & Seijosa stopover"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "ARRIVAL ITANAGAR",
+        "description": "Arrive in Itanagar/Hollongi and complete local sightseeing.",
+        "bullets": [
+          "Itanagar"
+        ],
+        "stops_text": "Itanagar",
+        "meals": "As per written quote",
+        "stay": "Itanagar"
+      },
+      {
+        "day": 2,
+        "title": "TRANSIT TOWARD ANINI",
+        "description": "Begin remote overland drive east toward Dibang Valley corridor.",
+        "bullets": [
+          "Overland transit"
+        ],
+        "stops_text": "Itanagar – Transit",
+        "meals": "As per written quote",
+        "stay": "Transit town"
+      },
+      {
+        "day": 3,
+        "title": "ARRIVAL ANINI",
+        "description": "Complete mountain ascent to Anini; evening rest.",
+        "bullets": [
+          "Anini"
+        ],
+        "stops_text": "Transit – Anini",
+        "meals": "As per written quote",
+        "stay": "Anini"
+      },
+      {
+        "day": 4,
+        "title": "ANINI RIVER & VALLEY EXPLORATION",
+        "description": "Explore river valleys and viewpoints around Anini.",
+        "bullets": [
+          "Valley viewpoints"
+        ],
+        "stops_text": "Anini",
+        "meals": "As per written quote",
+        "stay": "Anini"
+      },
+      {
+        "day": 5,
+        "title": "RETURN TOWARD NIRJULI",
+        "description": "Begin return overland journey toward Nirjuli.",
+        "bullets": [
+          "Return route"
+        ],
+        "stops_text": "Anini – Transit",
+        "meals": "As per written quote",
+        "stay": "Transit town"
+      },
+      {
+        "day": 6,
+        "title": "NIRJULI – SEIJOSA",
+        "description": "Proceed toward Seijosa corridor along the Assam border.",
+        "bullets": [
+          "Seijosa"
+        ],
+        "stops_text": "Nirjuli – Seijosa",
+        "meals": "As per written quote",
+        "stay": "Seijosa / Itanagar"
+      },
+      {
+        "day": 7,
+        "title": "DEPARTURE TRANSFER",
+        "description": "Transfer to nearest confirmed airport/railway hub.",
+        "bullets": [
+          "Departure drop"
+        ],
+        "stops_text": "Departure hub",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private SUV/vehicle as specified in the written quote",
+      "6 nights basic/confirmed accommodation"
+    ],
+    "exclusions": [
+      "ILP / PAP permit fees, airfare, train tickets, local guides, and personal expenses"
+    ],
+    "slug": "arunachal-anini-eastern-circuit-7d-6n",
+    "source_id": "coin-pkg14"
+  },
+  {
+    "name": "Bhutan Tiger's Nest & Haa Pass Circuit – 4N/5D",
+    "destination": "Bhutan - The Last Himalayan Kingdom",
+    "duration": "5 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Moderate",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Bhutan adventure circuit recovered from the original mytravelexpert.co.in catalog covering Paro, Chele La Pass, Haa Valley, Thimphu, and the iconic Tiger's Nest (Taktsang) hike. Bhutan SDF and entry permits apply per Royal Government of Bhutan rules.",
+    "highlights": [
+      "Paro National Museum & Rinpung Dzong",
+      "Chele La Pass & Haa Valley excursion",
+      "Thimphu highlights & Buddha Dordenma",
+      "Tiger's Nest (Taktsang) Monastery hike"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "PARO ARRIVAL & VALLEY WALK",
+        "description": "Arrive in Paro, visit National Museum and explore the valley.",
+        "bullets": [
+          "Paro",
+          "National Museum"
+        ],
+        "stops_text": "Paro",
+        "meals": "As per written quote",
+        "stay": "Paro"
+      },
+      {
+        "day": 2,
+        "title": "CHELE LA PASS – HAA VALLEY – THIMPHU",
+        "description": "Scenic crossing via Chele La Pass into Haa Valley, continuing to Thimphu.",
+        "bullets": [
+          "Chele La Pass",
+          "Haa Valley"
+        ],
+        "stops_text": "Paro – Haa – Thimphu",
+        "meals": "As per written quote",
+        "stay": "Thimphu"
+      },
+      {
+        "day": 3,
+        "title": "THIMPHU TO PARO",
+        "description": "Morning Thimphu sightseeing (Buddha Dordenma, Tashichho Dzong) and transfer back to Paro.",
+        "bullets": [
+          "Buddha Dordenma",
+          "Tashichho Dzong"
+        ],
+        "stops_text": "Thimphu – Paro",
+        "meals": "As per written quote",
+        "stay": "Paro"
+      },
+      {
+        "day": 4,
+        "title": "TIGER'S NEST (TAKTSANG) HIKE",
+        "description": "Full-day guided hike to Paro Taktsang (Tiger's Nest Monastery).",
+        "bullets": [
+          "Taktsang hike"
+        ],
+        "stops_text": "Paro",
+        "meals": "As per written quote",
+        "stay": "Paro"
+      },
+      {
+        "day": 5,
+        "title": "PARO DEPARTURE",
+        "description": "Transfer to Paro International Airport (PBH) for onward flight.",
+        "bullets": [
+          "PBH drop"
+        ],
+        "stops_text": "Paro",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private Bhutan vehicle & transfers per written quote",
+      "4 nights hotel accommodation (confirmed prior to deposit)",
+      "Entry permit coordination support"
+    ],
+    "exclusions": [
+      "Bhutan Sustainable Development Fee (SDF) and visa fees unless explicitly itemized in written quote",
+      "Airfare, guide gratuities, entry fees, and personal expenses"
+    ],
+    "slug": "bhutan-haa-pass-tigers-nest-5d-4n",
+    "source_id": "coin-pkg15"
+  },
+  {
+    "name": "Bhutan Dzongs, Punakha & Phobjikha Circuit – 7N/8D",
+    "destination": "Bhutan - The Last Himalayan Kingdom",
+    "duration": "8 Days",
+    "group_size": "Custom / Private",
+    "difficulty": "Easy to Moderate",
+    "price_original": "",
+    "price_current": "Quote on Request",
+    "overview": "Extended Western & Central Bhutan itinerary recovered from the original mytravelexpert.co.in catalog uniting Paro, Thimphu, Dochula Pass, Punakha Dzong, and Phobjikha Valley. Official Bhutan SDF rules apply.",
+    "highlights": [
+      "Paro, Thimphu & Buddha Dordenma",
+      "Dochula Pass (108 chortens) & Punakha Dzong",
+      "Phobjikha (Gangtey) glacial valley nature stay",
+      "Tiger's Nest (Taktsang) Monastery hike"
+    ],
+    "days": [
+      {
+        "day": 1,
+        "title": "PARO / PHUENTSHOLING ARRIVAL",
+        "description": "Arrive via Paro (PBH) or Phuentsholing border immigration and transfer to hotel.",
+        "bullets": [
+          "Permit check-in"
+        ],
+        "stops_text": "Paro / Phuentsholing",
+        "meals": "As per written quote",
+        "stay": "Paro / Thimphu"
+      },
+      {
+        "day": 2,
+        "title": "THIMPHU CAPITAL SIGHTSEEING",
+        "description": "Visit Buddha Dordenma, Tashichho Dzong, and local craft markets.",
+        "bullets": [
+          "Buddha Dordenma"
+        ],
+        "stops_text": "Thimphu",
+        "meals": "As per written quote",
+        "stay": "Thimphu"
+      },
+      {
+        "day": 3,
+        "title": "THIMPHU – DOCHULA PASS – PUNAKHA",
+        "description": "Cross Dochula Pass and explore Punakha Dzong and suspension bridge.",
+        "bullets": [
+          "Dochula Pass",
+          "Punakha Dzong"
+        ],
+        "stops_text": "Thimphu – Punakha",
+        "meals": "As per written quote",
+        "stay": "Punakha"
+      },
+      {
+        "day": 4,
+        "title": "PUNAKHA – PHOBJIKHA VALLEY",
+        "description": "Drive to the glacial valley of Phobjikha (Gangtey Monastery).",
+        "bullets": [
+          "Phobjikha Valley"
+        ],
+        "stops_text": "Punakha – Phobjikha",
+        "meals": "As per written quote",
+        "stay": "Phobjikha"
+      },
+      {
+        "day": 5,
+        "title": "PHOBJIKHA NATURE DAY",
+        "description": "Leisurely Gangtey Nature Trail walk and valley exploration.",
+        "bullets": [
+          "Gangtey trail"
+        ],
+        "stops_text": "Phobjikha",
+        "meals": "As per written quote",
+        "stay": "Phobjikha"
+      },
+      {
+        "day": 6,
+        "title": "PHOBJIKHA – PARO",
+        "description": "Scenic return journey across central passes to Paro.",
+        "bullets": [
+          "Return to Paro"
+        ],
+        "stops_text": "Phobjikha – Paro",
+        "meals": "As per written quote",
+        "stay": "Paro"
+      },
+      {
+        "day": 7,
+        "title": "TIGER'S NEST (TAKTSANG) HIKE",
+        "description": "Guided ascent to Paro Taktsang Monastery.",
+        "bullets": [
+          "Taktsang"
+        ],
+        "stops_text": "Paro",
+        "meals": "As per written quote",
+        "stay": "Paro"
+      },
+      {
+        "day": 8,
+        "title": "PARO DEPARTURE",
+        "description": "Transfer to Paro International Airport (PBH) or Phuentsholing exit.",
+        "bullets": [
+          "Departure drop"
+        ],
+        "stops_text": "Paro",
+        "meals": "As per written quote",
+        "stay": null
+      }
+    ],
+    "inclusions": [
+      "Private Bhutan vehicle & transfers per written quote",
+      "7 nights accommodation (confirmed prior to deposit)",
+      "Permit & licensed-guide coordination support"
+    ],
+    "exclusions": [
+      "Bhutan SDF & visa fees unless itemized in the written quote",
+      "Airfare, travel insurance, personal expenses, and monument entry fees"
+    ],
+    "slug": "bhutan-phobjikha-grand-circuit-8d-7n",
+    "source_id": "coin-pkg16"
   }
 ]

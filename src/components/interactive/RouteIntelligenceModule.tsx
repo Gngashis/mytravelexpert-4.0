@@ -5,7 +5,16 @@ import { useReducedMotion } from '../motion/useReducedMotion';
 import { CinematicRouteStage } from './CinematicRouteStage';
 
 export type SourcePackage = (typeof packages)[number];
-type SourceDay = SourcePackage['days'][number];
+interface SourceDay {
+  day: number;
+  title: string;
+  description: string;
+  bullets: string[];
+  stops_text: string | null;
+  meals: string | null;
+  stay: string | null;
+  note?: string;
+}
 
 export interface RouteDayInsight {
   day: SourceDay;
@@ -76,7 +85,7 @@ function deriveElevation(day: SourceDay, place: string): RouteDayInsight['elevat
 }
 
 export function buildInsights(sourcePackage: SourcePackage): RouteDayInsight[] {
-  return sourcePackage.days.map((day) => {
+  return (sourcePackage.days as SourceDay[]).map((day) => {
     const place = findPlace(`${day.title} ${day.description}`);
     return {
       day,

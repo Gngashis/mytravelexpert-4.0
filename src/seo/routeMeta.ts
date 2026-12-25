@@ -195,7 +195,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'MyTravelExpert | Darjeeling, Sikkim, Dooars & Bhutan Travel',
       description:
-        'Plan Darjeeling, Sikkim, Dooars, Zuluk & Bhutan trips with our Bagdogra (IXB) desk. Compare 16 tour packages, 6 partner hotels & 17 hill cabs—enquire today.',
+        `Plan Darjeeling, Sikkim, Dooars, Zuluk, Bhutan & North East India trips with our Bagdogra (IXB) desk. Compare ${PACKAGES.length} tour packages, 6 partner hotels & 17 hill cabs—enquire today.`,
       ...getImageMeta('/og-image.jpg'),
       breadcrumbs: [{ name: 'Home', path: '/' }]
     }
@@ -905,7 +905,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
               name: 'How is MyTravelExpert.me rendered for search engines and AI crawlers?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A custom build-time prerenderer (scripts/prerender.ts) emits 55 canonical HTML files with route-specific metadata, semantic content, canonical links, and Schema.org JSON-LD prior to client-side React mounting via createRoot().'
+                text: 'A custom build-time prerenderer (scripts/prerender.ts) emits canonical HTML files across all registered routes with route-specific metadata, semantic content, canonical links, and Schema.org JSON-LD prior to client-side React mounting via createRoot().'
               }
             },
             {
