@@ -36,7 +36,10 @@ function strip(html: string): string {
 const stripped = strip(template);
 
 function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
-  const heading = meta.title.split(' | ')[0];
+  const heading =
+    pathname === '/'
+      ? 'Explore Darjeeling, Sikkim, Bhutan & North East India'
+      : meta.title.split(' | ')[0];
   const crumbs = meta.breadcrumbs?.length
     ? `<nav aria-label="Breadcrumb"><ol>${meta.breadcrumbs
         .map((b) => `<li><a href="${b.path}">${esc(b.name)}</a></li>`)
@@ -53,6 +56,7 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
     <li><a href="/magazine">Eastern Himalayan Travel Journal</a></li>
     <li><a href="/contact">Contact Bagdogra Travel Desk</a></li>
     <li><a href="/about">About MyTravelExpert</a></li>
+    <li><a href="/trust">Operator Details &amp; Consumer Trust</a></li>
     <li><a href="/terms">Terms &amp; Conditions</a></li>
     <li><a href="/privacy">Privacy Policy</a></li>
   </ul></nav>`;
@@ -78,6 +82,47 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
       (m) => `<li><a href="/magazine/${m.slug}">${esc(m.title)}</a></li>`
     ).join('')}</ul></section>`;
   }
+  // Route-specific rich semantic content for detail pages
+  const dest = DESTINATIONS.find((d) => `/destinations/${d.slug}` === pathname);
+  if (dest) {
+    extraLinks += `<article>
+      <h2>About ${esc(dest.name)}</h2>
+      <p>${esc(dest.overview)}</p>
+      ${dest.best_time ? `<p><strong>Best Time to Visit:</strong> ${esc(dest.best_time)}</p>` : ''}
+      ${dest.attractions?.length ? `<h3>Key Attractions</h3><ul>${dest.attractions.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+      <p>Region: ${esc(dest.city)}, ${esc(dest.state_region)}, ${esc(dest.country)}.</p>
+      <p><a href="/packages">Browse Tour Packages</a> · <a href="/magazine">Read Travel Guides</a></p>
+    </article>`;
+  }
+  const pkg = PACKAGES.find((p) => `/packages/${p.slug}` === pathname);
+  if (pkg) {
+    extraLinks += `<article>
+      <h2>${esc(pkg.name)} (${esc(pkg.duration)})</h2>
+      <p>${esc(pkg.overview)}</p>
+      ${pkg.highlights?.length ? `<h3>Highlights</h3><ul>${pkg.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+      ${pkg.days?.length ? `<h3>Day-by-Day Itinerary</h3><ol>${pkg.days.map((d) => `<li><strong>Day ${d.day}: ${esc(d.title)}</strong> — ${esc(d.description)}</li>`).join('')}</ol>` : ''}
+      ${pkg.inclusions?.length ? `<h3>Inclusions</h3><ul>${pkg.inclusions.map((inc) => `<li>${esc(inc)}</li>`).join('')}</ul>` : ''}
+      <p><a href="/trust">Booking &amp; Cancellation Terms</a> · <a href="/contact">Request Custom Quote</a></p>
+    </article>`;
+  }
+  const hotel = HOTELS.find((h) => `/hotels/${h.slug}` === pathname);
+  if (hotel) {
+    extraLinks += `<article>
+      <h2>${esc(hotel.name)} — ${esc(hotel.city)}, ${esc(hotel.state)}</h2>
+      <p>${esc(hotel.description)}</p>
+      ${hotel.address ? `<p><strong>Address:</strong> ${esc(hotel.address)}</p>` : ''}
+      ${hotel.amenities?.length ? `<h3>Amenities</h3><ul>${hotel.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    </article>`;
+  }
+  const article = MAGAZINE_ARTICLES.find((m) => `/magazine/${m.slug}` === pathname);
+  if (article) {
+    extraLinks += `<article>
+      <h2>${esc(article.title)}</h2>
+      <p>${esc(article.subtitle)}</p>
+      <p>Published: ${esc(article.published)} · By ${esc(article.author)}</p>
+      ${Array.isArray(article.content) ? article.content.map((p) => `<p>${esc(String(p))}</p>`).join('') : ''}
+    </article>`;
+  }
   if (pathname === '/engineering') {
     const dossierHtml = renderToStaticMarkup(
       React.createElement(StaticRouter, { location: '/engineering' }, React.createElement(EngineeringPage))
@@ -91,10 +136,11 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
     ${coreLinks}
   </main></div>`;
   }
-  if (pathname === '/about' || pathname === '/contact') {
+  if (pathname === '/about' || pathname === '/contact' || pathname === '/trust') {
     extraLinks += `<section>
-      <h2>Official Business Identity &amp; Disambiguation</h2>
-      <p>MyTravelExpert (canonical domain: https://mytravelexpert.me/) is an Eastern Himalayan travel agency and Bagdogra (IXB) / NJP booking desk in Darjeeling, West Bengal, India. Address: ${esc(COMPANY_INFO.office_address)}. Official social profiles: Facebook (${esc(COMPANY_INFO.social?.facebook || '')}) and Instagram (${esc(COMPANY_INFO.social?.instagram || '')}).</p>
+      <h2>Official Business Identity &amp; Operations Desk</h2>
+      <p>MyTravelExpert (canonical domain: https://mytravelexpert.me/) is an Eastern Himalayan travel agency and Bagdogra (IXB) / NJP booking desk in Darjeeling, West Bengal, India. Address: ${esc(COMPANY_INFO.office_address)}. Operating hours: Mon–Sat ${esc(COMPANY_INFO.operating_hours.mon_sat)}; Sunday ${esc(COMPANY_INFO.operating_hours.sunday)}. All bookings are confirmed with written itemized quotations—no automated card checkout occurs on the site. Taxi cancellations 24+ hours prior qualify for a 100% refund; tour packages carry 90% refund (15+ days prior) and 50% refund (7–14 days prior). Official social profiles: Facebook (${esc(COMPANY_INFO.social?.facebook || '')}) and Instagram (${esc(COMPANY_INFO.social?.instagram || '')}).</p>
+      <p><a href="/destinations">15 Destinations</a> · <a href="/packages">16 Tour Packages</a> · <a href="/hotels">6 Partner Hotels</a> · <a href="/taxi">17 Hill Vehicles</a> · <a href="/magazine">Travel Guides</a></p>
     </section>`;
   }
   if (pathname === '/taxi') {

@@ -90,7 +90,7 @@ export const EngineeringPage: React.FC = () => {
             Engineering &amp; Architecture Specification
           </h1>
           <ul className="max-w-2xl space-y-1.5 border-l-2 border-[#E2B974] pl-4 text-sm text-[#FAF8F3]/90 font-mono-tech">
-            <li>Hand-authored TypeScript and React</li>
+            <li>Custom TypeScript and React architecture</li>
             <li>45,400 lines across 119 components</li>
             <li>182 engineering hours over a six-month build</li>
             <li>₹2,18,000 equivalent replacement cost</li>

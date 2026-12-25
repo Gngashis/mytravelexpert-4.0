@@ -508,10 +508,13 @@ export const HomePage: React.FC = () => {
             <div className="rounded-2xl bg-white border border-[#162620]/12 overflow-hidden shadow-xs flex flex-col justify-between">
               <div>
                 <div className="relative h-56 bg-[#0E1318]">
-                  <img
+                  <ResponsiveImage
                     src="/images/himalayas/suv_fleet.jpg"
                     alt="Private mountain SUV and airport pickup fleet from Bagdogra and NJP"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     loading="lazy"
+                    decoding="async"
+                    pictureClassName="block w-full h-full"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0E1318]/85 via-transparent to-transparent" />
