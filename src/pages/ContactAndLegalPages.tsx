@@ -468,11 +468,11 @@ export const AboutPage: React.FC = () => {
             <div>
               <h2 className="font-serif-display text-2xl text-[#162620]">Ashis Gurung</h2>
               <p className="font-mono-tech text-xs uppercase tracking-wider text-[#4E5A55]">
-                Lead Developer &amp; Technical Architect
+                Technical Architect &amp; Site Maintainer
               </p>
             </div>
             <p className="text-sm text-[#4E5A55] leading-relaxed">
-              Ashis Gurung engineered the MyTravelExpert v4.0 platform from scratch using React 19, TypeScript, Vite 6, Tailwind CSS 4, Three.js, and Node.js serverless functions on Vercel. The build spans 119 components, a 55-route static prerender pipeline, WCAG 2.2 AA accessibility controls, an interactive trip planner, server-side enquiry persistence, and the Aria AI concierge with multi-provider failover.
+              Ashis Gurung directs the MyTravelExpert v4.0 platform—built with React 19, TypeScript, Vite 6, Tailwind CSS 4, Three.js, and Vercel serverless endpoints using AI-assisted development tooling under human architectural review. The platform powers a 71-route static prerender pipeline, WCAG-aligned accessibility controls, an interactive trip planner, enquiry persistence, and the Aria AI concierge.
             </p>
             <div className="flex flex-wrap gap-4 text-sm font-medium">
               <Link to="/engineering" className="text-[#C85A32] hover:underline">
@@ -484,7 +484,7 @@ export const AboutPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-[#162620] hover:text-[#C85A32] underline"
               >
-                GitHub Repository
+                Source Repository (GitHub)
               </a>
             </div>
           </div>

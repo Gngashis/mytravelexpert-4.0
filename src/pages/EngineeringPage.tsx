@@ -6,7 +6,7 @@ import { SITE_DOMAIN } from '../config/site';
 const STACK_ROWS = [
   ['UI Runtime', 'React 19.0.0, React DOM 19.0.0', 'Declarative component tree with Suspense lazy boundaries'],
   ['Routing', 'React Router DOM 7.2.0', 'Client-side navigation paired with build-time HTML prerendering'],
-  ['Language', 'TypeScript 5.7.2', 'Strict project references (tsc -b), 243 exported types/interfaces, zero @ts-ignore'],
+  ['Language', 'TypeScript 5.7.2', 'Strict project references (tsc -b) with shared domain interfaces and type guards'],
   ['Build Toolchain', 'Vite 6.4.6, @vitejs/plugin-react 4.3.4', 'Manual vendor chunks (vendor-react, vendor-icons, vendor-three, business-data)'],
   ['Styling', 'Tailwind CSS 4.0.9 (@tailwindcss/vite)', 'Utility-first layout with custom CSS tokens in src/index.css and AriaConcierge.css'],
   ['3D Visualisation', 'Three.js 0.187.0', 'Lazy-loaded interactive Himalayan route globe (FunctionalTravelGlobe.tsx)'],
@@ -43,12 +43,12 @@ const TIMELINE_ROWS = [
 ] as const;
 
 const COMPETENCY_ROWS = [
-  ['Frontend Architecture', 'React 19 hooks discipline, 20 lazy code-split boundaries, zero dangerouslySetInnerHTML, zero @ts-ignore'],
-  ['TypeScript Engineering', '243 domain interfaces and type guards shared between client forms and serverless handlers'],
+  ['Frontend Architecture', 'React 19 hooks discipline, lazy route & widget boundaries, zero dangerouslySetInnerHTML'],
+  ['TypeScript Engineering', 'Shared domain interfaces and validation schemas across client forms and serverless handlers'],
   ['Build & SEO Engineering', 'Custom Node/Bun build-time prerenderer emitting 71 canonical routes (70 indexable) with Schema.org @graph JSON-LD'],
   ['3D & Interactive UI', 'Three.js WebGL camera/marker orchestration isolated in a lazy vendor chunk'],
   ['Serverless & AI Systems', 'Multi-provider LLM failover (Groq, OpenRouter, Gemini), 401 circuit breaker, PII masking, rate limiting'],
-  ['Quality & Operations', 'Automated verification suites (336 assertions), Vercel immutable rollbacks, deterministic local preview']
+  ['Quality & Operations', 'Automated master regression, enquiry architecture, and enquiry reliability suites; Vercel immutable rollbacks']
 ] as const;
 
 export const EngineeringPage: React.FC = () => {
