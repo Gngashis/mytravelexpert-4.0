@@ -370,6 +370,13 @@ export const BusinessCommunicationWidget: React.FC = () => {
       }
     };
     window.addEventListener('mte-open-concierge', handleExternalOpen);
+    // Consume any queued open request captured before the lazy chunk mounted.
+    const win = window as Window & { __mtePendingConcierge?: { tab?: 'chat' | 'email' | 'whatsapp'; prompt?: string } };
+    if (win.__mtePendingConcierge) {
+      const pending = win.__mtePendingConcierge;
+      delete win.__mtePendingConcierge;
+      handleExternalOpen(new CustomEvent('mte-open-concierge', { detail: pending }));
+    }
     return () => window.removeEventListener('mte-open-concierge', handleExternalOpen);
   }, []);
 

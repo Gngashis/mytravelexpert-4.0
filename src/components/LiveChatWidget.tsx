@@ -1,5 +1,7 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
+
+type ConciergeOpenDetail = { tab?: 'chat' | 'email' | 'whatsapp'; prompt?: string };
 
 const LazyBusinessCommunicationWidget = lazy(() =>
   import('./communication/BusinessCommunicationWidget').then((m) => ({
@@ -7,34 +9,27 @@ const LazyBusinessCommunicationWidget = lazy(() =>
   }))
 );
 
+function queueConciergeOpen(detail: ConciergeOpenDetail) {
+  (window as Window & { __mtePendingConcierge?: ConciergeOpenDetail }).__mtePendingConcierge = detail;
+}
+
 export const LiveChatWidget: React.FC = () => {
   const [activated, setActivated] = useState(false);
-  const pendingEventRef = useRef<unknown>(null);
 
   useEffect(() => {
     if (activated) return;
     const handleExternalOpen = (ev: Event) => {
-      pendingEventRef.current = (ev as CustomEvent).detail;
+      const detail = (ev as CustomEvent<ConciergeOpenDetail>).detail;
+      queueConciergeOpen(detail || { tab: 'chat' });
       setActivated(true);
     };
     window.addEventListener('mte-open-concierge', handleExternalOpen);
     return () => window.removeEventListener('mte-open-concierge', handleExternalOpen);
   }, [activated]);
 
-  useEffect(() => {
-    if (!activated || pendingEventRef.current === null) return;
-    const detail = pendingEventRef.current;
-    pendingEventRef.current = null;
-    // Re-dispatch once the lazy widget finishes mounting so it receives the initial prompt/tab.
-    const timer = window.setTimeout(() => {
-      window.dispatchEvent(new CustomEvent('mte-open-concierge', { detail }));
-    }, 60);
-    return () => window.clearTimeout(timer);
-  }, [activated]);
-
   const handleActivate = () => {
     if (!activated) {
-      pendingEventRef.current = { tab: 'chat' };
+      queueConciergeOpen({ tab: 'chat' });
       setActivated(true);
     }
   };

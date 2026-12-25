@@ -350,6 +350,8 @@ export const HeroBookingBox: React.FC = () => {
             </label>
             <div className="flex gap-2">
               <select
+                id="hero-booking-country-code"
+                name="countryCode"
                 aria-label="Country code"
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
