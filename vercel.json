@@ -3,14 +3,36 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.mytravelexpert.co.in"
         }
       ],
-      "destination": "https://mytravelexpert.co.in/:path*",
+      "destination": "https://mytravelexpert.co.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "mytravelexpert.me"
+        }
+      ],
+      "destination": "https://mytravelexpert.co.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mytravelexpert.me"
+        }
+      ],
+      "destination": "https://mytravelexpert.co.in/$1",
       "permanent": true
     },
     {
