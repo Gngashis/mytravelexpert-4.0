@@ -118,7 +118,13 @@ assert(hasPriceLeak(testPriceLeakString), 'hasPriceLeak correctly flags raw curr
 const sanitized = sanitizeZeroPrice(testPriceLeakString);
 assert(!hasPriceLeak(sanitized), 'sanitizeZeroPrice neutralizes price leaks into tailored desk quotes');`;
 
-const BENCHMARK_ROWS: Array<[string, string, string, string, string]> = [
+const BENCHMARK_COMPETITORS = [
+  { name: 'North Bengal Tourism', url: 'https://northbengaltourism.com/' },
+  { name: 'Saitirtha Tours', url: 'https://www.saitirtha.in/' },
+  { name: 'Sikkim Trip', url: 'https://www.sikkimtrip.com/' }
+] as const;
+
+const BENCHMARK_ENGINEERING_ROWS: Array<[string, string, string, string, string]> = [
   ['Prerendering / Crawl HTML', '✓', '✓', '✓', '✓'],
   ['JSON-LD Depth (@graph)', '✓', '✗ (0 blocks)', 'partial (1 block)', '✗ (0 blocks)'],
   ['Per-route Metadata & Sitemap', '✓ (staggered)', 'partial', 'partial', 'partial'],
@@ -129,6 +135,22 @@ const BENCHMARK_ROWS: Array<[string, string, string, string, string]> = [
   ['Source Transparency (public repo)', '✓ (GitHub)', '✗', '✗', '✗'],
   ['Content Depth (llms.txt + guides)', '✓ (text/plain)', '✓ (text/plain)', '✗ (soft 200 HTML)', '✗ (soft 200 HTML)'],
   ['Enquiry Pipeline (rate limit / PII)', '✓', 'partial', 'partial', 'partial']
+];
+
+const BENCHMARK_COMMERCIAL_ROWS: Array<[string, string, string, string, string]> = [
+  ['Review Volume (Google)', 'partial (53)', '✓ (668)', 'probe', 'probe'],
+  ['Accreditation / Association Badges', '✗ (none published)', '✓ (7, incl. Ministry of Tourism, TAAB, EHTTOA)', 'probe', 'probe'],
+  ['TripAdvisor Profile', '✗', '✓ (4.9, 39 reviews)', 'probe', 'probe'],
+  ['Online Booking Path', 'partial (quote only)', '✓', 'probe', 'probe'],
+  ['Destination Breadth', 'partial (15 regional)', '✓ (regional + international)', 'probe', 'probe'],
+  ['Rating Quality', '✓ (4.8)', 'partial (4.5, larger sample)', 'probe', 'probe']
+];
+
+const PORTAL_ROWS: Array<[string, string, string, string]> = [
+  ['Real-time inventory', '✓', '✓', '✗'],
+  ['Online payments', '✓', '✓', '✗'],
+  ['User accounts', '✓', '✓', '✗'],
+  ['Day-by-day itinerary + permit handling', 'partial', 'partial', '✓']
 ];
 
 const VERIFICATION_ROWS: Array<[string, string]> = [
@@ -163,7 +185,7 @@ export const SummaryPage: React.FC = () => (
           <strong>Reputation.</strong> Rated 4.8 from 53 Google reviews on the verified Bagdogra listing.
         </p>
         <p>
-          <strong>How it compares.</strong> Against independent Eastern Himalayan operators this build is atypical — most in the segment run template WordPress with weak schema and no prerendering. Against transaction portals such as MakeMyTrip the difference is scope: they carry inventory and payments, this carries depth of itinerary content and permit handling.
+          <strong>How it compares.</strong> Against independent Eastern Himalayan operators this build is atypical — most in the segment run template WordPress with weak schema and no prerendering. Against transaction portals such as MakeMyTrip the difference is scope: they carry inventory and payments, this carries depth of itinerary content and permit handling. See the full side-by-side <Link to="/benchmark" className="text-[#C85A32] hover:underline font-medium">regional benchmark</Link>.
         </p>
         <p>
           <strong>Deliberate scope.</strong> No payment gateway, no real-time inventory, no user accounts. Chosen, not missing.
@@ -272,47 +294,125 @@ export const SourcePage: React.FC = () => (
   </div>
 );
 
-export const BenchmarkPage: React.FC = () => (
-  <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-28 pb-20">
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-      <Breadcrumbs />
-      <header className="space-y-2">
-        <h1 className="font-serif-display text-3xl text-[#162620]">Regional Engineering Benchmark</h1>
-        <p className="text-sm text-[#4E5A55]">
-          Comparison cohort: <strong>independent regional operators</strong> serving Darjeeling, Sikkim, and Siliguri, probed via public HTTP headers and HTML responses on 2026-12-26.
-        </p>
-      </header>
+export const BenchmarkPage: React.FC = () => {
+  const cellClass = (val: string) => {
+    if (val.startsWith('✓')) return 'p-3.5 font-medium text-[#15803D]';
+    if (val.startsWith('✗')) return 'p-3.5 font-medium text-[#9B2C2C]';
+    return 'p-3.5 text-[#4E5A55]';
+  };
 
-      <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white">
-        <table className="w-full text-left text-sm border-collapse">
-          <thead>
-            <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-              <th className="p-3.5">Criterion</th>
-              <th className="p-3.5">MyTravelExpert</th>
-              <th className="p-3.5">North Bengal Tourism</th>
-              <th className="p-3.5">Saitirtha Tours</th>
-              <th className="p-3.5">Sikkim Trip</th>
-            </tr>
-          </thead>
-          <tbody>
-            {BENCHMARK_ROWS.map(([crit, mte, nbt, sai, sik]) => (
-              <tr key={crit} className="border-t border-[#162620]/10">
-                <td className="p-3.5 font-semibold text-[#162620]">{crit}</td>
-                <td className="p-3.5 font-medium text-[#15803D]">{mte}</td>
-                <td className="p-3.5 text-[#4E5A55]">{nbt}</td>
-                <td className="p-3.5 text-[#4E5A55]">{sai}</td>
-                <td className="p-3.5 text-[#4E5A55]">{sik}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+  return (
+    <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-28 pb-20">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <Breadcrumbs />
+        <header className="space-y-3">
+          <h1 className="font-serif-display text-3xl text-[#162620]">Regional Engineering Benchmark</h1>
+          <p className="text-sm text-[#4E5A55]">
+            Comparison cohort: <strong>independent regional operators</strong> serving Darjeeling, Sikkim, and Siliguri.
+          </p>
+          <div className="rounded-xl bg-[#F4F0E8] border border-[#162620]/12 p-4 space-y-2 text-sm text-[#162620]">
+            <p>
+              Probed 2026-12-26 via <code>curl -sSI</code> and HTML inspection of the public homepage. Re-runnable; point-in-time. Criteria are engineering-weighted and favour this site by construction — the rows below the fold are where it loses.
+            </p>
+            <p className="font-mono-tech text-xs font-semibold text-[#C85A32]">
+              Engineering: 10/10 · Commercial footprint: 2/5
+            </p>
+          </div>
+        </header>
+
+        <section className="space-y-3">
+          <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
+                  <th className="p-3.5">Criterion</th>
+                  <th className="p-3.5">MyTravelExpert</th>
+                  {BENCHMARK_COMPETITORS.map((c) => (
+                    <th key={c.url} className="p-3.5">
+                      <a
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener"
+                        className="text-[#162620] underline hover:text-[#C85A32]"
+                      >
+                        {c.name}
+                      </a>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {BENCHMARK_ENGINEERING_ROWS.map(([crit, mte, nbt, sai, sik]) => (
+                  <tr key={crit} className="border-t border-[#162620]/10">
+                    <td className="p-3.5 font-semibold text-[#162620]">{crit}</td>
+                    <td className={cellClass(mte)}>{mte}</td>
+                    <td className={cellClass(nbt)}>{nbt}</td>
+                    <td className={cellClass(sai)}>{sai}</td>
+                    <td className={cellClass(sik)}>{sik}</td>
+                  </tr>
+                ))}
+                <tr className="border-t-2 border-[#162620]/20 bg-[#FAF8F3]">
+                  <td colSpan={5} className="px-3.5 py-2 text-xs font-mono-tech uppercase tracking-wider text-[#4E5A55]">
+                    Commercial Footprint &amp; Market Proof (Where This Site Loses)
+                  </td>
+                </tr>
+                {BENCHMARK_COMMERCIAL_ROWS.map(([crit, mte, nbt, sai, sik]) => (
+                  <tr key={crit} className="border-t border-[#162620]/10">
+                    <td className="p-3.5 font-semibold text-[#162620]">{crit}</td>
+                    <td className={cellClass(mte)}>{mte}</td>
+                    <td className={cellClass(nbt)}>{nbt}</td>
+                    <td className={cellClass(sai)}>{sai}</td>
+                    <td className={cellClass(sik)}>{sik}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-[#4E5A55]">
+            Legend: ✓ = verified present via public response or repository; partial = subset present; ✗ = absent or not publicly verifiable; probe = not yet independently sampled in this point-in-time pass. Soft-200 HTML responses on <code>/llms.txt</code> are recorded as ✗.
+          </p>
+        </section>
+
+        <section className="space-y-3 pt-4 border-t border-[#162620]/12">
+          <h2 className="font-serif-display text-2xl text-[#162620]">Transaction Portal Comparison</h2>
+          <p className="text-sm text-[#4E5A55]">
+            Different product category. Portals win on transactions; this site wins on itinerary depth and permit handling.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
+                  <th className="p-3.5">Capability</th>
+                  <th className="p-3.5">
+                    <a href="https://www.makemytrip.com/" target="_blank" rel="noopener" className="text-[#162620] underline hover:text-[#C85A32]">
+                      MakeMyTrip
+                    </a>
+                  </th>
+                  <th className="p-3.5">
+                    <a href="https://www.yatra.com/" target="_blank" rel="noopener" className="text-[#162620] underline hover:text-[#C85A32]">
+                      Yatra
+                    </a>
+                  </th>
+                  <th className="p-3.5">MyTravelExpert</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PORTAL_ROWS.map(([cap, mmt, yat, mte]) => (
+                  <tr key={cap} className="border-t border-[#162620]/10">
+                    <td className="p-3.5 font-semibold text-[#162620]">{cap}</td>
+                    <td className={cellClass(mmt)}>{mmt}</td>
+                    <td className={cellClass(yat)}>{yat}</td>
+                    <td className={cellClass(mte)}>{mte}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
-      <p className="text-xs text-[#4E5A55]">
-        Legend: ✓ = verified present via public response or repository; partial = subset present; ✗ = absent or not publicly verifiable. Soft-200 HTML responses on <code>/llms.txt</code> are recorded as ✗.
-      </p>
     </div>
-  </div>
-);
+  );
+};
 
 export const VerificationPage: React.FC = () => (
   <div className="min-h-screen bg-[#FAF8F3] text-[#162620] pt-28 pb-20">
