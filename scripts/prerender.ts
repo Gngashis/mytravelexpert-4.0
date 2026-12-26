@@ -186,6 +186,14 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
   }
   if (pathname === '/about') {
     extraLinks += `<section>
+      <h2>Company &amp; Platform Timeline</h2>
+      <p>MyTravelExpert has operated from Bagdogra since 2019. The domain was registered in December 2025 and the platform was rebuilt from scratch in 2026; the current site replaced the previous WordPress installation in December 2026.</p>
+      <ul>
+        <li>2019: Business founded</li>
+        <li>Dec 2025: Domain registered, first website</li>
+        <li>Jun–Dec 2026: v4.0 platform built</li>
+        <li>25 Dec 2026: Platform live at this domain</li>
+      </ul>
       <h2>Domain Disambiguation &amp; Authorship</h2>
       <p>mytravelexpert.co.in was previously a WordPress site; the current platform replaced it in December 2026. This business is unrelated to mytravelexpert.club, travelexpert.ch, yourtravelexperts.co.uk, or any subscription or investment product trading under a similar name.</p>
       <h3>Ashis Gurung — Lead Engineer &amp; Systems Architect</h3>

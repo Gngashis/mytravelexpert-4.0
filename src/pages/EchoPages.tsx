@@ -138,12 +138,12 @@ const BENCHMARK_ENGINEERING_ROWS: Array<[string, string, string, string, string]
 ];
 
 const BENCHMARK_COMMERCIAL_ROWS: Array<[string, string, string, string, string]> = [
-  ['Review Volume (Google)', 'partial (53)', '✓ (668)', 'probe', 'probe'],
-  ['Accreditation / Association Badges', '✗ (none published)', '✓ (7, incl. Ministry of Tourism, TAAB, EHTTOA)', 'probe', 'probe'],
-  ['TripAdvisor Profile', '✗', '✓ (4.9, 39 reviews)', 'probe', 'probe'],
-  ['Online Booking Path', 'partial (quote only)', '✓', 'probe', 'probe'],
-  ['Destination Breadth', 'partial (15 regional)', '✓ (regional + international)', 'probe', 'probe'],
-  ['Rating Quality', '✓ (4.8)', 'partial (4.5, larger sample)', 'probe', 'probe']
+  ['Review Volume (Google)', 'partial (53)', '✓ (668)', 'partial (100+ local/dir)', 'partial (on-site / partner)'],
+  ['Accreditation / Association Badges', 'partial (Google-verified Business Profile; no association memberships)', '✓ (7, incl. Ministry of Tourism, TAAB, EHTTOA)', 'partial (EHTTOA listed)', 'partial (EHTTOA / govt text)'],
+  ['TripAdvisor Profile', '✗', '✓ (4.9, 39 reviews)', '✗ (not found)', 'partial (badge on site)'],
+  ['Online Booking Path', 'partial (quote only)', '✓', '✓ (Book Now + payment)', 'partial (enquiry form)'],
+  ['Destination Breadth', 'partial (15 regional)', '✓ (regional + international)', '✓ (16 regional + intl)', 'partial (9 regional)'],
+  ['Rating Quality', '✓ (4.8)', 'partial (4.5, larger sample)', 'partial (4.6–4.7 dir avg)', 'partial (4.1–4.7 partner)']
 ];
 
 const PORTAL_ROWS: Array<[string, string, string, string]> = [
@@ -369,7 +369,7 @@ export const BenchmarkPage: React.FC = () => {
             </table>
           </div>
           <p className="text-xs text-[#4E5A55]">
-            Legend: ✓ = verified present via public response or repository; partial = subset present; ✗ = absent or not publicly verifiable; probe = not yet independently sampled in this point-in-time pass. Soft-200 HTML responses on <code>/llms.txt</code> are recorded as ✗.
+            Legend: ✓ = verified present via public response or repository; partial = subset present; ✗ = absent or not publicly verifiable. Soft-200 HTML responses on <code>/llms.txt</code> are recorded as ✗.
           </p>
         </section>
 

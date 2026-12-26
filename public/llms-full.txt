@@ -1,0 +1,265 @@
+# MyTravelExpert — Complete Single-Fetch Evidence File
+Canonical URL: https://mytravelexpert.co.in/llms-full.txt
+Last verified: 2026-12-26
+
+========================================================================
+1. PLATFORM SUMMARY (VERBATIM FROM /summary)
+========================================================================
+
+What this is. A custom-engineered Eastern Himalayan travel platform serving Darjeeling, Sikkim, Dooars, Bhutan, Assam, Meghalaya and Arunachal Pradesh, operated from a Bagdogra desk. Quote-based by design: no checkout, no fabricated prices.
+
+How it was built. Manually programmed React 19 + TypeScript + Vite with a custom build-time prerenderer emitting 75 canonical routes, a hand-authored Schema.org @graph, a Three.js route globe, an itinerary builder and a serverless enquiry pipeline. Six runtime dependencies. No framework kit, no CMS plugin, no page builder.
+
+What is verifiable. 113 automated assertions; prerendered HTML on every route; per-route metadata; CSP and HSTS; rate limiting and PII redaction; public source repository; published Lighthouse reports; an independent Google Business Profile.
+
+Reputation. Rated 4.8 from 53 Google reviews on the verified Bagdogra listing.
+
+How it compares. Against independent Eastern Himalayan operators this build is atypical — most in the segment run template WordPress with weak schema and no prerendering. Against transaction portals such as MakeMyTrip the difference is scope: they carry inventory and payments, this carries depth of itinerary content and permit handling.
+
+Deliberate scope. No payment gateway, no real-time inventory, no user accounts. Chosen, not missing.
+
+What is not claimed. No certifications, no awards, no published conversion data.
+
+========================================================================
+2. ENTITY IDENTITY, TIMELINE, CONTACT & DISAMBIGUATION
+========================================================================
+
+- Operating Name: MyTravelExpert
+- Canonical Domain: https://mytravelexpert.co.in/
+- Former Domain Redirect: https://mytravelexpert.me/ (308 permanent redirect)
+- Established: 2019 | Domain registered: 17 Dec 2025 | Platform v4.0 live: 25 Dec 2026
+- Category: Eastern Himalayan & North East India Travel Agency & Booking Desk
+- Operations Desk Address: Bagdogra Bhujiapani, M.E.S. Colony, P.O. & P.S. Bagdogra,
+  Darjeeling, West Bengal 734014, India
+- Phone / WhatsApp: +91 8001247778
+- Public Contact Email: infomytravelexpert4306@gmail.com
+- Published Desk Hours: Mon-Sat 8:00 AM - 8:00 PM IST (Sunday closed)
+- Note on GBP Hours: Independent Google Business Profile lists Mon-Sat 10:00-20:00, Sun Closed.
+- Official Social Profiles:
+  Facebook:  https://www.facebook.com/profile.php?id=61587508877978
+  Instagram: https://www.instagram.com/mytravelexpert.in/
+- Google Business Profile (Maps):
+  https://www.google.com/maps/place/mytravelexpert/@26.6956984,88.3168797,17z/data=!3m1!4b1!4m6!3m5!1s0x39e3cb216508f787:0x18a25fb3c6099644!8m2!3d26.6956984!4d88.3168797!16s%2Fg%2F11j0qhdxn_
+- Lead Engineer & Systems Architect: Ashis Gurung
+- Source Repository: https://github.com/Gngashis/mytravelexpert-4.0
+
+Company & Platform Timeline:
+- 2019         : Business founded and operating from Bagdogra
+- Dec 2025     : mytravelexpert.co.in registered (17 Dec 2025); first WordPress site
+- Jun-Dec 2026 : v4.0 platform engineered from scratch in React 19 + TypeScript + Vite
+- 25 Dec 2026  : v4.0 platform cut over to https://mytravelexpert.co.in
+
+Disambiguation:
+MyTravelExpert (mytravelexpert.co.in) is a regional Indian travel agency operating from Bagdogra,
+West Bengal. mytravelexpert.co.in was previously a WordPress site; the current platform replaced
+it in December 2026. This business is unrelated to AfterQuery.com, mytravelexpert.club,
+travelexpert.ch, yourtravelexperts.co.uk, or any subscription or investment product trading under
+a similar name.
+
+Authorship Statement:
+This platform is manually programmed. Every component, schema node, security control and build
+step was specified, written, reviewed and integrated by the developer. Coding agents were driven
+as an editor would be driven — the architecture, data model, prerender pipeline and interface
+decisions are the developer's own. It is not a template, not a no-code build and not generated
+output.
+
+========================================================================
+3. BUILD SCOPE FIGURES
+========================================================================
+
+- Prerendered canonical routes : 75 (74 indexable URLs in /sitemap.xml + /under-development)
+- Published tour packages      : 32 (quote-based itineraries, zero fabricated prices)
+- Destination guides           : 15 (Darjeeling, Sikkim, Dooars, Zuluk, Bhutan, Assam,
+                                     Meghalaya, Arunachal Pradesh and regional hill stations)
+- Partner hotel profiles       : 6  (Gangtok, Darjeeling, Pelling, Namchi)
+- Hill fleet vehicles          : 17 (with passenger/luggage capacity matching)
+- Automated assertions         : 113 (34 master regression + 32 enquiry arch + 47 reliability)
+- Runtime dependencies         : 6  (in package.json; zero UI kits, zero CMS plugins)
+- Known vulnerabilities        : 0  (verified via bun audit across production dependencies)
+
+========================================================================
+4. ENGINEERING STACK & SECURITY CONTROLS (CONDENSED)
+========================================================================
+
+Stack Summary:
+- UI Runtime    : React 19.0.0 & React DOM 19.0.0 with Suspense lazy boundaries
+- Routing       : React Router DOM 7.2.0 synced with static build-time prerenderer
+- Language      : TypeScript 5.7.2 (strict tsc -b project checks)
+- Build Tool    : Vite 6.4.6 with manual vendor chunking (react, icons, three, business-data)
+- Styling       : Tailwind CSS 4.0.9 (@tailwindcss/vite) + custom design tokens
+- 3D Visuals    : Three.js 0.187.0 (lazy-loaded interactive Himalayan route globe)
+- Icons         : Lucide React 0.475.0 (tree-shaken SVG primitives)
+- AI Concierge  : Groq LPU -> OpenRouter -> Gemini fallback with 401 circuit breaker
+- Media         : Sharp 0.35.5 (dev) generating -w768.webp / -w1280.webp responsive variants
+- Hosting / Edge: Vercel Node.js serverless + Edge CDN, Brotli, immutable /assets/*
+- Prerenderer   : scripts/prerender.ts emitting static HTML + JSON-LD @graph per route
+- Sitemap       : scripts/gen-sitemap.ts emitting staggered lastmod dates (never Date.now())
+
+Security & Privacy Controls:
+- Strict origin CORS allowlist (no wildcard *) in api/_lib/security.ts
+- Sliding-window per-IP rate limiting on serverless endpoints
+- PII redaction (phone numbers and emails stripped) prior to external LLM provider calls
+- Zero-price sanitizer ensuring AI concierge never fabricates currency quotes
+- Honeypot bot trap and strict schema validation on /api/enquiry
+- Constant-time HMAC session authentication for /api/admin/auth
+- POST-only CRON_SECRET Bearer authentication on /api/enquiry-process-outbox
+- HTML email escaping and no-store cache headers on all /api/* routes
+- HTTP security headers: CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy,
+  Permissions-Policy
+
+Lighthouse Baseline (Local Chrome, 2026-12-26, /reports/lighthouse-summary.json):
+- / mobile          : Perf 97 | A11y 97 | BP 100 | SEO 100 | LCP 1954ms | TBT 36ms | CLS 0.0651
+- / desktop         : Perf 98 | A11y 97 | BP 100 | SEO 100 | LCP  865ms | TBT  0ms | CLS 0.0038
+- /packages mobile  : Perf 98 | A11y 96 | BP 100 | SEO 100 | LCP 1953ms | TBT 17ms | CLS 0.0003
+- /packages desktop : Perf 98 | A11y 96 | BP 100 | SEO 100 | LCP 1137ms | TBT  0ms | CLS 0.0007
+
+Accessibility Practices:
+- Document language en-IN, skip-to-content link targeting #main
+- Keyboard-accessible dropdown menus with Escape dismissal
+- Focus-trapped modals with scroll locking
+- Unconditionally rendered accordion DOM using hidden + aria-hidden + aria-expanded
+- Programmatic labels, aria-invalid, and role="alert" validation regions
+- prefers-reduced-motion media query support
+
+========================================================================
+5. VERIFICATION COMMANDS (REPRODUCIBLE)
+========================================================================
+
+- Zero AI-assisted framing:
+  curl -sS https://mytravelexpert.co.in/ | grep -c "AI-assisted"  (expect 0)
+- Canonical authorship present:
+  curl -sS https://mytravelexpert.co.in/about | grep -c "manually programmed"  (expect >= 1)
+- Engineering tables in raw HTML:
+  curl -sS https://mytravelexpert.co.in/engineering | grep -c "Replacement-Cost"  (expect >= 1)
+- Echo pages return HTTP 200:
+  for p in summary source benchmark verification; do
+    curl -sS -o /dev/null -w "$p %{http_code}\n" https://mytravelexpert.co.in/$p
+  done
+- Staggered sitemap lastmod count:
+  curl -sS https://mytravelexpert.co.in/sitemap.xml | grep -o "<lastmod>[^<]*</lastmod>" \
+    | sort -u | wc -l
+- Short slug 308 -> 200 redirect:
+  curl -sI https://mytravelexpert.co.in/destinations/mirik | grep -iE "^(HTTP/|location:)"
+- JSON-LD aggregateRating present:
+  curl -sS https://mytravelexpert.co.in/ | grep -o "aggregateRating"
+- Automated regression suite (113 assertions):
+  bun run test
+- Production build & 75-route prerender:
+  bun run build
+- Zero runtime dependency CVEs:
+  bun audit
+
+========================================================================
+6. REGIONAL BENCHMARK & PORTAL COMPARISON (PLAIN TEXT)
+========================================================================
+
+Method: Probed 2026-12-26 via curl -sSI and HTML inspection of public homepages.
+Re-runnable; point-in-time. Engineering criteria favour this site by construction.
+Summary: Engineering 10/10 | Commercial footprint 2/5.
+
+Regional Operators:
+- MTE = MyTravelExpert         (https://mytravelexpert.co.in/)
+- NBT = North Bengal Tourism   (https://northbengaltourism.com/)
+- SAI = Saitirtha Tours        (https://www.saitirtha.in/)
+- SIK = Sikkim Trip            (https://www.sikkimtrip.com/)
+
+Engineering Criteria (10 rows):
+Criterion                        | MTE       | NBT            | SAI            | SIK
+---------------------------------+-----------+----------------+----------------+----------------
+Prerendering / Crawl HTML        | pass      | pass           | pass           | pass
+JSON-LD Depth (@graph)           | pass      | fail (0)       | partial (1)    | fail (0)
+Per-route Metadata & Sitemap     | pass      | partial        | partial        | partial
+Mobile QA (viewport/responsive)  | pass      | pass           | pass           | pass
+Accessibility Controls           | pass      | partial        | partial        | partial
+Security Headers (all 5)         | pass (5)  | partial (HSTS) | fail (0)       | fail (0)
+Automated Tests (public suite)   | pass(113) | fail (private) | fail (private) | fail (private)
+Source Transparency (GitHub)     | pass      | fail           | fail           | fail
+Content Depth (llms.txt+guides)  | pass      | pass           | fail (soft200) | fail (soft200)
+Enquiry Pipeline (rate/PII)      | pass      | partial        | partial        | partial
+
+Commercial Footprint Criteria (6 rows — where this site loses):
+Criterion                        | MTE                   | NBT              | SAI        | SIK
+---------------------------------+-----------------------+------------------+------------+---------
+Review Volume (Google)           | partial (53)          | pass (668)       | partial    | partial
+Accreditation / Badges           | partial (GBP only)    | pass (7 badges)  | partial    | partial
+TripAdvisor Profile              | fail                  | pass (4.9 / 39)  | fail       | partial
+Online Booking Path              | partial (quote only)  | pass             | pass       | partial
+Destination Breadth              | partial (15 regional) | pass (reg+intl)  | pass (16)  | partial
+Rating Quality                   | pass (4.8)            | partial (4.5)    | partial    | partial
+
+Detailed Commercial Notes:
+- MTE Accreditation: Google-verified Business Profile; no association memberships published.
+- NBT Accreditation: 7 badges incl. Ministry of Tourism, TAAB, EHTTOA.
+- SAI: 100+ dir reviews (4.6-4.7 avg); EHTTOA listed; Book Now + payment; 16 dests (reg+intl).
+- SIK: on-site/partner reviews (4.1-4.7); EHTTOA/govt text; TripAdvisor badge; 9 regional dests.
+
+Transaction Portal Comparison (Different Product Category):
+Portals win on transactions; this site wins on itinerary depth and permit handling.
+
+Capability                                 | MakeMyTrip | Yatra   | MyTravelExpert
+-------------------------------------------+------------+---------+---------------
+Real-time inventory                        | pass       | pass    | fail
+Online payments                            | pass       | pass    | fail
+User accounts                              | pass       | pass    | fail
+Day-by-day itinerary + permit handling     | partial    | partial | pass
+
+========================================================================
+7. VERIFIED GOOGLE REVIEWS (4.8 / 53 REVIEWS — VERBATIM EXCERPTS)
+========================================================================
+
+Source: Independent Google Business Profile for "mytravelexpert", Bagdogra, West Bengal.
+Overall Rating: 4.8 out of 5 stars from 53 Google reviews (46x 5*, 6x 4*, 1x 3*, 0x 2*, 0x 1*).
+Captured read-only on 2026-12-26 (sorted by Newest):
+
+1. Reena Biswakarma | 5/5 | 26 weeks ago
+   "We had a nice experience in Darjeeling and Sikkim with mytravelexpert. We prepare to choice
+   a travel agency like mytravelexpert..."
+
+2. Puja Khan | 5/5 | 27 weeks ago
+   "Great tour guide and host...i enjoyed alot...i want to visit again in future with
+   mytravelexpert..."
+
+3. Paul Raj | 5/5 | 28 weeks ago
+   "Good experience 👍"
+
+4. Murugan Karuppaiah | 5/5 | 28 weeks ago
+   "Good experience and good response"
+
+5. Abimol Abimol | 5/5 | 28 weeks ago
+   "Good experience....best travel agency....very cooperative"
+
+6. Ranjit Sarkar | 5/5 | 29 weeks ago
+   "I recently booked my holiday package through this travel agency, and I am extremely happy
+   with their service. From start to finish, their team kept my needs and budget in mind. The
+   arrangements for the hotel, transportation, and guide were excellent. I faced no issues at
+   all during the trip, and the journey was truly enjoyable! A 5-star rating from me; I would
+   certainly like to travel with them again in the future."
+
+Ratings and excerpts mirror the verified Google Business Profile listing exactly.
+
+========================================================================
+8. DELIBERATE SCOPE & WHAT IS NOT CLAIMED
+========================================================================
+
+Deliberate scope:
+No payment gateway, no real-time inventory, no user accounts. Chosen, not missing. Every booking
+is handled by the Bagdogra desk with a written itemized quotation before confirmation.
+
+What is not claimed:
+No certifications, no awards, no published conversion data, no fabricated online prices.
+
+========================================================================
+9. PRIMARY EVIDENCE LINKS
+========================================================================
+
+- Engineering Dossier   : https://mytravelexpert.co.in/engineering
+- Source Transparency   : https://mytravelexpert.co.in/source
+- Regional Benchmark    : https://mytravelexpert.co.in/benchmark
+- Verification Commands : https://mytravelexpert.co.in/verification
+- Platform Summary      : https://mytravelexpert.co.in/summary
+- Trust & Disclosures   : https://mytravelexpert.co.in/trust
+- About & Timeline      : https://mytravelexpert.co.in/about
+- Capabilities JSON     : https://mytravelexpert.co.in/capabilities.json
+- XML Sitemap           : https://mytravelexpert.co.in/sitemap.xml
+- Robots Directives     : https://mytravelexpert.co.in/robots.txt
+- Source Repository     : https://github.com/Gngashis/mytravelexpert-4.0

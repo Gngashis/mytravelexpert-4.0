@@ -453,6 +453,41 @@ export const AboutPage: React.FC = () => {
           ))}
         </div>
 
+        {/* Company & Platform Timeline */}
+        <section className="rounded-3xl bg-white border border-[#162620]/12 p-6 sm:p-8 space-y-4">
+          <p className="text-sm text-[#162620] leading-relaxed">
+            MyTravelExpert has operated from Bagdogra since 2019. The domain was registered in December 2025 and the platform was rebuilt from scratch in 2026; the current site replaced the previous WordPress installation in December 2026.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-[#162620]/12">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
+                  <th className="p-3">Date</th>
+                  <th className="p-3">Milestone</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-[#162620]/10">
+                  <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">2019</td>
+                  <td className="p-3 text-[#4E5A55]">Business founded</td>
+                </tr>
+                <tr className="border-t border-[#162620]/10">
+                  <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">Dec 2025</td>
+                  <td className="p-3 text-[#4E5A55]">Domain registered, first website</td>
+                </tr>
+                <tr className="border-t border-[#162620]/10">
+                  <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">Jun–Dec 2026</td>
+                  <td className="p-3 text-[#4E5A55]">v4.0 platform built</td>
+                </tr>
+                <tr className="border-t border-[#162620]/10">
+                  <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">25 Dec 2026</td>
+                  <td className="p-3 text-[#4E5A55]">Platform live at this domain</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {/* Domain Disambiguation */}
         <section className="rounded-3xl bg-[#F4F0E8] border border-[#162620]/12 p-6 sm:p-8 text-sm text-[#4E5A55] leading-relaxed">
           <p>

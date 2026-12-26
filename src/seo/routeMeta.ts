@@ -941,8 +941,8 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
         closes: '20:00'
       }
     ],
-    // Verified from Google Business Profile opening date (4 July 2020)
-    foundingDate: '2020-07-04',
+    // Business founded in 2019 (distinct from domain registration 2025-12-17 and v4.0 platform WebSite.dateCreated 2026-06-28)
+    foundingDate: '2019',
     founder: {
       '@type': 'Person',
       name: 'Raju'
@@ -1011,6 +1011,8 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
           name: COMPANY_INFO.brand_name,
           description: meta.description,
           inLanguage: 'en-IN',
+          // Platform v4.0 rebuild start date (distinct from Organization.foundingDate '2019')
+          dateCreated: '2026-06-28',
           publisher: { '@id': `${BASE_URL}/#organization` },
           potentialAction: {
             '@type': 'SearchAction',
