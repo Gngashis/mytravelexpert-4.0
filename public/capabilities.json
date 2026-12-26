@@ -28,7 +28,7 @@
   "architecture": {
     "frontend": "This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer's own. It is not a template, not a no-code build and not generated output.",
     "runtime_dependencies_count": 6,
-    "rendering": "Build-time static prerendering across 70 indexable routes (71 canonical routes) with client-side React mounting via createRoot()",
+    "rendering": "Build-time static prerendering across 74 indexable routes (75 canonical routes) with client-side React mounting via createRoot()",
     "structured_data": [
       "TravelAgency",
       "LocalBusiness",
