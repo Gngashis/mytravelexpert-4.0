@@ -165,7 +165,14 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
-          </div>        </section>
+          </div>
+          <p className="text-sm text-[#4E5A55]">
+            See{' '}
+            <Link to="/engineering/adr-001" className="text-[#C85A32] font-semibold hover:underline">
+              ADR-001: Build-Time Static Prerendering Strategy →
+            </Link>
+          </p>
+        </section>
 
         {/* Build Scope */}
         <section id="build-scope" className="space-y-4">

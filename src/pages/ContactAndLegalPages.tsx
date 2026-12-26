@@ -472,8 +472,19 @@ export const AboutPage: React.FC = () => {
                   <td className="p-3 text-[#4E5A55]">Business founded</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
-                  <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">Dec 2025</td>
-                  <td className="p-3 text-[#4E5A55]">Domain registered, first website</td>
+                  <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">Dec 2025 – 2026</td>
+                  <td className="p-3 text-[#4E5A55]">
+                    Domain registered, first website. Previous WordPress site (archived:{' '}
+                    <a
+                      href="https://web.archive.org/web/20260414144644/https://mytravelexpert.co.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#C85A32] underline"
+                    >
+                      https://web.archive.org/web/20260414144644/https://mytravelexpert.co.in/
+                    </a>
+                    )
+                  </td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">Jun–Dec 2026</td>

@@ -400,6 +400,21 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     }
   },
   {
+    match: /^\/engineering\/adr-001\/?$/,
+    meta: {
+      title: 'ADR-001: Rendering Strategy | MyTravelExpert',
+      description:
+        'Architecture Decision Record explaining why MyTravelExpert uses build-time static prerendering from React 19 over Next.js SSR, Astro, or client-only SPA.',
+      ...getImageMeta('/og-image.jpg'),
+      ogType: 'article',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Engineering', path: '/engineering' },
+        { name: 'ADR-001', path: '/engineering/adr-001' }
+      ]
+    }
+  },
+  {
     match: /^\/summary\/?$/,
     meta: {
       title: 'Platform Summary | MyTravelExpert',
@@ -1384,6 +1399,7 @@ export function listAllRoutes(): string[] {
     '/about',
     '/contact',
     '/engineering',
+    '/engineering/adr-001',
     '/summary',
     '/source',
     '/benchmark',

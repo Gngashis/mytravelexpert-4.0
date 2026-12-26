@@ -20,6 +20,7 @@ import {
 } from '../src/seo/routeMeta.ts';
 import { EngineeringPage } from '../src/pages/EngineeringPage.tsx';
 import { SummaryPage, SourcePage, BenchmarkPage, VerificationPage } from '../src/pages/EchoPages.tsx';
+import { Adr001Page } from '../src/pages/AdrPage.tsx';
 import { HOTELS, DESTINATIONS, PACKAGES, MAGAZINE_ARTICLES, COMPANY_INFO } from '../src/data/businessData.ts';
 import { VERIFIED_GOOGLE_REVIEWS, GBP_MAPS_URL, GBP_RATING_VALUE, GBP_REVIEW_COUNT } from '../src/data/verifiedReviews.ts';
 import type { RouteMeta } from '../src/seo/routeMeta.ts';
@@ -164,6 +165,12 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
     );
     return `<div id="root"><main data-prerender="static" class="prerender-semantic-fallback">${echoHtml}${coreLinks}</main></div>`;
   }
+  if (pathname === '/engineering/adr-001') {
+    const adrHtml = renderToStaticMarkup(
+      React.createElement(StaticRouter, { location: '/engineering/adr-001' }, React.createElement(Adr001Page))
+    );
+    return `<div id="root"><main data-prerender="static" class="prerender-semantic-fallback">${adrHtml}${coreLinks}</main></div>`;
+  }
   if (pathname === '/engineering') {
     const dossierHtml = renderToStaticMarkup(
       React.createElement(StaticRouter, { location: '/engineering' }, React.createElement(EngineeringPage))
@@ -190,7 +197,7 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
       <p>MyTravelExpert has operated from Bagdogra since 2019. The domain was registered in December 2025 and the platform was rebuilt from scratch in 2026; the current site replaced the previous WordPress installation in December 2026.</p>
       <ul>
         <li>2019: Business founded</li>
-        <li>Dec 2025: Domain registered, first website</li>
+        <li>Dec 2025 – 2026: Domain registered, first website. Previous WordPress site (archived: https://web.archive.org/web/20260414144644/https://mytravelexpert.co.in/)</li>
         <li>Jun–Dec 2026: v4.0 platform built</li>
         <li>25 Dec 2026: Platform live at this domain</li>
       </ul>

@@ -67,7 +67,7 @@ output.
 3. BUILD SCOPE FIGURES
 ========================================================================
 
-- Prerendered canonical routes : 75 (74 indexable URLs in /sitemap.xml + /under-development)
+- Prerendered canonical routes : 75 canonical routes (74 indexable in /sitemap.xml; /under-development is noindex)
 - Published tour packages      : 32 (quote-based itineraries, zero fabricated prices)
 - Destination guides           : 15 (Darjeeling, Sikkim, Dooars, Zuluk, Bhutan, Assam,
                                      Meghalaya, Arunachal Pradesh and regional hill stations)

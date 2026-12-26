@@ -44,6 +44,7 @@ const TermsPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => 
 const PrivacyPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.PrivacyPage })));
 const TrustPage = lazy(() => import('./pages/TrustPage').then((m) => ({ default: m.TrustPage })));
 const EngineeringPage = lazy(() => import('./pages/EngineeringPage').then((m) => ({ default: m.EngineeringPage })));
+const Adr001Page = lazy(() => import('./pages/AdrPage').then((m) => ({ default: m.Adr001Page })));
 const SummaryPage = lazy(() => import('./pages/EchoPages').then((m) => ({ default: m.SummaryPage })));
 const SourcePage = lazy(() => import('./pages/EchoPages').then((m) => ({ default: m.SourcePage })));
 const BenchmarkPage = lazy(() => import('./pages/EchoPages').then((m) => ({ default: m.BenchmarkPage })));
@@ -114,6 +115,7 @@ const AppRoutes: React.FC = () => {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/trust" element={<TrustPage />} />
         <Route path="/engineering" element={<EngineeringPage />} />
+        <Route path="/engineering/adr-001" element={<Adr001Page />} />
         <Route path="/summary" element={<SummaryPage />} />
         <Route path="/source" element={<SourcePage />} />
         <Route path="/benchmark" element={<BenchmarkPage />} />

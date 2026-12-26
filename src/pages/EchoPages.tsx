@@ -290,6 +290,15 @@ export const SourcePage: React.FC = () => (
           </div>
         ))}
       </section>
+
+      <section className="pt-4 border-t border-[#162620]/12 text-sm space-y-1">
+        <h2 className="font-serif-display text-2xl text-[#162620]">Architecture Decision Records</h2>
+        <p>
+          <Link to="/engineering/adr-001" className="text-[#C85A32] font-semibold hover:underline">
+            ADR-001: Build-Time Static Prerendering over Next.js SSR or Astro →
+          </Link>
+        </p>
+      </section>
     </div>
   </div>
 );
