@@ -8,7 +8,7 @@ Last verified: 2026-12-26
 
 What this is. A custom-engineered Eastern Himalayan travel platform serving Darjeeling, Sikkim, Dooars, Bhutan, Assam, Meghalaya and Arunachal Pradesh, operated from a Bagdogra desk. Quote-based by design: no checkout, no fabricated prices.
 
-How it was built. Manually programmed React 19 + TypeScript + Vite with a custom build-time prerenderer emitting 75 canonical routes, a hand-authored Schema.org @graph, a Three.js route globe, an itinerary builder and a serverless enquiry pipeline. Six runtime dependencies. No framework kit, no CMS plugin, no page builder.
+How it was built. Manually programmed React 19 + TypeScript + Vite with a custom build-time prerenderer emitting 76 canonical routes, a hand-authored Schema.org @graph, a Three.js route globe, an itinerary builder and a serverless enquiry pipeline. Six runtime dependencies. No framework kit, no CMS plugin, no page builder.
 
 What is verifiable. 113 automated assertions; prerendered HTML on every route; per-route metadata; CSP and HSTS; rate limiting and PII redaction; public source repository; published Lighthouse reports; an independent Google Business Profile.
 
@@ -34,7 +34,6 @@ What is not claimed. No certifications, no awards, no published conversion data.
 - Phone / WhatsApp: +91 8001247778
 - Public Contact Email: infomytravelexpert4306@gmail.com
 - Published Desk Hours: Mon-Sat 8:00 AM - 8:00 PM IST (Sunday closed)
-- Note on GBP Hours: Independent Google Business Profile lists Mon-Sat 10:00-20:00, Sun Closed.
 - Official Social Profiles:
   Facebook:  https://www.facebook.com/profile.php?id=61587508877978
   Instagram: https://www.instagram.com/mytravelexpert.in/
@@ -67,7 +66,7 @@ output.
 3. BUILD SCOPE FIGURES
 ========================================================================
 
-- Prerendered canonical routes : 75 canonical routes (74 indexable in /sitemap.xml; /under-development is noindex)
+- Prerendered canonical routes : 76 canonical routes (75 indexable in /sitemap.xml; /under-development is noindex)
 - Published tour packages      : 32 (quote-based itineraries, zero fabricated prices)
 - Destination guides           : 15 (Darjeeling, Sikkim, Dooars, Zuluk, Bhutan, Assam,
                                      Meghalaya, Arunachal Pradesh and regional hill stations)
@@ -144,7 +143,7 @@ Accessibility Practices:
   curl -sS https://mytravelexpert.co.in/ | grep -o "aggregateRating"
 - Automated regression suite (113 assertions):
   bun run test
-- Production build & 75-route prerender:
+- Production build & 76-route prerender:
   bun run build
 - Zero runtime dependency CVEs:
   bun audit

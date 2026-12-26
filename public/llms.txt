@@ -1,6 +1,6 @@
 # MyTravelExpert
 
-MyTravelExpert (canonical domain: https://mytravelexpert.co.in/) is a custom-engineered Eastern Himalayan and North East India travel agency and booking desk operated from Bagdogra (IXB) and New Jalpaiguri (NJP), West Bengal, India. The site runs on React 19, TypeScript 5.7, Vite 6.4.6, and Tailwind CSS 4 with a build-time prerenderer emitting 75 canonical routes (74 indexable routes in /sitemap.xml) on Vercel. Visitors browse 15 regional destination guides, 32 quote-based tour packages, 6 partner hotels, 17 hill vehicles, 4 travel guides, a lazy-loaded Three.js 3D route globe, a custom itinerary builder, and the Aria AI travel concierge.
+MyTravelExpert (canonical domain: https://mytravelexpert.co.in/) is a custom-engineered Eastern Himalayan and North East India travel agency and booking desk operated from Bagdogra (IXB) and New Jalpaiguri (NJP), West Bengal, India. The site runs on React 19, TypeScript 5.7, Vite 6.4.6, and Tailwind CSS 4 with a build-time prerenderer emitting 76 canonical routes (75 indexable routes in /sitemap.xml) on Vercel. Visitors browse 15 regional destination guides, 32 quote-based tour packages, 6 partner hotels, 17 hill vehicles, 4 travel guides, a lazy-loaded Three.js 3D route globe, a custom itinerary builder, and the Aria AI travel concierge.
 
 ## Entity Identity & Disambiguation
 - Canonical Domain: https://mytravelexpert.co.in/
@@ -13,7 +13,7 @@ MyTravelExpert (canonical domain: https://mytravelexpert.co.in/) is a custom-eng
 
 ## Key Facts
 - Architecture: This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer's own. It is not a template, not a no-code build and not generated output.
-- Rendering: Static build-time prerendering across 75 canonical routes (74 indexable routes in /sitemap.xml) with Schema.org JSON-LD, client-side React mounting (`createRoot()`), responsive WebP imagery, and Brotli immutable assets.
+- Rendering: Static build-time prerendering across 76 canonical routes (75 indexable routes in /sitemap.xml) with Schema.org JSON-LD, client-side React mounting (`createRoot()`), responsive WebP imagery, and Brotli immutable assets.
 - Accessibility: Document language en-IN, skip-to-content navigation, keyboard-accessible header dropdowns, modal focus trapping, and labeled form controls.
 - Security: Strict origin CORS allowlist, per-IP rate limiting, HTML email escaping, PII redaction before LLM calls, and CSP/security headers.
 - AI Disclosure: The Aria AI Travel Concierge is clearly labelled as an AI assistant for trip planning and does not make automated bookings or accept payments.

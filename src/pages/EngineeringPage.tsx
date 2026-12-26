@@ -45,14 +45,14 @@ const TIMELINE_ROWS = [
 const COMPETENCY_ROWS = [
   ['Frontend Architecture', 'React 19 hooks discipline, lazy route & widget boundaries, zero dangerouslySetInnerHTML'],
   ['TypeScript Engineering', 'Shared domain interfaces and validation schemas across client forms and serverless handlers'],
-  ['Build & SEO Engineering', 'Custom Node/Bun build-time prerenderer emitting 75 canonical routes (74 indexable) with Schema.org @graph JSON-LD'],
+  ['Build & SEO Engineering', 'Custom Node/Bun build-time prerenderer emitting 76 canonical routes (75 indexable) with Schema.org @graph JSON-LD'],
   ['3D & Interactive UI', 'Three.js WebGL camera/marker orchestration isolated in a lazy vendor chunk'],
   ['Serverless & AI Systems', 'Multi-provider LLM failover (Groq, OpenRouter, Gemini), 401 circuit breaker, PII masking, rate limiting'],
   ['Quality & Operations', 'Automated master regression, enquiry architecture, and enquiry reliability suites; Vercel immutable rollbacks']
 ] as const;
 
 const BUILD_SCOPE_ROWS = [
-  ['Prerendered Routes', '75', 'Static HTML routes emitted at build time (74 indexable routes in /sitemap.xml)'],
+  ['Prerendered Routes', '76', 'Static HTML routes emitted at build time (75 indexable routes in /sitemap.xml)'],
   ['Tour Packages', '32', 'Quote-based itineraries across Darjeeling, Sikkim, Dooars, Bhutan & North East India'],
   ['Destination Guides', '15', 'Regional destination profiles with permit, season, and corridor guidance'],
   ['Hotel Profiles', '6', 'Verified partner stays across Gangtok, Darjeeling, Pelling & Namchi'],
@@ -92,7 +92,7 @@ export const EngineeringPage: React.FC = () => {
           </h1>
           <ul className="max-w-2xl space-y-1.5 border-l-2 border-[#E2B974] pl-4 text-sm text-[#FAF8F3]/90 font-mono-tech">
             <li>React 19, TypeScript 5.7, Vite 6.4.6 &amp; Tailwind CSS 4</li>
-            <li>74 indexable sitemap routes with build-time HTML prerendering</li>
+            <li>75 indexable sitemap routes with build-time HTML prerendering</li>
             <li>15 destinations, 32 quote-based packages, 6 hotels &amp; 17 hill cabs</li>
             <li>Serverless enquiry pipeline &amp; Aria AI travel concierge</li>
           </ul>
@@ -146,7 +146,7 @@ export const EngineeringPage: React.FC = () => {
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Build-Time Prerenderer</td>
                   <td className="p-3.5 font-mono-tech text-xs">scripts/prerender.ts</td>
-                  <td className="p-3.5 text-[#4E5A55]">Emits 75 canonical HTML files (74 indexable) plus hotel aliases and 404.html with route-specific title, canonical link, Open Graph tags, semantic content, and JSON-LD prior to client-side React mounting via createRoot().</td>
+                  <td className="p-3.5 text-[#4E5A55]">Emits 76 canonical HTML files (75 indexable) plus hotel aliases and 404.html with route-specific title, canonical link, Open Graph tags, semantic content, and JSON-LD prior to client-side React mounting via createRoot().</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Route Code Splitting</td>
@@ -515,7 +515,7 @@ export const EngineeringPage: React.FC = () => {
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">XML Sitemap</td>
                   <td className="p-3.5 font-mono-tech text-xs">/sitemap.xml</td>
-                  <td className="p-3.5 text-[#4E5A55]">74 indexable canonical HTTPS URLs with &lt;lastmod&gt; dates generated from routeMeta.ts</td>
+                  <td className="p-3.5 text-[#4E5A55]">75 indexable canonical HTTPS URLs with &lt;lastmod&gt; dates generated from routeMeta.ts</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3.5 font-semibold">Crawler Directives</td>

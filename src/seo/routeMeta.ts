@@ -237,7 +237,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'MyTravelExpert | Darjeeling, Sikkim, Dooars & Bhutan Travel',
       description:
-        'Custom-engineered Eastern Himalayan travel platform from Bagdogra: 15 guides, 32 itineraries, permit desk, 17 hill cabs. React 19, 75 prerendered routes.',
+        'Custom-engineered Eastern Himalayan travel platform from Bagdogra: 15 guides, 32 itineraries, permit desk, 17 hill cabs. React 19, 76 prerendered routes.',
       ...getImageMeta('/og-image.jpg'),
       breadcrumbs: [{ name: 'Home', path: '/' }]
     }
@@ -390,7 +390,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Engineering & Architecture Dossier | MyTravelExpert',
       description:
-        'Technical specification of MyTravelExpert covering React 19 architecture, 75-route static prerendering, accessibility, security controls, and cost breakdown.',
+        'Technical specification of MyTravelExpert covering React 19 architecture, 76-route static prerendering, accessibility, security controls, and cost breakdown.',
       ...getImageMeta('/og-image.jpg'),
       ogType: 'article',
       breadcrumbs: [
@@ -419,7 +419,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Platform Summary | MyTravelExpert',
       description:
-        'Concise factual summary of MyTravelExpert: custom React 19 architecture, 75 prerendered routes, 113 automated checks, 4.8 Google rating from 53 reviews, and scope.',
+        'Concise factual summary of MyTravelExpert: custom React 19 architecture, 76 prerendered routes, 113 automated checks, 4.8 Google rating from 53 reviews, and scope.',
       ...getImageMeta('/og-image.jpg'),
       ogType: 'article',
       breadcrumbs: [
