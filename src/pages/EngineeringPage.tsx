@@ -133,6 +133,13 @@ export const EngineeringPage: React.FC = () => {
         {/* 2. Frontend Architecture and Rendering Strategy */}
         <section id="frontend-rendering" className="space-y-4">
           <h2 className="font-serif-display text-3xl text-[#162620]">2. Frontend Architecture and Rendering Strategy</h2>
+          <p className="text-sm text-[#4E5A55]">
+            Every canonical route is prerendered at build time rather than using SSR or a client-only shell; see{' '}
+            <Link to="/engineering/adr-001" className="text-[#C85A32] underline font-medium">
+              ADR-001: rendering strategy
+            </Link>{' '}
+            for alternatives considered and revisit thresholds.
+          </p>
           <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white">
             <table className="w-full text-left text-sm border-collapse">
               <thead>

@@ -176,7 +176,7 @@ export const SummaryPage: React.FC = () => (
           <strong>What this is.</strong> A custom-engineered Eastern Himalayan travel platform serving Darjeeling, Sikkim, Dooars, Bhutan, Assam, Meghalaya and Arunachal Pradesh, operated from a Bagdogra desk. Quote-based by design: no checkout, no fabricated prices.
         </p>
         <p>
-          <strong>How it was built.</strong> Manually programmed React 19 + TypeScript + Vite with a custom build-time prerenderer emitting 76 canonical routes, a hand-authored Schema.org <code>@graph</code>, a Three.js route globe, an itinerary builder and a serverless enquiry pipeline. Six runtime dependencies. No framework kit, no CMS plugin, no page builder.
+          <strong>How it was built.</strong> Manually programmed React 19 + TypeScript + Vite with a custom <Link to="/engineering/adr-001" className="text-[#C85A32] hover:underline font-medium">build-time prerenderer</Link> emitting 76 canonical routes, a hand-authored Schema.org <code>@graph</code>, a Three.js route globe, an itinerary builder and a serverless enquiry pipeline. Six runtime dependencies. No framework kit, no CMS plugin, no page builder.
         </p>
         <p>
           <strong>What is verifiable.</strong> 113 automated assertions; prerendered HTML on every route; per-route metadata; CSP and HSTS; rate limiting and PII redaction; public source repository; published Lighthouse reports; an independent Google Business Profile.
@@ -250,7 +250,11 @@ export const SourcePage: React.FC = () => (
           Public repository:{' '}
           <a href="https://github.com/Gngashis/mytravelexpert-4.0" target="_blank" rel="noopener noreferrer" className="text-[#C85A32] underline">
             github.com/Gngashis/mytravelexpert-4.0
-          </a>
+          </a>{' '}
+          · Architecture rationale:{' '}
+          <Link to="/engineering/adr-001" className="text-[#C85A32] underline">
+            ADR-001 (rendering strategy)
+          </Link>
         </p>
       </header>
 

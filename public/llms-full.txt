@@ -252,6 +252,7 @@ No certifications, no awards, no published conversion data, no fabricated online
 ========================================================================
 
 - Engineering Dossier   : https://mytravelexpert.co.in/engineering
+- Rendering Decision Rec. : https://mytravelexpert.co.in/engineering/adr-001
 - Source Transparency   : https://mytravelexpert.co.in/source
 - Regional Benchmark    : https://mytravelexpert.co.in/benchmark
 - Verification Commands : https://mytravelexpert.co.in/verification
