@@ -97,12 +97,12 @@
     },
     {
       "source": "/destinations/mirik",
-      "destination": "/destinations/Mirik-darjeeling",
+      "destination": "/destinations/mirik-darjeeling",
       "permanent": true
     },
     {
       "source": "/destinations/ravangla",
-      "destination": "/destinations/Ravangla-south%20sikkim-sikkim",
+      "destination": "/destinations/ravangla-south-sikkim-sikkim",
       "permanent": true
     },
     {
@@ -152,12 +152,12 @@
     },
     {
       "source": "/mirik",
-      "destination": "/destinations/Mirik-darjeeling",
+      "destination": "/destinations/mirik-darjeeling",
       "permanent": true
     },
     {
       "source": "/ravangla",
-      "destination": "/destinations/Ravangla-south%20sikkim-sikkim",
+      "destination": "/destinations/ravangla-south-sikkim-sikkim",
       "permanent": true
     },
     {
