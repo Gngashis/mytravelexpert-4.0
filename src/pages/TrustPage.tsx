@@ -73,7 +73,7 @@ export const TrustPage: React.FC = () => {
             </div>
             <div>
               <dt className="font-mono-tech text-xs uppercase text-[#4E5A55]">Established</dt>
-              <dd className="font-semibold text-[#162620] mt-1">2019</dd>
+              <dd className="font-semibold text-[#162620] mt-1">4 July 2019</dd>
             </div>
             <div>
               <dt className="font-mono-tech text-xs uppercase text-[#4E5A55]">Registration &amp; Tax Invoices</dt>

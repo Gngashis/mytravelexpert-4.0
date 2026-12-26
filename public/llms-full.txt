@@ -27,7 +27,7 @@ What is not claimed. No certifications, no awards, no published conversion data.
 - Operating Name: MyTravelExpert
 - Canonical Domain: https://mytravelexpert.co.in/
 - Former Domain Redirect: https://mytravelexpert.me/ (308 permanent redirect)
-- Established: 2019 | Domain registered: 17 Dec 2025 | Platform v4.0 live: 25 Dec 2026
+- Established: 4 July 2019 | Domain registered: 17 Dec 2025 | Platform v4.0 live: 25 Dec 2026
 - Category: Eastern Himalayan & North East India Travel Agency & Booking Desk
 - Operations Desk Address: Bagdogra Bhujiapani, M.E.S. Colony, P.O. & P.S. Bagdogra,
   Darjeeling, West Bengal 734014, India
@@ -43,7 +43,7 @@ What is not claimed. No certifications, no awards, no published conversion data.
 - Source Repository: https://github.com/Gngashis/mytravelexpert-4.0
 
 Company & Platform Timeline:
-- 2019         : Business founded and operating from Bagdogra
+- 4 Jul 2019  : Business founded and opened from Bagdogra
 - Dec 2025     : mytravelexpert.co.in registered (17 Dec 2025); first WordPress site
 - Jun-Dec 2026 : v4.0 platform engineered from scratch in React 19 + TypeScript + Vite
 - 25 Dec 2026  : v4.0 platform cut over to https://mytravelexpert.co.in

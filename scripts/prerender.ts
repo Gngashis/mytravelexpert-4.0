@@ -194,9 +194,9 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
   if (pathname === '/about') {
     extraLinks += `<section>
       <h2>Company &amp; Platform Timeline</h2>
-      <p>MyTravelExpert has operated from Bagdogra since 2019. The domain was registered in December 2025 and the platform was rebuilt from scratch in 2026; the current site replaced the previous WordPress installation in December 2026.</p>
+      <p>MyTravelExpert has operated from Bagdogra since 4 July 2019. The domain was registered on 17 December 2025 and the platform was rebuilt from scratch in 2026; the current site replaced the previous WordPress installation in December 2026.</p>
       <ul>
-        <li>2019: Business founded</li>
+        <li>4 July 2019: Business founded and opened</li>
         <li>Dec 2025 – 2026: Domain registered, first website. Previous WordPress site (archived: https://web.archive.org/web/20260414144644/https://mytravelexpert.co.in/)</li>
         <li>Jun–Dec 2026: v4.0 platform built</li>
         <li>25 Dec 2026: Platform live at this domain</li>

@@ -456,7 +456,7 @@ export const AboutPage: React.FC = () => {
         {/* Company & Platform Timeline */}
         <section className="rounded-3xl bg-white border border-[#162620]/12 p-6 sm:p-8 space-y-4">
           <p className="text-sm text-[#162620] leading-relaxed">
-            MyTravelExpert has operated from Bagdogra since 2019. The domain was registered in December 2025 and the platform was rebuilt from scratch in 2026; the current site replaced the previous WordPress installation in December 2026.
+            MyTravelExpert has operated from Bagdogra since 4 July 2019. The domain was registered on 17 December 2025 and the platform was rebuilt from scratch in 2026; the current site replaced the previous WordPress installation in December 2026.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-[#162620]/12">
             <table className="w-full text-left text-sm border-collapse">
@@ -468,8 +468,8 @@ export const AboutPage: React.FC = () => {
               </thead>
               <tbody>
                 <tr className="border-t border-[#162620]/10">
-                  <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">2019</td>
-                  <td className="p-3 text-[#4E5A55]">Business founded</td>
+                  <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">4 July 2019</td>
+                  <td className="p-3 text-[#4E5A55]">Business founded and opened</td>
                 </tr>
                 <tr className="border-t border-[#162620]/10">
                   <td className="p-3 font-mono-tech text-xs font-semibold text-[#C85A32]">Dec 2025 – 2026</td>

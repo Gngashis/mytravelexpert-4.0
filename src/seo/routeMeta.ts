@@ -956,8 +956,8 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
         closes: '20:00'
       }
     ],
-    // Business founded in 2019 (distinct from domain registration 2025-12-17 and v4.0 platform WebSite.dateCreated 2026-06-28)
-    foundingDate: '2019',
+    // Business founded and opened 4 July 2019 (distinct from domain registration 2025-12-17 and v4.0 platform WebSite.dateCreated 2026-06-28)
+    foundingDate: '2019-07-04',
     founder: {
       '@type': 'Person',
       name: 'Raju'
