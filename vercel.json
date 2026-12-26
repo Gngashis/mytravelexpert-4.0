@@ -96,6 +96,81 @@
       "permanent": true
     },
     {
+      "source": "/destinations/mirik",
+      "destination": "/destinations/Mirik-darjeeling",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/ravangla",
+      "destination": "/destinations/Ravangla-south%20sikkim-sikkim",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/assam",
+      "destination": "/destinations/assam-guwahati-kaziranga",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/meghalaya",
+      "destination": "/destinations/meghalaya-shillong-cherrapunji",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/arunachal-pradesh",
+      "destination": "/destinations/arunachal-pradesh-tawang-ziro",
+      "permanent": true
+    },
+    {
+      "source": "/dooars",
+      "destination": "/destinations/dooars-the-gateway-to-wildlife",
+      "permanent": true
+    },
+    {
+      "source": "/zuluk",
+      "destination": "/destinations/zuluk-silk-route-adventure-himalayan-views",
+      "permanent": true
+    },
+    {
+      "source": "/kurseong",
+      "destination": "/destinations/darjeeling-kurseong",
+      "permanent": true
+    },
+    {
+      "source": "/kalimpong",
+      "destination": "/destinations/kalimpong-orchid-paradise",
+      "permanent": true
+    },
+    {
+      "source": "/lachung",
+      "destination": "/destinations/lachung-valley-of-flowers",
+      "permanent": true
+    },
+    {
+      "source": "/pelling",
+      "destination": "/destinations/pelling-kanchenjunga-viewpoint",
+      "permanent": true
+    },
+    {
+      "source": "/mirik",
+      "destination": "/destinations/Mirik-darjeeling",
+      "permanent": true
+    },
+    {
+      "source": "/ravangla",
+      "destination": "/destinations/Ravangla-south%20sikkim-sikkim",
+      "permanent": true
+    },
+    {
+      "source": "/lachen",
+      "destination": "/destinations/lachen",
+      "permanent": true
+    },
+    {
+      "source": "/assam",
+      "destination": "/destinations/assam-guwahati-kaziranga",
+      "permanent": true
+    },
+    {
       "source": "/packages/darjeeling-sikkim-via-peeling",
       "destination": "/packages/darjeeling-sikkim-via-pelling",
       "permanent": true

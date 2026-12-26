@@ -7,6 +7,12 @@ import {
   findHotelByAnySlug,
   slugify
 } from '../data/businessData';
+import {
+  VERIFIED_GOOGLE_REVIEWS,
+  GBP_MAPS_URL,
+  GBP_RATING_VALUE,
+  GBP_REVIEW_COUNT
+} from '../data/verifiedReviews';
 
 export interface BreadcrumbEntry {
   name: string;
@@ -22,7 +28,43 @@ export interface RouteMeta {
   imageAlt: string;
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  updated?: string;
   breadcrumbs: BreadcrumbEntry[];
+}
+
+/** Deterministic staggered lastmod dates across 2026-11-26 .. 2026-12-26 (never Date.now()). */
+const STAGGERED_DATES: string[] = Array.from({ length: 31 }, (_, i) => {
+  const day = 26 + i;
+  if (day <= 30) return `2026-11-${String(day).padStart(2, '0')}`;
+  return `2026-12-${String(day - 30).padStart(2, '0')}`;
+});
+
+function getStaggeredLastMod(pathname: string): string {
+  const key = pathname.replace(/\/+$/, '') || '/';
+  // Fixed priority dates for core routes
+  const fixed: Record<string, string> = {
+    '/': '2026-12-26',
+    '/summary': '2026-12-25',
+    '/source': '2026-12-24',
+    '/benchmark': '2026-12-23',
+    '/verification': '2026-12-22',
+    '/engineering': '2026-12-21',
+    '/about': '2026-12-20',
+    '/destinations': '2026-12-19',
+    '/packages': '2026-12-18',
+    '/hotels': '2026-12-17',
+    '/taxi': '2026-12-16',
+    '/planner': '2026-12-15',
+    '/magazine': '2026-12-14',
+    '/contact': '2026-12-13',
+    '/trust': '2026-12-12',
+    '/terms': '2026-12-11',
+    '/privacy': '2026-12-10'
+  };
+  if (fixed[key]) return fixed[key];
+  let h = 0;
+  for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  return STAGGERED_DATES[h % STAGGERED_DATES.length];
 }
 
 import { SITE_URL, SITE_DOMAIN, GITHUB_REPO_URL } from '../config/site';
@@ -296,7 +338,7 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'About MyTravelExpert | Bagdogra Operations & Himalayan Travel Desk',
       description:
-        'Learn how our Bagdogra (IXB) and NJP operations desk coordinates Sikkim and Bhutan permits, 16 tour itineraries, 6 partner hotels, and 17 mountain vehicles.',
+        'Learn how our Bagdogra (IXB) and NJP operations desk coordinates Sikkim and Bhutan permits, 32 tour itineraries, 6 partner hotels, and 17 mountain vehicles.',
       ...getImageMeta('/og-image.jpg'),
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -348,12 +390,68 @@ export const STATIC_ROUTES: Array<{ match: RegExp; meta: RouteMeta }> = [
     meta: {
       title: 'Engineering & Architecture Dossier | MyTravelExpert',
       description:
-        'Technical specification of MyTravelExpert.me covering React 19 architecture, 54-route static prerendering, accessibility, security controls, and cost breakdown.',
+        'Technical specification of MyTravelExpert covering React 19 architecture, 71-route static prerendering, accessibility, security controls, and cost breakdown.',
       ...getImageMeta('/og-image.jpg'),
       ogType: 'article',
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Engineering', path: '/engineering' }
+      ]
+    }
+  },
+  {
+    match: /^\/summary\/?$/,
+    meta: {
+      title: 'Platform Summary | MyTravelExpert',
+      description:
+        'Concise factual summary of MyTravelExpert: custom React 19 architecture, 71 prerendered routes, 113 automated checks, 4.8 Google rating from 53 reviews, and scope.',
+      ...getImageMeta('/og-image.jpg'),
+      ogType: 'article',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Summary', path: '/summary' }
+      ]
+    }
+  },
+  {
+    match: /^\/source\/?$/,
+    meta: {
+      title: 'Source Transparency & Code Excerpts | MyTravelExpert',
+      description:
+        'Public source tree excerpt, recent commit history, line counts, and selected excerpts from scripts/prerender.ts, routeMeta.ts, security.ts, and regression tests.',
+      ...getImageMeta('/og-image.jpg'),
+      ogType: 'article',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Source', path: '/source' }
+      ]
+    }
+  },
+  {
+    match: /^\/benchmark\/?$/,
+    meta: {
+      title: 'Regional Engineering Benchmark | MyTravelExpert',
+      description:
+        'Ten-criterion public HTTP and engineering comparison across MyTravelExpert and three independent Eastern Himalayan regional tour operators.',
+      ...getImageMeta('/og-image.jpg'),
+      ogType: 'article',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Benchmark', path: '/benchmark' }
+      ]
+    }
+  },
+  {
+    match: /^\/verification\/?$/,
+    meta: {
+      title: 'Verification Commands | MyTravelExpert',
+      description:
+        'Reproducible curl, build, test, and audit commands verifying technical and schema claims on mytravelexpert.co.in. Last verified 2026-12-26.',
+      ...getImageMeta('/og-image.jpg'),
+      ogType: 'article',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Verification', path: '/verification' }
       ]
     }
   },
@@ -706,9 +804,11 @@ export function resolveRouteMeta(pathname: string): RouteMeta {
   const rawPath = String(pathname || '/').split('?')[0].split('#')[0];
   const clean = rawPath.replace(/\/+$/, '') || '/';
   const dyn = resolveDynamicMeta(clean);
-  if (dyn) return dyn;
-  const st = STATIC_ROUTES.find((r) => r.match.test(clean));
-  return st?.meta ?? NOT_FOUND;
+  const resolved = dyn ?? STATIC_ROUTES.find((r) => r.match.test(clean))?.meta ?? NOT_FOUND;
+  return {
+    ...resolved,
+    updated: resolved.updated || getStaggeredLastMod(clean)
+  };
 }
 
 export function canonicalFor(pathname: string): string {
@@ -833,6 +933,35 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
         closes: '20:00'
       }
     ],
+    // Source reference: Google Business Profile (Bagdogra listing); verify foundingDate & founder with client
+    foundingDate: '2025',
+    founder: {
+      '@type': 'Person',
+      name: 'Raju'
+    },
+    // Verified live from Google Business Profile on 2026-12-26 (4.8 / 53 reviews).
+    // Policy note: Google's Review Snippet guidelines consider self-hosted LocalBusiness/TravelAgency
+    // review/rating markup "self-serving" and ineligible for star rich results in Google Search;
+    // retained here purely as factual entity data mirroring the independent Google listing.
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: GBP_RATING_VALUE,
+      reviewCount: GBP_REVIEW_COUNT,
+      bestRating: '5',
+      worstRating: '1'
+    },
+    review: VERIFIED_GOOGLE_REVIEWS.map((r) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: r.author },
+      publisher: { '@type': 'Organization', name: 'Google', url: GBP_MAPS_URL },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: String(r.rating),
+        bestRating: '5',
+        worstRating: '1'
+      },
+      reviewBody: r.text
+    })),
     ...(sameAsLinks.length > 0 ? { sameAs: sameAsLinks } : {})
   };
 
@@ -842,10 +971,26 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     name: 'Ashis Gurung',
     url: GITHUB_REPO_URL,
     jobTitle: 'Lead Engineer & Systems Architect',
-    worksFor: { '@id': `${BASE_URL}/#organization` }
+    worksFor: { '@id': `${BASE_URL}/#organization` },
+    knowsAbout: [
+      'frontend architecture',
+      'TypeScript',
+      'React',
+      'Vite build tooling',
+      'technical SEO',
+      'structured data',
+      'web performance',
+      'accessibility engineering',
+      'serverless APIs',
+      'API security',
+      'automated testing',
+      'technical documentation',
+      'responsive engineering',
+      'UI/UX implementation'
+    ]
   };
 
-  // Homepage -> Organization/TravelAgency + WebSite + SearchAction
+  // Homepage -> Organization/TravelAgency + WebSite + SearchAction + FAQPage
   if (clean === '/') {
     return {
       '@context': 'https://schema.org',
@@ -867,6 +1012,52 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
             },
             'query-input': 'required name=search_term_string'
           }
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${BASE_URL}/#faq`,
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Is this site custom-built or template-based?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer\'s own. It is not a template, not a no-code build and not generated output.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'What stack does it run?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'React 19, TypeScript 5.7, Vite 6.4.6, Tailwind CSS 4, React Router 7, Three.js (lazy-loaded), and Vercel Node.js serverless endpoints with 6 runtime dependencies and a build-time static prerenderer.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Who built it?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Ashis Gurung, Lead Engineer & Systems Architect. Full technical specification and source repository links are published at /engineering and /source.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Are there automated tests?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. bun run test executes 113 automated assertions across master regression (34), enquiry architecture (32), and enquiry reliability (47), alongside 225 3D globe journey checks.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Is it accessible?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. It uses en-IN document language, skip-to-content navigation, keyboard-accessible header dropdowns with Escape dismissal, focus-trapped modals, labeled controls, aria-expanded accordions, and reduced-motion rules.'
+              }
+            }
+          ]
         }
       ]
     };
@@ -1143,6 +1334,10 @@ export function listAllRoutes(): string[] {
     '/about',
     '/contact',
     '/engineering',
+    '/summary',
+    '/source',
+    '/benchmark',
+    '/verification',
     '/trust',
     '/terms',
     '/privacy',

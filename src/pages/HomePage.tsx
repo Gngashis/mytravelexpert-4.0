@@ -23,6 +23,12 @@ import {
   TAXIS,
   buildWhatsAppUrl
 } from '../data/businessData';
+import {
+  VERIFIED_GOOGLE_REVIEWS,
+  GBP_MAPS_URL,
+  GBP_RATING_VALUE,
+  GBP_REVIEW_COUNT
+} from '../data/verifiedReviews';
 import { getImageMeta } from '../seo/routeMeta';
 import { openQuickEnquiry } from '../components/booking/QuickEnquiryModal';
 import { CinemaApertureHero } from '../components/home/CinemaApertureHero';
@@ -798,6 +804,61 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* 5b. VERIFIED GOOGLE REVIEWS */}
+      <section className="py-16 sm:py-20 bg-[#F4F0E8] border-y border-[#162620]/10">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+                Reviews from Google
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-light text-[#162620]">
+                {GBP_RATING_VALUE}★ Rated Across {GBP_REVIEW_COUNT} Google Reviews
+              </h2>
+            </div>
+            <a
+              href={GBP_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-[#C85A32] hover:underline whitespace-nowrap"
+            >
+              View Google Business Profile →
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {VERIFIED_GOOGLE_REVIEWS.map((r) => (
+              <article
+                key={`${r.author}-${r.relativeDate}`}
+                className="rounded-2xl bg-white border border-[#162620]/12 p-5 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[#B88B4A] font-semibold tracking-wide" aria-label={`${r.rating} out of 5 stars`}>
+                      {'★'.repeat(r.rating)}
+                    </span>
+                    <span className="text-[#4E5A55] font-mono-tech">{r.relativeDate}</span>
+                  </div>
+                  <p className="text-sm text-[#162620] leading-relaxed">
+                    &ldquo;{r.text}&rdquo;
+                  </p>
+                </div>
+                <div className="flex items-center justify-between pt-3 border-t border-[#162620]/8 text-xs">
+                  <span className="font-semibold text-[#162620]">{r.author}</span>
+                  <a
+                    href={GBP_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#C85A32] hover:underline"
+                  >
+                    Reviews from Google
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 6. HELPFUL TRAVEL QUESTIONS (FAQ) + EXTRA TOOLS LINKS */}
       <section className="py-16 sm:py-20 bg-[#FAF8F3]">
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 space-y-10">
@@ -833,11 +894,16 @@ export const HomePage: React.FC = () => {
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-sm text-[#4E5A55] leading-relaxed border-t border-[#162620]/8 pt-3">
-                      {item.a}
-                    </div>
-                  )}
+                  <div
+                    className={
+                      isOpen
+                        ? 'px-5 pb-4 text-sm text-[#4E5A55] leading-relaxed border-t border-[#162620]/8 pt-3'
+                        : 'hidden'
+                    }
+                    aria-hidden={!isOpen}
+                  >
+                    {item.a}
+                  </div>
                 </div>
               );
             })}

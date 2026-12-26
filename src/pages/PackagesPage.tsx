@@ -524,8 +524,14 @@ export const PackageDetailPage: React.FC = () => {
                       />
                     </button>
 
-                    {isExpanded && (
-                      <div className="px-5 pb-5 pt-3 border-t border-[#162620]/10 space-y-3 text-sm text-[#4E5A55] leading-relaxed">
+                    <div
+                      className={
+                        isExpanded
+                          ? 'px-5 pb-5 pt-3 border-t border-[#162620]/10 space-y-3 text-sm text-[#4E5A55] leading-relaxed'
+                          : 'hidden'
+                      }
+                      aria-hidden={!isExpanded}
+                    >
                         <p>{day.description || day.details}</p>
                         {day.bullets && day.bullets.length > 0 && (
                           <ul className="space-y-1.5 list-disc pl-5 text-[#162620]/85">
@@ -549,7 +555,6 @@ export const PackageDetailPage: React.FC = () => {
                           )}
                         </div>
                       </div>
-                    )}
                   </div>
                 );
               })}

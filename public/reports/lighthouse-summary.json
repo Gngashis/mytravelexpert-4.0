@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-26",
+  "runs": [
+    {
+      "run": "lighthouse-home-mobile",
+      "url": "http://127.0.0.1:4599/",
+      "performance": 97,
+      "accessibility": 97,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp_ms": 1954,
+      "tbt_ms": 36,
+      "cls": 0.0651,
+      "fcp_ms": 1954,
+      "transfer_bytes": 1494617
+    },
+    {
+      "run": "lighthouse-home-desktop",
+      "url": "http://127.0.0.1:4599/",
+      "performance": 98,
+      "accessibility": 97,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp_ms": 865,
+      "tbt_ms": 0,
+      "cls": 0.0038,
+      "fcp_ms": 865,
+      "transfer_bytes": 2022090
+    },
+    {
+      "run": "lighthouse-packages-mobile",
+      "url": "http://127.0.0.1:4599/packages/",
+      "performance": 98,
+      "accessibility": 96,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp_ms": 1953,
+      "tbt_ms": 17,
+      "cls": 0.0003,
+      "fcp_ms": 1953,
+      "transfer_bytes": 1247278
+    },
+    {
+      "run": "lighthouse-packages-desktop",
+      "url": "http://127.0.0.1:4599/packages/",
+      "performance": 98,
+      "accessibility": 96,
+      "best_practices": 100,
+      "seo": 100,
+      "lcp_ms": 1137,
+      "tbt_ms": 0,
+      "cls": 0.0007,
+      "fcp_ms": 405,
+      "transfer_bytes": 1692786
+    }
+  ]
+}

@@ -128,61 +128,7 @@ export const EngineeringPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* 2. Frontend Architecture and Rendering Strategy */}
         <section id="frontend-rendering" className="space-y-4">
@@ -219,61 +165,7 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* Build Scope */}
         <section id="build-scope" className="space-y-4">
@@ -325,61 +217,7 @@ export const EngineeringPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* 4. Design System */}
         <section id="design-system" className="space-y-4">
@@ -416,61 +254,7 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* 5. Motion Engineering */}
         <section id="motion-engineering" className="space-y-4">
@@ -507,61 +291,7 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* 6. Accessibility */}
         <section id="accessibility" className="space-y-4">
@@ -598,61 +328,7 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* 7. Security */}
         <section id="security" className="space-y-4">
@@ -694,61 +370,7 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* 8. Data and Integration */}
         <section id="data-integration" className="space-y-4">
@@ -785,61 +407,7 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* 9. Performance */}
         <section id="performance" className="space-y-4">
@@ -877,8 +445,28 @@ export const EngineeringPage: React.FC = () => {
               </tbody>
             </table>
           </div>
-          <div className="rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-2">
+          <div className="rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
             <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-bold">
+              Lighthouse Raw JSON Reports (Local Chrome Baseline, 2026-12-26)
+            </h3>
+            <div className="flex flex-wrap gap-4 text-sm font-medium">
+              <a href="/reports/lighthouse-summary.json" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
+                Summary JSON
+              </a>
+              <a href="/reports/lighthouse-home-mobile.report.json" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
+                Homepage (/) Mobile JSON
+              </a>
+              <a href="/reports/lighthouse-home-desktop.report.json" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
+                Homepage (/) Desktop JSON
+              </a>
+              <a href="/reports/lighthouse-packages-mobile.report.json" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
+                Tour Packages (/packages) Mobile JSON
+              </a>
+              <a href="/reports/lighthouse-packages-desktop.report.json" target="_blank" rel="noopener noreferrer" className="text-[#162620] underline hover:text-[#C85A32]">
+                Tour Packages (/packages) Desktop JSON
+              </a>
+            </div>
+            <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[#C85A32] font-bold pt-2 border-t border-[#162620]/10">
               Lighthouse Verification Reports (Saved PNG Snapshots)
             </h3>
             <div className="flex flex-wrap gap-4 text-sm font-medium">
@@ -939,61 +527,7 @@ export const EngineeringPage: React.FC = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-            {/* Delivery-Model Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Delivery Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Comparable commissioned scope, four to six months. Not tied to commit dates.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Phase</th>
-                    <th className="p-3">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DELIVERY_MODEL_ROWS.map(([phase, duration]) => (
-                    <tr key={phase} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{phase}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#4E5A55]">{duration}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Replacement-Cost Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#162620]/12 bg-white p-5 space-y-3">
-              <h3 className="font-serif-display text-xl text-[#162620]">Replacement-Cost Model</h3>
-              <p className="text-xs text-[#4E5A55]">
-                Independent replacement-cost model at Indian market rates. Excludes GST and API usage.
-              </p>
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="bg-[#F4F0E8] text-[#162620] text-xs uppercase font-mono-tech">
-                    <th className="p-3">Provider Tier</th>
-                    <th className="p-3">Estimated Range</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COST_MODEL_ROWS.map(([tier, range]) => (
-                    <tr key={tier} className="border-t border-[#162620]/10">
-                      <td className="p-3 font-semibold text-[#162620]">{tier}</td>
-                      <td className="p-3 font-mono-tech text-xs text-[#C85A32] font-semibold">{range}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-xs text-[#4E5A55] pt-1">
-                The lower bound is a competent React/TypeScript freelancer. The upper bound reflects brand strategy, art direction, accessibility audit and content engineering.
-              </p>
-            </div>
-          </div>
-        </section>
+          </div>        </section>
 
         {/* 11. Build Timeline */}
         <section id="build-timeline" className="space-y-4">

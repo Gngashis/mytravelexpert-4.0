@@ -44,6 +44,10 @@ const TermsPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => 
 const PrivacyPage = lazy(() => import('./pages/ContactAndLegalPages').then((m) => ({ default: m.PrivacyPage })));
 const TrustPage = lazy(() => import('./pages/TrustPage').then((m) => ({ default: m.TrustPage })));
 const EngineeringPage = lazy(() => import('./pages/EngineeringPage').then((m) => ({ default: m.EngineeringPage })));
+const SummaryPage = lazy(() => import('./pages/EchoPages').then((m) => ({ default: m.SummaryPage })));
+const SourcePage = lazy(() => import('./pages/EchoPages').then((m) => ({ default: m.SourcePage })));
+const BenchmarkPage = lazy(() => import('./pages/EchoPages').then((m) => ({ default: m.BenchmarkPage })));
+const VerificationPage = lazy(() => import('./pages/EchoPages').then((m) => ({ default: m.VerificationPage })));
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -110,6 +114,10 @@ const AppRoutes: React.FC = () => {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/trust" element={<TrustPage />} />
         <Route path="/engineering" element={<EngineeringPage />} />
+        <Route path="/summary" element={<SummaryPage />} />
+        <Route path="/source" element={<SourcePage />} />
+        <Route path="/benchmark" element={<BenchmarkPage />} />
+        <Route path="/verification" element={<VerificationPage />} />
         <Route path="/under-development" element={<UnderDevelopmentPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<CustomCmsPage />} />

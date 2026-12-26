@@ -19,7 +19,9 @@ import {
   DEFAULT_OG_IMAGE
 } from '../src/seo/routeMeta.ts';
 import { EngineeringPage } from '../src/pages/EngineeringPage.tsx';
+import { SummaryPage, SourcePage, BenchmarkPage, VerificationPage } from '../src/pages/EchoPages.tsx';
 import { HOTELS, DESTINATIONS, PACKAGES, MAGAZINE_ARTICLES, COMPANY_INFO } from '../src/data/businessData.ts';
+import { VERIFIED_GOOGLE_REVIEWS, GBP_MAPS_URL, GBP_RATING_VALUE, GBP_REVIEW_COUNT } from '../src/data/verifiedReviews.ts';
 import type { RouteMeta } from '../src/seo/routeMeta.ts';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -123,6 +125,44 @@ function buildStaticBodyFallback(pathname: string, meta: RouteMeta): string {
       <p>Published: ${esc(article.published)} · By ${esc(article.author)}</p>
       ${Array.isArray(article.content) ? article.content.map((p) => `<p>${esc(String(p))}</p>`).join('') : ''}
     </article>`;
+  }
+  if (pathname === '/') {
+    extraLinks += `<section>
+      <h2>Reviews from Google (${esc(GBP_RATING_VALUE)}/5 from ${esc(GBP_REVIEW_COUNT)} reviews)</h2>
+      <p><a href="${esc(GBP_MAPS_URL)}">Verified Google Business Profile — Bagdogra</a></p>
+      <ul>${VERIFIED_GOOGLE_REVIEWS.map(
+        (r) => `<li><strong>${esc(r.author)}</strong> (${r.rating}/5, ${esc(r.relativeDate)}): &ldquo;${esc(r.text)}&rdquo;</li>`
+      ).join('')}</ul>
+    </section>`;
+    extraLinks += `<section>
+      <h2>Common Questions Before You Travel</h2>
+      <dl>
+        <dt>How do I book a tour package or mountain cab with MyTravelExpert?</dt>
+        <dd>Choose a destination or package, or message us directly on WhatsApp at +91 8001247778. You can also submit the quick enquiry form on this page. Our Bagdogra team confirms availability, stays, cab details, and a clear written quote before you confirm.</dd>
+        <dt>What permits are required for Sikkim, Nathula Pass, North Sikkim, or Bhutan?</dt>
+        <dd>Indian visitors visiting Nathula Pass, Tsomgo Lake, North Sikkim (Lachen/Lachung/Gurudongmar), or Zuluk need a Protected Area Permit (PAP) arranged with Voter ID, Passport, or Driving License (note: Aadhaar card is not accepted by military checkpoints for Sikkim PAP). Nathula Pass is closed on Mondays. For Bhutan, Indian nationals need a Passport or Voter ID and pay Nu/INR 1,200 per adult per night SDF. Our team handles permit coordination for you.</dd>
+        <dt>Where do your airport and railway station pickups start?</dt>
+        <dd>For Darjeeling, Sikkim, Zuluk, Dooars, and overland Bhutan tours, pickups start directly at Bagdogra Airport (IXB), New Jalpaiguri Railway Station (NJP), or Siliguri. For Assam and Meghalaya itineraries, transfers operate via Guwahati Airport (GAU) and Guwahati Junction.</dd>
+        <dt>What is your cancellation and refund policy?</dt>
+        <dd>Taxi bookings cancelled 24+ hours before pickup qualify for a 100% refund (&lt;24 hours and no-shows are non-refundable). Tour packages carry a 90% refund if cancelled 15+ days prior and a 50% refund 7–14 days prior. Approved refunds are processed within 7–10 business days to the original payment method.</dd>
+        <dt>Can you customize the itinerary for families, senior citizens, or couples?</dt>
+        <dd>Yes. Every itinerary on our website can be adjusted for your travel dates, pace, preferred room category, and group size. Tell us your requirements in the enquiry form or on WhatsApp.</dd>
+      </dl>
+    </section>`;
+  }
+  if (pathname === '/summary' || pathname === '/source' || pathname === '/benchmark' || pathname === '/verification') {
+    const EchoComponent =
+      pathname === '/summary'
+        ? SummaryPage
+        : pathname === '/source'
+        ? SourcePage
+        : pathname === '/benchmark'
+        ? BenchmarkPage
+        : VerificationPage;
+    const echoHtml = renderToStaticMarkup(
+      React.createElement(StaticRouter, { location: pathname }, React.createElement(EchoComponent))
+    );
+    return `<div id="root"><main data-prerender="static" class="prerender-semantic-fallback">${echoHtml}${coreLinks}</main></div>`;
   }
   if (pathname === '/engineering') {
     const dossierHtml = renderToStaticMarkup(

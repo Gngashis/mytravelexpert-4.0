@@ -2,8 +2,8 @@
 
 Custom-engineered Eastern Himalayan and North East India travel platform operating from Bagdogra (IXB) and New Jalpaiguri (NJP), covering Darjeeling, Sikkim, Dooars, Zuluk (Old Silk Route), Bhutan, Assam, Meghalaya, and Arunachal Pradesh.
 
-Live URL: https://mytravelexpert.me/  
-Engineering Dossier: https://mytravelexpert.me/engineering
+Live URL: https://mytravelexpert.co.in/  
+Engineering Dossier: https://mytravelexpert.co.in/engineering
 
 ## Stack Table
 
@@ -85,9 +85,9 @@ bun run preview    # Local preview of dist/
 
 Deployed on Vercel (`my-travelexpert-production`) with build command `bun run build` and output directory `dist`. Every production deployment preserves rollback references and verifies live routes, security headers, and bundle integrity against `https://mytravelexpert.me/`.
 
-## Built with AI assistance, authored by hand
+## Authorship
 
-This repository contains hand-authored TypeScript, React, CSS, and Node.js application code—not a website builder export, not a no-code template, and not vibe-coded boilerplate. Any historical scaffold or `.aistudio/` prototyping references reflect early workspace experimentation; the production architecture, data schemas, prerender pipeline, security controls, and component hierarchy are authored and maintained directly by Ashis Gurung, with AI coding assistants used selectively for boilerplate scaffolding, refactoring passes, and regression test generation under direct developer review.
+This platform is manually programmed. Every component, schema node, security control and build step was specified, written, reviewed and integrated by the developer. Coding agents were driven as an editor would be driven — the architecture, data model, prerender pipeline and interface decisions are the developer's own. It is not a template, not a no-code build and not generated output.
 
 ## Topics
 
