@@ -53,7 +53,7 @@ export const LiveChatWidget: React.FC = () => {
         onFocus={() => {
           void import('./communication/BusinessCommunicationWidget');
         }}
-        aria-label="Open Aria, your personal Himalayan AI travel concierge"
+        aria-label="Ask Aria — open your personal Himalayan AI travel concierge"
         aria-expanded={false}
         className="ml-touch-press group h-12 w-12 sm:w-auto sm:h-12 sm:pl-2 sm:pr-4 rounded-full bg-[#0C1512]/96 hover:bg-[#13221D] text-[#FAF8F3] shadow-[0_14px_34px_-10px_rgba(7,10,9,0.85)] border border-[#C89B54]/65 hover:border-[#E2B974] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B974] flex items-center justify-center gap-2 cursor-pointer backdrop-blur-md"
       >

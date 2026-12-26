@@ -37,7 +37,7 @@ const TIMELINE_ROWS = [
   ['2026-09-30', 'Phase 3: Core Storefront', 'React 19 + TypeScript + Vite routing, detail templates, LuggageFitCalculator, and Travel Studio itinerary builder'],
   ['2026-10-31', 'Phase 4: 3D Globe & SEO', 'Three.js Himalayan globe, custom static prerenderer (scripts/prerender.ts), sitemap generator, and JSON-LD @graph'],
   ['2026-11-18', 'Phase 5: Aria AI & APIs', 'Serverless /api/ai-chat multi-provider orchestration, PII redaction, zero-price sanitiser, and enquiry schema'],
-  ['2026-12-10', 'Phase 6: Regression Suites', 'Master regression (32), enquiry architecture (32), enquiry reliability (47), and 3D globe (225) test suites added'],
+  ['2026-12-10', 'Phase 6: Regression Suites', 'Master regression (34), enquiry architecture (32), enquiry reliability (47), and 3D globe (225) test suites added'],
   ['2026-12-23', 'Phase 7: Hardening & Dossier', 'API lockdown, Vite 6.4.6 upgrade, WebP rollout, accessibility fixes, and /engineering dossier live'],
   ['2026-12-26', 'Phase 8: Pre-Migration Readiness', 'Deferred Aria launcher, P0/P1/P2 audit fixes, 16 recovered NE/Bhutan quote-based packages (32 total), and legacy WP 301 redirect map']
 ] as const;

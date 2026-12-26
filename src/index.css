@@ -16,8 +16,8 @@
   --ink-muted: #4E5A55;
   --ink-snow: #F4F0E8;
   --ink-snow-muted: rgba(244, 240, 232, 0.78);
-  --accent-vermilion: #C85A32;
-  --accent-vermilion-hover: #B04C27;
+  --accent-vermilion: #B84C26;
+  --accent-vermilion-hover: #A33E1A;
   --accent-brass: #B88B4A;
   --hairline-dark: rgba(244, 240, 232, 0.16);
   --hairline-light: rgba(22, 38, 32, 0.14);
@@ -600,14 +600,19 @@ body {
 .bg-\[\#FBF9F4\], .bg-\[\#FFFDF7\], .bg-\[\#F7F5F0\], .bg-\[\#F6F3EA\] { background-color: #F4F0E8 !important; }
 .bg-\[\#F3EFE6\], .bg-\[\#E6F4EF\], .bg-\[\#F3FAF7\], .bg-\[\#E9E4DC\], .bg-\[\#EAE5DC\], .bg-\[\#EDF7F4\] { background-color: #FAF8F3 !important; }
 
-/* Harmonize legacy accent pills & buttons to Thangka Vermilion & Himalayan Brass */
-.bg-\[\#D96B27\], .bg-\[\#FF704F\], .bg-\[\#C87D4B\], .bg-\[\#E5A93C\] { background-color: #C85A32 !important; }
+/* Harmonize legacy accent pills & buttons to Thangka Vermilion (#B84C26 >= 4.5:1 WCAG AA) & Himalayan Brass */
+.bg-\[\#C85A32\], .bg-\[\#D96B27\], .bg-\[\#FF704F\], .bg-\[\#C87D4B\], .bg-\[\#E5A93C\] { background-color: #B84C26 !important; }
 .bg-\[\#0D7A6F\], .bg-\[\#00A99D\], .bg-\[\#1E6F5C\] { background-color: #162620 !important; }
 
-/* Harmonize legacy ink & accent text */
+/* Harmonize legacy ink & accent text (WCAG AA compliant on light & dark surfaces) */
 .text-\[\#0F2922\], .text-\[\#14211D\], .text-\[\#153D35\], .text-\[\#0B1118\] { color: #162620 !important; }
 .text-\[\#FBF9F4\], .text-\[\#FFFDF7\], .text-\[\#F7F5F0\] { color: #F4F0E8 !important; }
-.text-\[\#D96B27\], .text-\[\#FF704F\], .text-\[\#C87D4B\] { color: #C85A32 !important; }
+.text-\[\#C85A32\], .text-\[\#D96B27\], .text-\[\#FF704F\], .text-\[\#C87D4B\] { color: #B84C26 !important; }
+.bg-\[\#162620\] .text-\[\#C85A32\],
+.bg-\[\#0E1318\] .text-\[\#C85A32\],
+.bg-\[\#070A09\] .text-\[\#C85A32\],
+.bg-\[\#121D19\] .text-\[\#C85A32\],
+[data-header-theme="dark"] .text-\[\#C85A32\] { color: #E28662 !important; }
 .text-\[\#0D7A6F\], .text-\[\#00A99D\], .text-\[\#00C4B4\], .text-\[\#087F5B\], .text-\[\#F5B82E\] { color: #B88B4A !important; }
 
 /* Harmonize legacy borders to architectural hairline / brass */
