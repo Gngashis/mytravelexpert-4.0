@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { buildJsonLd, canonicalFor, DEFAULT_OG_IMAGE, NOT_FOUND, resolveRouteMeta } from '../../seo/routeMeta';
 import type { RouteMeta } from '../../seo/routeMeta';
+import { trackEvent } from '../../services/analytics';
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -50,7 +51,7 @@ export const Seo = ({ notFound = false }: { notFound?: boolean }) => {
     const ogImage = meta.image || DEFAULT_OG_IMAGE;
     const ogType = meta.ogType || 'website';
 
-    document.documentElement.lang = 'en';
+    document.documentElement.lang = 'en-IN';
     document.title = meta.title;
     setMeta('meta[name="description"]', 'name', 'description', meta.description);
     setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'MyTravelExpert');
@@ -77,6 +78,10 @@ export const Seo = ({ notFound = false }: { notFound?: boolean }) => {
       document.head.querySelector('meta[property="og:url"]')?.remove();
       document.head.querySelector('link[rel="canonical"]')?.remove();
       document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+    }
+
+    if (!notFound) {
+      trackEvent('page_view', { path: pathname });
     }
   }, [pathname, notFound]);
 

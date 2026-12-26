@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO, DESTINATIONS, PACKAGES, buildWhatsAppUrl } from '../../data/businessData';
+import { GBP_MAPS_URL, GBP_REVIEW_URL, GBP_RATING_VALUE } from '../../data/verifiedReviews';
+import { trackEvent } from '../../services/analytics';
 import { openQuickEnquiry } from '../booking/QuickEnquiryModal';
 import { MteBrandLogo } from '../brand/MteBrandLogo';
 
@@ -27,6 +29,7 @@ export const MonolithFooter: React.FC = () => {
               href={buildWhatsAppUrl('Hello MyTravelExpert! I would like to plan a Himalayan or North East trip.')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { location: 'footer_cta' })}
               className="min-h-[46px] px-6 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
@@ -77,7 +80,7 @@ export const MonolithFooter: React.FC = () => {
           <p className="text-[#F4F0E8]/75 leading-relaxed">
             {COMPANY_INFO.footer_promise}
           </p>
-          <div className="flex items-center gap-2.5 pt-1">
+          <div className="flex flex-wrap items-center gap-2 pt-1">
             <a
               href={COMPANY_INFO.social.facebook}
               target="_blank"
@@ -93,6 +96,22 @@ export const MonolithFooter: React.FC = () => {
               className="px-3.5 py-1.5 rounded-full border border-white/20 hover:border-[#B88B4A] text-xs text-white transition-colors"
             >
               Instagram
+            </a>
+            <a
+              href={GBP_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-1.5 rounded-full border border-white/20 hover:border-[#B88B4A] text-xs text-white transition-colors"
+            >
+              Google Maps ({GBP_RATING_VALUE}★)
+            </a>
+            <a
+              href={GBP_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-1.5 rounded-full border border-white/20 hover:border-[#B88B4A] text-xs text-[#E9D7B7] transition-colors"
+            >
+              Write a Review
             </a>
           </div>
         </div>
@@ -158,7 +177,11 @@ export const MonolithFooter: React.FC = () => {
           </p>
           <p className="flex items-center gap-2.5 text-[#F4F0E8]/80">
             <Phone className="w-4 h-4 text-[#C85A32] shrink-0" />
-            <a href={`tel:${COMPANY_INFO.phone_primary}`} className="hover:text-[#E9D7B7] font-medium">
+            <a
+              href={`tel:${COMPANY_INFO.phone_primary}`}
+              onClick={() => trackEvent('phone_click', { location: 'footer' })}
+              className="hover:text-[#E9D7B7] font-medium"
+            >
               {COMPANY_INFO.phone_display}
             </a>
           </p>

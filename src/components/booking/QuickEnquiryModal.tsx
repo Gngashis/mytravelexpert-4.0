@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, PACKAGES, DESTINATIONS, buildWhatsAppUrl } from '../../data/businessData';
 import { submitEnquiry } from '../../services/enquiryService';
+import { trackEvent } from '../../services/analytics';
 import { lockBodyScroll } from '../../utils/scrollLock';
 
 export interface QuickEnquiryPayload {
@@ -91,6 +92,11 @@ export const QuickEnquiryModal: React.FC = () => {
       setSubmissionError('');
       setSubmitted(false);
       setIsOpen(true);
+      trackEvent('enquiry_open', {
+        enquiry_type: detail.type || 'custom',
+        destination: detail.defaultDestination || 'Sikkim & Darjeeling',
+        package_slug: detail.packageSlug || undefined
+      });
     };
 
     window.addEventListener('mte:open-enquiry', handleOpen);

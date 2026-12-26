@@ -869,6 +869,7 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
   const canonicalUrl = canonicalFor(clean);
 
   const sameAsLinks = [
+    GBP_MAPS_URL,
     COMPANY_INFO.social?.facebook,
     COMPANY_INFO.social?.instagram
   ].filter((u): u is string => Boolean(u));
@@ -909,11 +910,18 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
       longitude: 88.3286
     },
     areaServed: [
+      { '@type': 'Place', name: 'Bagdogra, West Bengal, India' },
+      { '@type': 'Place', name: 'Siliguri, West Bengal, India' },
       { '@type': 'Place', name: 'Darjeeling, West Bengal, India' },
-      { '@type': 'AdministrativeArea', name: 'Sikkim, India' },
+      { '@type': 'Place', name: 'Kalimpong, West Bengal, India' },
       { '@type': 'Place', name: 'Dooars, West Bengal, India' },
-      { '@type': 'Country', name: 'Bhutan' },
-      { '@type': 'Place', name: 'Zuluk & Old Silk Route, East Sikkim, India' }
+      { '@type': 'AdministrativeArea', name: 'Sikkim, India' },
+      { '@type': 'Place', name: 'Gangtok, Sikkim, India' },
+      { '@type': 'Place', name: 'Zuluk & Old Silk Route, East Sikkim, India' },
+      { '@type': 'AdministrativeArea', name: 'Assam, India' },
+      { '@type': 'AdministrativeArea', name: 'Meghalaya, India' },
+      { '@type': 'AdministrativeArea', name: 'Arunachal Pradesh, India' },
+      { '@type': 'Country', name: 'Bhutan' }
     ],
     contactPoint: [
       {
@@ -933,8 +941,8 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
         closes: '20:00'
       }
     ],
-    // Source reference: Google Business Profile (Bagdogra listing); verify foundingDate & founder with client
-    foundingDate: '2025',
+    // Verified from Google Business Profile opening date (4 July 2020)
+    foundingDate: '2020-07-04',
     founder: {
       '@type': 'Person',
       name: 'Raju'
@@ -1301,7 +1309,47 @@ export function buildJsonLd(meta: RouteMeta, pathname: string) {
     };
   }
 
-  // 7. Other Static Index & Policy Pages -> CollectionPage / WebPage + BreadcrumbList
+  // 7. Taxi Service Route -> CollectionPage + Service + BreadcrumbList
+  if (clean === '/taxi') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        agencyNode,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${canonicalUrl}#webpage`,
+          name: meta.title,
+          description: meta.description,
+          url: canonicalUrl,
+          isPartOf: { '@id': `${BASE_URL}/#website` },
+          about: { '@id': `${BASE_URL}/#organization` }
+        },
+        {
+          '@type': 'Service',
+          '@id': `${canonicalUrl}#service`,
+          name: 'Bagdogra Airport (IXB), NJP & Himalayan Private Cab Service',
+          serviceType: 'Airport Transfer & Mountain Taxi Dispatch',
+          description: meta.description,
+          url: canonicalUrl,
+          provider: { '@id': `${BASE_URL}/#organization` },
+          areaServed: [
+            'Bagdogra Airport (IXB)',
+            'NJP Railway Station',
+            'Siliguri',
+            'Darjeeling',
+            'Gangtok',
+            'Kalimpong',
+            'Pelling',
+            'Phuentsholing (Bhutan Border)',
+            'Guwahati Airport (GAU)'
+          ]
+        },
+        buildBreadcrumbJsonLd(meta.breadcrumbs)
+      ]
+    };
+  }
+
+  // 8. Other Static Index & Policy Pages -> CollectionPage / WebPage + BreadcrumbList
   const isCollection = ['/destinations', '/packages', '/hotels', '/taxi', '/magazine'].includes(clean);
   return {
     '@context': 'https://schema.org',

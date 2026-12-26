@@ -20,7 +20,9 @@
     },
     "official_profiles": {
       "facebook": "https://www.facebook.com/profile.php?id=61587508877978",
-      "instagram": "https://www.instagram.com/mytravelexpert.in/"
+      "instagram": "https://www.instagram.com/mytravelexpert.in/",
+      "google_maps": "https://www.google.com/maps/place/mytravelexpert/@26.6956984,88.3168797,17z/data=!3m1!4b1!4m6!3m5!1s0x39e3cb216508f787:0x18a25fb3c6099644!8m2!3d26.6956984!4d88.3168797!16s%2Fg%2F11j0qhdxn_",
+      "google_reviews": "https://g.page/r/CUSWCcazX6IYEBE/review"
     },
     "source_repository": "https://github.com/Gngashis/mytravelexpert-4.0",
     "disambiguation": "MyTravelExpert (mytravelexpert.co.in) is a regional Indian travel agency operating from Bagdogra, West Bengal. It is unrelated to AfterQuery.com, mytravelexpert.club, travelexpert.ch, or yourtravelexperts.co.uk."
@@ -40,6 +42,7 @@
       "TouristDestination",
       "Hotel",
       "Article",
+      "Service",
       "FAQPage"
     ],
     "media_pipeline": "Responsive WebP <picture> delivery (-w768.webp / -w1280.webp) with JPEG fallback and lazy loading",

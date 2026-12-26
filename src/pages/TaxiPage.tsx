@@ -1058,9 +1058,9 @@ export const TaxiPage: React.FC = () => {
           <div className="rounded-3xl bg-[#FAF8F3] border-2 border-[#162620]/14 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Link to="/packages" className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#162620]/12 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">
               <div>
-                <span className="font-mono-tech text-xs uppercase text-[#B88B4A] font-bold">16 Tour Circuits</span>
+                <span className="font-mono-tech text-xs uppercase text-[#B88B4A] font-bold">32 Tour Packages</span>
                 <h3 className="font-serif-display text-xl text-[#162620] mt-1">All-Inclusive Tour Packages</h3>
-                <p className="text-xs sm:text-sm text-[#162620]/80 mt-1 leading-relaxed">Packages with dedicated mountain vehicle, stays, and MAP meals included.</p>
+                <p className="text-xs sm:text-sm text-[#162620]/80 mt-1 leading-relaxed">Darjeeling, Sikkim, Bhutan, Assam, Meghalaya &amp; Arunachal circuits with dedicated vehicles.</p>
               </div>
             </Link>
             <Link to="/destinations" className="p-4 rounded-2xl bg-[#F4F0E8] border border-[#162620]/12 hover:border-[#0D7A6F] transition min-h-[140px] flex flex-col justify-between">

@@ -21,6 +21,7 @@ export const GBP_RATING_VALUE = '4.8';
 export const GBP_REVIEW_COUNT = '53';
 export const GBP_MAPS_URL =
   'https://www.google.com/maps/place/mytravelexpert/@26.6956984,88.3168797,17z/data=!3m1!4b1!4m6!3m5!1s0x39e3cb216508f787:0x18a25fb3c6099644!8m2!3d26.6956984!4d88.3168797!16s%2Fg%2F11j0qhdxn_';
+export const GBP_REVIEW_URL = 'https://g.page/r/CUSWCcazX6IYEBE/review';
 
 export const VERIFIED_GOOGLE_REVIEWS: VerifiedGoogleReview[] = [
   {

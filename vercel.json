@@ -296,6 +296,76 @@
       "permanent": true
     },
     {
+      "source": "/blog",
+      "destination": "/magazine",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/flight-ticket",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/nepal-packages",
+      "destination": "/packages",
+      "permanent": true
+    },
+    {
+      "source": "/ziro-valley-experience-5n-6d",
+      "destination": "/packages/arunachal-ziro-valley-retreat-5d-4n",
+      "permanent": true
+    },
+    {
+      "source": "/homestay",
+      "destination": "/hotels",
+      "permanent": true
+    },
+    {
+      "source": "/sikkim-packages",
+      "destination": "/packages/gangtok-lachung-lachen",
+      "permanent": true
+    },
+    {
+      "source": "/taxi-services",
+      "destination": "/taxi",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/packages.php",
+      "destination": "/packages",
+      "permanent": true
+    },
+    {
+      "source": "/destinations.php",
+      "destination": "/destinations",
+      "permanent": true
+    },
+    {
+      "source": "/hotels.php",
+      "destination": "/hotels",
+      "permanent": true
+    },
+    {
+      "source": "/hotel-detail.php",
+      "destination": "/hotels",
+      "permanent": true
+    },
+    {
       "source": "/wp-sitemap.xml",
       "destination": "/sitemap.xml",
       "permanent": true
@@ -328,7 +398,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'self'; img-src 'self' data: blob: https:; media-src 'self' https:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com"
+          "value": "default-src 'self'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'self'; img-src 'self' data: blob: https:; media-src 'self' https:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com"
         },
         {
           "key": "X-Content-Type-Options",

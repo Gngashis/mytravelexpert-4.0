@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_INFO, VERIFIED_POLICIES, buildWhatsAppUrl } from '../data/businessData';
+import { GBP_MAPS_URL, GBP_REVIEW_URL, GBP_RATING_VALUE, GBP_REVIEW_COUNT } from '../data/verifiedReviews';
 import { SITE_DOMAIN } from '../config/site';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 
@@ -101,6 +102,24 @@ export const TrustPage: React.FC = () => {
               <dd className="text-[#4E5A55] mt-1">
                 Monday to Saturday: {COMPANY_INFO.operating_hours.mon_sat} · Sunday: {COMPANY_INFO.operating_hours.sunday}
               </dd>
+            </div>
+            <div className="sm:col-span-2 flex flex-wrap items-center gap-4 pt-2 border-t border-[#162620]/10">
+              <a
+                href={GBP_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-[#162620] hover:text-[#C85A32] underline"
+              >
+                Verified Google Business Profile ({GBP_RATING_VALUE}★ · {GBP_REVIEW_COUNT} reviews)
+              </a>
+              <a
+                href={GBP_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-[#C85A32] hover:underline"
+              >
+                Leave a Google Review →
+              </a>
             </div>
           </dl>
         </section>
