@@ -610,9 +610,20 @@ body {
 .text-\[\#C85A32\], .text-\[\#D96B27\], .text-\[\#FF704F\], .text-\[\#C87D4B\] { color: #B84C26 !important; }
 .bg-\[\#162620\] .text-\[\#C85A32\],
 .bg-\[\#0E1318\] .text-\[\#C85A32\],
-.bg-\[\#070A09\] .text-\[\#C85A32\],
+section.bg-\[\#070A09\] .text-\[\#C85A32\],
+footer.bg-\[\#070A09\] .text-\[\#C85A32\],
 .bg-\[\#121D19\] .text-\[\#C85A32\],
 [data-header-theme="dark"] .text-\[\#C85A32\] { color: #E28662 !important; }
+.bg-white .text-\[\#C85A32\],
+.bg-\[\#FAF8F3\] .text-\[\#C85A32\],
+.bg-\[\#F4F0E8\] .text-\[\#C85A32\],
+.bg-\[\#FBF9F4\] .text-\[\#C85A32\],
+.bg-\[\#FFFDF7\] .text-\[\#C85A32\],
+.bg-\[\#F7F5F0\] .text-\[\#C85A32\],
+.bg-\[\#F6F3EA\] .text-\[\#C85A32\],
+.bg-\[\#F3EFE6\] .text-\[\#C85A32\],
+.bg-\[\#EDF7F4\] .text-\[\#C85A32\] { color: #B84C26 !important; }
+.text-\[\#15803D\] { color: #166534 !important; }
 .text-\[\#0D7A6F\], .text-\[\#00A99D\], .text-\[\#00C4B4\], .text-\[\#087F5B\], .text-\[\#F5B82E\] { color: #B88B4A !important; }
 
 /* Harmonize legacy borders to architectural hairline / brass */

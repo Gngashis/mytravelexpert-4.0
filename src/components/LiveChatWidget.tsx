@@ -57,14 +57,17 @@ export const LiveChatWidget: React.FC = () => {
         aria-expanded={false}
         className="ml-touch-press group h-12 w-12 sm:w-auto sm:h-12 sm:pl-2 sm:pr-4 rounded-full bg-[#0C1512]/96 hover:bg-[#13221D] text-[#FAF8F3] shadow-[0_14px_34px_-10px_rgba(7,10,9,0.85)] border border-[#C89B54]/65 hover:border-[#E2B974] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B974] flex items-center justify-center gap-2 cursor-pointer backdrop-blur-md"
       >
-        <span className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#1C3029] to-[#09110E] border border-[#E2B974]/65 flex items-center justify-center shrink-0">
+        <span
+          aria-hidden="true"
+          className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#1C3029] to-[#09110E] border border-[#E2B974]/65 flex items-center justify-center shrink-0"
+        >
           <span className="ml-serif text-base font-medium text-[#E2B974] leading-none">A</span>
           <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0C1512]" />
         </span>
         <span className="hidden sm:flex flex-col items-start leading-tight">
           <span className="text-[12px] font-semibold tracking-wide text-[#FAF8F3] flex items-center gap-1">
             <span>Ask Aria</span>
-            <Sparkles className="w-3 h-3 text-[#E2B974]" />
+            <Sparkles aria-hidden="true" className="w-3 h-3 text-[#E2B974]" />
           </span>
         </span>
       </button>
